@@ -3005,7 +3005,10 @@ async function exportVideo(){
 
   if(exportCancelled){ toast('내보내기를 취소했어요'); return; }
   const blob = new Blob(chunks, {type: actualMime.split(';')[0]});
-  if(!blob.size){ toast('녹화된 데이터가 없어요 — 다시 시도해 주세요'); return; }
+  if(!blob.size){
+    toast('녹화된 데이터가 없어요 — 탭을 새로 고쳐 한 번 더 해보시고, 계속 비면 피클 자동편집기(scripts/eltango_auto_editor.py)로 MP4를 뽑아 주세요', 8000);
+    return;
+  }
   const {ext, h264} = await sniffExt(blob, actualMime);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
