@@ -1,7 +1,5 @@
-# Current focus
-
-**Status:** The AEO v5 patch is live (`62126ee`, PR #87), and so is the refreshed intro page and the home timetable fix (`6c9a266`, PR #89, 2026-11-19). `https://eltango.vercel.app/intro.html` now serves the Netlify v7 page and `/` shows the corrected 낮반 times. The `public/intro.html` push stranded by Vercel's rate limit went out with the v5 deployment.
-**Working on:** 릴스 편집기(`/editor.html`)에 구간 순서 재배치(`⭐ 맨 앞으로`)와 아이폰 MOV·대용량 무음 분석 폴백을 넣었다(2026-11-25, PR #99 + 폴백 정확도 #100–#103). 프로덕션에서 3구간 분할 → 맨 뒤 구간 맨 앞으로 → 재생·내보내기 순서·콘솔 오류 0 확인. 폴백은 2x 배속 스캔에 peak 판정이라 **어림값** — 결과에 그렇게 표시된다. 다음은 원장님이 실제 생영상으로 써 보고 피드백 반영 + Search Console 수동 단계.
+**Status:** 릴스 편집기(`/editor.html`)에 **세바시 훅 템플릿 · 내 템플릿 저장 · 자막/효과음 트랙 · 장면 전환**을 넣었다(2026-11-29). 프리셋 바 4칩(🔥 세바시 노희영 훅 / 🌿 딥그린 살롱 / 🍷 버건디 썰 / ⚡ 5분 홈트 코어)으로 테마·모션·전환·효과음 규칙이 한 번에 적용되고, localStorage 에 내 스타일을 이름 붙여 저장한다. 자막은 타임라인에서 직접 끌어 이동/길이 조절, 효과음은 Web Audio 합성 6종(뿅·쉭·딩동·짠·두둥·찰칵)+업로드 파일을 트랙에 놓고 내보내기 녹화에 믹싱된다. 컷마다 줌 펀치인·화이트 플래시·슬라이드 쉭·디졸브 지정.
+**Working on:** 프로덕션 `/editor.html` 에서 실제 영상으로 프리셋 적용·자막 드래그·효과음 배치·내보내기까지 눌러 확인하는 중. 다음은 원장님 피드백(텍스트 크기·효과음 세기) 반영.
 
 ## 릴스 편집기 (2026-11-25)
 
