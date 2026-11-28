@@ -18,6 +18,8 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 **Companion (같은 날, 워크스페이스 스크립트):** `scripts/eltango_sfx.py`(웹과 같은 계산식의 6종 WAV 합성기 + `track` 서브커맨드), `scripts/eltango_templates.py`(같은 4종 정의), `eltango_motion.py` 에 `--template`·`--transition`·`--sfx`·`sfx` 서브커맨드, `eltango_auto_editor.py` 에 `--template sebasi-hook`·`--transition`(xfade)·`--sfx`·`--trans-dur`·`--size`.
 
+**Follow-up (#114):** 프로덕션에서 확인해 보니 이 원격 브라우저(CPU 전용 Chrome)의 MP4 내보내기가 0바이트로 끝났다. 효과음·전환을 모두 끈 대조 시험에서도 같아 이번 기능과 무관한 브라우저/인코더 문제로 보이며(JS 오류 0, MediaRecorder 청크만 없음), 그때 나오는 안내를 "탭을 새로 고쳐 한 번 더, 계속 비면 피클 자동편집기로 MP4를 뽑아 주세요"로 바꿨다(#114, `845c186`). 최종 H.264 MP4 경로는 `scripts/eltango_auto_editor.py --template sebasi-hook`이며 720p 렌더로 검증했다.
+
 **Validation:** 추출 JS `node --check` 통과. jsdom 하네스 2종(`work` 밖 `tmp/domtest/`)으로 26개 항목 — 템플릿 일괄 적용(테마·모션 5/8·전 컷 zoom·효과음 5개 자동), 자막/효과음 트랙 렌더, 효과음 6종 합성 피크 0.92 정규화, `sfxPump` 교차 발화·되감기 재무장·중복 없음, 전환 5종 `drawFrame` 무오류, `window.__errors` 0. 파이썬: `sebasi-hook` 으로 720x1280 6.3초 테스트 렌더(`downloads/eltango-editor/test_sebasi_hook.mp4`) — 무음 6곳 감지→3토막, xfade 로 6.4→6.3초, 효과음 6개(두둥·쉭2·뿅3) 믹싱(두둥 피크 -1.8dB), 자동 자막 3토막.
 
 ---
