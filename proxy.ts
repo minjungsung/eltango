@@ -47,6 +47,13 @@ function isCrawler(request: NextRequest): boolean {
   return CRAWLER_UA_PATTERN.test(ua);
 }
 
+/**
+ * 로케일 접두사 없이 그대로 서비스하는 단독 페이지.
+ * /link — 인스타·유튜브·스레드 프로필에 꽂는 링크 모음 페이지(public/link.html).
+ *         로케일 라우팅에 맡기면 /ko/link 로 내부 rewrite 되어 404 가 되므로 비켜 준다.
+ */
+const LOCALE_FREE_PATHS = new Set(["/link", "/link/"]);
+
 function hasExplicitLocalePrefix(pathname: string): boolean {
   return (
     pathname === "/ko" ||
@@ -69,6 +76,9 @@ function setLocaleCookie(response: NextResponse, locale: string) {
 
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // 0) /link — next.config 의 rewrite 가 public/link.html 을 그대로 돌려준다.
+  if (LOCALE_FREE_PATHS.has(pathname)) return NextResponse.next();
 
   // 1) 주소에 /ko, /en 이 명시된 요청은 next-intl 기본 동작을 그대로 유지한다.
   //    (/en 직접 접속 → 영문 페이지 유지)

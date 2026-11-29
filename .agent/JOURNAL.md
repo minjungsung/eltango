@@ -6,6 +6,18 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-11-29 — 프로필 링크 페이지 `/link` (인스타·유튜브·스레드용)
+
+**Shipped:** `https://eltango.vercel.app/link` — SNS 프로필에 한 주소만 꽂아 쓰는 모바일 링크 모음. `public/link.html` 단일 파일(의존성 0, JS 0)이고 라우팅만 두 곳 손봤다.
+
+- **라우팅** — `next.config.mjs` 의 `rewrites()` 로 `/link` → `/link.html`. `proxy.ts` 에 `LOCALE_FREE_PATHS = {"/link", "/link/"}` 를 새로 두어 로케일 미들웨어를 비켜 준다. 그냥 두면 next-intl 이 `/ko/link` 로 내부 rewrite 해 404 가 되고, `public/` 파일은 확장자 없는 주소로 서벼되지 않기 때문. `/link/` 는 Next 가 308 로 `/link` 에 붙인다.
+- **디자인** — 웜화이트 `#FBF9F5` 바탕 + 연한 세이지 `#F2F7F4` 히어로·보조 카드 + 딥그린 `#0F3D31` 메인 카드 + 골드 `#A87F38`·`#E3C68C` 포인트. 390px 기준, 버튼 최소 높이 68px·라운드 16px, 그림자는 메인 카드 하나만(웜화이트 정책 유지). 원장님 실사 `/images/fish.jpg` 를 92px 원형으로 크롭(`background-size:305%; background-position:63% 17%`).
+- **내용** — 헤더 `EL TANGO · 엘땅고 강남본점` + 확정 한 문장 + `2009년 개원 · 2023 로마 세계대회 부부 챔피언`, 버튼 9개(원데이 예약 8200234 · 정규 7711384 · 시니어 구글폼 · 톡톡 `wcbkhh` · 오시는 길 20526245 · 유튜브 `@seoultango` · 카페 `eltango2009` · 공식 홈페이지 `/ko` · 여행 티스토리), 하단 `tel:0507-1404-9899`(안심번호). 항목 사이에 `더 둘러보기` 구분선을 두어 예약·문의 5개와 탐색 4개를 나눴다.
+
+**Validation:** `npm run build` 성공. `next start` 로컬 확인 — `/link` **200 `text/html`** 15,830 bytes, `/link/` 308 → `/link`, 기존 `/`·`/ko`·`/en`·`/sns`·`/llms.txt`·`/rss.xml`·`/columns/gangnam-tango-first-month-cost.html`·`/intro.html`·`/editor.html` 그대로 200. Playwright(390×844 · 320×720) 렌더 — 가로 스크롤 0, 콘솔 오류 0, 링크 9개 href 전부 계획값, `010-2415-0563` 0건 · `0507-1404-9899` 포함. `npm run lint` 새 오류 0(기존 `warmwhite-nav.tsx` 2건만). 라이브 화면 증빙 `downloads/eltango/eltango_link_page_mobile_2026-11-29.png`.
+
+---
+
 ## 2026-11-29 — 릴스 편집기: 연한 그린톤(라이트 세이지) UI 개편 (#118 · #119 · #120)
 
 **Shipped:** 원장님 피드백 "배경이 너무 진한 녹색이라 눈이 피곤하다" 로 `/editor.html` 의 **웹 UI 껍데기** 색 팔레트를 다크 딥그린에서 **연한 그린톤(라이트 세이지)** 으로 바꿨다. CSS 만 손댔고 `public/editor.html` 단일 파일이다(1파일 105+/86-, 이후 보정 2건).
