@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>엘땅고 강남본점 · EL TANGO | 링크</title>
+<meta name="description" content="2009년 개원, 17년째 아르헨티나 탱고 한 장르만 가르치는 강남 탱고학원 엘땅고. 원데이 체험 30,000원 · 정규 초급반 4주 100,000원 · 신논현역 1번 출구 도보 4분." />
+<link rel="canonical" href="https://eltango.vercel.app/link" />
+<meta name="theme-color" content="#FBF9F5" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="엘땅고 강남본점" />
+<meta property="og:title" content="엘땅고 강남본점 · EL TANGO" />
+<meta property="og:description" content="몸치도 춤추게 만드는 40대취미 커뮤니티 — 17년째 9천명이 선택한 24년차 원장 탱고수업" />
+<meta property="og:url" content="https://eltango.vercel.app/link" />
+<meta property="og:image" content="https://eltango.vercel.app/images/warmwhite/og-cover.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap" />
+<style>
+  /* ============================================================
+     엘땅고 강남본점 — 프로필 링크 페이지 (/link)
+     웜화이트 #FBF9F5 · 연한 세이지 #F2F7F4 · 딥그린 #0F3D31 · 골드 포인트
+     모바일 390px 기준. 1px 구분선과 여백으로만 구분한다(그림자 최소).
+     ============================================================ */
+  :root {
+    --bg: #fbf9f5;
+    --sage: #f2f7f4;
+    --sage-line: #dce8e0;
+    --ink: #0f3d31;
+    --ink-soft: #1c1c1a;
+    --muted: #6e6c66;
+    --sage-muted: #4e6b5e;
+    --line: #e8e3d9;
+    --card: #ffffff;
+    --gold: #a87f38;
+    --gold-soft: #e3c68c;
+    --serif: "Playfair Display", "Times New Roman", serif;
+    --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 0 20px calc(34px + env(safe-area-inset-bottom));
+  }
+
+  /* ───────────── 상단 · 살롱 헤더 ───────────── */
+  .hero {
+    position: relative;
+    margin: 0 -20px;
+    padding: 30px 24px 26px;
+    background: var(--sage);
+    border-bottom: 1px solid var(--sage-line);
+    text-align: center;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -1px;
+    width: 54px;
+    height: 2px;
+    margin-left: -27px;
+    background: var(--gold-soft);
+  }
+
+  .avatar {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #fff url("/images/fish.jpg") no-repeat;
+    background-size: 305%;
+    background-position: 63% 17%;
+    box-shadow: 0 0 0 1px var(--gold-soft), 0 0 0 5px var(--sage);
+  }
+
+  .brand {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    line-height: 1.2;
+    color: var(--gold);
+  }
+
+  .brand-ko {
+    margin: 7px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  .hero h1 {
+    margin: 18px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.35px;
+    color: var(--ink);
+  }
+
+  .hero h1 .second {
+    display: block;
+    margin-top: 4px;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: -0.2px;
+    color: var(--sage-muted);
+  }
+
+  .creds {
+    display: inline-block;
+    margin: 16px 0 0;
+    padding: 6px 12px;
+    border: 1px solid rgba(168, 127, 56, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.62);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--gold);
+  }
+
+  /* ───────────── 버튼 목록 ───────────── */
+  .links {
+    display: grid;
+    gap: 10px;
+    margin: 22px 0 0;
+  }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 68px;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    color: var(--ink-soft);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+
+  .cta:active {
+    transform: scale(0.985);
+  }
+
+  .cta:focus-visible,
+  .phone:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .cta:hover {
+      border-color: #cdd9d2;
+    }
+
+    .cta--primary:hover {
+      border-color: var(--gold-soft);
+    }
+  }
+
+  .cta .ico {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--sage);
+    font-size: 17px;
+    line-height: 1;
+  }
+
+  .cta .txt {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .cta .label {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.35px;
+  }
+
+  .cta .sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -0.1px;
+    color: var(--muted);
+  }
+
+  .cta .go {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    color: #c9c3b4;
+  }
+
+  .cta .go svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+
+  /* 가장 중요한 1번 — 딥그린 살롱 카드 */
+  .cta--primary {
+    border-color: var(--ink);
+    background: linear-gradient(158deg, #14493b 0%, var(--ink) 62%);
+    color: var(--bg);
+    box-shadow: 0 6px 18px rgba(15, 61, 49, 0.16);
+  }
+
+  .cta--primary .ico {
+    background: rgba(227, 198, 140, 0.18);
+  }
+
+  .cta--primary .label {
+    color: #fbf9f5;
+    font-size: 15px;
+  }
+
+  .cta--primary .sub {
+    color: rgba(251, 249, 245, 0.74);
+  }
+
+  .cta--primary .go {
+    color: var(--gold-soft);
+  }
+
+  /* 2번 — 세이지 카드 */
+  .cta--sage {
+    border-color: var(--sage-line);
+    background: var(--sage);
+  }
+
+  .cta--sage .ico {
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px var(--sage-line);
+  }
+
+  .cta--sage .label {
+    color: var(--ink);
+  }
+
+  .cta--sage .sub {
+    color: var(--sage-muted);
+  }
+
+  .cta--sage .go {
+    color: #9db5a9;
+  }
+
+  /* 목록 사이 구분 라벨 */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 2px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ───────────── 전화 · 푸터 ───────────── */
+  .phone {
+    display: block;
+    margin: 22px 0 0;
+    padding: 16px 18px 15px;
+    border: 1px solid var(--sage-line);
+    border-radius: 16px;
+    background: var(--sage);
+    text-align: center;
+    text-decoration: none;
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .phone .phone-cap {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+  }
+
+  .phone .phone-num {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+
+  .phone .phone-sub {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--sage-muted);
+  }
+
+  .foot {
+    margin: 26px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 10.5px;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+
+  .foot .foot-name {
+    display: block;
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+    color: var(--gold);
+  }
+
+  @media (min-width: 431px) {
+    .hero {
+      border-radius: 0 0 22px 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta {
+      transition: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="avatar" role="img" aria-label="엘땅고 강남본점 원장 이인경(피쉬)"></div>
+      <p class="brand">EL TANGO</p>
+      <p class="brand-ko">엘땅고 강남본점</p>
+      <h1>
+        몸치도 춤추게 만드는 40대취미 커뮤니티
+        <span class="second">— 17년째 9천명이 선택한 24년차 원장 탱고수업</span>
+      </h1>
+      <p class="creds">2009년 개원 · 2023 로마 세계대회 부부 챔피언</p>
+    </header>
+
+    <nav class="links" aria-label="엘땅고 바로가기">
+      <a class="cta cta--primary" href="https://m.booking.naver.com/booking/6/bizes/1663050/items/8200234" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">✨</span>
+        <span class="txt">
+          <span class="label">원데이 체험 클래스 예약 (30,000원)</span>
+          <span class="sub">당일 정규 등록 시 전액 차감 · 운동화 OK · 혼자 80%</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></span>
+      </a>
+
+      <a class="cta cta--sage" href="https://m.booking.naver.com/booking/6/bizes/1663050/items/7711384" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">💃</span>
+        <span class="txt">
+          <span class="label">정규 초급반 신청 (4주 100,000원)</span>
+          <span class="sub">수 19:00 · 일 17:00 · 월 10:30 낮반</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></span>
+      </a>
+
+      <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSczR1fZ23WgnFh4SyOzKEtMBngLeVSvIbPyxhy0pCwb0zr_fQ/viewform" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🌿</span>
+        <span class="txt">
+          <span class="label">시니어 탱고 클래스 신청 (50대·모델·크루즈반)</span>
+          <span class="sub">50대·60대 환영 · 구글폼 접수</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></span>
+      </a>
+
+      <a class="cta" href="https://talk.naver.com/wcbkhh" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">💬</span>
+        <span class="txt">
+          <span class="label">네이버 톡톡 빠른 문의</span>
+          <span class="sub">수업·수강료, 무엇이든 물어보세요</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></span>
+      </a>
+
+      <a class="cta" href="https://m.place.naver.com/place/20526245/location" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">📍</span>
+        <span class="txt">
+          <span class="label">오시는 길 (신논현역 1번 출구 도보 4분)</span>
+          <span class="sub">서울 서초구 주흥길 12, 2층</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></span>
+      </a>
+
+      <p class="divider">더 둘러보기</p>
+
+      <a class="cta" href="https://www.youtube.com/@seoultango" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">📺</span>
+        <span class="txt">
+          <span class="label">유튜브 @seoultango (5분 탱고 홈트)</span>
+          <span class="sub">영상 보며 집에서 따라 하기</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></span>
+      </a>
+
+      <a class="cta" href="https://cafe.naver.com/eltango2009" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">☕</span>
+        <span class="txt">
+          <span class="label">네이버 카페 · 수업 후기 &amp; FAQ</span>
+          <span class="sub">먼저 다녀간 분들의 솔직한 후기</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></span>
+      </a>
+
+      <a class="cta" href="https://eltango.vercel.app/ko" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🌐</span>
+        <span class="txt">
+          <span class="label">공식 홈페이지</span>
+          <span class="sub">시간표 · 수강료 · 스튜디오 사진</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></span>
+      </a>
+
+      <a class="cta" href="https://tangotraveler.tistory.com" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">✈️</span>
+        <span class="txt">
+          <span class="label">여행 채널 · 탱고추며 세계여행</span>
+          <span class="sub">남미만 열 번 다녀온 50대 여행가의 기록</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></span>
+      </a>
+    </nav>
+
+    <a class="phone" href="tel:0507-1404-9899">
+      <span class="phone-cap">전화 문의</span>
+      <span class="phone-num">0507-1404-9899</span>
+      <span class="phone-sub">안심번호 · 누르면 바로 연결됩니다</span>
+    </a>
+
+    <footer class="foot">
+      <span class="foot-name">EL TANGO</span>
+      엘땅고 강남본점 · 서울 서초구 주흥길 12, 2층<br />
+      2009년 개원 · 아르헨티나 탱고 한 장르만 17년
+    </footer>
+  </main>
+</body>
+</html>

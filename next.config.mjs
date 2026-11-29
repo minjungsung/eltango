@@ -10,6 +10,14 @@ const nextConfig = {
     qualities: [75, 95],
     unoptimized: true,
   },
+  /**
+   * /link — 인스타·유튜브·스레드 프로필용 링크 모음 페이지.
+   * 확장자 없는 주소로 받으면서 파일은 public/link.html 하나로 유지한다.
+   * (proxy.ts 가 /link 를 로케일 미들웨어에서 비켜 주고 이 리라이트로 넘긴다)
+   */
+  async rewrites() {
+    return [{ source: "/link", destination: "/link.html" }];
+  },
 };
 
 export default withNextIntl(nextConfig);
