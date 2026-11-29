@@ -370,6 +370,58 @@
     display:grid;grid-template-columns:1fr auto auto;gap:5px;align-items:center;
     background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 8px;margin-bottom:6px;font-size:12px;font-weight:700;color:var(--ink);
   }
+
+  /* ---------- 엘땅고·여행 쇼츠 1줄 생성기 ---------- */
+  .sg{
+    margin-top:13px;padding:13px 14px 14px;border-radius:14px;
+    border:1px solid rgba(232,200,122,.30);
+    background:linear-gradient(158deg,rgba(201,154,76,.15),rgba(6,25,20,.58) 58%);
+  }
+  .sg-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .sg-title{font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--cream)}
+  .sg-title i{color:var(--gold-light);font-style:normal;margin-right:2px}
+  .sg-sub{font-size:11.5px;color:rgba(251,249,245,.55);line-height:1.5}
+  .sg-cats{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+  .sg-cat{
+    border:1px solid rgba(251,249,245,.20);background:rgba(251,249,245,.05);border-radius:99px;
+    padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;color:rgba(251,249,245,.85);
+    display:flex;align-items:center;gap:7px;transition:.15s;
+  }
+  .sg-cat:hover{background:rgba(251,249,245,.12)}
+  .sg-cat small{font-size:10px;font-weight:600;color:rgba(251,249,245,.5)}
+  .sg-cat.on{background:linear-gradient(135deg,#E8C87A,#C99A4C);color:#2A1B06;border-color:transparent;box-shadow:0 6px 16px rgba(201,154,76,.24)}
+  .sg-cat.on small{color:#5A3F12}
+  .sg-row{display:flex;gap:7px;margin-top:9px}
+  .sg-row input{
+    flex:1;min-width:0;border-radius:10px;border:1px solid rgba(251,249,245,.18);
+    background:rgba(3,14,11,.55);padding:10px 12px;font-size:13px;color:var(--cream);
+  }
+  .sg-row input::placeholder{color:rgba(251,249,245,.36)}
+  .sg-row input:focus{outline:none;border-color:rgba(232,200,122,.6)}
+  .sg-row .btn{padding:10px 15px;flex:none}
+  .sg-note{font-size:10.8px;color:rgba(251,249,245,.44);margin-top:7px;line-height:1.6}
+  .sg-note b{color:rgba(251,249,245,.72);font-weight:700}
+  .sg-out{margin-top:12px;border-top:1px dashed rgba(251,249,245,.16);padding-top:12px}
+  .sg-out[hidden]{display:none}
+  .sg-out-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+  .sg-out-head b{font-size:12.5px;color:var(--gold-light);letter-spacing:.01em}
+  .sg-out-head .grow{flex:1}
+  .sg-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .sg-card{background:rgba(3,14,11,.5);border:1px solid rgba(251,249,245,.10);border-radius:10px;padding:8px 10px}
+  .sg-card.wide{grid-column:1 / -1}
+  .sg-card label{display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--gold-light);margin-bottom:3px}
+  .sg-card p{font-size:12.5px;font-weight:700;line-height:1.45;color:var(--cream);white-space:pre-line;word-break:keep-all}
+  .sg-card .cp{margin-top:6px;border:none;background:rgba(251,249,245,.10);color:rgba(251,249,245,.78);font-size:10.5px;font-weight:700;border-radius:6px;padding:3px 8px;cursor:pointer}
+  .sg-card .cp:hover{background:rgba(232,200,122,.24);color:#fff}
+  .sg-cuts{margin-top:8px;display:grid;gap:4px}
+  .sg-cut{display:grid;grid-template-columns:64px 1fr;gap:6px;align-items:center}
+  .sg-cut b{font-size:10px;font-weight:700;color:rgba(251,249,245,.45);text-align:right}
+  .sg-cut input{width:100%;border:1px solid rgba(251,249,245,.12);background:rgba(3,14,11,.45);border-radius:7px;padding:5px 8px;font-size:12px;font-weight:700;color:var(--cream)}
+  .sg-cut input:focus{outline:none;border-color:rgba(232,200,122,.55)}
+  .sg-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center}
+  .sg-actions .btn{padding:7px 12px;font-size:11.5px}
+  .sg-actions .hint2{font-size:10.5px;color:rgba(251,249,245,.42);line-height:1.4}
+  @media (max-width:620px){ .sg-grid{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -410,6 +462,40 @@
         <button data-speed="2">2x</button>
       </div>
     </div>
+
+    <section class="sg" id="sgWrap">
+      <div class="sg-head">
+        <div class="sg-title"><i>⚡</i> 엘땅고·여행 쇼츠 1줄 생성기</div>
+        <div class="sg-sub">주제 한 줄이면 3초 훅 · 자막 6컷(0~30초) · 썸네일 문구 · 태그·설명까지 채워집니다</div>
+      </div>
+      <div class="sg-cats" id="sgCats"></div>
+      <div class="sg-row">
+        <input id="sgInput" type="text" maxlength="120" autocomplete="off"
+               placeholder="예) 5분 탱고 홈트 / 부에노스 숙소 고르는 법 (링크만 붙여도 됩니다)">
+        <button class="btn gold" id="sgGo">⚡ 1줄로 만들기</button>
+      </div>
+      <div class="sg-note" id="sgNote">탱고·홈트·원데이는 <b>엘땅고</b>, 여행·숙소·맛집은 <b>tangotraveler</b> 문법으로 씁니다. 없는 마감·잔여석은 쓰지 않고, 숫자·가격은 직접 확인한 값만 남깁니다.</div>
+      <div class="sg-out" id="sgOut" hidden>
+        <div class="sg-out-head">
+          <b id="sgOutTitle"></b><span class="grow"></span>
+          <button class="btn ghost sm" id="sgReroll">다른 안으로 다시 뽑기</button>
+        </div>
+        <div class="sg-grid">
+          <div class="sg-card"><label>3초 훅</label><p id="sgHook"></p><button class="cp" data-cp="hook">복사</button></div>
+          <div class="sg-card"><label>썸네일 문구</label><p id="sgThumb"></p><button class="cp" data-cp="thumb">복사</button></div>
+        </div>
+        <div class="sg-cuts" id="sgCuts"></div>
+        <div class="sg-grid" style="margin-top:7px">
+          <div class="sg-card wide"><label>태그 · 해시태그</label><p id="sgTags"></p><button class="cp" data-cp="tags">복사</button></div>
+          <div class="sg-card wide"><label>설명란</label><p id="sgDesc"></p><button class="cp" data-cp="desc">복사</button></div>
+        </div>
+        <div class="sg-actions">
+          <button class="btn dark sm" id="sgApply">타임라인에 다시 채우기</button>
+          <button class="btn cream sm" id="sgSrt">SRT 저장</button>
+          <span class="hint2" id="sgHint2"></span>
+        </div>
+      </div>
+    </section>
 
     <div class="preset-bar" id="presetBar"></div>
 
@@ -690,6 +776,10 @@
 <video id="srcVideo" playsinline preload="auto" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0"></video>
 <audio id="bgmEl" loop style="display:none"></audio>
 
+<!-- 1줄 생성기 문안표 — 단일 소스는 scripts/eltango_shorts_builder.py 의 BANK -->
+<!-- python3 scripts/eltango_shorts_builder.py --emit-bank public/editor.html 로 갱신 -->
+<script id="shopBank" type="application/json">{"version":1,"slots":{"6":[[0,3],[3,8],[8,14],[14,20],[20,26],[26,30]],"5":[[0,3],[3,8],[8,14],[14,21],[21,30]]},"categories":[{"key":"tango","label":"💃 엘땅고","caption":"탱고·홈트·원데이","placeholder":"예) 5분 탱고 홈트 / 탱고화 고르는 법 / 원데이 첫 수업","preset":"tango-shopping","label_text":"엘땅고 강남본점 · 24년차 피쉬쌤","desc":"엘땅고 강남본점 · 아르헨티나 탱고 24년차 피쉬쌤\n원데이 30,000원 · 당일 정규 등록하면 그대로 차감\n정규 초급 4주 100,000원 · 수 19:00 / 일 17:00 / 월 10:30\n서초구 주흥길 12 2층 · 문의 0507-1404-9899","tags":["엘땅고","탱고","아르헨티나탱고","강남탱고","탱고학원","원데이클래스"],"hashtags":["#엘땅고","#탱고","#강남탱고","#탱고홈트","#원데이클래스"],"branches":[{"key":"homefit","words":["홈트","운동","코어","스트레칭","자세","근력","5분","몸","허리","무릎운동"],"tag_extra":["5분홈트","탱고홈트"],"hash_extra":["#5분홈트"],"scripts":[{"hook":"5분이면 끝나요. 진짜 5분입니다","thumb":"5분이면 끝","lines":["5분만 같이 해요","숨을 내쉬면서 천천히","{s}, 자세가 반이에요","무릎이 안쪽으로 무너지지 않게","10번 하고 3초 쉬기","오늘 5분이면 충분해요"]},{"hook":"몸이 굳은 날은 이 5분부터","thumb":"굳은 날 5분","lines":["몸이 굳은 날엔 이거부터","발끝부터 천천히 풀어요","{s}는 서서 해도 됩니다","숨은 참지 마세요","5분이면 충분해요","매일 하면 달라져요"]},{"hook":"앉아서 하는 5분, 무릎 아끼는 홈트","thumb":"앉아서 5분","lines":["무릎 아프면 서지 마세요","의자 하나면 됩니다","{s}, 앉아서 10번","올라갈 때 숨 내쉬고","내려올 땐 3초","오늘 것만 하세요"]}]},{"key":"gear","words":["탱고화","신발","무릎","보호대","복장","치마","스커트","옷","가방","준비물"],"tag_extra":["탱고화","탱고복장"],"hash_extra":["#탱고화"],"scripts":[{"hook":"탱고화, 비싼 게 답은 아닙니다","thumb":"탱고화 고르기","lines":["탱고화, 비싼 게 답은 아니에요","바닥보다 발목을 보세요","{s}, 첫 기준은 무게","가죽은 하루면 늘어나요","꼭 사고 시작할 필요 없어요","신고 와서 물어보세요"]},{"hook":"무릎이 아픈 건 탱고 탓이 아니에요","thumb":"무릎보다 중심","lines":["무릎 아프면 동작을 봐요","보호대보다 중심이 먼저","{s}, 발을 안 굴려도 돼요","처음엔 작게, 천천히","아프면 그날은 쉽니다","24년차도 그래요"]},{"hook":"탱고 수업, 뭐 입고 오면 될까요","thumb":"뭘 입고 오지?","lines":["복장 고민, 3초면 끝","편한 바지면 충분해요","치마는 돌 때만 신경","굽은 낮은 게 좋아요","{s}, 크게 신경 안 써도 돼요","몸이 먼저예요"]}]},{"key":"oneday","words":["원데이","체험","수업","초급","등록","학원","첫수업","첫 수업","강남"],"tag_extra":["원데이","탱고초급"],"hash_extra":["#원데이"],"scripts":[{"hook":"탱고 원데이, 3만원이면 됩니다","thumb":"원데이 3만원","lines":["탱고, 오늘 배울 수 있어요","원데이 3만원","당일 정규 등록하면 전액 차감","수 7시 · 일 5시 · 월 10시 반","{s}, 첫날엔 이것만","강남본점에서 봬요"]},{"hook":"탱고 첫 수업, 발부터 배우지 않습니다","thumb":"첫날은 걷기부터","lines":["첫날은 발부터 안 배워요","걷는 것부터 다시 봅니다","그게 제일 어려워서요","24년차도 매일 연습해요","{s}, 여기서 시작해요","강남본점 · 원데이 3만원"]},{"hook":"몸치여도 탱고 추는 사람, 이유가 있어요","thumb":"몸치여도 됩니다","lines":["몸치여도 됩니다","리듬보다 순서예요","① 중심 ② 숨 ③ 발","{s}도 같은 순서","한 번에 하나씩","원데이 3만원, 강남본점"]}]},{"key":"tango","words":[],"tag_extra":["탱고워크","탱고기초"],"hash_extra":[],"scripts":[{"hook":"탱고 24년, 제일 많이 받은 질문","thumb":"발보다 중심","lines":["{s}, 이거 하나만","발보다 중심이 먼저예요","중심보다 숨이 먼저고요","그래서 첫날은 걷기부터","24년차도 똑같이 해요","강남본점에서 봬요"]},{"hook":"탱고, 발이 아니라 중심입니다","thumb":"중심이 먼저","lines":["{s}도 마찬가지예요","발은 결과일 뿐이고","중심이 먼저 서면","발이 따라옵니다","이게 24년의 결론","원데이 3만원, 강남본점"]},{"hook":"탱고에서 제일 많이 하는 실수","thumb":"제일 많이 하는 실수","lines":["처음엔 다 발을 봅니다","저도 그랬어요","{s}, 여기서 갈려요","호흡부터 붙여보세요","그다음이 발이에요","강남본점에서 봬요"]}]}]},{"key":"travel","label":"✈️ 여행","caption":"tangotraveler","placeholder":"예) 부에노스 숙소 고르는 법 / 지리산 한옥 / 남미 준비물","preset":"travel-shopping","label_text":"tangotraveler · 남미만 열 번","desc":"tangotraveler · 남미만 열 번 다녀온 50대 여행가의 자유탐험기\n이번 편: {s}\n다음 여행지 이야기도 이 채널에 차곡차곡 쌓아둡니다.","tags":["tangotraveler","여행","남미여행","여행준비물","여행루틴","주말여행"],"hashtags":["#tangotraveler","#여행","#남미여행","#여행준비물","#주말여행"],"branches":[{"key":"buenos","words":["부에노스","아르헨티나","남미","팔레르모","산텔모","레콜레타","밀롱가","탱고"],"tag_extra":["부에노스아이레스","아르헨티나여행"],"hash_extra":["#부에노스아이레스"],"scripts":[{"hook":"부에노스아이레스, 탱고만 보면 손해","thumb":"탱고만 보면 손해","lines":["탱고만 보고 오면 아쉬워요","아침 시장부터 걸어보세요","{s}, 오후가 좋아요","저녁은 9시에 시작합니다","열 번 가도 새로웠어요","이야기는 tangotraveler에"]},{"hook":"부에노스 숙소, 이 기준으로 고르세요","thumb":"숙소는 역에서 5분","lines":["숙소는 역에서 5분","밤에 돌아올 길이 중요해요","{s}, 지도보다 골목","엘리베이터 있는 곳","열 번 가서 배운 기준","기록은 tangotraveler에"]}]},{"key":"korea","words":["지리산","한옥","국내","민박","펜션","강원","제주","숙소","온천"],"tag_extra":["지리산","한옥숙소"],"hash_extra":["#지리산"],"scripts":[{"hook":"지리산, 하루로는 아깝습니다","thumb":"지리산은 이틀","lines":["지리산은 이틀이에요","첫날은 마을부터","{s}, 아침에 걷기","해 지기 전에 돌아오기","둘째 날 등산은 가볍게","여행은 tangotraveler에"]},{"hook":"한옥 숙소, 이건 미리 물어보세요","thumb":"한옥은 이것부터","lines":["한옥은 방음이 다릅니다","화장실이 안인지 확인","{s}, 온돌인지 물어보고","주차는 따로 확인","사진보다 문의 먼저","그게 숙박의 전부예요"]}]},{"key":"packing","words":["준비물","가방","짐","캐리어","패킹","여권","환전","비행기","공항"],"tag_extra":["여행준비물","패킹"],"hash_extra":["#패킹"],"scripts":[{"hook":"남미만 열 번, 짐은 이게 전부입니다","thumb":"짐은 세 벌","lines":["짐 쌀 때 먼저 버리기","옷은 세 벌이면 됩니다","{s}, 현지에서 사도 돼요","충전기는 하나로 통일","무게보다 동선이에요","준비물은 tangotraveler에"]},{"hook":"여행 가방, 반은 비우고 가세요","thumb":"가방 반은 비우기","lines":["가방은 반쯤 비워두세요","돌아올 자리가 필요해요","{s}는 접어서 맨 위에","약은 라벨째로 챙기고","서류는 사진 한 장 더","그게 열 번의 결론"]}]},{"key":"food","words":["맛집","식당","카페","소고기","시장","먹거리","와인"],"tag_extra":["여행맛집","현지맛집"],"hash_extra":["#여행맛집"],"scripts":[{"hook":"여행지 맛집, 이 순서로 찾습니다","thumb":"맛집은 사람에게","lines":["맛집은 지도 말고 사람","숙소 주인에게 한 번","{s}, 점심에 가보세요","저녁엔 예약이 있어요","한 끼는 실패해도 됩니다","그 한 끼가 기억나요"]}]},{"key":"travel","words":[],"tag_extra":["여행기","자유여행"],"hash_extra":[],"scripts":[{"hook":"여행, 많이 다녀도 매번 새롭습니다","thumb":"첫날은 비워두기","lines":["{s}, 이렇게 다녀보세요","첫날은 일정 비우기","둘째 날 한 곳만","셋째 날은 다시 걷기","그게 열 번의 방식","이야기는 tangotraveler에"]},{"hook":"여행 잘 다니는 사람의 공통점","thumb":"하루에 하나","lines":["일정을 안 꽉 채웁니다","{s}, 하루에 하나","대신 오래 봅니다","사진보다 눈으로","돌아와서 더 기억나요","이야기는 tangotraveler에"]}]}]}],"travel_words":["여행","숙소","맛집","남미","부에노스","지리산","한옥","공항","비행기","준비물","패킹","제주","여권","밀롱가","아르헨티나"],"stop_words":["www","com","net","org","kr","co","http","https","reel","reels","p","post","video","watch","place","map","maps","search","product","goods","item","shop","blog","story","b","index","html","amp","m","s","entry","edit","main","home","detail","view","share","naver","instagram","youtube","tistory","cafe"]}</script>
+
 <script>
 (function(){
 "use strict";
@@ -741,6 +831,9 @@ const S = {
   history:[],
   exporting:false,
 };
+
+/* 1줄 쇼츠 생성기 상태 (카테고리 · 변형 번호 · 마지막 결과) */
+const SG = { cat:'tango', variant:0, out:null, lastInput:'' };
 
 const video = $('srcVideo');
 const canvas = $('stage');
@@ -3624,6 +3717,26 @@ const PRESETS = {
     motion:{on:true, style:6, num:2, dur:4.0, autoMotion:false},
     speed:1.15, trans:'flash',
     sfxRules:{ hook:'tada', hookDelay:0.05, cut:'whoosh', sub:'pop' }
+  },
+  'tango-shopping': {
+    key:'tango-shopping',
+    label:'💃 엘땅고 쇼츠',
+    desc:'탱고·홈트·원데이 유입 · 후킹 굵은 자막 · 줌 펀치인 · 두둥/쉭/뿅',
+    theme:'burgundy', subStyle:'outline',
+    show:{hook:true, watermark:true, progress:true, outro:false},
+    motion:{on:true, style:5, num:8, dur:3.0, autoMotion:false},
+    speed:1.15, trans:'zoom',
+    sfxRules:{ hook:'boom', hookDelay:0.04, cut:'whoosh', sub:'pop' }
+  },
+  'travel-shopping': {
+    key:'travel-shopping',
+    label:'✈️ 여행 쇼츠',
+    desc:'tangotraveler 여행지·숙소·맛집 · 여행 브이로그 톤 · 디졸브 · 딩동',
+    theme:'deepgreen', subStyle:'box',
+    show:{hook:true, watermark:true, progress:true, outro:false},
+    motion:{on:true, style:4, num:6, dur:3.5, autoMotion:false},
+    speed:1, trans:'dissolve',
+    sfxRules:{ hook:'ding', hookDelay:0.06, cut:'whoosh', sub:'pop' }
   }
 };
 const TPL_KEY = 'eltango_editor_templates_v1';
@@ -3767,6 +3880,272 @@ $('presetBar').addEventListener('click', function(e){
     t.key = 'my:' + m.dataset.mytpl;
     t.label = '★ ' + m.dataset.mytpl;
     applyTemplate(t);
+  }
+});
+
+/* ============================ 1줄 쇼츠 생성기 ============================ */
+/* 문안표는 <script id="shopBank"> 에 있고, 단일 소스는 scripts/eltango_shorts_builder.py 입니다.
+   같은 주제를 웹과 파이썬에 넣으면 같은 대본이 나오도록 해시·선택 규칙을 맞춰 두었습니다. */
+let SHOP_BANK = { categories:[], slots:{} };
+try{
+  const bankEl = $('shopBank');
+  if(bankEl && bankEl.textContent.trim()) SHOP_BANK = JSON.parse(bankEl.textContent);
+}catch(err){ console.warn('쇼츠 생성기 문안표를 읽지 못했습니다', err); }
+
+function sgCats(){ return SHOP_BANK.categories || []; }
+function sgCat(key){
+  const cats = sgCats();
+  return cats.filter(c=>c.key === key)[0] || cats[0] || null;
+}
+function sgHash(text){
+  let h = 0;
+  const s = String(text || '');
+  for(let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) % 100003;
+  return h;
+}
+function sgStopWords(){
+  const w = SHOP_BANK.stop_words || [];
+  return Array.isArray(w) ? w : Object.keys(w || {});
+}
+function sgParse(raw){
+  raw = String(raw || '').trim();
+  let link = '';
+  const m = raw.match(/https?:\/\/[^\s]+/i);
+  if(m){ link = m[0]; raw = (raw.slice(0, m.index) + ' ' + raw.slice(m.index + m[0].length)).trim(); }
+
+  const text = raw.replace(/[^\w\s가-힣ㄱ-ㅎㅏ-ㅣ]/g, ' ').replace(/\s+/g, ' ').trim();
+  let words = [];
+  let fromLink = false;
+  if(!text && link){
+    fromLink = true;
+    try{
+      const u = new URL(link);
+      const stop = sgStopWords();
+      const ko = [], la = [];
+      decodeURIComponent(u.pathname).replace(/[-_/]/g, ' ').split(/\s+/).forEach(function(seg){
+        const tok = seg.replace(/[^\w가-힣]/g, '');
+        if(tok.length < 2 || /^\d+$/.test(tok) || stop.indexOf(tok.toLowerCase()) >= 0) return;
+        if(/\d/.test(tok)) return;
+        if(/[가-힣]/.test(tok)) ko.push(tok);
+        else if(tok.length >= 4) la.push(tok);
+      });
+      words = (ko.length ? ko : la).slice(0, 3);
+    }catch(err){ /* 주소를 못 읽으면 주제 없이 진행 */ }
+  }
+
+  let subject = text || words.slice(0, 3).join(' ');
+  if(subject.length > 40) subject = subject.slice(0, 40).trim();
+  let short = subject.split(/\s+/).slice(0, 2).join(' ');
+  if(short.length > 14) short = short.slice(0, 14).trim();
+  return {
+    subject: subject || '이번 이야기',
+    short: short || subject || '이번 이야기',
+    link: link, fromLinkOnly: fromLink, words: words
+  };
+}
+function sgPickCat(raw, subject){
+  const hay = String(raw || '') + ' ' + String(subject || '');
+  const tw = SHOP_BANK.travel_words || [];
+  return tw.some(function(w){ return hay.indexOf(w) >= 0; }) ? 'travel' : 'tango';
+}
+function sgBranch(cat, hay){
+  const brs = cat.branches || [];
+  for(let i=0;i<brs.length;i++){
+    const b = brs[i];
+    if(b.words && b.words.length && b.words.some(function(w){ return hay.indexOf(w) >= 0; })) return b;
+  }
+  return brs[brs.length - 1];
+}
+function sgBuild(topic, catKey, variant){
+  const parsed = sgParse(topic);
+  const cat = sgCat(catKey || sgPickCat(topic, parsed.subject));
+  if(!cat) return null;
+  const hay = String(topic || '') + ' ' + parsed.subject;
+  const br = sgBranch(cat, hay);
+  const scripts = br.scripts || [];
+  if(!scripts.length) return null;
+
+  let idx = sgHash(parsed.subject + ':' + cat.key + ':' + br.key) % scripts.length;
+  if(variant) idx = (idx + variant) % scripts.length;
+  const sc = scripts[idx];
+
+  const fill = function(s){
+    return String(s)
+      .replace(/\{s\}/g, parsed.short)
+      .replace(/\{k\}/g, parsed.words[0] || parsed.short)
+      .replace(/\{S\}/g, parsed.subject);
+  };
+  const lines = (sc.lines || []).map(fill);
+  const slots = (SHOP_BANK.slots || {})[String(lines.length)] || (SHOP_BANK.slots || {})['6'];
+  const cues = lines.map(function(t, i){
+    const slot = slots[Math.min(i, slots.length - 1)];
+    return { start: slot[0], end: slot[1], text: t };
+  });
+
+  const tags = [];
+  const pushTag = function(t){
+    t = String(t || '').replace(/\s+/g, ' ').trim();
+    if(!t || t.length > 20) return;
+    if(tags.some(function(x){ return x.toLowerCase() === t.toLowerCase(); })) return;
+    tags.push(t);
+  };
+  (br.tag_extra || []).forEach(pushTag);
+  pushTag(parsed.subject);
+  (cat.tags || []).forEach(pushTag);
+  parsed.words.forEach(pushTag);
+
+  const hashtags = [];
+  const pushHash = function(h){
+    h = String(h || '').trim();
+    if(!h) return;
+    if(h.charAt(0) !== '#') h = '#' + h.replace(/\s+/g, '');
+    if(hashtags.some(function(x){ return x.toLowerCase() === h.toLowerCase(); })) return;
+    hashtags.push(h);
+  };
+  (br.hash_extra || []).forEach(pushHash);
+  (cat.hashtags || []).forEach(pushHash);
+
+  const notes = [];
+  if(parsed.fromLinkOnly) notes.push('링크만 있어서 주소에서 읽은 단어로 주제를 잡았습니다. 이름이 다르면 한 단어만 앞에 붙여 주세요.');
+  notes.push('숫자·가격·시설 정보는 직접 확인한 값만 바꿔 넣으세요. 없는 마감·잔여석 표현은 쓰지 않습니다.');
+
+  return {
+    input: topic, category: cat.key, category_label: cat.label, branch: br.key,
+    preset: cat.preset, label: cat.label_text, variant: idx,
+    hook: fill(sc.hook), thumb: fill(sc.thumb), cues: cues,
+    tags: tags.slice(0, 10), hashtags: hashtags.slice(0, 5),
+    description: String(cat.desc || '').replace(/\{s\}/g, parsed.subject),
+    notes: notes, subject: parsed.subject, link: parsed.link
+  };
+}
+
+function sgPaintCats(){
+  const box = $('sgCats');
+  if(!box) return;
+  box.innerHTML = sgCats().map(function(c){
+    return '<button class="sg-cat' + (SG.cat === c.key ? ' on' : '') + '" data-cat="' + escapeAttr(c.key) + '">' +
+      escapeAttr(c.label) + ' <small>' + escapeAttr(c.caption || '') + '</small></button>';
+  }).join('');
+  const cur = sgCat(SG.cat);
+  if(cur && cur.placeholder && $('sgInput') && !$('sgInput').value) $('sgInput').placeholder = cur.placeholder;
+}
+
+function sgRender(out){
+  if(!out) return;
+  SG.out = out;
+  $('sgOut').hidden = false;
+  $('sgOutTitle').textContent = out.category_label + ' · ' + out.subject;
+  $('sgHook').textContent = out.hook;
+  $('sgThumb').textContent = out.thumb;
+  $('sgTags').textContent = out.tags.join(', ') + '\n' + out.hashtags.join(' ');
+  $('sgDesc').textContent = out.description;
+  $('sgCuts').innerHTML = out.cues.map(function(c, i){
+    return '<div class="sg-cut"><b>' + c.start + '~' + c.end + 's</b>' +
+      '<input data-cut="' + i + '" value="' + escapeAttr(c.text) + '"></div>';
+  }).join('');
+  $('sgHint2').textContent = out.notes.join(' ');
+}
+
+function sgApplyToTimeline(out){
+  if(!out) return;
+  S.hook = out.hook;
+  if($('hookText')) $('hookText').value = out.hook;
+  if($('mTitle')) $('mTitle').value = out.hook;
+  S.label = out.label;
+  if($('labelText')) $('labelText').value = out.label;
+
+  let cues = out.cues.map(function(c){ return { start:+c.start, end:+c.end, text:c.text }; });
+  let fitted = false;
+  const total = outDuration();
+  if(total > 0 && cues.length){
+    const lastEnd = cues[cues.length - 1].end;
+    if(lastEnd > total + 0.2){
+      const k = Math.max(0.1, (total - 0.15)) / lastEnd;
+      cues = cues.map(function(c){
+        return { start:+(c.start * k).toFixed(1), end:+(c.end * k).toFixed(1), text:c.text };
+      });
+      fitted = true;
+    }
+  }
+  S.subs = cues;
+  S.selSub = -1;
+  renderSubs();
+
+  const preset = PRESETS[out.preset];
+  if(preset) applyTemplate(preset, { sfx:true });
+  else { renderSubTrack(); drawFrame(); }
+  seekOut(0);
+  drawFrame();
+  if(fitted) toast('영상이 30초보다 짧아 자막 간격을 영상 길이에 맞췄어요', 3400);
+}
+
+function sgRun(variantDelta){
+  const input = ($('sgInput').value || '').trim();
+  if(!input){ toast('주제나 링크를 한 줄 적어 주세요'); $('sgInput').focus(); return; }
+  if(input !== SG.lastInput){ SG.lastInput = input; SG.variant = 0; }
+  SG.variant = Math.max(0, SG.variant + (variantDelta || 0));
+  const out = sgBuild(input, SG.cat, SG.variant);
+  if(!out){ toast('문안표를 읽지 못했어요 — 페이지를 새로 고쳐 주세요'); return; }
+  sgRender(out);
+  sgApplyToTimeline(out);
+  toast(out.category_label + ' 쇼츠 대본을 채웠어요 — 자막은 아래 트랙에서 바로 고칠 수 있어요', 3200);
+}
+
+sgPaintCats();
+
+$('sgCats').addEventListener('click', function(e){
+  const b = e.target.closest('[data-cat]');
+  if(!b) return;
+  SG.cat = b.dataset.cat;
+  SG.variant = 0;
+  sgPaintCats();
+  if(($('sgInput').value || '').trim()) sgRun(0);
+});
+$('sgGo').addEventListener('click', function(){ sgRun(0); });
+$('sgInput').addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ e.preventDefault(); sgRun(0); }
+});
+$('sgReroll').addEventListener('click', function(){ sgRun(1); });
+$('sgApply').addEventListener('click', function(){
+  if(!SG.out){ toast('먼저 1줄로 만들어 주세요'); return; }
+  sgApplyToTimeline(SG.out);
+});
+$('sgSrt').addEventListener('click', function(){
+  if(!S.subs.length){ toast('저장할 자막이 없어요'); return; }
+  const blob = new Blob([toSrt(S.subs)], { type:'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'eltango_shorts_subs.srt';
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+});
+$('sgCuts').addEventListener('input', function(e){
+  const i = +e.target.dataset.cut;
+  if(isNaN(i)) return;
+  if(SG.out && SG.out.cues[i]) SG.out.cues[i].text = e.target.value;
+  if(S.subs[i]){ S.subs[i].text = e.target.value; renderSubs(); drawFrame(); }
+});
+$('sgOut').addEventListener('click', function(e){
+  const b = e.target.closest('[data-cp]');
+  if(!b || !SG.out) return;
+  const k = b.dataset.cp;
+  const txt = k === 'hook' ? SG.out.hook
+    : k === 'thumb' ? SG.out.thumb
+    : k === 'tags' ? (SG.out.tags.join(', ') + '\n' + SG.out.hashtags.join(' '))
+    : SG.out.description;
+  const done = function(){ toast('복사했어요'); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, function(){
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(err){ toast('복사가 막혔어요 — 직접 선택해 주세요'); }
+      ta.remove();
+    });
+  }else{
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(err){ toast('복사가 막혔어요 — 직접 선택해 주세요'); }
+    ta.remove();
   }
 });
 
@@ -4008,6 +4387,7 @@ $('btnHelp').addEventListener('click', ()=>{
     '3) [자막] 탭 → 훅 타이틀 입력, 자막은 현재 위치에서 추가 / SRT 불러오기\n' +
     '4) [모션] 탭 → 제목 스타일 6종·모션 14종을 번호로 고르고, 미리보기로 움직임 확인 (\"캔버스에서 재생\"으로 실제 화면 확인)\n' +
     '5) 상단 프리셋 바 → 🔥 세바시 노희영 훅 / 🌿 딥그린 살롱 / 🍷 버건디 썰 / ⚡ 5분 홈트 코어를 누르면 템플릿·전환·효과음이 한 번에 적용됩니다\n' +
+    '5-1) ⚡ 엘땅고·여행 쇼츠 1줄 생성기 — 주제 한 줄(예: "5분 탱고 홈트", "부에노스 숙소")을 넣고 [1줄로 만들기]를 누르면 3초 훅·자막 6켓(0~30초)·썸네일 문구·태그·설명란까지 차고, 💃 엘땅고 쇼츠 / ✈️ 여행 쇼츠 프리셋이 함께 맞춰집니다\n' +
     '6) [효과음] 탭 → 내장 6종(뿅·쉭·딩동·짠·두둥·찰탁) 카드를 골라 타임라인 ‘효과음’ 트랙을 누르면 배치, 내 mp3/wav도 추가 가능\n' +
     '7) 자막 트랙 — 블록 몸통을 끌면 이동, 양끝을 끌면 길이 조절, “드래그로 자막 추가”를 켜면 빈 곳을 끌어 새 자막\n' +
     '8) [컷] 탭 장면 전환 — 블록마다 줌 펀치인·화이트 플래시·슬라이드 쉭·디졸브 지정\n' +
@@ -4053,6 +4433,8 @@ window.ELTANGO_EDITOR = {
         render:()=>{ renderSfxTrack(); renderPlaced(); } },
   trans:{ lib:TRANS, order:TRANS_ORDER, paint:paintTrans, destroy:()=>{ S.clips.forEach(c=>c.trans='none'); S.defTrans='none'; } },
   track:{ subs:renderSubTrack, sfx:renderSfxTrack },
+  shop:{ bank:()=>SHOP_BANK, cats:sgCats, parse:sgParse, build:sgBuild, apply:sgApplyToTimeline,
+         render:sgRender, run:sgRun, state:SG, paint:sgPaintCats },
   motion:{ styles: MOTION_STYLES, motions: MOTION_LIST, build: mBuildBlock, state: mState,
            draw: mDrawTitleOn, block: mBlock, invalidate: mInvalidate,
            previewLoop: startPreviewLoop, previewStop: stopPreviewLoop, onStage: previewOnStage }
