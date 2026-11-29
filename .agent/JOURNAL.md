@@ -6,6 +6,23 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-11-29 — 릴스 편집기: 엘땅고·여행 쇼츠 1줄 생성기 (#116)
+
+**Shipped:** `/editor.html` 타임라인 위에 `⚡ 엘땅고·여행 쇼츠 1줄 생성기` 카드. 주제(또는 링크) 한 줄 + [1줄로 만들기] → 3초 훅 · 자막 6컷(0~3/3~8/8~14/14~20/20~26/26~30초) · 썸네일 문구 · 태그(키워드) · 해시태그 5개 · 설명란 CTA 가 한 번에 채워지고 `💃 엘땅고 쇼츠` / `✈️ 여행 쇼츠` 프리셋이 같이 적용된다.
+
+- **두 갈래만** — 💃 엘땅고(tango/homefit/gear/oneday 가지)와 ✈️ 여행(buenos/korea/packing/food/travel). 부업·일반 상품 리뷰 갈래와 수익화 문구는 원장님 지시로 제외.
+- **문안표** — `<script id="shopBank" type="application/json">` 한 곳(카테고리·가지·스크립트·태그·설명·슬롯·정지단어). 단일 소스는 워크스페이스 `scripts/eltango_shorts_builder.py` 이고 `--emit-bank public/editor.html` 가 이 블록을 다시 심는다. 같은 해시·가지 판정·치환 규칙을 JS 와 파이썬에 각각 두어 **같은 주제 → 같은 대본**.
+- **인터랙션** — 결과 패널의 자막 6줄은 인라인 편집(고치면 `S.subs`·자막 트랙·캔버스가 즉시 따라옴), `다른 안으로 다시 뽑기`(변형 +1), `타임라인에 다시 채우기`, `SRT 저장`, 훅/썸네일/태그/설명 각각 복사. 영상이 30초보다 짧으면 자막 간격을 영상 길이에 비례 축소하고 토스트로 알린다.
+- **프리셋 2종** — `tango-shopping`(버건디·자막 스타일 5·모션 8 zoomin·1.15배속·두둥/쉭/뿅), `travel-shopping`(딥그린·박스 자막·스타일 4·모션 6 dissolve·1.0배속·딩동/쉭/뿅). 둘 다 `outro:false`(아웃트로가 마지막 3초 CTA 자막을 덮어서).
+- **파이썬** — `scripts/eltango_shorts_builder.py`(`-c tango|travel`, `-v`, `--json/--srt/--md`, `--dump-bank`, `--emit-bank`), `scripts/eltango_templates.py` 에 두 프리셋 + 별칭(탱고쇼츠/여행쇼츠/엘땅고/여행). 자동편집기 `--template tango-shopping|travel-shopping` 이 style·motion·transition·theme·speed·sub_max_chars 를 그대로 받는다.
+- **안전장치** — 없는 마감·잔여석·선착순 금지, 숫자·가격은 직접 확인한 값만 넣으라는 안내를 카드에 고정. 설명란은 안심번호 `0507-1404-9899`, 원데이 30,000원·정규 4주 100,000원·수 19:00/일 17:00/월 10:30 만 사실로 넣었다. 해시태그는 5개로 자른다.
+
+**Validation:** 추출 JS `node --check` 통과, jsdom 하네스 `tmp/domtest/shop_smoke.js` 37항목 전부 PASS(프리셋 6칩·카테고리 2칩·6컷 0~30초·훅/라벨/테마/모션/효과음 자동 배치·자막 트랙 6블록·인라인 수정·12초 영상 맞춤·링크 파싱·SRT·`window.__errors` 0). 웹↔파이썬 패리티 2건 완전 일치. 파이썬으로 JSON·SRT·MD 생성 후 빌더 SRT 를 자동편집기 `load_srt` 로 되읽어 6큐 확인. 프로덕션에서 탱고(5분 탱고 홈트)·여행(지리산 한옥 숙소) 두 갈래를 4컷 31.7초 영상에 생성해 타임라인·전환·효과음까지 확인 — 화면 증빙 `downloads/eltango-editor/editor_shopping_shorts_live.png`(탱고, 페이지 두 단면을 캔버스 열만 이어 붙임)와 `..._travel.png`.
+
+**Note:** 프리뷰 배포는 Vercel SSO 뒤여서 이 브라우저로 프리뷰 검수가 불가능하다 — PR 체크 통과 후 머지하고 프로덕션에서 검수하는 순서를 유지한다.
+
+---
+
 ## 2026-11-29 — 릴스 편집기: 세바시 훅 템플릿 · 자막/효과음 트랙 · 장면 전환
 
 **Shipped:** `public/editor.html` 에 원장님이 보내주신 세바시 2162회(노희영) 레퍼런스의 편집 문법과 캡처 2장의 기능을 넣었다.
