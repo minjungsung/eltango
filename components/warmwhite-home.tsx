@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { TIMETABLE, TIMETABLE_LABEL } from "@/lib/timetable";
+import { HOME_FAQ } from "@/lib/home-faq";
 
 /** 확정된 링크·연락처 (2026-11-17 기준) */
 const BOOK_ONEDAY = "https://m.booking.naver.com/booking/6/bizes/1663050/items/8200234";
@@ -9,6 +10,7 @@ const SENIOR_FORM =
   "https://docs.google.com/forms/d/e/1FAIpQLSczR1fZ23WgnFh4SyOzKEtMBngLeVSvIbPyxhy0pCwb0zr_fQ/viewform";
 const TEL = "tel:0507-1404-9899";
 const MAP = "https://m.place.naver.com/place/20526245";
+const REVIEWS_URL = "https://m.place.naver.com/place/20526245/review/visitor";
 const INSTAGRAM = "https://www.instagram.com/gangnamtango";
 const YOUTUBE = "https://www.youtube.com/@seoultango";
 const BLOG = "https://blog.naver.com/tangotraveler";
@@ -62,6 +64,65 @@ const RECORD = [
   { k: "24년차", v: "전 KBS 방송작가 · 부에노스아이레스 유학 10회" },
 ];
 
+/** 가치 환산 — 시간표보다 먼저 "4주 뒤 몸에 남는 것"을 보여 준다 */
+const VALUE = [
+  {
+    no: "01",
+    title: "자세",
+    body: "어깨·목·골반의 정렬을 수업 내내 같이 봅니다. 굽은 등은 스텝보다 먼저 펴져요.",
+  },
+  {
+    no: "02",
+    title: "균형과 체형",
+    body: "한 발로 서서 무게를 옮기는 연습을 매 시간 합니다. 중심이 잡히면 걷는 모양이 달라집니다.",
+  },
+  {
+    no: "03",
+    title: "활력",
+    body: "90분 동안 걷고, 돌고, 음악에 맞춥니다. 운동 다녀온 날 같은 개운함이 남아요.",
+  },
+  {
+    no: "04",
+    title: "취미와 사람",
+    body: "파트너 없이도 되는 평생 취미. 같은 반에서 4주를 보내면 아는 얼굴이 생깁니다.",
+  },
+];
+
+/**
+ * 실제 수강생 후기 — 네이버 플레이스 방문자 리뷰에서 **그대로** 옮긴 문장.
+ * 출처: messages/ko.json 의 testimonials(t1·t2·t4·t5). 문장을 고치거나 새로 만들지 말 것.
+ */
+const REVIEWS = [
+  {
+    author: "용용블루",
+    period: "첫 방문",
+    text: "친구 추천으로 혼자 방문했는데, 일요일 오전 가이드 쁘락이 정말 좋았어요. 3시간이 금방 지나갔습니다!",
+  },
+  {
+    author: "필라테스애플",
+    period: "1개월 수강",
+    text: "탱고 접한지 1달 반 되었는데 생애 두번째 밀롱가에서 재밌게 놀았어요. 기초 수업이 탄탄해요!",
+  },
+  {
+    author: "순정****",
+    period: "1년 9개월 수강",
+    text: "어느덧 1년 9개월~ 탱고 없이 어떻게 살아왔나 싶을 정도로 푹 빠져있다. 엘땅헬스장이라고 별칭을 붙일 정도로 매일 즐겁게 성장할 수 있어요!",
+  },
+  {
+    author: "리얼초코***25",
+    period: "1년 수강",
+    text: "왜 김연아 선수의 경기가 혼자 예술이었는지 이해가 된다였어요. 아름다움은 탄탄한 기본기와 섬세함에서 나온다는 것을 알게 되었어요.",
+  },
+];
+
+/** 후기 옆에 세우는 확인된 실적 — RECORD 와 같은 사실만 쓴다 */
+const TRUST = [
+  { k: "2009년 개원", v: "같은 자리에서 17년, 탱고 한 장르만" },
+  { k: "9,000명+", v: "지금까지 엘땅고를 다녀간 수강생" },
+  { k: "2023 로마", v: "세계대회 부부 챔피언 원장 부부 직강" },
+  { k: "24년차", v: "원장 이인경(피쉬) 탱고 경력" },
+];
+
 export function WarmWhiteHome() {
   return (
     <main className="ww">
@@ -78,13 +139,21 @@ export function WarmWhiteHome() {
         </div>
 
         <div className="ww-hero-copy">
+          {/* 첫 문장 훅 — 외부 검색자가 멈추는 키워드(혼자 와도 · 40대 자세교정)부터 */}
+          <p className="ww-hook">혼자 와도 괜찮은 강남 탱고 · 2009년부터 17년</p>
+
           <h1>
-            동호회 눈치 없이,
+            40대 자세교정,
             <br />
             세계 챔피언에게{" "}
             <br className="ww-br-pc" />
             배우는 첫 90분
           </h1>
+
+          <p className="ww-hookline">
+            어깨 굽은 채 하루 종일 앉아 계셨다면, 첫 90분은 잘 추는 법보다{" "}
+            <b>몸이 편해지는 법</b>부터 시작합니다.
+          </p>
 
           <p className="ww-sub">
             강남 신논현 도보 4분 · 17년 전통 탱고 전문 학원 · 첫날 체험 3만 원
@@ -120,6 +189,40 @@ export function WarmWhiteHome() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* ─────────── 가치 환산 ─────────── */}
+      <section id="value" className="ww-wrap ww-sec">
+        <div className="ww-sec-head">
+          <span className="ww-eyebrow">Value · One hour a week</span>
+          <h2>
+            주 1회, 4주에
+            <br />
+            몸에 남는 것
+          </h2>
+          <p className="ww-lead">
+            시간표를 보기 전에, 4주 뒤 무엇이 달라지는지부터. 탱고는 잘 추는 기술보다 몸을 쓰는
+            순서가 먼저 바뀌는 춤이에요.
+          </p>
+        </div>
+
+        <div className="ww-value">
+          {VALUE.map((v) => (
+            <div key={v.no} className="row">
+              <div className="no">{v.no}</div>
+              <div>
+                <h3>{v.title}</h3>
+                <p>{v.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p className="ww-value-note">
+          초급 정규반은 <b>4주 10만 원</b>. 주 1회 네 번이면 회당 2만 5천 원이고, 4주로 나누면 하루
+          3,600원쯤이에요. 커피 한 잔 값으로 몸 쓰는 순서를 배우는 셈입니다. 수업이 끝난 뒤
+          연습(쁘락)과 밀롱가까지 이어지는 게 엘땅고의 순서고요.
+        </p>
       </section>
 
       {/* ─────────── 첫 90분 ─────────── */}
@@ -230,6 +333,52 @@ export function WarmWhiteHome() {
             </p>
           </div>
         </div>
+      </section>
+
+      {/* ─────────── 후기 ─────────── */}
+      <section id="reviews" className="ww-wrap ww-sec">
+        <div className="ww-sec-head">
+          <span className="ww-eyebrow">Reviews · Naver Place</span>
+          <h2>
+            먼저 시작한 분들이
+            <br />
+            남긴 말
+          </h2>
+          <p className="ww-lead">
+            네이버 플레이스에 남겨 주신 방문자 리뷰에서 그대로 옮겼습니다. 첫 방문부터 1년 9개월까지,
+            시작이 달라도 말하는 건 비슷해요.
+          </p>
+        </div>
+
+        <div className="ww-reviews">
+          {REVIEWS.map((r) => (
+            <figure key={r.author} className="ww-review">
+              <blockquote>&ldquo;{r.text}&rdquo;</blockquote>
+              <figcaption className="who">
+                <span className="n" aria-hidden="true">N</span>
+                <span>{r.author}</span>
+                <span className="dot">·</span>
+                <span>{r.period}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div className="ww-trust">
+          {TRUST.map((t) => (
+            <div key={t.k} className="row">
+              <div className="k">{t.k}</div>
+              <div className="v">{t.v}</div>
+            </div>
+          ))}
+        </div>
+
+        <p className="ww-reviews-more">
+          <a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer">
+            네이버 리뷰 전체 보기 →
+          </a>
+          <span className="ww-note"> 방문자 리뷰에서 발췌한 문장 그대로입니다.</span>
+        </p>
       </section>
 
       {/* ─────────── 시니어 탱고 전문가 과정 ─────────── */}
@@ -466,6 +615,40 @@ export function WarmWhiteHome() {
             <figcaption>드레스룸 — 사물함과 거울</figcaption>
           </figure>
         </div>
+      </section>
+
+      {/* ─────────── 신청 전 Q&A (CTA 바로 위) ─────────── */}
+      <section id="faq" className="ww-wrap ww-sec">
+        <div className="ww-sec-head">
+          <span className="ww-eyebrow">Before you book</span>
+          <h2>
+            신청 전에
+            <br />
+            많이 묻는 것들
+          </h2>
+          <p className="ww-lead">
+            처음 오시는 분들이 상담에서 가장 많이 물으시는 다섯 가지예요. 답이 안 보이는 건 1분
+            카톡으로 물어보세요.
+          </p>
+        </div>
+
+        <div className="ww-faq">
+          {HOME_FAQ.map((item) => (
+            <details key={item.q}>
+              <summary>{item.q}</summary>
+              <p className="a">{item.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <p className="ww-faq-more">
+          더 궁금한 건 카톡이 가장 빨라요.{" "}
+          <a href={KAKAO} target="_blank" rel="noopener noreferrer">
+            1분 카톡 문의
+          </a>
+          {" "}· 안심번호{" "}
+          <a href={TEL}>0507-1404-9899</a>
+        </p>
       </section>
 
       {/* ─────────── 예약 밴드 ─────────── */}
