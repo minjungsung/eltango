@@ -52,14 +52,14 @@ const CLASSES: { name: string; time: string; time2?: string; for: string }[] = [
   },
   {
     name: "웰니스 낮반",
-    time: "월 11:30 – 12:20",
+    time: "월 10:30 – 11:20",
     for: "낮 시간이 편하신 분, 은퇴 후 시작하시는 분.",
   },
 ];
 
 const RECORD = [
   { k: "2009", v: "강남에서 개원, 같은 자리에서 17년" },
-  { k: "9,000+", v: "지금까지 엘땅고를 다녀간 수강생" },
+  { k: "1만 명+", v: "지금까지 엘땅고를 다녀간 수강생" },
   { k: "2023", v: "로마 FARABUTE Tango Fest 부부 챔피언" },
   { k: "24년차", v: "전 KBS 방송작가 · 부에노스아이레스 유학 10회" },
 ];
@@ -118,7 +118,7 @@ const REVIEWS = [
 /** 후기 옆에 세우는 확인된 실적 — RECORD 와 같은 사실만 쓴다 */
 const TRUST = [
   { k: "2009년 개원", v: "같은 자리에서 17년, 탱고 한 장르만" },
-  { k: "9,000명+", v: "지금까지 엘땅고를 다녀간 수강생" },
+  { k: "1만 명+", v: "지금까지 엘땅고를 다녀간 수강생" },
   { k: "2023 로마", v: "세계대회 부부 챔피언 원장 부부 직강" },
   { k: "24년차", v: "원장 이인경(피쉬) 탱고 경력" },
 ];
@@ -172,7 +172,7 @@ export function WarmWhiteHome() {
 
           <div className="ww-facts">
             <div className="row">
-              <div className="num">17년 · 9,000+</div>
+              <div className="num">17년 · 1만 명+</div>
               <div className="desc">
                 2009년 개원, 동호회 아닌
                 <br />

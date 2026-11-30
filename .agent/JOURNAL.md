@@ -6,6 +6,19 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-01 — 누적 수강생 1만 명 · 월 낮수업 10:30 통일 · 시간표 이미지 최종 보정
+
+**Shipped:** 원장님 지시로 사이트·이미지의 기준값을 한 번에 맞췄다. ① 누적 수강생 **9,000/9천명 → 1만 명** ② 월요일 낮수업 **11:30/12:30/13:30 → 10:30 Lv.1 · 11:30 Lv.2 · 12:30 Lv.3** ③ 12월 시간표 이미지에서 **수 11:30 칸 `크루즈_인텐시브` → `시니어 전문가 과정`**, 그 칸 시간 표기 **PM 11:30 → AM 11:30** ④ 헤더 우측 상단 개인번호 자리를 **안심번호 `0507.1404.9899`** 로(원본 서체·자리 유지, 숫자만 교체).
+
+- **누적 수강생 `1만 명+`** — `components/warmwhite-home.tsx` 의 RECORD/TRUST/히어로 실적(`17년 · 1만 명+`), `public/link.html` 히어로·og:description(`17년째 1만 명이 선택한`), `public/intro.html` 원장 소개(`누적 수강생 1만 명+ 배출`). 숫자만 바꾸고 다른 실적(2009 개원·17년·24년차·2023 로마)은 그대로 뒀다.
+- **월 낮수업 10:30** — `lib/timetable.ts`(월 10:30/11:30/12:30), `lib/school-info.ts`(hours `opens 10:30 closes 11:20`, hoursText, 초급반 offer 설명), 홈 `CLASSES`(`월 10:30 – 11:20`), `link.html` 초급반 부제, `intro.html`(JSON-LD `OpeningHoursSpecification`·tt 목록 2곳·FAQ 답변·offer 설명), `messages/{ko,en}.json` 크루즈 칼럼 시간표, `app/llms-full.txt` FAQ, 칼럼 `columns/gangnam-tango-first-month-cost.html`(체크리스트·표·JSON-LD). **`월 11:30` 잔존 0건.**
+- **칼럼 표 정리** — 같은 칼럼 시간표 목록에 남아 있던 `월 10:30–11:30`(끝시간 오기)·`수 11:30–12:30 웰니스 낮반(60+)`(옛 이름)을 `월 10:30–11:20`·`시니어 탱고 전문가 과정` 으로 바로잡았다.
+- **`public/images/schedule.png` 교체** — `downloads/eltango/2026년_12월_시간표_최종_안심번호.png`(1654×1123). 원장님 원본 표를 그대로 두고 손댄 곳만: 월 Lv.1~3 시간(기존 줄 조각을 재배치해 서체·색 그대로), 수 11:30 제목(Paperlogy 8ExtraBold 27px → 188px 폭으로 맞춤)·시간 AM, 헤더 숫자. 1:1·7~14배 확대 검수로 폰트·정렬·오타 확인, 개인번호 0건.
+
+**Validation:** 로컬 node 없음 → PR CI(`ci` — `npm ci` + `npm run build`)로 검증 후 스쿼시 머지. 프로덕션(`/`, `/link`, `/intro.html`, `/llms.txt`, `/llms-full.txt`, `/columns/…`, `/images/schedule.png`)에서 `1만 명` 반영·`9,000`/`9천` 0건, `월 10:30`/`월 11:30` 0건, 개인번호 0건 확인. 증빙: `downloads/eltango/eltango_1man_*.png`.
+
+---
+
 ## 2026-12-01 — 홈 전환 구조 개편: 훅 · 가치 환산 · 후기 · 신청 전 Q&A (#125)
 
 **Shipped:** 원장님 지시(`handoffs/🌐-공식-사이트-전환-구조-개편` — "이상한마케팅 클로드코드·닉스 마스터클래스" 4단 설득 구조를 홈에 적용, 프로덕션 배포까지)로 한국어 홈의 설득 순서를 다시 짰다. 기존 `#senior`·`#schedule`·`#timetable` 값은 그대로 뒀다.
