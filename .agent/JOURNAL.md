@@ -17,7 +17,7 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 - **`/intro` · `/link`** — intro: 초급 시간표 4행·푸터 시간표·FAQ(화면=스키마 동일 문구)·JSON-LD 시간/오퍼/ knowsAbout 수정, 시니어 배지 `6개월`. link: 정규 초급반 부제를 12월 개강일로, 시니어 버튼을 "시니어 탱고 전문가 과정 (수 11:30 · 6개월 150만 원)" 으로.
 - **AEO** — `llms.txt`·`llms-full.txt` 에 `## 2026년 12월 전체 시간표`(요일별 평문)와 시니어 과정 불릿·FAQ 추가.
 
-**Validation:** (로컬 node 없음 — Vercel 프리뷰 빌드로 검증) …
+**Validation:** 로컬에 node 가 없어 `npm run build` 대신 **PR #123 의 Vercel 프리뷰 + CI(`ci` 1m24s, `validate-dependencies`, `secret-scanning`) 통과**로 빌드를 검증했고, 스쿼시 머지(`dde8ddd`) 후 프로덕션에서 직접 확인했다. `/`·`/en`·`/llms.txt`·`/llms-full.txt`·`/intro.html`·`/link`·`/columns/…first-month-cost.html`·`/blog/cruise-2027-tango-preparation`·`/sitemap.xml`·`/rss.xml`·`/images/schedule.png` 전부 200(`/ko` 만 기존대로 307). 홈 HTML 에 12월 27개 반 이름 전부 존재, `#senior`(6개월 150만 원·1,500,000원·JSON-LD `price:"1500000"`)·`#schedule`(7요일 카드) 렌더 확인, 옛 표기 `월 10:30 – 11:30`·`웰니스 낮반(60+)` 0건. `/images/schedule.png` 는 md5 `0f89cb93…` 로 새 12월 표와 일치. **개인번호 `010-2415-0563`·`010.2415`·`2415. 0563` — 라이브 HTML 7개 페이지 + `/en` 전부 0건.** PC 렌더 스크린샷으로 시니어 카드·7열 시간표 확인(`browser/eltango_dec_timetable_pc-*.png`, `…_grid_pc-*.png`). `/link` 시니어 버튼은 라벨이 두 줄로 어색하게 끊겨(`…150만` / `원)`) 라벨을 "시니어 탱고 전문가 과정", 부제를 "수 11:30 · 6개월 150만 원 · 크루즈 인텐시브 포함" 으로 다듬었다.
 
 ---
 
