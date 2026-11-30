@@ -1,9 +1,12 @@
 import Image from "next/image";
+import { TIMETABLE, TIMETABLE_LABEL } from "@/lib/timetable";
 
 /** 확정된 링크·연락처 (2026-11-17 기준) */
 const BOOK_ONEDAY = "https://m.booking.naver.com/booking/6/bizes/1663050/items/8200234";
 const BOOK_BEGINNER = "https://m.booking.naver.com/booking/6/bizes/1663050/items/7711384";
 const KAKAO = "https://open.kakao.com/o/sVeY3gPi";
+const SENIOR_FORM =
+  "https://docs.google.com/forms/d/e/1FAIpQLSczR1fZ23WgnFh4SyOzKEtMBngLeVSvIbPyxhy0pCwb0zr_fQ/viewform";
 const TEL = "tel:0507-1404-9899";
 const MAP = "https://m.place.naver.com/place/20526245";
 const INSTAGRAM = "https://www.instagram.com/gangnamtango";
@@ -38,17 +41,16 @@ const CLASSES: { name: string; time: string; time2?: string; for: string }[] = [
   {
     name: "평일직장인반",
     time: "수 19:00 – 20:30",
-    for: "퇴근하고 오시는 분들이 가장 많은 반입니다.",
+    for: "12/2 개강 · 12/23까지 4주. 퇴근하고 오시는 분들이 가장 많은 반입니다.",
   },
   {
     name: "주말반",
     time: "일 17:00 – 18:30",
-    for: "주말에 한 번, 제대로 배우고 싶은 분께.",
+    for: "12/6 개강 · 12/27까지 4주. 주말에 한 번, 제대로 배우고 싶은 분께.",
   },
   {
-    name: "낮반",
-    time: "월 10:30 – 11:30",
-    time2: "수 11:30 – 12:30",
+    name: "웰니스 낮반",
+    time: "월 11:30 – 12:20",
     for: "낮 시간이 편하신 분, 은퇴 후 시작하시는 분.",
   },
 ];
@@ -158,14 +160,15 @@ export function WarmWhiteHome() {
       {/* ─────────── 시간표 ─────────── */}
       <section id="timetable" className="ww-wrap ww-sec">
         <div className="ww-sec-head">
-          <span className="ww-eyebrow">Schedule</span>
+          <span className="ww-eyebrow">Schedule · Dec 2026</span>
           <h2>
             수요일, 일요일, 월요일.
             <br />
             편한 시간에 시작하세요
           </h2>
           <p className="ww-lead">
-            초급 정규반은 처음 시작하는 분들만 모여 4주 동안 같은 순서로 나갑니다.
+            초급 정규반은 처음 시작하는 분들만 모여 4주 동안 같은 순서로 나갑니다. 12월은 수 19:00와
+            일 17:00에 새 반이 열립니다.
           </p>
         </div>
 
@@ -198,7 +201,11 @@ export function WarmWhiteHome() {
               >
                 네이버 예약
               </a>
-              으로도 확인하실 수 있습니다.
+              으로도 확인하실 수 있습니다. 수요일 11:30은{" "}
+              <a href="#senior" style={{ color: "var(--ww-point)", borderBottom: "1px solid #c9d3cd" }}>
+                시니어 탱고 전문가 과정
+              </a>
+              으로 진행합니다.
             </p>
           </div>
 
@@ -223,6 +230,131 @@ export function WarmWhiteHome() {
             </p>
           </div>
         </div>
+      </section>
+
+      {/* ─────────── 시니어 탱고 전문가 과정 ─────────── */}
+      <section id="senior" className="ww-wrap ww-sec">
+        <div className="ww-sec-head">
+          <span className="ww-eyebrow">Senior Course · 6 months</span>
+          <h2>
+            은퇴하고 처음 잡은 손,
+            <br />
+            반 년 뒤엔 선상에서 한 곡
+          </h2>
+          <p className="ww-lead">
+            수요일 오전 11시 30분, 같은 시간에 만나는 6개월 과정입니다. 걸음이 급하지 않으신 분,
+            한 곡을 제대로 완성하고 싶으신 분께 맞춘 반이에요.
+          </p>
+        </div>
+
+        <div className="ww-senior">
+          <div className="ww-senior-card">
+            <span className="tag">수 11:30 – 12:30 · 60분</span>
+            <h3>시니어 탱고 전문가 과정</h3>
+            <p className="price">
+              6개월 150만 원 <span>크루즈 인텐시브 포함</span>
+            </p>
+            <ul>
+              <li>매주 수요일 11:30, 60분 수업 · 6개월 과정</li>
+              <li>크루즈 인텐시브 — 2027 선상 파티에서 추는 한 곡을 완성합니다</li>
+              <li>기초 워킹 · 우아한 포즈 · 파티 에티켓까지 순서대로</li>
+              <li>50·60대 환영 · 운동화로 시작해도 괜찮습니다</li>
+            </ul>
+            <a
+              className="ww-btn ww-btn-cream"
+              href={SENIOR_FORM}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              시니어 과정 상담 신청하기
+            </a>
+            <p className="ww-ask">
+              전화로 문의하셔도 됩니다{" "}
+              <a href={TEL}>0507-1404-9899</a>
+            </p>
+          </div>
+
+          <div className="ww-senior-copy">
+            <p>
+              낮 수업은 서두르지 않습니다. 음악에 맞춰 걷는 것부터, 파트너의 무게중심을 읽는 것까지
+              한 주에 한 가지씩 쌓아 갑니다.
+            </p>
+            <p>
+              반 년을 끝내면 2027년 크루즈 이브닝 파티에서 구경만 하고 계시지 않아도 됩니다.
+              멋진 복장은 나중에 장만하셔도 되고요.
+            </p>
+            <div className="ww-senior-row">
+              <div className="k">대상</div>
+              <div className="v">50·60대, 왕초보 환영 · 부부도 함께</div>
+            </div>
+            <div className="ww-senior-row">
+              <div className="k">시간</div>
+              <div className="v">매주 수요일 11:30 – 12:30</div>
+            </div>
+            <div className="ww-senior-row">
+              <div className="k">기간·수강료</div>
+              <div className="v">6개월 · 1,500,000원</div>
+            </div>
+            <p className="ww-note" style={{ marginTop: 14 }}>
+              수업 중에는 카톡 문의가 가장 빠릅니다. 오시는 길은 신논현역 1번 출구 도보 4분입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────── 12월 전체 시간표 ─────────── */}
+      <section id="schedule" className="ww-wrap ww-sec">
+        <div className="ww-sec-head">
+          <span className="ww-eyebrow">December timetable</span>
+          <h2>
+            {TIMETABLE_LABEL}
+            <br />
+            전체 시간표
+          </h2>
+          <p className="ww-lead">
+            레벨 수업부터 밀롱가·낮밀롱가까지, 12월에 열리는 모든 수업입니다. 날짜가 적힌 것은 그
+            기간에만 진행하는 반이에요.
+          </p>
+        </div>
+
+        <div className="ww-tt-grid">
+          {TIMETABLE.map((d) => (
+            <div key={d.day} className="ww-tt-day">
+              <h3>
+                {d.day}
+                <span>{d.en}</span>
+              </h3>
+              <ul>
+                {d.items.map((it) => (
+                  <li key={`${it.t}-${it.name}`} className="ww-tt-item">
+                    <span className="t">{it.t}</span>
+                    <span className="n">{it.name}</span>
+                    {it.note ? <span className="d">{it.note}</span> : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <p className="ww-note" style={{ marginTop: 18 }}>
+          수업은 각 50~90분이며 시각은 시작 시간입니다. 수강신청과 문의는 안심번호{" "}
+          <a href={TEL} style={{ color: "var(--ww-point)" }}>
+            0507-1404-9899
+          </a>
+          로 주시면 됩니다.
+        </p>
+
+        <figure className="ww-tt-img">
+          <Image
+            src="/images/schedule.png"
+            alt={`${TIMETABLE_LABEL} 엘땅고 강남본점 전체 수업 시간표 — 월 웰니스탱고, 수 시니어 탱고 전문가 과정, 토 밀롱가 ON`}
+            width={1654}
+            height={1123}
+            sizes="(max-width: 999px) 100vw, 1080px"
+          />
+          <figcaption>다음카페 [엘땅고]에 올린 {TIMETABLE_LABEL} 시간표 · 대관 및 수업문의 0507-1404-9899</figcaption>
+        </figure>
       </section>
 
       {/* ─────────── 원장 ─────────── */}

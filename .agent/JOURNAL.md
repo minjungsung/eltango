@@ -6,6 +6,21 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-11-30 — 2026년 12월 시간표 · 시니어 탱고 전문가 과정(수 11:30 · 6개월 150만 원)
+
+**Shipped:** 원장님 지시("수 11:30분 시니어 전문가 과정 6개월 150만원으로 다 바꿔주고 12월 일정표도 올려줘")로 사이트 전체의 시간표·가격·안내 문구를 **2026년 12월 기준**으로 한 번에 갈아 끼웠다.
+
+- **새 단일 출처 `lib/timetable.ts`** — 12월 전체 시간표(요일별 30여 개 반, 시작 시각·기간 메모)를 `TIMETABLE` / `TIMETABLE_LABEL` / `timetablePlainLines()` 로 두고 홈 화면과 `llms.txt`·`llms-full.txt` 가 같이 읽는다. 시간표가 바뀌면 이 파일만 고치면 된다.
+- **수 11:30 = 시니어 탱고 전문가 과정** — 기존 "수 11:30 웰니스 낮반(60+)" 표기를 전부 **시니어 탱고 전문가 과정(수 11:30–12:30 · 6개월 · 150만 원 · 크루즈 인텐시브 포함)** 으로 교체. `school-info.ts` hours/hoursText/offers, JSON-LD `OpeningHoursSpecification`·`OfferCatalog`(price `1500000`, `/#senior`), 홈, `intro.html`, `link.html`, 칼럼 1편, 크루즈 칼럼(ko/en) 전부 반영.
+- **홈(`components/warmwhite-home.tsx`)** — ① #timetable 초급 3반을 12월 개강일(수 19:00 12/2~12/23, 일 17:00 12/6~12/27, 월 11:30 웰니스 Lv.1)로 수정 ② 새 `#senior` 섹션(딥그린 카드 + 6개월 150만 원 + 구글폼 상담) ③ 새 `#schedule` 섹션 — 7요일 카드 그리드 + 대표 시간표 이미지. CSS 는 `warmwhite.css` 끝에 `.ww-senior*`·`.ww-tt-*` 로 추가(720px 2열, 1000px 7열).
+- **시간표 이미지 교체** — `public/images/schedule.png`(구 **10월** 표)를 원장님이 보내신 **12월 표(안심번호 보정본)** 로 교체. ⚠️ 구 이미지 우측 상단에 **개인번호 `010. 2415. 0563` 이 그대로 박혀 라이브(`/images/schedule.png`, `/en` 화면)에 노출되고 있었다** — 이번 교체로 함께 사라졌다(신 이미지는 `0507. 1404. 9899`). 참조 없는 `schedule.jpg` 도 같은 이미지로 맞춰 두었다.
+- **`/intro` · `/link`** — intro: 초급 시간표 4행·푸터 시간표·FAQ(화면=스키마 동일 문구)·JSON-LD 시간/오퍼/ knowsAbout 수정, 시니어 배지 `6개월`. link: 정규 초급반 부제를 12월 개강일로, 시니어 버튼을 "시니어 탱고 전문가 과정 (수 11:30 · 6개월 150만 원)" 으로.
+- **AEO** — `llms.txt`·`llms-full.txt` 에 `## 2026년 12월 전체 시간표`(요일별 평문)와 시니어 과정 불릿·FAQ 추가.
+
+**Validation:** (로컬 node 없음 — Vercel 프리뷰 빌드로 검증) …
+
+---
+
 ## 2026-11-29 — 프로필 링크 페이지 `/link` (인스타·유튜브·스레드용)
 
 **Shipped:** `https://eltango.vercel.app/link` — SNS 프로필에 한 주소만 꽂아 쓰는 모바일 링크 모음. `public/link.html` 단일 파일(의존성 0, JS 0)이고 라우팅만 두 곳 손봤다.

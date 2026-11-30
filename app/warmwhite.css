@@ -1171,3 +1171,259 @@ body:has(.ww) {
     font-size: 40px;
   }
 }
+
+/* ────────────── 시니어 탱고 전문가 과정 ────────────── */
+.ww-senior {
+  margin-top: 26px;
+}
+
+.ww-senior-card {
+  padding: 24px 20px 26px;
+  background: var(--ww-point);
+  border-radius: 12px;
+}
+
+.ww-senior-card .tag {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(251, 249, 245, 0.62);
+}
+
+.ww-senior-card h3 {
+  margin-top: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fbf9f5;
+}
+
+.ww-senior-card .price {
+  margin-top: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #e2cba1;
+}
+
+.ww-senior-card .price span {
+  display: block;
+  margin-top: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgba(251, 249, 245, 0.66);
+}
+
+.ww-senior-card ul {
+  margin-top: 16px;
+  list-style: none;
+}
+
+.ww-senior-card li {
+  position: relative;
+  padding-left: 11px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: rgba(251, 249, 245, 0.84);
+}
+
+.ww-senior-card li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  color: #e2cba1;
+}
+
+.ww-senior-card .ww-btn {
+  margin-top: 18px;
+}
+
+.ww-senior-card .ww-ask {
+  margin-top: 10px;
+  color: rgba(251, 249, 245, 0.7);
+}
+
+.ww-senior-card .ww-ask a {
+  color: #fbf9f5;
+  border-bottom: 1px solid rgba(251, 249, 245, 0.45);
+}
+
+.ww-senior-copy {
+  margin-top: 22px;
+}
+
+.ww-senior-copy p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ww-muted);
+}
+
+.ww-senior-copy p + p {
+  margin-top: 10px;
+}
+
+.ww-senior-row {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 4px 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--ww-line);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.ww-senior-row:first-of-type {
+  margin-top: 18px;
+  border-top: 1px solid var(--ww-line);
+}
+
+.ww-senior-row .k {
+  color: var(--ww-muted);
+}
+
+.ww-senior-row .v {
+  color: var(--ww-ink);
+  font-weight: 500;
+}
+
+/* ────────────── 12월 전체 시간표 ────────────── */
+.ww-tt-grid {
+  margin-top: 26px;
+  display: grid;
+  gap: 12px;
+}
+
+.ww-tt-day {
+  padding: 14px 15px 16px;
+  border: 1px solid var(--ww-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.ww-tt-day h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ww-line);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ww-point);
+}
+
+.ww-tt-day h3 span {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ww-muted);
+}
+
+.ww-tt-day ul {
+  list-style: none;
+}
+
+.ww-tt-item {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ww-line);
+}
+
+.ww-tt-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ww-tt-item .t {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ww-point);
+  font-variant-numeric: tabular-nums;
+}
+
+.ww-tt-item .n {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--ww-ink);
+}
+
+.ww-tt-item .d {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--ww-muted);
+}
+
+.ww-tt-img {
+  margin-top: 26px;
+  border: 1px solid var(--ww-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.ww-tt-img img {
+  width: 100%;
+  height: auto;
+}
+
+.ww-tt-img figcaption {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--ww-line);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--ww-muted);
+}
+
+@media (min-width: 720px) {
+  .ww-tt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ww-senior {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1000px) {
+  .ww-senior {
+    grid-template-columns: 0.9fr 1fr;
+    gap: 56px;
+    align-items: start;
+    margin-top: 34px;
+  }
+
+  .ww-senior-card {
+    padding: 30px 30px 32px;
+  }
+
+  .ww-senior-copy {
+    margin-top: 0;
+  }
+
+  .ww-senior-copy p {
+    font-size: 14.5px;
+  }
+
+  .ww-tt-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ww-tt-day {
+    padding: 16px 13px 18px;
+  }
+
+  .ww-tt-item .n {
+    font-size: 12px;
+  }
+}
