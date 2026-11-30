@@ -18,9 +18,9 @@ export const TIMETABLE: TimetableDay[] = [
     day: "월",
     en: "MON",
     items: [
-      { t: "11:30", name: "웰니스탱고 Lv.1" },
-      { t: "12:30", name: "웰니스탱고 Lv.2" },
-      { t: "13:30", name: "웰니스탱고 Lv.3" },
+      { t: "10:30", name: "웰니스탱고 Lv.1" },
+      { t: "11:30", name: "웰니스탱고 Lv.2" },
+      { t: "12:30", name: "웰니스탱고 Lv.3" },
       { t: "19:10", name: "엘도라도 20기" },
     ],
   },
