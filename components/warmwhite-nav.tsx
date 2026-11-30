@@ -7,6 +7,7 @@ const BOOK_ONEDAY = "https://m.booking.naver.com/booking/6/bizes/1663050/items/8
 const LINKS = [
   { href: "#steps", label: "처음이라면" },
   { href: "#timetable", label: "시간표" },
+  { href: "#reviews", label: "후기" },
   { href: "#director", label: "원장" },
   { href: "#space", label: "공간" },
   { href: "#visit", label: "오시는 길" },
