@@ -1,6 +1,7 @@
 import { getBlogPosts } from "@/lib/blog-data";
 import { SCHOOL } from "@/lib/school-info";
 import { SITE_URL } from "@/lib/site";
+import { TIMETABLE_LABEL, timetablePlainLines } from "@/lib/timetable";
 
 /**
  * /llms.txt — llmstxt.org 표준 형식 (AEO v5)
@@ -30,9 +31,14 @@ export async function GET() {
     "- 공동 원장: 길태호 (활동명 태봉) — 2017·2019 아르헨티나 문디알 준결승",
     "- 원데이 체험 클래스: 90분 30,000원 (네이버 리뷰 등록 시 10,000원 환급, 당일 정규 등록 시 체험비 전액 차감)",
     "- 정규 초급반: 4주 100,000원 (원데이 체험 당일 등록 시 첫 4주 70,000원)",
+    "- 시니어 탱고 전문가 과정: 수 11:30–12:30 · 6개월 150만 원 (크루즈 인텐시브 포함 · 50·60대)",
     `- 수업 시간: ${SCHOOL.hoursText.join(" / ")}`,
     "- 주차: 건물 내 주차 가능(오실 때 차량번호를 강사에게 알려주세요) · 언구비공영주차장 도보 1분 · 반포동 방음언덕형 공영주차장 도보 4분",
     "- 같은 곳에서 운영하는 채널: 네이버 플레이스 20526245 · 인스타그램 @gangnamtango · 유튜브 @seoultango · 네이버 카페 eltango2009",
+    "",
+    `## ${TIMETABLE_LABEL} 전체 시간표`,
+    "",
+    ...timetablePlainLines(),
     "",
     "## 주요 페이지",
     "",

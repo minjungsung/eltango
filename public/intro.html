@@ -502,8 +502,9 @@ h1,h2,h3,p{margin:0}
       "currenciesAccepted": "KRW",
       "paymentAccepted": "현금, 카드, 계좌이체, 온누리상품권",
       "openingHoursSpecification": [
-        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "10:30", "closes": "11:30", "name": "월요일 웰니스 초급 낮반"},
-        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "11:30", "closes": "12:30", "name": "수요일 웰니스 초급 낮반 (60+)"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "11:30", "closes": "12:20", "name": "월요일 웰니스탱고 Lv.1 낮반"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "10:30", "closes": "11:30", "name": "수요일 크루즈 안무반"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "11:30", "closes": "12:30", "name": "수요일 시니어 탱고 전문가 과정 (6개월)"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "19:00", "closes": "20:30", "name": "수요일 평일 직장인반"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "17:00", "closes": "18:30", "name": "일요일 주말반"}
       ],
@@ -517,7 +518,7 @@ h1,h2,h3,p{margin:0}
         {"@type": "Person", "name": "이인경 (피쉬)", "jobTitle": "대표 원장"},
         {"@type": "Person", "name": "길태호 (태봉)", "jobTitle": "공동 원장"}
       ],
-      "knowsAbout": ["아르헨티나 탱고", "탱고 원데이 체험", "정규 초급반", "탱고 웰니스 낮반", "60+ 시니어 탱고", "밀롱가"],
+      "knowsAbout": ["아르헨티나 탱고", "탱고 원데이 체험", "정규 초급반", "탱고 웰니스 낮반", "시니어 탱고 전문가 과정", "60+ 시니어 탱고", "크루즈 탱고", "밀롱가"],
       "sameAs": [
         "https://m.place.naver.com/place/20526245",
         "https://cafe.naver.com/eltango2009",
@@ -542,12 +543,22 @@ h1,h2,h3,p{margin:0}
           {
             "@type": "Offer",
             "name": "정규 초급반 4주",
-            "description": "수 19:00 직장인반 · 일 17:00 주말반 · 월 10:30·수 11:30 웰니스 낮반. 4주 과정.",
+            "description": "수 19:00 직장인반 · 일 17:00 주말반 · 월 11:30 웰니스 낮반. 4주 과정.",
             "price": "100000",
             "priceCurrency": "KRW",
             "availability": "https://schema.org/InStock",
             "url": "https://eltango.netlify.app/oneday",
             "itemOffered": {"@type": "Service", "name": "정규 초급반 4주 과정", "provider": {"@id": "https://eltango.netlify.app/#business"}}
+          },
+          {
+            "@type": "Offer",
+            "name": "시니어 탱고 전문가 과정 6개월",
+            "description": "수 11:30–12:30 60분 · 6개월 과정. 크루즈 인텐시브 포함, 50·60대 환영.",
+            "price": "1500000",
+            "priceCurrency": "KRW",
+            "availability": "https://schema.org/InStock",
+            "url": "https://eltango.vercel.app/#senior",
+            "itemOffered": {"@type": "Service", "name": "시니어 탱고 전문가 과정", "provider": {"@id": "https://eltango.netlify.app/#business"}}
           },
           {
             "@type": "Offer",
@@ -579,7 +590,7 @@ h1,h2,h3,p{margin:0}
         {
           "@type": "Question",
           "name": "정규 초급반 수강료와 시간은 어떻게 되나요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "4주 100,000원입니다. 원데이 체험 당일에 등록하시면 첫 4주를 70,000원에 시작합니다. 수요일 19:00 평일 직장인반, 일요일 17:00 주말반, 월요일 10:30·수요일 11:30 웰니스 낮반이 있습니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "4주 100,000원입니다. 원데이 체험 당일에 등록하시면 첫 4주를 70,000원에 시작합니다. 수요일 19:00 평일 직장인반(12/2~12/23), 일요일 17:00 주말반(12/6~12/27), 월요일 11:30 웰니스탱고 Lv.1 낮반이 있고, 수요일 11:30에는 6개월 과정 시니어 탱고 전문가 과정이 있습니다."}
         },
         {
           "@type": "Question",
@@ -669,7 +680,7 @@ h1,h2,h3,p{margin:0}
           <span class="fit-num">04</span>
           <div>
             <h3>304050 직장인이 중심입니다</h3>
-            <p>퇴근 후 저녁반, 주말반, 월·수 낮반까지. 생활 리듬에 맞춰 고르시면 됩니다.&nbsp;<div>60+ 시니어클래스는 월 수 낮반으로 진행됩니다.</div></p>
+            <p>퇴근 후 저녁반, 주말반, 월 낮반까지. 생활 리듬에 맞춰 고르시면 됩니다.&nbsp;<div>수 11:30은 6개월 과정 시니어 탱고 전문가 과정으로 진행합니다.</div></p>
           </div>
         </li>
       </ul>
@@ -727,10 +738,10 @@ h1,h2,h3,p{margin:0}
         <ul>
           <li><span class="day">수</span><span class="tt-time">19:00 – 20:30</span><span class="tt-name">평일 직장인반</span></li>
           <li><span class="day">일</span><span class="tt-time">17:00 – 18:30</span><span class="tt-name">주말반</span></li>
-          <li><span class="day">월</span><span class="tt-time">10:30 – 11:30</span><span class="tt-name">웰니스 낮반</span></li>
-          <li><span class="day">수</span><span class="tt-time">11:30 – 12:30</span><span class="tt-name">웰니스 낮반</span><span class="tt-badge">60+</span></li>
+          <li><span class="day">월</span><span class="tt-time">11:30 – 12:20</span><span class="tt-name">웰니스탱고 Lv.1</span></li>
+          <li><span class="day">수</span><span class="tt-time">11:30 – 12:30</span><span class="tt-name">시니어 탱고 전문가 과정</span><span class="tt-badge">6개월</span></li>
         </ul>
-        <p class="tt-note">기초 걷기와 안기부터 시작해, 4주 뒤에는 음악에 맞춰 두 사람이 함께 걷습니다.</p>
+        <p class="tt-note">기초 걷기와 안기부터 시작해, 4주 뒤에는 음악에 맞춰 두 사람이 함께 걷습니다. 수요일 반은 12/2~12/23, 일요일 반은 12/6~12/27에 진행하고, 수 11:30 시니어 탱고 전문가 과정은 6개월 150만 원입니다.</p>
         <a class="btn btn-green btn-block" href="https://eltango.netlify.app/oneday" target="_blank" rel="noopener">초급반 신청하기</a>
         <p class="tt-fine">네이버로 신청해 주시면 원장이 확인한 뒤 확정해 드립니다.</p>
       </div>
@@ -871,7 +882,7 @@ h1,h2,h3,p{margin:0}
         </details>
         <details class="faq-item reveal">
           <summary>정규 초급반 수강료와 시간은 어떻게 되나요?</summary>
-          <div class="faq-a"><p>4주 100,000원입니다. 원데이 체험 당일에 등록하시면 첫 4주를 70,000원에 시작합니다. 수요일 19:00 평일 직장인반, 일요일 17:00 주말반, 월요일 10:30·수요일 11:30 웰니스 낮반이 있습니다.</p></div>
+          <div class="faq-a"><p>4주 100,000원입니다. 원데이 체험 당일에 등록하시면 첫 4주를 70,000원에 시작합니다. 수요일 19:00 평일 직장인반(12/2~12/23), 일요일 17:00 주말반(12/6~12/27), 월요일 11:30 웰니스탱고 Lv.1 낮반이 있고, 수요일 11:30에는 6개월 과정 시니어 탱고 전문가 과정이 있습니다.</p></div>
         </details>
         <details class="faq-item reveal">
           <summary>혼자 가도 되나요? 짝이 없어도 되나요?</summary>
@@ -898,8 +909,8 @@ h1,h2,h3,p{margin:0}
         <ul class="foot-tt">
           <li><span class="fd">수</span><span class="ft">19:00 – 20:30</span><span class="fn">평일 직장인반</span></li>
           <li><span class="fd">일</span><span class="ft">17:00 – 18:30</span><span class="fn">주말반</span></li>
-          <li><span class="fd">월</span><span class="ft">10:30 – 11:30</span><span class="fn">웰니스 낮반</span></li>
-          <li><span class="fd">수</span><span class="ft">11:30 – 12:30</span><span class="fn">웰니스 낮반</span></li>
+          <li><span class="fd">월</span><span class="ft">11:30 – 12:20</span><span class="fn">웰니스탱고 Lv.1</span></li>
+          <li><span class="fd">수</span><span class="ft">11:30 – 12:30</span><span class="fn">시니어 탱고 전문가 과정</span></li>
         </ul>
         <p class="foot-fine">4주 100,000원 · 원데이 체험 30,000원</p>
       </section>
