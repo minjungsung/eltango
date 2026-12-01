@@ -1,4 +1,7 @@
-**Status:** **수요일 초급반 개강일 12/9 라이브** (2026-12-01, PR #128). 수 19:00 Lv.1 초급 평일반을 **12/9~12/30**으로 밀었다(홈 CLASSES·`lib/timetable.ts`·`lib/school-info.ts`·`/link`·`/intro.html`·칼럼 1편·`/images/schedule.png`). 원장님 확정으로 **수 20:00 Lv.2 기초피구라는 12/2~12/23 유지**, 일 17:00 주말반(12/6~12/27)·월 10:30 낮반 무변경.
+**Status:** **목요일 웰니스 쁘락 11:00 라이브** (2026-12-01, PR #129). 원장님 지시로 목요일 웰니스 쁘락을 **11:30 → 11:00**(180분, 14:00 종료)으로 옮겼다. `lib/timetable.ts` 목 11:00 `(14:00까지)`, `public/images/schedule.png` THU 칸 `AM 11:00/180분`.
+**Working on:** 시간표 이미지·`/link`·`/intro.html` 에서 원장님이 실제 폰으로 보고 손볼 곳 지시 주시면 반영. 다음 달 전환 때 `lib/timetable.ts` + `public/images/schedule.png` 두 곳만 갈아 끼우면 홈·llms 가 같이 따라온다.
+
+**이전 Status (2026-12-01):** **수요일 초급반 개강일 12/9 라이브** (2026-12-01, PR #128). 수 19:00 Lv.1 초급 평일반을 **12/9~12/30**으로 밀었다(홈 CLASSES·`lib/timetable.ts`·`lib/school-info.ts`·`/link`·`/intro.html`·칼럼 1편·`/images/schedule.png`). 원장님 확정으로 **수 20:00 Lv.2 기초피구라는 12/2~12/23 유지**, 일 17:00 주말반(12/6~12/27)·월 10:30 낮반 무변경.
 **Working on:** 원장님이 실제 폰에서 보고 손볼 곳 — 시간표 이미지 문구·시니어 카드·`/link` 버튼 문구 — 지시 주시면 반영. 다음 달로 넘어갈 때 `lib/timetable.ts` + `public/images/schedule.png` 두 곳만 갈아 끼우면 홈·llms 가 같이 따라온다.
 
 **이전 Status (2026-12-01, 오전):** **기준값 통일 라이브**. 누적 수강생 **1만 명**, 월 낮수업 **10:30 Lv.1 / 11:30 Lv.2 / 12:30 Lv.3**, 수 11:30 **시니어 탱고 전문가 과정**, 12월 시간표 이미지(`/images/schedule.png`) 최종 보정본(수 11:30 칸 이름·AM, 헤더 안심번호). `lib/timetable.ts`·`lib/school-info.ts`·홈·`link.html`·`intro.html`·`messages/{ko,en}.json`·`llms-*.txt`·칼럼 1편까지 같은 값으로 맞췄다.

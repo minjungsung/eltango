@@ -6,6 +6,18 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-01 — 목요일 웰니스 쁘락 11:30 → 11:00 (#129)
+
+**Shipped:** 원장님 지시("목욜 쁘락 시간 변경 11:00-14:00")로 **목요일 웰니스 쁘락 시작 시간을 11:00으로** 옮겼다. 180분(14:00 종료)은 그대로.
+
+- **`lib/timetable.ts`** — 목 `11:30 웰니스 쁘락` → `11:00 웰니스 쁘락 (14:00까지)`. 홈 `#schedule`·`/llms.txt`·`/llms-full.txt` 가 이 파일 하나에서 나오므로 같이 반영된다.
+- **`public/images/schedule.png`** — THU 칸 `AM 11:30/180분` → `AM 11:00/180분`. 지운 자리는 글자 픽셀만 마스크로 잡아 inpaint(베이지 워터마크 X 유지), 새 숫자는 같은 잉크색 `(45,95,15)`·Paperlogy 7Bold 15px. 스크립트 `downloads/eltango/fix_schedule_thu1100.py`, 1:1·3·8배 확대 검수.
+- `public/images/schedule.jpg` 는 png 에서 재생성.
+
+**Validation:** 로컬 node 없음 → PR CI(`npm ci` + `npm run build`)로 검증. 프로덕션 `/`·`/link`·`/llms.txt` 에서 목 `11:00` 반영, `목 11:30`/`11:30 웰니스` 잔존 0건 확인.
+
+---
+
 ## 2026-12-01 — 수요일 초급반 개강일 12/2 → 12/9 (#128)
 
 **Shipped:** 원장님 지시("12/2일 개강을 9일로 다 바꿔줘")로 **수 19:00 Lv.1 초급 평일반 개강일을 12/9(수)로, 4주 종료일을 12/30으로** 밀었다. 원장님 확정: **초급반만 이동, 수 20:00 Lv.2 기초피구라는 12/2~12/23 그대로**.
