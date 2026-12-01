@@ -43,7 +43,7 @@ const CLASSES: { name: string; time: string; time2?: string; for: string }[] = [
   {
     name: "평일직장인반",
     time: "수 19:00 – 20:30",
-    for: "12/2 개강 · 12/23까지 4주. 퇴근하고 오시는 분들이 가장 많은 반입니다.",
+    for: "12/9 개강 · 12/30까지 4주. 퇴근하고 오시는 분들이 가장 많은 반입니다.",
   },
   {
     name: "주말반",
