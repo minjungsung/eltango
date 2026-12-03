@@ -16,7 +16,14 @@ const nextConfig = {
    * (proxy.ts 가 /link 를 로케일 미들웨어에서 비켜 주고 이 리라이트로 넘긴다)
    */
   async rewrites() {
-    return [{ source: "/link", destination: "/link.html" }];
+    return [
+      { source: "/link", destination: "/link.html" },
+      /**
+       * /guide — 《처음 배우는 탱고, 첫 수업 안내서》 리드 페이지.
+       * /link 와 같은 방식(확장자 없는 주소 + public/guide.html 단일 파일).
+       */
+      { source: "/guide", destination: "/guide.html" },
+    ];
   },
 };
 

@@ -6,6 +6,22 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-03 — 첫 수업 안내서 리드 페이지 `/guide` + 4페이지 PDF
+
+**Shipped:** 원장님 지시("첫 번째 리드 자산 만들어줘")로 **《처음 배우는 탱고, 첫 수업 안내서》 4페이지 PDF**와 **`/guide` 신청 페이지**를 만들었다.
+
+- **`public/files/eltango-first-tango-guide.pdf`** — A4 4페이지. 딥그린 `#0F3D31`·웜화이트 `#FBF9F5`·버건디 `#8B1E24`·골드 살롱 톤, Pretendard·WantedSans·GowunDodum 임베드, 실사 아카이브(스튜디오 전경·통유리 홀·입구 골드현판·원장 버건디 화보) 사용. P1 표지+탱고란 어떤 춤인가, P2 몸치/혼자(첫 방문 80% 패널·40대 자세교정), P3 90분 5단계·복장과 신발·체크리스트 8가지·용어 6개, P4 신청 3단계 가격·12월 시간표·오시는 길·QR(→ `/guide`).
+- **`public/guide.html`** — `/link` 와 같은 단일 파일 정적 페이지(빌드 무관). 상단 안내서 소개 → 신청 폼(이름·연락처·관심 수업·희망 요일·개인정보 동의) → 신청 완료 카드(PDF 내려받기) → 체크리스트·용어·12월 시간표·수강료. JS 는 폼 전송과 전화번호 포맷뿐.
+- **`app/api/guide/route.ts`** — 기존 `/api/register` 와 같은 `GOOGLE_SCRIPT_URL`(Apps Script → 시트) 파이프라인. 관심 수업·희망 요일은 **memo 한 칸**에 합쳐 보내 시트 열 구조([시간, 이름, 연락처, 메모, 출처])를 건드리지 않았다. `source` 는 `guide`.
+- **라우팅** — `next.config.mjs` rewrites `/guide` → `/guide.html`, `proxy.ts` `LOCALE_FREE_PATHS` 에 `/guide` 추가(안 하면 next-intl 이 `/ko/guide` 로 rewrite 해 404).
+- **`/link`** — 원데이·초급반 버튼 아래에 **「첫 수업 안내서 무료로 받기」(버건디 포인트 카드)** 추가.
+
+**Validation:** 로컬 node 없음 → PR CI(`npm ci` + `npm run build`)와 Vercel 프리뷰로 확인. PDF 는 4페이지 전부 이미지로 열어 겹침·여백·사진 배치를 눈으로 검수했고, 텍스트 추출 시 깨짐 0건.
+
+**남은 확인:** 폼 저장이 실제로 시트에 남는지는 프로덕션 배포 후 1회 제출로 확인해야 한다(`GOOGLE_SCRIPT_URL` 은 Vercel 환경변수).
+
+---
+
 ## 2026-12-01 — 목요일 웰니스 쁘락 11:30 → 11:00 (#129)
 
 **Shipped:** 원장님 지시("목욜 쁘락 시간 변경 11:00-14:00")로 **목요일 웰니스 쁘락 시작 시간을 11:00으로** 옮겼다. 180분(14:00 종료)은 그대로.

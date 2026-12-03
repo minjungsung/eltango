@@ -1,4 +1,7 @@
-**Status:** **목요일 웰니스 쁘락 11:00 라이브** (2026-12-01, PR #129). 원장님 지시로 목요일 웰니스 쁘락을 **11:30 → 11:00**(180분, 14:00 종료)으로 옮겼다. `lib/timetable.ts` 목 11:00 `(14:00까지)`, `public/images/schedule.png` THU 칸 `AM 11:00/180분`.
+**Status:** **첫 수업 안내서 리드 자산 `/guide` 준비** (2026-12-03). 4페이지 PDF(`public/files/eltango-first-tango-guide.pdf`)와 신청 페이지(`public/guide.html` + `app/api/guide/route.ts`, `source=guide`)를 만들고 `/link` 에 「첫 수업 안내서 무료로 받기」 버튼을 넣었다. 라우팅은 `/link` 와 같은 방식(rewrite + `LOCALE_FREE_PATHS`). **PR 단계** — 머지 전 원장님 컨펌 대기.
+**Working on:** 머지 후 프로덕션에서 폼 1회 제출 → 구글 시트 기록·메일 알림 확인. 이후 8:2 콘텐츠 20선(`downloads/eltango/엘땅고_8대2_콘텐츠_20선_2026-12-03.md`)을 채널별로 발행하며 `/guide` 를 CTA 로 연결.
+
+**이전 Status (2026-12-01):** **목요일 웰니스 쁘락 11:00 라이브** (2026-12-01, PR #129). 원장님 지시로 목요일 웰니스 쁘락을 **11:30 → 11:00**(180분, 14:00 종료)으로 옮겼다. `lib/timetable.ts` 목 11:00 `(14:00까지)`, `public/images/schedule.png` THU 칸 `AM 11:00/180분`.
 **Working on:** 시간표 이미지·`/link`·`/intro.html` 에서 원장님이 실제 폰으로 보고 손볼 곳 지시 주시면 반영. 다음 달 전환 때 `lib/timetable.ts` + `public/images/schedule.png` 두 곳만 갈아 끼우면 홈·llms 가 같이 따라온다.
 
 **이전 Status (2026-12-01):** **수요일 초급반 개강일 12/9 라이브** (2026-12-01, PR #128). 수 19:00 Lv.1 초급 평일반을 **12/9~12/30**으로 밀었다(홈 CLASSES·`lib/timetable.ts`·`lib/school-info.ts`·`/link`·`/intro.html`·칼럼 1편·`/images/schedule.png`). 원장님 확정으로 **수 20:00 Lv.2 기초피구라는 12/2~12/23 유지**, 일 17:00 주말반(12/6~12/27)·월 10:30 낮반 무변경.
