@@ -25,12 +25,13 @@ const AI_CRAWLERS = [
 
 export default function robots(): MetadataRoute.Robots {
   return {
+    // /review 는 수강생 전용(비밀번호) 화면이라 어떤 봇에도 열지 않는다.
     rules: [
-      { userAgent: "*", allow: "/", disallow: "/api/" },
+      { userAgent: "*", allow: "/", disallow: ["/api/", "/review"] },
       {
         userAgent: AI_CRAWLERS,
         allow: "/",
-        disallow: "/api/",
+        disallow: ["/api/", "/review"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
