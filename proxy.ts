@@ -50,9 +50,10 @@ function isCrawler(request: NextRequest): boolean {
 /**
  * 로케일 접두사 없이 그대로 서비스하는 단독 페이지.
  * /link — 인스타·유튜브·스레드 프로필에 꽂는 링크 모음 페이지(public/link.html).
- *         로케일 라우팅에 맡기면 /ko/link 로 내부 rewrite 되어 404 가 되므로 비켜 준다.
+ * /guide — 첫 수업 안내서 리드 페이지(public/guide.html).
+ *         로케일 라우팅에 맡기면 /ko/link·/ko/guide 로 내부 rewrite 되어 404 가 되므로 비켜 준다.
  */
-const LOCALE_FREE_PATHS = new Set(["/link", "/link/"]);
+const LOCALE_FREE_PATHS = new Set(["/link", "/link/", "/guide", "/guide/"]);
 
 function hasExplicitLocalePrefix(pathname: string): boolean {
   return (
