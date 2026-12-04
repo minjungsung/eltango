@@ -8,6 +8,21 @@ import { SITE_URL } from "@/lib/site";
  */
 export const dynamic = "force-static";
 
+/**
+ * public/columns/ 에 정적으로 올린 칼럼 — messages 밖(정적 HTML)에 있어 번역 글 목록에 없다.
+ * 칼럼을 새로 올리면 여기 한 줄과 app/sitemap.ts 의 STATIC_COLUMNS 를 함께 늘립니다.
+ */
+const STATIC_COLUMN_ITEMS = [
+  {
+    path: "/columns/gangnam-tango-first-month-cost.html",
+    title: "강남 탱고 배우기, 첫 달에 실제로 얼마가 들까?",
+    description:
+      "강남에서 아르헨티나 탱고를 처음 배울 때 첫 달에 실제로 드는 돈을 원장이 직접 계산했습니다. 원데이 30,000원과 정규 4주 100,000원, 신발·옷까지 항목별로 나눠 정리했습니다.",
+    category: "칼럼",
+    date: "2026-11-24",
+  },
+];
+
 function escapeXml(value: string) {
   return value
     .replace(/&/g, "&amp;")
@@ -19,20 +34,37 @@ function escapeXml(value: string) {
 
 export async function GET() {
   const posts = await getBlogPosts("ko");
-  const latest = posts[0]?.date ?? new Date().toISOString().slice(0, 10);
 
-  const items = posts
-    .map((post) => {
-      const url = `${SITE_URL}/blog/${post.slug}`;
-      const pubDate = new Date(`${post.date}T09:00:00+09:00`).toUTCString();
+  const items = [
+    ...posts.map((post) => ({
+      title: post.title,
+      url: `${SITE_URL}/blog/${post.slug}`,
+      description: post.description,
+      category: post.category,
+      date: post.date,
+    })),
+    ...STATIC_COLUMN_ITEMS.map((column) => ({
+      title: column.title,
+      url: `${SITE_URL}${column.path}`,
+      description: column.description,
+      category: column.category,
+      date: column.date,
+    })),
+  ].sort((a, b) => b.date.localeCompare(a.date));
+
+  const latest = items[0]?.date ?? new Date().toISOString().slice(0, 10);
+
+  const itemXml = items
+    .map((item) => {
+      const pubDate = new Date(`${item.date}T09:00:00+09:00`).toUTCString();
       return [
         "    <item>",
-        `      <title>${escapeXml(post.title)}</title>`,
-        `      <link>${url}</link>`,
-        `      <description>${escapeXml(post.description)}</description>`,
-        `      <category>${escapeXml(post.category)}</category>`,
+        `      <title>${escapeXml(item.title)}</title>`,
+        `      <link>${item.url}</link>`,
+        `      <description>${escapeXml(item.description)}</description>`,
+        `      <category>${escapeXml(item.category)}</category>`,
         `      <pubDate>${pubDate}</pubDate>`,
-        `      <guid isPermaLink="true">${url}</guid>`,
+        `      <guid isPermaLink="true">${item.url}</guid>`,
         "    </item>",
       ].join("\n");
     })
@@ -47,7 +79,7 @@ export async function GET() {
     <language>ko</language>
     <lastBuildDate>${new Date(`${latest}T09:00:00+09:00`).toUTCString()}</lastBuildDate>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-${items}
+${itemXml}
   </channel>
 </rss>`;
 
