@@ -1,0 +1,360 @@
+/* ============================================================
+   엘땅고 강남본점 — 수강생 전용 복습실 (/review)
+   웜화이트 #FBF9F5 · 딥그린 #0F3D31 · 골드 #A87F38 · 버건디 #6E1E2B
+   모바일 390px 기준. 모든 선택자는 .rv 아래로 스코프한다.
+   (globals.css 의 h1/h2 clamp 규칙과 부딪히지 않도록 유틸리티 클래스 대신
+    이 파일에서 직접 크기를 잡는다 — /review 전용 화면)
+   ============================================================ */
+
+.rv {
+  --rv-bg: #fbf9f5;
+  --rv-ink: #1c1c1a;
+  --rv-point: #0f3d31;
+  --rv-muted: #6e6c66;
+  --rv-line: #e8e3d9;
+  --rv-sage: #f2f7f4;
+  --rv-gold: #a87f38;
+  --rv-wine: #6e1e2b;
+  --rv-sans: var(--font-sans), "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+
+  background: var(--rv-bg);
+  color: var(--rv-ink);
+  min-height: 100vh;
+  font-family: var(--rv-sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(44px + env(safe-area-inset-bottom));
+}
+
+/* 스크롤 바깥으로 배경이 새지 않게 */
+body:has(.rv) {
+  background: #fbf9f5;
+}
+
+.rv *,
+.rv *::before,
+.rv *::after {
+  box-sizing: border-box;
+}
+
+.rv-wrap {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 46px 20px 0;
+}
+
+@media (min-width: 640px) {
+  .rv-wrap {
+    max-width: 460px;
+    padding-top: 60px;
+  }
+}
+
+/* ───────────── 머리말 ───────────── */
+.rv-eyebrow {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 10.5px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rv-gold);
+}
+
+.rv-rule {
+  width: 40px;
+  height: 1px;
+  margin-top: 18px;
+  background: rgba(15, 61, 49, 0.2);
+}
+
+.rv-title {
+  margin: 22px 0 0;
+  font-size: 22px;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--rv-point);
+}
+
+@media (min-width: 640px) {
+  .rv-title {
+    font-size: 24px;
+  }
+}
+
+.rv-lead {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 1.78;
+  color: #5d5b54;
+}
+
+/* ───────────── 잠금 화면 ───────────── */
+.rv-form {
+  margin-top: 26px;
+}
+
+.rv-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #4e6b5e;
+}
+
+.rv-field {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rv-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 54px;
+  padding: 0 12px;
+  border: 1px solid #dce8e0;
+  border-radius: 12px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-align: center;
+  color: var(--rv-point);
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.rv-input::placeholder {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: #a9a69e;
+}
+
+.rv-input:focus {
+  border-color: var(--rv-point);
+  box-shadow: 0 0 0 4px rgba(15, 61, 49, 0.08);
+}
+
+.rv-input[aria-invalid="true"] {
+  border-color: #cbb4b8;
+}
+
+.rv-submit {
+  flex: 0 0 auto;
+  height: 54px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--rv-point);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--rv-bg);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.rv-submit:hover {
+  background: #154b3d;
+}
+
+.rv-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.rv-error {
+  min-height: 22px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--rv-wine);
+  visibility: hidden;
+}
+
+.rv-error.is-on {
+  visibility: visible;
+}
+
+.rv-help {
+  margin: 26px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rv-line);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #8a877f;
+}
+
+.rv-help a {
+  color: var(--rv-point);
+  text-decoration: underline;
+  text-decoration-color: #d8d2c4;
+  text-underline-offset: 4px;
+}
+
+/* ───────────── 복습실 ───────────── */
+.rv-room {
+  margin-top: 26px;
+}
+
+.rv-card {
+  margin-top: 26px;
+  border: 1px solid var(--rv-line);
+  border-radius: 18px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.rv-card + .rv-card {
+  margin-top: 20px;
+}
+
+.rv-card-head {
+  padding: 22px 20px 0;
+}
+
+.rv-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--rv-sage);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--rv-point);
+}
+
+.rv-card-title {
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.52;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--rv-ink);
+}
+
+.rv-video-wrap {
+  padding: 18px 20px 0;
+}
+
+.rv-video {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000000;
+}
+
+.rv-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.rv-points-wrap {
+  padding: 22px 20px 24px;
+}
+
+.rv-points-label {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rv-gold);
+}
+
+.rv-points {
+  display: grid;
+  gap: 11px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rv-point {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+}
+
+.rv-point-num {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: var(--rv-point);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--rv-bg);
+}
+
+.rv-point-text {
+  font-size: 13.8px;
+  line-height: 1.72;
+  color: #3b3a35;
+}
+
+.rv-notice {
+  margin: 0;
+  padding: 14px 20px;
+  border-top: 1px solid #f0ece2;
+  background: #fcfaf6;
+  font-size: 11.8px;
+  line-height: 1.7;
+  color: #8a877f;
+}
+
+.rv-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rv-line);
+}
+
+.rv-link {
+  font-size: 13px;
+  color: var(--rv-point);
+  text-decoration: underline;
+  text-decoration-color: #d8d2c4;
+  text-underline-offset: 4px;
+}
+
+.rv-relock {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--rv-muted);
+  text-decoration: underline;
+  text-decoration-color: #d8d2c4;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.rv-relock:hover {
+  color: var(--rv-point);
+}
+
+.rv-relock:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

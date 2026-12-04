@@ -13,3 +13,5 @@ tsconfig.tsbuildinfo
 
 # Test artifacts
 test-results/
+.next.old/
+.next.*/

@@ -56,17 +56,15 @@ export function ReviewLock() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mt-8">
-      <label
-        htmlFor="review-password"
-        className="block text-[13px] font-semibold tracking-[0.08em] text-[#4E6B5E]"
-      >
+    <form className="rv-form" onSubmit={handleSubmit} noValidate>
+      <label className="rv-label" htmlFor="review-password">
         이달의 비밀번호
       </label>
 
-      <div className="mt-3 flex items-stretch gap-2">
+      <div className="rv-field">
         <input
           ref={inputRef}
+          className="rv-input"
           id="review-password"
           name="password"
           type="password"
@@ -83,24 +81,17 @@ export function ReviewLock() {
           placeholder="비밀번호"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "review-password-error" : undefined}
-          className="h-14 min-w-0 flex-1 rounded-xl border border-[#DCE8E0] bg-white px-4 text-center text-[20px] font-semibold tracking-[0.35em] text-[#0F3D31] outline-none transition placeholder:text-[13px] placeholder:font-normal placeholder:tracking-normal placeholder:text-[#A9A69E] focus:border-[#0F3D31] focus:ring-4 focus:ring-[#0F3D31]/10"
         />
-        <button
-          type="submit"
-          disabled={pending}
-          className="h-14 shrink-0 rounded-xl bg-[#0F3D31] px-6 text-[15px] font-semibold text-[#FBF9F5] transition hover:bg-[#154B3D] active:translate-y-px disabled:opacity-60"
-        >
+        <button className="rv-submit" type="submit" disabled={pending}>
           {pending ? "확인 중" : "확인"}
         </button>
       </div>
 
       <p
+        className={error ? "rv-error is-on" : "rv-error"}
         id="review-password-error"
         role="status"
         aria-live="polite"
-        className={`mt-3 min-h-[22px] text-[13.5px] leading-relaxed text-[#6E1E2B] ${
-          error ? "" : "invisible"
-        }`}
       >
         {error || "—"}
       </p>
