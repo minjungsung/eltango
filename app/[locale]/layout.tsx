@@ -9,6 +9,7 @@ import { Navbar } from "@/components/navbar";
 import { MobileCTA } from "@/components/mobile-cta";
 import { WarmWhiteNav } from "@/components/warmwhite-nav";
 import { WarmWhiteCTA } from "@/components/warmwhite-cta";
+import { HideOnReview } from "@/components/hide-on-review";
 import { JsonLd } from "@/components/json-ld";
 import { routing } from "@/i18n/routing";
 import { SITE_URL, localizedAlternates, localizedUrl } from "@/lib/site";
@@ -93,9 +94,9 @@ export default async function LocaleLayout({
       <body className={`${playfair.variable} font-sans antialiased`}>
         <NextIntlClientProvider>
           <ThemeProvider attribute="class" forcedTheme="dark">
-            {isKo ? <WarmWhiteNav /> : <Navbar />}
+            <HideOnReview>{isKo ? <WarmWhiteNav /> : <Navbar />}</HideOnReview>
             {children}
-            {isKo ? <WarmWhiteCTA /> : <MobileCTA />}
+            <HideOnReview>{isKo ? <WarmWhiteCTA /> : <MobileCTA />}</HideOnReview>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
