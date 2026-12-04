@@ -21,10 +21,10 @@ export function ReviewRelock() {
 
   return (
     <button
+      className="rv-relock"
       type="button"
       onClick={handleClick}
       disabled={pending}
-      className="text-[13px] text-[#6E6C66] underline decoration-[#D8D2C4] underline-offset-4 transition hover:text-[#0F3D31] disabled:opacity-60"
     >
       {pending ? "잠그는 중…" : "기기에서 다시 잠그기"}
     </button>
