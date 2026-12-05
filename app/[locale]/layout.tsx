@@ -12,6 +12,7 @@ import { WarmWhiteNav } from "@/components/warmwhite-nav";
 import { WarmWhiteCTA } from "@/components/warmwhite-cta";
 import { HideOnReview } from "@/components/hide-on-review";
 import { JsonLd } from "@/components/json-ld";
+import { MetaPixel } from "@/components/meta-pixel";
 import { routing } from "@/i18n/routing";
 import { SITE_URL, localizedAlternates, localizedUrl } from "@/lib/site";
 import { Playfair_Display } from "next/font/google";
@@ -93,6 +94,8 @@ export default async function LocaleLayout({
         <JsonLd locale={locale} />
       </head>
       <body className={`${playfair.variable} font-sans antialiased`}>
+        {/* 메타 픽셀 — NEXT_PUBLIC_META_PIXEL_ID 가 있을 때만 스크립트를 넣는다(없으면 null). */}
+        <MetaPixel />
         <NextIntlClientProvider>
           <ThemeProvider attribute="class" forcedTheme="dark">
             <HideOnReview>{isKo ? <WarmWhiteNav /> : <Navbar />}</HideOnReview>
