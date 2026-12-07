@@ -18,6 +18,106 @@ export interface BlogPost {
 
 /** 슬러그·발행일·CTA·관련 글. 본문은 messages/{locale}.json 의 blog.posts[slug] 에 있습니다. */
 const blogPostSeeds = [
+  {
+    slug: "4050-dance-comparison-salsa-swing-ballroom-latin-vs-tango",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "50s-hobby-dance-comparison-joint-friendly-tango",
+      "tango-vs-salsa-guide",
+      "tango-beginner-5things-before-start",
+    ],
+  },
+  {
+    slug: "40s-hobby-dance-why-tango-picked",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "40s-hobby-dance-digital-detox-tango",
+      "office-workers-posture-tango-wellness",
+      "4050-dance-comparison-salsa-swing-ballroom-latin-vs-tango",
+    ],
+  },
+  {
+    slug: "no-rhythm-beginner-tango-walking-first-90",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "tango-beginner-5things-before-start",
+      "gangnam-tango-oneday-30000-90-minutes",
+      "tango-terms-for-beginners-top15",
+    ],
+  },
+  {
+    slug: "text-neck-rounded-shoulder-tango-walking",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "office-workers-posture-tango-wellness",
+      "40s-hobby-dance-digital-detox-tango",
+      "senior-tango-knee-back-wellness",
+    ],
+  },
+  {
+    slug: "male-leader-tango-guide-4050",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "tango-beginner-alone-guide",
+      "tango-alone-partner-not-needed",
+      "tango-beginner-5things-before-start",
+    ],
+  },
+  {
+    slug: "couple-hobby-tango-married-couple",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "eltango-17years-rome-champion-couple-milonga",
+      "tango-alone-partner-not-needed",
+      "50s-hobby-dance-comparison-joint-friendly-tango",
+    ],
+  },
+  {
+    slug: "tango-shoes-when-to-buy",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "latin-shoes-vs-jazz-sneakers",
+      "tango-beginner-5things-before-start",
+      "tango-beginner-alone-guide",
+    ],
+  },
+  {
+    slug: "tango-level-2-4-after-beginner",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "seocho-tango-1209-beginner-class-schedule",
+      "tango-beginner-5things-before-start",
+      "tanguera-oneday-35000-vs-30000",
+    ],
+  },
+  {
+    slug: "tanguera-oneday-35000-vs-30000",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "gangnam-tango-oneday-30000-90-minutes",
+      "oneday-30000-register-refund-real-cost",
+      "tango-level-2-4-after-beginner",
+    ],
+  },
+  {
+    slug: "yearend-indoor-experience-tango-oneday",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "gangnam-tango-oneday-30000-90-minutes",
+      "oneday-30000-register-refund-real-cost",
+      "seocho-tango-1209-beginner-class-schedule",
+    ],
+  },
   { slug: "cruise-2027-tango-preparation", date: "2026-11-10", cta: "cruise", related: [] },
   { slug: "latin-shoes-vs-jazz-sneakers", date: "2026-11-10", cta: "form", related: [] },
   { slug: "tango-lesson-cost-duration-guide", date: "2026-11-06", cta: "form", related: [] },
