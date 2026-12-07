@@ -6,6 +6,21 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-08 — /guide 첫 수업 안내서 리드 자산 (#130)
+
+**Shipped:** `/guide` 를 라이브로 올렸다. 4페이지 PDF(《처음 배우는 탱고, 첫 수업 안내서》 — 표지·몸치/혼자 걱정·90분 흐름·체크리스트 8·용어 6·신청 3단계·QR), 신청 페이지 `public/guide.html`, `app/api/guide/route.ts`(기존 `GOOGLE_SCRIPT_URL` 파이프라인 그대로, 관심 수업·희망 요일은 memo 한 칸, `source=guide`), `/link` 의 「첫 수업 안내서 무료로 받기」 카드.
+
+- **라우팅** — `next.config.mjs` rewrite `/guide` → `/guide.html`, `proxy.ts` `LOCALE_FREE_PATHS` 에 `/guide`·`/guide/` 추가, `app/sitemap.ts` 에 `/guide` 1건.
+- **main 병합(2026-12-08)** — PR 이 12/3 분기라 `public/link.html`·`app/sitemap.ts` 는 자동 병합, `.agent/*` 두 파일만 충돌 → main 내용 기준으로 정리하고 이 항목을 추가했다.
+- **사실값 정정** — PR 작성 시점의 `월 10:30 낮반` 을 최신 기준 `월 11:30`(웰니스탱고 Lv.1)으로 3곳 고쳤다: `public/guide.html` 옵션 값·라벨 + 하단 초급반 목록, `app/api/guide/route.ts` `CLASS_OPTIONS`, PDF 4페이지 표. PDF 는 생성기(`_work/guide/build.py`)에서 `("월","10:30",…)` → `("월","11:30",…)` 로 바꿔 재생성하고, 텍스트 추출 diff 로 4페이지 한 곳만 바뀐 것을 확인했다.
+- **확인한 값** — 원데이 30,000 / 당일 등록 첫 4주 70,000 / 정규 4주 100,000(회당 25,000), 수 19:00 12/9 개강, 일 17:00 12/6~12/27, 안심번호 `0507-1404-9899`, `eltango.vercel.app`. 개인번호·netlify 주소 0건. 2009 잠원동 개원 → 2020 주흥길 이전 서술은 원장님 2026-12-02 정정과 일치해 그대로 뒀다.
+
+**Validation:** `npx tsc --noEmit` clean, `npm run build` clean. CI(`ci`)·Vercel 프리뷰 success. 프로덕션 `/guide` 200 + PDF 200 확인.
+
+**남긴 것:** `/guide` 는 정적 HTML 이라 React 레이아웃을 타지 않아 메타 픽셀(#146)이 실리지 않는다 — 필요하면 그 파일에 기본 스니펫을 직접 넣는 별도 작업.
+
+---
+
 ## 2026-12-08 — /blog 칼럼 6편 (1편 최신화 + 신규 5편, #149)
 
 **Shipped:** `/blog` 에 칼럼 6편을 반영했다. 기존 `tango-academy-vs-club-choice` 는 5행 비교표(운영 방식·가장 큰 장점·추천 대상·비용·커리큘럼)로 다시 썼고, `senior-tango-knee-back-wellness`·`40s-hobby-dance-digital-detox-tango`·`tango-beginner-5things-before-start`·`tango-terms-for-beginners-top15`·`eltango-17years-rome-champion-couple-milonga` 5편을 새로 넣었다. 발행일은 6편 모두 2026-12-08.

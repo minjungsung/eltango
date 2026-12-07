@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>처음 배우는 탱고, 첫 수업 안내서 — 엘땅고 강남본점</title>
+<meta name="description" content="몸치여도, 혼자여도 괜찮습니다. 강남 탱고 첫 수업 90분에 무엇을 배우고 무엇을 준비하면 되는지, 초보 체크리스트와 용어 6개를 4페이지 무료 안내서로 정리했습니다. 엘땅고 강남본점." />
+<link rel="canonical" href="https://eltango.vercel.app/guide" />
+<meta name="theme-color" content="#FBF9F5" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="엘땅고 강남본점" />
+<meta property="og:title" content="처음 배우는 탱고, 첫 수업 안내서" />
+<meta property="og:description" content="첫 수업 90분의 흐름 · 복장과 신발 · 초보 체크리스트 8가지 · 용어 6개 — 4페이지 무료 안내서" />
+<meta property="og:url" content="https://eltango.vercel.app/guide" />
+<meta property="og:image" content="https://eltango.vercel.app/images/warmwhite/og-cover.jpg" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap" />
+<style>
+  /* ============================================================
+     엘땅고 강남본점 — 첫 수업 안내서 (/guide)
+     웜화이트 #FBF9F5 · 세이지 #F2F7F4 · 딥그린 #0F3D31 · 버건디 #8B1E24 · 골드
+     ============================================================ */
+  :root {
+    --bg: #fbf9f5;
+    --sage: #f2f7f4;
+    --sage-line: #dce8e0;
+    --ink: #0f3d31;
+    --ink-soft: #1c1c1a;
+    --muted: #6e6c66;
+    --sage-muted: #4e6b5e;
+    --line: #e8e3d9;
+    --card: #ffffff;
+    --gold: #a87f38;
+    --gold-soft: #e3c68c;
+    --burgundy: #8b1e24;
+    --serif: "Playfair Display", "Times New Roman", serif;
+    --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 0 20px calc(34px + env(safe-area-inset-bottom));
+  }
+
+  /* ───────── 상단 ───────── */
+  .hero {
+    position: relative;
+    margin: 0 -20px;
+    padding: 30px 24px 28px;
+    background: var(--sage);
+    border-bottom: 1px solid var(--sage-line);
+    text-align: center;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -1px;
+    width: 54px;
+    height: 2px;
+    margin-left: -27px;
+    background: var(--gold-soft);
+  }
+
+  .brand {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    color: var(--gold);
+  }
+
+  .eyebrow {
+    margin: 14px 0 0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--sage-muted);
+  }
+
+  .hero h1 {
+    margin: 10px 0 0;
+    font-size: 25px;
+    line-height: 1.34;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .hero h1 .accent { color: var(--burgundy); }
+
+  .hero .lead {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--sage-muted);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips li {
+    padding: 5px 10px;
+    border: 1px solid var(--sage-line);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ───────── 카드 ───────── */
+  .card {
+    margin-top: 18px;
+    padding: 20px 18px 18px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+  }
+
+  .card h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .card .sub {
+    margin: 6px 0 0;
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .label {
+    display: block;
+    margin: 16px 0 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .label .opt {
+    margin-left: 4px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  select {
+    width: 100%;
+    height: 46px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 16px; /* iOS 확대 방지 */
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5l5-5' fill='none' stroke='%236e6c66' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  input[type="text"]:focus,
+  input[type="tel"]:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--sage-muted);
+    box-shadow: 0 0 0 3px rgba(78, 107, 94, 0.12);
+  }
+
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 18px;
+    padding: 13px 12px;
+    border: 1px solid var(--sage-line);
+    border-radius: 12px;
+    background: var(--sage);
+  }
+
+  .consent input {
+    width: 18px;
+    height: 18px;
+    margin: 1px 0 0;
+    accent-color: var(--ink);
+    flex: 0 0 auto;
+  }
+
+  .consent label {
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .policy {
+    margin: 8px 0 0 27px;
+    font-size: 10.5px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .policy summary {
+    cursor: pointer;
+    color: var(--sage-muted);
+    font-weight: 600;
+    list-style: none;
+  }
+
+  .policy summary::-webkit-details-marker { display: none; }
+
+  .policy summary::before {
+    content: "＋ ";
+    font-weight: 700;
+  }
+
+  .policy[open] summary::before { content: "－ "; }
+
+  .policy p { margin: 6px 0 0; }
+
+  .submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 54px;
+    margin-top: 18px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--ink);
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .submit:disabled { opacity: 0.6; cursor: default; }
+
+  .form-note {
+    margin: 10px 0 0;
+    font-size: 10.5px;
+    line-height: 1.65;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .error {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fdf1f2;
+    color: var(--burgundy);
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+
+  [hidden] { display: none !important; }
+
+  /* ───────── 신청 완료 ───────── */
+  .done {
+    border-color: var(--sage-line);
+    background: var(--sage);
+    text-align: center;
+  }
+
+  .done .badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--gold-soft);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .done h2 { margin-top: 12px; }
+
+  .done .sub { margin-top: 8px; }
+
+  .btn-pdf {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 52px;
+    margin-top: 16px;
+    border-radius: 14px;
+    background: var(--burgundy);
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .btn-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    margin-top: 8px;
+    border: 1px solid var(--sage-line);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* ───────── 본문(체크리스트·용어) ───────── */
+  .section { margin-top: 26px; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .section-head .count {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+  }
+
+  .checklist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .checklist li {
+    display: flex;
+    gap: 10px;
+    padding: 11px 2px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .checklist li span.box {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    border: 1.2px solid var(--gold);
+    border-radius: 3px;
+  }
+
+  .gloss {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .gloss div {
+    padding: 12px 13px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .gloss dt {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--burgundy);
+  }
+
+  .gloss dt em {
+    margin-left: 5px;
+    font-family: var(--serif);
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .gloss dd {
+    margin: 5px 0 0;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .facts {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .facts li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 2px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+  }
+
+  .facts li b { font-weight: 700; color: var(--ink); }
+  .facts li span { color: var(--muted); }
+
+  .quote {
+    margin: 24px 0 0;
+    padding: 16px 16px 16px 18px;
+    border-left: 2px solid var(--burgundy);
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--burgundy);
+  }
+
+  .phone {
+    display: block;
+    margin: 22px 0 0;
+    padding: 16px 18px 15px;
+    border: 1px solid var(--sage-line);
+    border-radius: 16px;
+    background: var(--sage);
+    text-align: center;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .phone .cap {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+  }
+
+  .phone .num {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .phone .sub2 {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--sage-muted);
+  }
+
+  .foot {
+    margin: 26px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 10.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .foot .name {
+    display: block;
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+    color: var(--gold);
+  }
+
+  .foot a { color: var(--sage-muted); text-decoration: none; }
+
+  @media (min-width: 431px) {
+    .hero { border-radius: 0 0 22px 22px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="hero">
+    <p class="brand">EL TANGO</p>
+    <p class="eyebrow">무료 안내서 · 4페이지</p>
+    <h1>처음 배우는 탱고,<br /><span class="accent">첫 수업 안내서</span></h1>
+    <p class="lead">
+      몸치여도, 혼자여도 괜찮습니다.<br />
+      첫 90분에 무엇을 배우고 무엇을 준비하면 되는지 정리했습니다.
+    </p>
+    <ul class="chips">
+      <li>4페이지 PDF</li>
+      <li>체크리스트 8가지</li>
+      <li>탱고 용어 6개</li>
+    </ul>
+  </header>
+
+  <section class="card" id="form-card" aria-labelledby="form-title">
+    <h2 id="form-title">안내서 받기</h2>
+    <p class="sub">이름과 연락처만 있으면 됩니다. 광고 문자는 보내지 않습니다.</p>
+
+    <form id="guide-form" novalidate>
+      <label class="label" for="g-name">이름</label>
+      <input id="g-name" name="name" type="text" autocomplete="name" placeholder="홍길동" maxlength="20" />
+
+      <label class="label" for="g-phone">연락처</label>
+      <input id="g-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" />
+
+      <label class="label" for="g-class">관심 수업</label>
+      <select id="g-class" name="classInterest">
+        <option value="원데이 체험 (30,000원)">원데이 체험 · 30,000원</option>
+        <option value="초급반 일 17:00 (12/6 개강)">초급반 · 일 17:00 (12/6 개강)</option>
+        <option value="초급반 수 19:00 (12/9 개강)">초급반 · 수 19:00 (12/9 개강)</option>
+        <option value="초급반 월 11:30 낮반">초급반 · 월 11:30 낮반</option>
+        <option value="시니어 탱고 전문가 과정">시니어 탱고 전문가 과정</option>
+        <option value="아직 정하지 못함">아직 정하지 못했어요</option>
+      </select>
+
+      <label class="label" for="g-day">희망 요일 <span class="opt">선택</span></label>
+      <select id="g-day" name="preferredDay">
+        <option value="">상관없음</option>
+        <option value="평일 저녁">평일 저녁</option>
+        <option value="주말 오후">주말 오후</option>
+        <option value="평일 낮">평일 낮</option>
+      </select>
+
+      <div class="consent">
+        <input id="g-consent" name="consent" type="checkbox" />
+        <label for="g-consent">개인정보 수집·이용에 동의합니다. <span class="opt">(필수)</span></label>
+      </div>
+
+      <details class="policy">
+        <summary>수집 항목과 보관 기간 보기</summary>
+        <p>수집 항목 — 이름, 연락처, 관심 수업, 희망 요일</p>
+        <p>이용 목적 — 안내서 발송, 수업 일정·수강료 안내, 상담 연락</p>
+        <p>보관 기간 — 수집일로부터 1년, 요청하시면 즉시 파기합니다.</p>
+        <p>동의하지 않으셔도 이 페이지에서 안내서 내용을 그대로 보실 수 있습니다.</p>
+      </details>
+
+      <button class="submit" type="submit">안내서 받기</button>
+      <p class="form-note">신청하면 이 화면에서 바로 PDF를 내려받고 체크리스트를 보실 수 있습니다.</p>
+      <p class="error" id="g-error" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section class="card done" id="done-card" hidden aria-live="polite">
+    <span class="badge">신청 완료</span>
+    <h2>안내서가 준비됐습니다</h2>
+    <p class="sub" id="done-msg">아래에서 PDF를 내려받으시고, 체크리스트와 용어는 이 화면에서 바로 보세요.</p>
+    <a class="btn-pdf" href="/files/eltango-first-tango-guide.pdf" download="처음_배우는_탱고_첫_수업_안내서.pdf">
+      ⬇ 4페이지 PDF 내려받기
+    </a>
+    <a class="btn-ghost" href="#inside">체크리스트 먼저 보기</a>
+  </section>
+
+  <section class="section" id="inside">
+    <div class="section-head">
+      <h2>첫 수업 체크리스트</h2>
+      <span class="count">8가지</span>
+    </div>
+    <ul class="checklist">
+      <li><span class="box" aria-hidden="true"></span>첫 수업은 운동화, 양말 여분 한 켤레</li>
+      <li><span class="box" aria-hidden="true"></span>10분 일찍 도착해 입구와 층 확인</li>
+      <li><span class="box" aria-hidden="true"></span>짝이 없어도 신청 가능 (첫 방문 80%가 혼자)</li>
+      <li><span class="box" aria-hidden="true"></span>첫 곡은 못 춰도 정상, 끝까지 서 있으면 성공</li>
+      <li><span class="box" aria-hidden="true"></span>수업 뒤 질문 시간에 하나는 꼭 물어보기</li>
+      <li><span class="box" aria-hidden="true"></span>4주 수강료와 개강일 미리 확인</li>
+      <li><span class="box" aria-hidden="true"></span>수업이 끝나면 다리 스트레칭 5분</li>
+      <li><span class="box" aria-hidden="true"></span>다음 수업 날짜를 그날 바로 정하기</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>꼭 알면 좋은 여섯 단어</h2>
+      <span class="count">용어</span>
+    </div>
+    <dl class="gloss">
+      <div><dt>아브라소 <em>abrazo</em></dt><dd>가슴을 맞대고 서는 포옹. 탱고는 여기서 시작합니다.</dd></div>
+      <div><dt>까베세오 <em>cabeceo</em></dt><dd>눈짓으로 춤을 청하는 밀롱가의 예절.</dd></div>
+      <div><dt>론다 <em>ronda</em></dt><dd>바닥의 진행 방향. 앞사람과 간격을 지키는 규칙.</dd></div>
+      <div><dt>딴다 <em>tanda</em></dt><dd>3~4곡을 묶은 한 세트. 보통 한 사람과 한 딴다를 춥니다.</dd></div>
+      <div><dt>꼬르띠나 <em>cortina</em></dt><dd>딴다 사이에 흐르는 짧은 곡. 파트너를 바꾸는 신호.</dd></div>
+      <div><dt>쁘락띠까 <em>práctica</em></dt><dd>연습. 배운 것을 밀롱가 전에 꺼내 보는 시간.</dd></div>
+    </dl>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>12월 초급반</h2>
+      <span class="count">4주 100,000원</span>
+    </div>
+    <ul class="facts">
+      <li><b>일 17:00</b> <span>Lv.1 초급 · 12/6 개강</span></li>
+      <li><b>수 19:00</b> <span>Lv.1 초급 · 12/9 개강</span></li>
+      <li><b>월 11:30</b> <span>Lv.1 초급 · 낮반</span></li>
+      <li><b>원데이 체험</b> <span>90분 30,000원 · 리뷰 쓰면 10,000원 환급</span></li>
+      <li><b>당일 등록</b> <span>첫 4주 70,000원 (원데이 비용 차감)</span></li>
+    </ul>
+  </section>
+
+  <p class="quote">틀려도 괜찮아.<br />스텝이 엉키면 그게 바로 탱고.</p>
+
+  <a class="phone" href="tel:0507-1404-9899">
+    <span class="cap">전화 문의</span>
+    <span class="num">0507-1404-9899</span>
+    <span class="sub2">안심번호 · 누르면 바로 연결됩니다</span>
+  </a>
+
+  <footer class="foot">
+    <span class="name">EL TANGO</span>
+    엘땅고 강남본점 · 서울 서초구 주흥길 12, 2층<br />
+    신논현역 1번 출구 도보 4분 · 2009년 개원<br />
+    <a href="/link">프로필 링크 모아보기</a> · <a href="/ko">홈페이지</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById("guide-form");
+  var nameEl = document.getElementById("g-name");
+  var phoneEl = document.getElementById("g-phone");
+  var classEl = document.getElementById("g-class");
+  var dayEl = document.getElementById("g-day");
+  var consentEl = document.getElementById("g-consent");
+  var errEl = document.getElementById("g-error");
+  var doneCard = document.getElementById("done-card");
+  var formCard = document.getElementById("form-card");
+  var doneMsg = document.getElementById("done-msg");
+  var btn = form.querySelector("button[type=submit]");
+
+  function formatPhone(raw) {
+    var d = raw.replace(/\D/g, "").slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.startsWith("02")) {
+      if (d.length < 6) return d.slice(0, 2) + "-" + d.slice(2);
+      if (d.length < 10) return d.slice(0, 2) + "-" + d.slice(2, 5) + "-" + d.slice(5);
+      return d.slice(0, 2) + "-" + d.slice(2, 6) + "-" + d.slice(6, 10);
+    }
+    if (d.length < 8) return d.slice(0, 3) + "-" + d.slice(3);
+    if (d.length < 11) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+  }
+
+  phoneEl.addEventListener("input", function (e) {
+    var pos = e.target.selectionStart;
+    e.target.value = formatPhone(e.target.value);
+    if (pos !== null && pos < e.target.value.length) {
+      e.target.setSelectionRange(e.target.value.length, e.target.value.length);
+    }
+  });
+
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.hidden = false;
+    errEl.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errEl.hidden = true;
+
+    var name = nameEl.value.trim();
+    var digits = phoneEl.value.replace(/\D/g, "");
+
+    if (!name) return showError("이름을 입력해 주세요.");
+    if (digits.length < 9) {
+      return showError("연락처를 정확히 입력해 주세요. (예: 010-0000-0000)");
+    }
+    if (!consentEl.checked) {
+      return showError("개인정보 수집·이용에 동의해 주세요. 동의하지 않으셔도 아래 안내서 내용은 보실 수 있습니다.");
+    }
+
+    btn.disabled = true;
+    btn.textContent = "신청하는 중…";
+
+    fetch("/api/guide", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: name,
+        phone: digits,
+        classInterest: classEl.value,
+        preferredDay: dayEl.value,
+        consent: true,
+      }),
+    })
+      .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, data: d }; }); })
+      .then(function (r) {
+        if (!r.ok || !r.data.ok) throw new Error(r.data.error || "FAILED");
+        formCard.hidden = true;
+        doneCard.hidden = false;
+        doneMsg.textContent = name + "님, 아래에서 4페이지 PDF를 내려받으시고 체크리스트도 바로 보세요.";
+        doneCard.scrollIntoView({ block: "center", behavior: "smooth" });
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = "안내서 받기";
+        showError("잠시 후 다시 시도해 주세요. 계속 안 되면 0507-1404-9899로 전화 주세요.");
+      });
+  });
+})();
+</script>
+</body>
+</html>

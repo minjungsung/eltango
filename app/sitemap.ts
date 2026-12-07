@@ -6,6 +6,9 @@ import { SITE_URL, localizedAlternates, localizedUrl } from "@/lib/site";
 /** Netlify 칼럼 빌드(elttango-site)에서 넘어온 정적 칼럼 — 로케일 접두사 없이 1개 URL만 존재한다. */
 const STATIC_COLUMNS = ["/columns/gangnam-tango-first-month-cost.html"];
 
+/** 로케일 접두사 없이 서비스하는 단일 페이지 — /guide(첫 수업 안내서). */
+const STATIC_PAGES = ["/guide"];
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticColumns: MetadataRoute.Sitemap = STATIC_COLUMNS.map((pathname) => ({
     url: `${SITE_URL}${pathname}`,
@@ -14,7 +17,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const staticPages: MetadataRoute.Sitemap = STATIC_PAGES.map((pathname) => ({
+    url: `${SITE_URL}${pathname}`,
+    lastModified: new Date("2026-12-03"),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
   return [
+    ...staticPages,
     ...staticColumns,
     ...routing.locales.flatMap((locale) => [
     ...["/", "/sns", "/blog"].map((pathname) => ({

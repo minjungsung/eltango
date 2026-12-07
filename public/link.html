@@ -41,6 +41,7 @@
     --card: #ffffff;
     --gold: #a87f38;
     --gold-soft: #e3c68c;
+    --burgundy: #8b1e24;
     --serif: "Playfair Display", "Times New Roman", serif;
     --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
       "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -292,8 +293,27 @@
     color: var(--sage-muted);
   }
 
+  .cta--guide .sub {
+    color: #8a5f5b;
+  }
+
   .cta--sage .go {
     color: #9db5a9;
+  }
+
+  /* 무료 안내서 — 버건디 포인트 카드 */
+  .cta--guide {
+    border-color: #e7d3d1;
+    background: linear-gradient(158deg, #fdf6f3 0%, #fbf1ee 100%);
+  }
+
+  .cta--guide .ico {
+    background: #fff;
+    box-shadow: inset 0 0 0 1px #eedcd8;
+  }
+
+  .cta--guide .label {
+    color: var(--burgundy);
   }
 
   /* 목록 사이 구분 라벨 */
@@ -417,6 +437,15 @@
         <span class="txt">
           <span class="label">정규 초급반 신청 (4주 100,000원)</span>
           <span class="sub">12월: 수 19:00(12/9~) · 일 17:00(12/6~) · 월 11:30 낮반</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></span>
+      </a>
+
+      <a class="cta cta--guide" href="/guide">
+        <span class="ico" aria-hidden="true">🎁</span>
+        <span class="txt">
+          <span class="label">첫 수업 안내서 무료로 받기</span>
+          <span class="sub">4페이지 PDF · 체크리스트 8가지 · 용어 6개</span>
         </span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></span>
       </a>
