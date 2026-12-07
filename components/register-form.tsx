@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 import {
   MessageCircle,
   Loader2,
@@ -102,6 +103,9 @@ export function RegisterForm({ source = "web" }: { source?: string }) {
       }
 
       setStatus("success");
+
+      // 상담 신청 접수 성공 = 광고 전환(Lead). 픽셀 ID 가 없으면 아무 일도 하지 않는다.
+      trackMetaEvent("Lead", { content_name: "수강 상담 신청", content_category: "register_form", source });
 
       const redirectUrl = data.redirectUrl;
       if (redirectUrl) {
