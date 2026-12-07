@@ -52,7 +52,7 @@ export const SCHOOL = {
    * 개별 수업 시간은 위 `hours`/`hoursText`·OfferCatalog 가 담당합니다.
    */
   businessHours: [
-    { day: "Monday", opens: "10:30", closes: "20:30" },
+    { day: "Monday", opens: "11:30", closes: "20:30" },
     { day: "Tuesday", opens: "19:00", closes: "21:30" },
     { day: "Wednesday", opens: "10:30", closes: "22:00" },
     { day: "Thursday", opens: "11:00", closes: "22:00" },
