@@ -6,6 +6,21 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-08 — /blog 2차 10편 (25~34호, 34편 완성)
+
+**Shipped:** AI 브리핑 공략 목록의 2차 10편을 `/blog` 에 올려 칼럼이 **24 → 34편**이 됐다.
+
+- **필수 25호** — `4050-dance-comparison-salsa-swing-ballroom-latin-vs-tango`(살사·스윙·댄스스포츠·라틴댄스 vs 아르헨티나 탱고, 5열 비교표 · 관절 부담 · 혼자 시작 · 지속성).
+- **26~34호 9편** — `40s-hobby-dance-why-tango-picked`(헬스·필라테스 비교) · `no-rhythm-beginner-tango-walking-first-90`(몸치·박치) · `text-neck-rounded-shoulder-tango-walking`(거북목·라운드숄더·아브라소) · `male-leader-tango-guide-4050`(4050 남성 리더) · `couple-hobby-tango-married-couple`(부부·커플) · `tango-shoes-when-to-buy`(슈즈 4주 기준) · `tango-level-2-4-after-beginner`(Lv.2~4 로드맵) · `tanguera-oneday-35000-vs-30000`(땅게라 원데이 3.5만 vs 일반 3만) · `yearend-indoor-experience-tango-oneday`(연말 실내 체험). 기존 24편과 겹치는 주제(시니어 무릎·허리, 밀롱가 에티켓, 초급 5가지, 17년 원칙, 50대 셔플·라인댄스)는 대체해 중복 슬러그 0건.
+- **서식** — `##` 질문형 소제목 + 첫 문장 결론 → 오해 깨기 → 맛보기 → 수업 연결, 비교표 1개 이상, 숫자 리스트, FAQ 4문항, `related` 3개씩, 글별 OG 카드 10장(`public/og/`)과 `lib/og-images.ts` 등록. 모바일 짧은 문단, `저희` 0건.
+- **수정 파일** — `messages/{ko,en}.json`(각 +310줄, JSON 전체 재직렬화 없이 문자열 삽입), `lib/blog-data.ts`(시드 10개, 같은 발행일 안에서 최신이 위로 오도록 배열 선두), `lib/og-images.ts`, `public/og/*.png` 10장.
+- **사실값** — 안심번호 `0507-1404-9899`(개인번호 0건), 일반 원데이 30,000 / 땅게라클래스 원데이 35,000 / 리뷰 10,000 환급 / 당일 등록 첫 4주 70,000 / 정규 4주 100,000, 수 19:00 12/9~12/30 · 일 17:00 12/6~12/27 · 월 11:30 웰니스 낮반, 목 11:30~14:30 쁘락(웰니스)·19:30 땅게라 Lv.2·땅게로, 일 15:00 땅게라 Lv.1, 신논현역 1번 출구 도보 4분, 언구비공영주차장 도보 1분 1,800원. 90분 타임테이블은 기존 원데이 글과 같은 값(10/25/15/30/10분).
+- **`추미추` 오타 점검** — 저장소 전체(`messages/`, `lib/`, `app/`, `public/`, 전 브랜치 history) grep 결과 `추미추`·`#추미추` 0건. `50s-hobby-dance-comparison-joint-friendly-tango` 태그는 `50대취미·50대댄스·관절·아르헨티나탱고·취미추천` 으로 정상. 고칠 대상 없음.
+
+**Validation:** `npx tsc --noEmit` clean, `npm run build` clean(칼럼 34편 × 2 = 68경로). 빌드 산출물에서 `sitemap` 반영·`rss` 35 item(칼럼 1 포함)·`llms.txt` 34편·개인번호 0건, 신규 글 HTML에 표 1개·`<details>` 4개·관련 글 카드 3개·글별 `og:image` 확인. `12/9~12/30` 취소선 0건(#153 수정 유지).
+
+---
+
 ## 2026-12-08 — /blog 신규 10편 + 홈 FAQ 15문항 (#152)
 
 **Shipped:** AI 브리핑 공략 목록의 1차 10편을 `/blog` 에 올리고, 홈 `#faq` 를 5 → 15문항으로 넓혔다.

@@ -8,6 +8,16 @@ import { SITE_URL } from "@/lib/site";
  * 새 글을 쓰면 그 슬러그 이름으로 PNG 한 장을 추가하고 아래 목록에 슬러그를 더하세요.
  */
 const OG_SLUGS: readonly string[] = [
+  "4050-dance-comparison-salsa-swing-ballroom-latin-vs-tango",
+  "40s-hobby-dance-why-tango-picked",
+  "no-rhythm-beginner-tango-walking-first-90",
+  "text-neck-rounded-shoulder-tango-walking",
+  "male-leader-tango-guide-4050",
+  "couple-hobby-tango-married-couple",
+  "tango-shoes-when-to-buy",
+  "tango-level-2-4-after-beginner",
+  "tanguera-oneday-35000-vs-30000",
+  "yearend-indoor-experience-tango-oneday",
   "cruise-2027-tango-preparation",
   "latin-shoes-vs-jazz-sneakers",
   "tango-lesson-cost-duration-guide",
