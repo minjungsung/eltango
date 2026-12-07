@@ -86,6 +86,106 @@ const blogPostSeeds = [
       "tango-academy-vs-club-choice",
     ],
   },
+  {
+    slug: "tango-alone-partner-not-needed",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "tango-beginner-alone-guide",
+      "gangnam-tango-faq-top10-registration",
+      "seocho-tango-1209-beginner-class-schedule",
+    ],
+  },
+  {
+    slug: "50s-hobby-dance-comparison-joint-friendly-tango",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "senior-tango-knee-back-wellness",
+      "thursday-wellness-pracica-sunday-guide-pracica",
+      "tango-beginner-5things-before-start",
+    ],
+  },
+  {
+    slug: "seocho-tango-1209-beginner-class-schedule",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "sinnonhyeon-4min-parking-1min-guide",
+      "gangnam-tango-faq-top10-registration",
+      "oneday-30000-register-refund-real-cost",
+    ],
+  },
+  {
+    slug: "sinnonhyeon-4min-parking-1min-guide",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "seocho-tango-1209-beginner-class-schedule",
+      "tango-beginner-5things-before-start",
+      "gangnam-tango-oneday-30000-90-minutes",
+    ],
+  },
+  {
+    slug: "gangnam-tango-oneday-30000-90-minutes",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "oneday-30000-register-refund-real-cost",
+      "seocho-tango-1209-beginner-class-schedule",
+      "tango-terms-for-beginners-top15",
+    ],
+  },
+  {
+    slug: "oneday-30000-register-refund-real-cost",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "gangnam-tango-oneday-30000-90-minutes",
+      "tango-lesson-cost-duration-guide",
+      "gangnam-tango-faq-top10-registration",
+    ],
+  },
+  {
+    slug: "tango-vs-vals-34-waltz",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "tango-vs-milonga-24-candombe",
+      "ballroom-vs-argentine-tango",
+      "tango-terms-for-beginners-top15",
+    ],
+  },
+  {
+    slug: "tango-vs-milonga-24-candombe",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "tango-vs-vals-34-waltz",
+      "milonga-cabeceo-etiquette",
+      "thursday-wellness-pracica-sunday-guide-pracica",
+    ],
+  },
+  {
+    slug: "thursday-wellness-pracica-sunday-guide-pracica",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "milonga-cabeceo-etiquette",
+      "senior-tango-knee-back-wellness",
+      "tango-vs-milonga-24-candombe",
+    ],
+  },
+  {
+    slug: "gangnam-tango-faq-top10-registration",
+    date: "2026-12-08",
+    cta: "form",
+    related: [
+      "tango-alone-partner-not-needed",
+      "seocho-tango-1209-beginner-class-schedule",
+      "tango-lesson-cost-duration-guide",
+    ],
+  },
 ] as const;
 
 export const blogPosts = blogPostSeeds;

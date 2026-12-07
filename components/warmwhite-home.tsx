@@ -627,14 +627,14 @@ export function WarmWhiteHome() {
             많이 묻는 것들
           </h2>
           <p className="ww-lead">
-            처음 오시는 분들이 상담에서 가장 많이 물으시는 다섯 가지예요. 답이 안 보이는 건 1분
+            처음 오시는 분들이 상담에서 가장 많이 물으시는 것들이에요. 답이 안 보이는 건 1분
             카톡으로 물어보세요.
           </p>
         </div>
 
         <div className="ww-faq">
-          {HOME_FAQ.map((item) => (
-            <details key={item.q}>
+          {HOME_FAQ.map((item, i) => (
+            <details key={item.q} open={i === 0}>
               <summary>{item.q}</summary>
               <p className="a">{item.a}</p>
             </details>

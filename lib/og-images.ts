@@ -22,6 +22,16 @@ const OG_SLUGS: readonly string[] = [
   "tango-beginner-5things-before-start",
   "tango-terms-for-beginners-top15",
   "eltango-17years-rome-champion-couple-milonga",
+  "tango-alone-partner-not-needed",
+  "50s-hobby-dance-comparison-joint-friendly-tango",
+  "seocho-tango-1209-beginner-class-schedule",
+  "sinnonhyeon-4min-parking-1min-guide",
+  "gangnam-tango-oneday-30000-90-minutes",
+  "oneday-30000-register-refund-real-cost",
+  "tango-vs-vals-34-waltz",
+  "tango-vs-milonga-24-candombe",
+  "thursday-wellness-pracica-sunday-guide-pracica",
+  "gangnam-tango-faq-top10-registration",
 ];
 
 export const OG_DEFAULT = `${SITE_URL}/og/cover.png`;
