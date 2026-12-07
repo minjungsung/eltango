@@ -1,5 +1,7 @@
-**Status:** **첫 수업 안내서 리드 자산 `/guide` 라이브** (2026-12-08, PR #130). 4페이지 PDF(`public/files/eltango-first-tango-guide.pdf`)·신청 페이지(`public/guide.html` + `app/api/guide/route.ts`, `source=guide`)·`/link` 「첫 수업 안내서 무료로 받기」 카드. 라우팅은 `/link` 와 같은 방식(rewrite + `LOCALE_FREE_PATHS`). main 병합하며 `월 10:30` 낮반 표기 3곳(HTML 옵션·라벨, API 옵션, PDF 4페이지)을 최신 `월 11:30` 으로 맞췄다.
-**Working on:** 프로덕션 `/guide` 폼 1회 제출 → 구글 시트 `[시간, 이름, 연락처, 메모, 출처=guide]` 한 줄 확인. 이후 8:2 콘텐츠에서 `/guide` 를 CTA 로 연결.
+**Status:** **`/blog` 1차 신규 10편 + 홈 FAQ 15문항 라이브** (2026-12-08, PR #152). AI 브리핑 공략 목록 #1·#10·#19·#20·#22·#23·#46·#47·#48·#30 을 ko/en 으로 발행(비교표·FAQ·관련 글 3개·OG 카드 10장), 홈 `#faq` 를 `lib/home-faq.ts` 한 파일로 5 → 15문항 확장(주차·원데이 비용·정규 수강료·12월 개강·보강·남자 리더·5060 관절·뿌락 참석·밀롱가·레벨), `llms-full.txt` FAQ 4건 보강. 칼럼은 24편이 됐고 `sitemap`·`rss`·`llms.txt` 는 `blogPosts` 에서 자동으로 따라온다.
+**Working on:** 2차 10편(공략 목록 #2·#3·#4·#5·#7·#11·#13·#16·#21·#27)로 이어가기 전에 — ① `tango-beginner-alone-guide` 와 `tango-alone-partner-not-needed` 중복 정리 여부 ② 환불 기준 숫자(원장님 확인 필요) ③ 뿌락 참가비 — 세 가지가 정해지면 문장 교체.
+
+**이전 Status (2026-12-08):** **첫 수업 안내서 리드 자산 `/guide` 라이브** (2026-12-08, PR #130). 4페이지 PDF(`public/files/eltango-first-tango-guide.pdf`)·신청 페이지(`public/guide.html` + `app/api/guide/route.ts`, `source=guide`)·`/link` 「첫 수업 안내서 무료로 받기」 카드. 라우팅은 `/link` 와 같은 방식(rewrite + `LOCALE_FREE_PATHS`). main 병합하며 `월 10:30` 낮반 표기 3곳(HTML 옵션·라벨, API 옵션, PDF 4페이지)을 최신 `월 11:30` 으로 맞췄다.
 
 **이전 Status (2026-12-08):** **/blog 칼럼 6편 라이브** (2026-12-08, PR #149). 기존 `tango-academy-vs-club-choice` 최신화(5행 비교표·동호회/학원 순서 문장·토 밀롱가·일 뿌락티카·12/9 개강) + 신규 5편: `senior-tango-knee-back-wellness`(50대 취미 3종 비교·오전 시간표)·`40s-hobby-dance-digital-detox-tango`(헬스·필라테스 비교·견갑 자세)·`tango-beginner-5things-before-start`(복장·신발·혼자·수강료·첫 수업·90분 타임테이블)·`tango-terms-for-beginners-top15`(용어 15행)·`eltango-17years-rome-champion-couple-milonga`(17년·부부원장·누적 1만 명·토 밀롱가). 상세 페이지에 **관련 글 카드** 섹션과 글별 OG 카드 5장을 새로 넣었고, `sitemap`·`rss`·`llms.txt` 는 `blogPosts` 에서 자동으로 따라온다.
 
