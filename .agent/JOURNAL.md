@@ -6,6 +6,22 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-08 — /blog 신규 10편 + 홈 FAQ 15문항 (#152)
+
+**Shipped:** AI 브리핑 공략 목록의 1차 10편을 `/blog` 에 올리고, 홈 `#faq` 를 5 → 15문항으로 넓혔다.
+
+- **신규 10편 (ko/en)** — `tango-alone-partner-not-needed`(#1) · `50s-hobby-dance-comparison-joint-friendly-tango`(#10) · `seocho-tango-1209-beginner-class-schedule`(#19) · `sinnonhyeon-4min-parking-1min-guide`(#20) · `gangnam-tango-oneday-30000-90-minutes`(#22) · `oneday-30000-register-refund-real-cost`(#23) · `tango-vs-vals-34-waltz`(#46) · `tango-vs-milonga-24-candombe`(#47) · `thursday-wellness-pracica-sunday-guide-pracica`(#48) · `gangnam-tango-faq-top10-registration`(#30). 본문은 `##` 소제목 + 질문형 첫 문장 + 숫자 리스트 + 비교표 + FAQ 3~5문항, `related` 3개씩, 글별 OG 카드 10장(`public/og/`)과 `lib/og-images.ts` 등록.
+- **홈 `#faq` 15문항** — `lib/home-faq.ts` 확장(주차·원데이 비용·정규 수강료·12월 개강·보강·남자 리더·5060 관절·뿌락 참석·밀롱가·레벨). 화면과 `FAQPage` 스키마가 같은 파일을 읽어 문장이 글자 단위로 같다. 리드 문구 `다섯 가지` → `…것들이에요`, 첫 문항만 `open` 으로 두어 15줄이 닫힌 벽처럼 보이지 않게 했다.
+- **`llms-full.txt`** 자주 묻는 질문 4건 추가(파트너 없이 수강·주소·주차 / 12월 개강일 / 뿌락 참석).
+- **수정 파일** — `messages/{ko,en}.json`(+306줄, JSON 전체 재직렬화 없이 문자열 삽입), `lib/blog-data.ts`, `lib/og-images.ts`, `lib/home-faq.ts`, `components/warmwhite-home.tsx`, `app/llms-full.txt/route.ts`, `public/og/*.png` 10장.
+- **사실값** — 안심번호 `0507-1404-9899`(개인번호 0건), 일반 원데이 30,000 / 땅게라클래스 원데이 35,000 / 리뷰 10,000 환급 / 당일 등록 첫 4주 70,000 / 정규 4주 100,000, 수 19:00 12/9~12/30 · 일 17:00 12/6~12/27 · 월 11:30 웰니스 낮반, 목 11:30~14:30 쁘락, 토 19:00 밀롱가 ON(12/5), 신논현역 1번 출구 도보 4분, 언구비공영주차장 도보 1분 1,800원. `저희` 0건.
+
+**Validation:** `npx tsc --noEmit` clean, `npm run build` clean(칼럼 24편 × 2 = 48경로). 로컬 `next start` 스모크 — `/`, `/blog`, `/en/blog`, 신규 글 3편, `/sitemap.xml`, `/rss.xml`, `/llms.txt`, `/og/*.png` 전부 200. 빌드 산출물에서 홈 `Question` 15개·`BlogPosting` 24개·`rss` 25 item·`llms.txt` 24편·개인번호 0건 확인. CI(`ci`·`dependency-gate`·`secret-scanning`)와 Vercel 프리뷰 pass.
+
+**남긴 것:** ① 기존 `tango-beginner-alone-guide` 와 신규 `tango-alone-partner-not-needed` 가 같은 '혼자' 주제 — 순위가 서로 잡아먹으면 합치고 301 로 정리. ② 환불 기준은 확인된 자료가 없어 숫자를 쓰지 않고 "결제 전 전화 확인"으로만 적었다 — 원장님 기준 확정 시 교체. ③ 뿌락 참가비도 미확인이라 전화 확인 문구.
+
+---
+
 ## 2026-12-08 — /guide 첫 수업 안내서 리드 자산 (#130)
 
 **Shipped:** `/guide` 를 라이브로 올렸다. 4페이지 PDF(《처음 배우는 탱고, 첫 수업 안내서》 — 표지·몸치/혼자 걱정·90분 흐름·체크리스트 8·용어 6·신청 3단계·QR), 신청 페이지 `public/guide.html`, `app/api/guide/route.ts`(기존 `GOOGLE_SCRIPT_URL` 파이프라인 그대로, 관심 수업·희망 요일은 memo 한 칸, `source=guide`), `/link` 의 「첫 수업 안내서 무료로 받기」 카드.
