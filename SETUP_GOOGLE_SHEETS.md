@@ -14,7 +14,7 @@ function doPost(e) {
   sheet.appendRow([new Date(), data.name, data.phone, data.memo, data.source]);
 
   // 이메일 알림 — 새 신청이 들어오면 즉시 이메일로 알려줍니다
-  var to = "fishlow0@daum.net"; // 받을 이메일 주소 (변경 가능)
+  var to = "fishlove0@daum.net"; // 받을 이메일 주소 (변경 가능)
   var subject = "[엘땅고] 새 상담 신청: " + data.name;
   var body = "이름: " + data.name + "\n"
            + "전화번호: " + data.phone + "\n"
