@@ -52,7 +52,7 @@ const CLASSES: { name: string; time: string; time2?: string; for: string }[] = [
   },
   {
     name: "웰니스 낮반",
-    time: "월 10:30 – 11:20",
+    time: "월 11:30 – 12:20",
     for: "낮 시간이 편하신 분, 은퇴 후 시작하시는 분.",
   },
 ];
@@ -312,7 +312,7 @@ export function WarmWhiteHome() {
             </p>
           </div>
 
-          <div className="ww-oneday">
+          <div className="ww-oneday" id="oneday">
             <span className="tag">One day · 90 min</span>
             <div className="price">
               30,000원 <span>90분 체험</span>
