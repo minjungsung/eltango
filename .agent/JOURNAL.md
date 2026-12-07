@@ -20,6 +20,8 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 **남긴 것:** ① 기존 `tango-beginner-alone-guide` 와 신규 `tango-alone-partner-not-needed` 가 같은 '혼자' 주제 — 순위가 서로 잡아먹으면 합치고 301 로 정리. ② 환불 기준은 확인된 자료가 없어 숫자를 쓰지 않고 "결제 전 전화 확인"으로만 적었다 — 원장님 기준 확정 시 교체. ③ 뿌락 참가비도 미확인이라 전화 확인 문구.
 
+**후속 수정 (#153, 2026-12-08):** 라이브 검증 중 `/blog` 본문의 범위 표기(`12/9~12/30`)가 **취소선**으로 보이는 것을 발견했다. `remark-gfm` 기본값 `singleTilde` 가 홑물결표를 취소선으로 파싱하는 탓이고, `oneday-30000-register-refund-real-cost`·`tango-vs-vals-34-waltz`·기존 `latin-shoes-vs-jazz-sneakers` 3편에서 실제로 `<del>` 이 나왔다. `components/blog-markdown.tsx` 의 `remarkGfm` 에 `{ singleTilde: false }` 를 넘겨 취소선은 `~~…~~` 만 인정하게 고쳤다(본문 데이터가 아니라 렌더러 수정이라 기존 글 포함 전부 적용). 빌드 산출물에서 `<del>` 0건·표 렌더 유지 확인.
+
 ---
 
 ## 2026-12-08 — /guide 첫 수업 안내서 리드 자산 (#130)
