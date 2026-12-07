@@ -6,6 +6,22 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-08 — /blog 칼럼 6편 (1편 최신화 + 신규 5편, #149)
+
+**Shipped:** `/blog` 에 칼럼 6편을 반영했다. 기존 `tango-academy-vs-club-choice` 는 5행 비교표(운영 방식·가장 큰 장점·추천 대상·비용·커리큘럼)로 다시 썼고, `senior-tango-knee-back-wellness`·`40s-hobby-dance-digital-detox-tango`·`tango-beginner-5things-before-start`·`tango-terms-for-beginners-top15`·`eltango-17years-rome-champion-couple-milonga` 5편을 새로 넣었다. 발행일은 6편 모두 2026-12-08.
+
+- **본문** — `messages/{ko,en}.json` 의 `blog.posts`. 기존 글 블록은 그대로 두고 새 글만 posts 끝에 이어 붙였다(글마다 들여쓰기가 달라 섹션을 통째로 다시 직렬화하면 기존 diff 가 190줄 생김).
+- **`lib/blog-data.ts`** — 신규 5편 시드 + `related`(관련 글 슬러그 3개) 필드. 같은 날짜는 배열 순서가 화면 순서가 된다(학원vs동호회 → 부부원장/밀롱가 → 시니어 → 40대 → 5가지 → 용어).
+- **`app/[locale]/blog/[slug]/page.tsx`** — 본문·FAQ 아래 "관련 글" 카드 섹션(카테고리 배지 + 제목, 로케일 인식 `Link`). `blog.relatedTitle` 문구 추가(ko/en).
+- **`lib/og-images.ts` + `public/og/*.png` 5장** — 신규 5편 OG 카드(1200×630, 기존 카드와 같은 구성: 크림 바탕·왼쪽 골드 선·EL TANGO 브랜드).
+- **사실값** — 안심번호 `0507-1404-9899` 만 사용, 개인번호 0건. 수 11:30 은 저장소 기준값 그대로 `시니어 탱고 전문가 과정(크루즈 인텐시브 포함 · 6개월 150만 원)` 으로 적었다(시간표 이미지의 `크루즈_인텐시브` 표기와 갈리는 항목 — 아래 '남긴 것' 참고). 낙상 예방·관절 효과는 '연습' 수준으로만 서술하고 치료로 단정하지 않았다.
+
+**Validation:** 로컬 Node 22 로 `npx tsc --noEmit` clean, `npm run build` clean — `/[locale]/blog/[slug]` 28경로(14편×2). 빌드 산출물에서 `/sitemap.xml` 신규 5편 각 8회, `/rss.xml` item 15개, `/llms.txt` 글 14편 + 정적 칼럼, 각 글 HTML 에 표·FAQPage·관련 글 3건·`0507-1404-9899` 확인(`2415-0563` 0건).
+
+**남긴 것(원장님 확인 필요):** 수 11:30 반 이름이 사이트(`시니어 탱고 전문가 과정`)와 시간표 이미지(`크루즈_인텐시브`)로 갈린다 — 이번 글은 "시니어 탱고 전문가 과정(크루즈 인텐시브)"로 둘을 함께 적었다. 통일 지시가 오면 `lib/timetable.ts`·칼럼 2편·이미지를 같이 고친다.
+
+---
+
 ## 2026-12-08 — 목 웰니스 쁘락 11:30~14:30 복귀 + 12월 시간표 이미지 2칸 교정
 
 **Shipped:** 원장님이 새 12월 시간표 이미지와 사이트 값이 어긋난 3건을 확정해 주셔서 그대로 반영했다.

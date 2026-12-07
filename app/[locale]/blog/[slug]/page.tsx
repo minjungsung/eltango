@@ -8,7 +8,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BreadcrumbJsonLd, StructuredData } from "@/components/json-ld";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { blogPosts, getBlogPosts } from "@/lib/blog-data";
+import { blogPosts, getBlogPosts, type BlogPost } from "@/lib/blog-data";
 import { OG_SIZE, ogImageFor } from "@/lib/og-images";
 import {
   BEGINNER_FORM_URL,
@@ -74,6 +74,11 @@ export default async function BlogPostPage({ params }: Props) {
   ]);
   const post = posts.find((item) => item.slug === slug);
   if (!post) notFound();
+
+  // 관련 글 — 슬러그 순서를 그대로 따라 카드로 보여 준다(AEO 내부 링크).
+  const relatedPosts = post.related
+    .map((relatedSlug) => posts.find((item) => item.slug === relatedSlug))
+    .filter((item): item is BlogPost => item !== undefined);
 
   const isKo = locale === "ko";
   const ctaHref = post.cta === "cruise" ? CRUISE_REGISTRATION_URL : BEGINNER_FORM_URL;
@@ -175,6 +180,28 @@ export default async function BlogPostPage({ params }: Props) {
           <BlogMarkdown content={post.content} />
         </div>
         <BlogFaq items={post.faq} title={t("faqTitle")} />
+        {relatedPosts.length > 0 && (
+          <section className="my-12 rounded-2xl border border-border/30 p-6">
+            <h2 className="mb-4 text-lg font-bold text-foreground">{t("relatedTitle")}</h2>
+            <ul className="grid gap-3">
+              {relatedPosts.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={`/blog/${item.slug}`}
+                    className="flex flex-col gap-1.5 rounded-xl bg-background/40 p-4 transition-colors hover:bg-primary/5 sm:flex-row sm:items-center sm:gap-3"
+                  >
+                    <span className="w-fit shrink-0 rounded-full bg-primary/20 px-2.5 py-0.5 text-xs font-semibold text-primary">
+                      {item.category}
+                    </span>
+                    <span className="text-sm font-medium leading-relaxed text-foreground">
+                      {item.title}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <section className="glass-card my-12 rounded-2xl border-primary/40 bg-primary/5 p-8 text-center">
           <h2 className="mb-2 text-xl font-bold text-primary">{t("ctaTitle")}</h2>
           <p className="mb-6 text-sm text-muted-foreground">{t("ctaDescription")}</p>
