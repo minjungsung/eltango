@@ -1,6 +1,5 @@
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
-
 /**
  * 칼럼 본문 렌더러 (AEO v5)
  *
@@ -97,7 +96,12 @@ const components: Components = {
 export function BlogMarkdown({ content }: { content: string }) {
   return (
     <div className="space-y-1 text-sm leading-relaxed text-foreground/90 sm:text-base">
-      <Markdown remarkPlugins={[remarkGfm]} components={components}>
+      <Markdown
+        // singleTilde: false — 본문의 `12/9~12/30` 같은 범위 표기가 취소선으로
+        // 렌더되던 문제를 막는다. GFM 규격대로 취소선은 `~~두 개~~` 만 인정한다.
+        remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
+        components={components}
+      >
         {content}
       </Markdown>
     </div>
