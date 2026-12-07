@@ -18,6 +18,7 @@ export function StructuredData({ data }: { data: Record<string, unknown> }) {
  * 전역 엔티티(학원) — AEO v5 확장판
  * - @type 에 DanceSchool · LocalBusiness 를 함께 선언(로컬 검색·지도 계열 인용에 유리)
  * - openingHoursSpecification / geo / hasMap / areaServed / knowsAbout / sameAs 보강
+ *   (openingHoursSpecification 은 수업 시간이 아니라 `SCHOOL.businessHours` — 네이버·구글과 같은 실제 영업시간 7일)
  * - hasOfferCatalog: 수업 3종을 **숫자 가격(priceCurrency KRW)** 으로 제공
  *   (GPTO는 "3만 원" 문자열이라 스키마상 결함 — 우리는 숫자로 넣습니다)
  *
@@ -63,12 +64,11 @@ export async function JsonLd({ locale }: { locale: Locale }) {
     priceRange: SCHOOL.priceRange,
     currenciesAccepted: "KRW",
     paymentAccepted: "현금, 카드, 계좌이체, 온누리상품권",
-    openingHoursSpecification: SCHOOL.hours.map((h) => ({
+    openingHoursSpecification: SCHOOL.businessHours.map((h) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: h.day,
       opens: h.opens,
       closes: h.closes,
-      name: h.label,
     })),
     founder: {
       "@type": "Person",

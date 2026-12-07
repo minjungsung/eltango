@@ -28,7 +28,7 @@ export const SCHOOL = {
   priceRange: "₩₩",
   /** 정규 초급반 시간표 — 화면·llms·스키마가 같은 값을 씁니다. (2026년 12월 기준) */
   hours: [
-    { day: "Monday", label: "월요일 웰니스탱고 Lv.1 낮반", opens: "10:30", closes: "11:20" },
+    { day: "Monday", label: "월요일 웰니스탱고 Lv.1 낮반", opens: "11:30", closes: "12:20" },
     { day: "Wednesday", label: "수요일 크루즈 안무반", opens: "10:30", closes: "11:30" },
     {
       day: "Wednesday",
@@ -40,11 +40,25 @@ export const SCHOOL = {
     { day: "Sunday", label: "일요일 주말반", opens: "17:00", closes: "18:30" },
   ],
   hoursText: [
-    "월 10:30–11:20 웰니스탱고 Lv.1 낮반",
+    "월 11:30–12:20 웰니스탱고 Lv.1 낮반",
     "수 10:30–11:30 크루즈 안무반",
     "수 11:30–12:30 시니어 탱고 전문가 과정(6개월 150만 원)",
     "수 19:00–20:30 평일 직장인반 (12/9~12/30)",
     "일 17:00–18:30 주말반 (12/6~12/27)",
+  ],
+  /**
+   * 실제 영업시간 — 네이버 플레이스·구글 비즈니스 프로필과 같은 값(2026-12-04 확인).
+   * JSON-LD openingHoursSpecification 은 이 값을 씁니다(수업 시간이 아니라 매장이 열려 있는 시간).
+   * 개별 수업 시간은 위 `hours`/`hoursText`·OfferCatalog 가 담당합니다.
+   */
+  businessHours: [
+    { day: "Monday", opens: "11:30", closes: "20:30" },
+    { day: "Tuesday", opens: "19:00", closes: "21:30" },
+    { day: "Wednesday", opens: "10:30", closes: "22:00" },
+    { day: "Thursday", opens: "11:00", closes: "22:00" },
+    { day: "Friday", opens: "19:00", closes: "22:00" },
+    { day: "Saturday", opens: "15:00", closes: "23:00" },
+    { day: "Sunday", opens: "11:00", closes: "20:00" },
   ],
   offers: [
     {
@@ -55,7 +69,7 @@ export const SCHOOL = {
     },
     {
       name: "정규 초급반 4주",
-      description: "수 19:00 직장인반 · 일 17:00 주말반 · 월 10:30 웰니스 낮반. 4주 과정.",
+      description: "수 19:00 직장인반 · 일 17:00 주말반 · 월 11:30 웰니스 낮반. 4주 과정.",
       price: "100000",
       path: "/",
     },
@@ -88,7 +102,6 @@ export const SCHOOL = {
     "https://cafe.naver.com/eltango2009",
     "https://www.instagram.com/gangnamtango/",
     "https://www.youtube.com/@seoultango",
-    "https://eltango.netlify.app",
     "https://dulcenaleo.com/eltango",
   ],
 } as const;

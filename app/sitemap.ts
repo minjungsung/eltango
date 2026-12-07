@@ -44,5 +44,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     })),
     ]),
+    // 프로필 링크 허브 — 로케일 없이 /link 한 주소만 서비스한다(next.config.mjs rewrite → /link.html).
+    {
+      url: `${SITE_URL}/link`,
+      lastModified: new Date("2026-11-29"),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    },
   ];
 }

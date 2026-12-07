@@ -17,6 +17,11 @@ const OG_SLUGS: readonly string[] = [
   "ballroom-vs-argentine-tango",
   "tango-academy-vs-club-choice",
   "milonga-cabeceo-etiquette",
+  "senior-tango-knee-back-wellness",
+  "40s-hobby-dance-digital-detox-tango",
+  "tango-beginner-5things-before-start",
+  "tango-terms-for-beginners-top15",
+  "eltango-17years-rome-champion-couple-milonga",
 ];
 
 export const OG_DEFAULT = `${SITE_URL}/og/cover.png`;

@@ -18,9 +18,9 @@ export const TIMETABLE: TimetableDay[] = [
     day: "월",
     en: "MON",
     items: [
-      { t: "10:30", name: "웰니스탱고 Lv.1" },
-      { t: "11:30", name: "웰니스탱고 Lv.2" },
-      { t: "12:30", name: "웰니스탱고 Lv.3" },
+      { t: "11:30", name: "웰니스탱고 Lv.1" },
+      { t: "12:30", name: "웰니스탱고 Lv.2" },
+      { t: "13:30", name: "웰니스탱고 Lv.3" },
       { t: "19:10", name: "엘도라도 20기" },
     ],
   },
@@ -48,7 +48,7 @@ export const TIMETABLE: TimetableDay[] = [
     day: "목",
     en: "THU",
     items: [
-      { t: "11:00", name: "웰니스 쁘락", note: "14:00까지" },
+      { t: "11:30", name: "웰니스 쁘락", note: "14:30까지" },
       { t: "19:30", name: "땅게라 Lv.2 · 땅게로", note: "12/3~12/24" },
       { t: "20:30", name: "Lv.5 상급 · 고도 위크샵 리뉴", note: "12/3~12/24" },
       { t: "21:30", name: "30분 미니 쁘락", note: "22:00까지" },

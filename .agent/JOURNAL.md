@@ -6,19 +6,52 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
-## 2026-12-03 — 첫 수업 안내서 리드 페이지 `/guide` + 4페이지 PDF
+## 2026-12-08 — /guide 첫 수업 안내서 리드 자산 (#130)
 
-**Shipped:** 원장님 지시("첫 번째 리드 자산 만들어줘")로 **《처음 배우는 탱고, 첫 수업 안내서》 4페이지 PDF**와 **`/guide` 신청 페이지**를 만들었다.
+**Shipped:** `/guide` 를 라이브로 올렸다. 4페이지 PDF(《처음 배우는 탱고, 첫 수업 안내서》 — 표지·몸치/혼자 걱정·90분 흐름·체크리스트 8·용어 6·신청 3단계·QR), 신청 페이지 `public/guide.html`, `app/api/guide/route.ts`(기존 `GOOGLE_SCRIPT_URL` 파이프라인 그대로, 관심 수업·희망 요일은 memo 한 칸, `source=guide`), `/link` 의 「첫 수업 안내서 무료로 받기」 카드.
 
-- **`public/files/eltango-first-tango-guide.pdf`** — A4 4페이지. 딥그린 `#0F3D31`·웜화이트 `#FBF9F5`·버건디 `#8B1E24`·골드 살롱 톤, Pretendard·WantedSans·GowunDodum 임베드, 실사 아카이브(스튜디오 전경·통유리 홀·입구 골드현판·원장 버건디 화보) 사용. P1 표지+탱고란 어떤 춤인가, P2 몸치/혼자(첫 방문 80% 패널·40대 자세교정), P3 90분 5단계·복장과 신발·체크리스트 8가지·용어 6개, P4 신청 3단계 가격·12월 시간표·오시는 길·QR(→ `/guide`).
-- **`public/guide.html`** — `/link` 와 같은 단일 파일 정적 페이지(빌드 무관). 상단 안내서 소개 → 신청 폼(이름·연락처·관심 수업·희망 요일·개인정보 동의) → 신청 완료 카드(PDF 내려받기) → 체크리스트·용어·12월 시간표·수강료. JS 는 폼 전송과 전화번호 포맷뿐.
-- **`app/api/guide/route.ts`** — 기존 `/api/register` 와 같은 `GOOGLE_SCRIPT_URL`(Apps Script → 시트) 파이프라인. 관심 수업·희망 요일은 **memo 한 칸**에 합쳐 보내 시트 열 구조([시간, 이름, 연락처, 메모, 출처])를 건드리지 않았다. `source` 는 `guide`.
-- **라우팅** — `next.config.mjs` rewrites `/guide` → `/guide.html`, `proxy.ts` `LOCALE_FREE_PATHS` 에 `/guide` 추가(안 하면 next-intl 이 `/ko/guide` 로 rewrite 해 404).
-- **`/link`** — 원데이·초급반 버튼 아래에 **「첫 수업 안내서 무료로 받기」(버건디 포인트 카드)** 추가.
+- **라우팅** — `next.config.mjs` rewrite `/guide` → `/guide.html`, `proxy.ts` `LOCALE_FREE_PATHS` 에 `/guide`·`/guide/` 추가, `app/sitemap.ts` 에 `/guide` 1건.
+- **main 병합(2026-12-08)** — PR 이 12/3 분기라 `public/link.html`·`app/sitemap.ts` 는 자동 병합, `.agent/*` 두 파일만 충돌 → main 내용 기준으로 정리하고 이 항목을 추가했다.
+- **사실값 정정** — PR 작성 시점의 `월 10:30 낮반` 을 최신 기준 `월 11:30`(웰니스탱고 Lv.1)으로 3곳 고쳤다: `public/guide.html` 옵션 값·라벨 + 하단 초급반 목록, `app/api/guide/route.ts` `CLASS_OPTIONS`, PDF 4페이지 표. PDF 는 생성기(`_work/guide/build.py`)에서 `("월","10:30",…)` → `("월","11:30",…)` 로 바꿔 재생성하고, 텍스트 추출 diff 로 4페이지 한 곳만 바뀐 것을 확인했다.
+- **확인한 값** — 원데이 30,000 / 당일 등록 첫 4주 70,000 / 정규 4주 100,000(회당 25,000), 수 19:00 12/9 개강, 일 17:00 12/6~12/27, 안심번호 `0507-1404-9899`, `eltango.vercel.app`. 개인번호·netlify 주소 0건. 2009 잠원동 개원 → 2020 주흥길 이전 서술은 원장님 2026-12-02 정정과 일치해 그대로 뒀다.
 
-**Validation:** 로컬 node 없음 → PR CI(`npm ci` + `npm run build`)와 Vercel 프리뷰로 확인. PDF 는 4페이지 전부 이미지로 열어 겹침·여백·사진 배치를 눈으로 검수했고, 텍스트 추출 시 깨짐 0건.
+**Validation:** `npx tsc --noEmit` clean, `npm run build` clean. CI(`ci`)·Vercel 프리뷰 success. 프로덕션 `/guide` 200 + PDF 200 확인.
 
-**남은 확인:** 폼 저장이 실제로 시트에 남는지는 프로덕션 배포 후 1회 제출로 확인해야 한다(`GOOGLE_SCRIPT_URL` 은 Vercel 환경변수).
+**남긴 것:** `/guide` 는 정적 HTML 이라 React 레이아웃을 타지 않아 메타 픽셀(#146)이 실리지 않는다 — 필요하면 그 파일에 기본 스니펫을 직접 넣는 별도 작업.
+
+---
+
+## 2026-12-08 — /blog 칼럼 6편 (1편 최신화 + 신규 5편, #149)
+
+**Shipped:** `/blog` 에 칼럼 6편을 반영했다. 기존 `tango-academy-vs-club-choice` 는 5행 비교표(운영 방식·가장 큰 장점·추천 대상·비용·커리큘럼)로 다시 썼고, `senior-tango-knee-back-wellness`·`40s-hobby-dance-digital-detox-tango`·`tango-beginner-5things-before-start`·`tango-terms-for-beginners-top15`·`eltango-17years-rome-champion-couple-milonga` 5편을 새로 넣었다. 발행일은 6편 모두 2026-12-08.
+
+- **본문** — `messages/{ko,en}.json` 의 `blog.posts`. 기존 글 블록은 그대로 두고 새 글만 posts 끝에 이어 붙였다(글마다 들여쓰기가 달라 섹션을 통째로 다시 직렬화하면 기존 diff 가 190줄 생김).
+- **`lib/blog-data.ts`** — 신규 5편 시드 + `related`(관련 글 슬러그 3개) 필드. 같은 날짜는 배열 순서가 화면 순서가 된다(학원vs동호회 → 부부원장/밀롱가 → 시니어 → 40대 → 5가지 → 용어).
+- **`app/[locale]/blog/[slug]/page.tsx`** — 본문·FAQ 아래 "관련 글" 카드 섹션(카테고리 배지 + 제목, 로케일 인식 `Link`). `blog.relatedTitle` 문구 추가(ko/en).
+- **`lib/og-images.ts` + `public/og/*.png` 5장** — 신규 5편 OG 카드(1200×630, 기존 카드와 같은 구성: 크림 바탕·왼쪽 골드 선·EL TANGO 브랜드).
+- **사실값** — 안심번호 `0507-1404-9899` 만 사용, 개인번호 0건. 수 11:30 은 저장소 기준값 그대로 `시니어 탱고 전문가 과정(크루즈 인텐시브 포함 · 6개월 150만 원)` 으로 적었다(시간표 이미지의 `크루즈_인텐시브` 표기와 갈리는 항목 — 아래 '남긴 것' 참고). 낙상 예방·관절 효과는 '연습' 수준으로만 서술하고 치료로 단정하지 않았다.
+
+**Validation:** 로컬 Node 22 로 `npx tsc --noEmit` clean, `npm run build` clean — `/[locale]/blog/[slug]` 28경로(14편×2). 빌드 산출물에서 `/sitemap.xml` 신규 5편 각 8회, `/rss.xml` item 15개, `/llms.txt` 글 14편 + 정적 칼럼, 각 글 HTML 에 표·FAQPage·관련 글 3건·`0507-1404-9899` 확인(`2415-0563` 0건).
+
+**남긴 것(원장님 확인 필요):** 수 11:30 반 이름이 사이트(`시니어 탱고 전문가 과정`)와 시간표 이미지(`크루즈_인텐시브`)로 갈린다 — 이번 글은 "시니어 탱고 전문가 과정(크루즈 인텐시브)"로 둘을 함께 적었다. 통일 지시가 오면 `lib/timetable.ts`·칼럼 2편·이미지를 같이 고친다.
+
+---
+
+## 2026-12-08 — 목 웰니스 쁘락 11:30~14:30 복귀 + 12월 시간표 이미지 2칸 교정
+
+**Shipped:** 원장님이 새 12월 시간표 이미지와 사이트 값이 어긋난 3건을 확정해 주셔서 그대로 반영했다.
+
+1. **목 웰니스 쁘락 = `11:30` 시작, `14:30` 종료**(이미지 `AM 11:30/180분` 기준). `lib/timetable.ts` 목 `11:00 · (14:00까지)` → `11:30 · (14:30까지)`. 홈 `#schedule`·`/llms.txt`·`/llms-full.txt` 가 이 파일 하나에서 나온다.
+2. **수 `Lv.1_초급 평일` 기간 = `12/9~12/30`** — 이미지가 `(12/2~12/23)` 으로 찍혀 있었고 사이트 값(`12/9~12/30`)이 맞아 **이미지만 교정**.
+3. **수 `크루즈_인텐시브` = 오전(AM)** — 이미지가 `PM 11:30` 으로 찍혀 있어 **이미지만 교정**.
+
+- **`public/images/schedule.png`** — 직전 배포본(1620e7e)과 현재본을 픽셀 비교해, 두 이미지에서 **달라진 구간이 정확히 의도된 내용 6곳뿐**임을 확인한 뒤, 잘못 찍힌 두 칸만 같은 좌표의 이전 배포본 픽셀로 교체(리사이즈·재렌더 없음). 좌표 `(440,674)-(600,702)` 기간줄, `(455,428)-(595,460)` 시간줄. 교체 영역 밖은 현재본과 픽셀 완전 일치, 워터마크·격자·폰트 그대로. 1:1·3배·6배 확대 검수. 스크립트 `_tmp/timetable/fix_schedule.py`(세션 워크스페이스).
+- **`public/images/schedule.jpg`** — png 에서 재생성(직전 배포본 기준으로 뒤처져 있었다).
+- **영업시간(`school-info.ts` businessHours) 목 11:00 은 그대로 뒀다.** 이 값은 수업 시간이 아니라 매장 오픈 시간이고, 수업이 11:30 이던 시절(12/1 이전)에도 11:00 이었다 — 화·금 저녁반도 수업 30분 전 오픈. 네이버 플레이스는 요일별 시간을 공개하지 않고 오늘 시간만 노출(2026-12-08 확인).
+
+**Validation:** `npx tsc --noEmit` clean, `npm run build` clean(Node 22). 빌드 산출물에서 `/llms.txt`·`/ko` 홈에 `11:30 웰니스 쁘락 (14:30까지)` 반영 확인.
+
+**남긴 것(원장님 확인 필요):** 사이트는 수 11:30 반을 `시니어 탱고 전문가 과정`(6개월 150만 원)으로, 새 이미지는 `크루즈_인텐시브`(60분)로 적고 있다 — 이름·길이 표기가 다르다. 이번 지시 범위 밖이라 손대지 않았다.
 
 ---
 
