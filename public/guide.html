@@ -290,14 +290,15 @@
 
   .hfacts {
     display: grid;
-    gap: 10px;
-    margin: 30px 0 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 12px;
+    margin: 28px 0 0;
     padding: 0;
     list-style: none;
   }
 
   .hfacts li {
-    font-size: 16px;
+    font-size: 15.5px;
     line-height: 1.45;
     color: var(--muted);
   }
@@ -390,6 +391,7 @@
   /* ───────── 목차 ───────── */
   .tparts {
     display: grid;
+    align-items: start;
     gap: 16px;
     margin-top: 36px;
   }
@@ -1403,8 +1405,8 @@
     .nav a { font-size: 16.5px; padding: 0 14px; }
     .hcta { min-height: 44px; font-size: 16.5px; padding: 0 20px; }
 
-    .hfacts { grid-template-columns: repeat(3, minmax(0, max-content)); gap: 0; }
-    .hfacts li { padding: 0 24px; border-left: 1px solid var(--line-2); }
+    .hfacts { display: grid; grid-template-columns: repeat(3, minmax(0, max-content)); gap: 0; }
+    .hfacts li { padding: 0 24px; border-left: 1px solid var(--line-2); font-size: 16px; }
     .hfacts li:first-child { padding-left: 0; border-left: 0; }
 
     .grid.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1466,6 +1468,17 @@
       align-items: start;
     }
 
+    .ratio {
+      grid-template-columns: 190px minmax(0, 1fr);
+      column-gap: 32px;
+      align-items: start;
+      padding: 30px 30px 28px;
+    }
+
+    .ratio .big { grid-column: 1; grid-row: 1 / span 2; }
+    .ratio .cap { grid-column: 2; margin-top: 4px; }
+    .ratio p { grid-column: 2; margin-top: 8px; }
+
     .card { padding: 30px 30px 28px; }
 
     .chap .grid.c3,
@@ -1493,7 +1506,8 @@
   @media (max-width: 759px) {
     html { scroll-padding-top: 116px; }
     .hbar { flex-wrap: wrap; }
-    .wm { margin-right: auto; }
+    .wm { margin-right: auto; font-size: 18px; letter-spacing: 0.13em; }
+    .wm b { font-size: 11.5px; padding: 3px 7px; letter-spacing: 0.12em; }
     .nav {
       order: 3;
       width: 100%;
@@ -1668,7 +1682,6 @@
         <div class="acard">
           <section class="card" id="form-card" aria-labelledby="form-title">
             <h2 id="form-title">안내서 받기</h2>
-            <p class="sub">이름과 연락처만 있으면 됩니다. 광고 문자는 보내지 않습니다.</p>
 
             <form id="guide-form" novalidate>
               <label class="flabel" for="g-name">이름</label>
@@ -1796,7 +1809,7 @@
       <div class="wrap">
         <div class="chhead">
           <p class="chnet"><span class="no">02</span>PART 1 · 방문 전 준비<span class="count">OX 5 · 에티켓 5</span></p>
-          <h2 class="stit" id="firstday-title">준비물은? <em>슈즈 &amp; 의상</em><br />그리고 매너</h2>
+          <h2 class="stit" id="firstday-title">준비물은? <em>슈즈 &amp; 의상</em>, 그리고 매너</h2>
           <p class="slead">사러 갈 것은 없습니다. 있던 옷으로 오시면 됩니다. 신발만 실내에서 신을 수 있는 것으로.</p>
         </div>
 
