@@ -18,6 +18,8 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 - **헤더** — 홈이 아닌 화면(`/blog`·`/privacy`)에서 섹션 링크가 `/privacy#steps` 같은 없는 앵커로 가던 문제를 `/#steps` 로 고쳤다(`components/warmwhite-nav.tsx`). 브랜드 로고도 `Link` 로 바꿔 lint 오류를 없앴다.
 - **sitemap** — `/privacy` ko/en 추가(priority 0.3, monthly).
 
+- **영문 폼 높이 조정(후속)** — 상세 3행을 `details`(수집 항목·보유 기간 자세히 보기)로 접고 글자 크기를 12px 고정으로 바꿨다. `/en` 은 풀페이지 슬라이드(`.fp-section` 높이 `100dvh-4rem`, 바퀴 이벤트를 `preventDefault` 로 잡음)라 섹션이 화면보다 길면 제출 버튼에 닿을 수 없다. 동의 박스가 473px → 약 250px 로 줄어 상담 폼이 한 화면에 들어온다.
+
 **Validation:** `npx tsc --noEmit` clean, `npm run lint` 0 errors(기존 warning 3), `npm run build` clean(`/ko/privacy`·`/en/privacy` 정적 생성), 로컬 `next start` 에서 두 주소 200·canonical·hreflang·`og:title`, sitemap 2건, 개인번호(`010-2415-0563`) 0건. 가격(원데이 30,000·땅게라 35,000)·시간표(월 11:30)·24년차·`1만 명+`·안심번호 값은 건드리지 않았다.
 
 ---

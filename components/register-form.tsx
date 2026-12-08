@@ -190,40 +190,46 @@ export function RegisterForm({ source = "web" }: { source?: string }) {
       )}
 
       <fieldset
-        className={`rounded-xl border p-4 transition-colors ${
+        className={`rounded-xl border p-3.5 transition-colors ${
           consent
             ? "border-primary/50 bg-primary/5"
             : "border-border/60 bg-background/40"
         } ${disabled ? "opacity-60" : ""}`}
       >
-        <legend className="px-1.5 text-sm font-semibold text-foreground">
+        <legend className="px-1.5 text-[12.5px] font-semibold text-foreground">
           {t("consentTitle")}
         </legend>
-        <p className="text-xs leading-relaxed text-muted-foreground">{t("consentPurpose")}</p>
+        <p className="text-[12px] leading-relaxed text-muted-foreground">{t("consentPurpose")}</p>
 
-        <dl className="mt-3 space-y-2 text-xs leading-relaxed">
-          <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-            <dt className="shrink-0 font-semibold text-foreground/80 sm:w-24">
-              {t("consentItemsLabel")}
-            </dt>
-            <dd className="text-muted-foreground">{t("consentItems")}</dd>
-          </div>
-          <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-            <dt className="shrink-0 font-semibold text-foreground/80 sm:w-24">
-              {t("consentRetentionLabel")}
-            </dt>
-            <dd className="text-muted-foreground">{t("consentRetention")}</dd>
-          </div>
-          <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-            <dt className="shrink-0 font-semibold text-foreground/80 sm:w-24">
-              {t("consentRefusalLabel")}
-            </dt>
-            <dd className="text-muted-foreground">{t("consentRefusal")}</dd>
-          </div>
-        </dl>
+        {/* 긴 안내는 접어 둔다 — 영문 홈은 한 화면(슬라이드) 안에 폼이 다 들어와야 제출 버튼이 보인다. */}
+        <details className="mt-1.5 rounded-lg bg-background/40 px-2.5 py-1.5">
+          <summary className="cursor-pointer text-[11.5px] font-medium text-muted-foreground">
+            {t("consentDetails")}
+          </summary>
+          <dl className="mt-1.5 space-y-1 text-[12px] leading-relaxed">
+            <div>
+              <dt className="inline font-semibold text-foreground/80">
+                {t("consentItemsLabel")}
+              </dt>{" "}
+              <dd className="inline text-muted-foreground">{t("consentItems")}</dd>
+            </div>
+            <div>
+              <dt className="inline font-semibold text-foreground/80">
+                {t("consentRetentionLabel")}
+              </dt>{" "}
+              <dd className="inline text-muted-foreground">{t("consentRetention")}</dd>
+            </div>
+            <div>
+              <dt className="inline font-semibold text-foreground/80">
+                {t("consentRefusalLabel")}
+              </dt>{" "}
+              <dd className="inline text-muted-foreground">{t("consentRefusal")}</dd>
+            </div>
+          </dl>
+        </details>
 
         <label
-          className={`mt-3.5 flex cursor-pointer items-start gap-3 rounded-lg border border-border/50 bg-background/60 p-3 ${
+          className={`mt-2.5 flex cursor-pointer items-start gap-2.5 rounded-lg border border-border/50 bg-background/60 p-2.5 ${
             disabled ? "pointer-events-none opacity-60" : ""
           }`}
         >
@@ -246,12 +252,12 @@ export function RegisterForm({ source = "web" }: { source?: string }) {
             aria-required="true"
             aria-invalid={showConsentError}
           />
-          <span className="text-xs font-medium leading-relaxed text-foreground">
+          <span className="text-[12px] font-medium leading-relaxed text-foreground">
             {t("consentCheck")}
           </span>
         </label>
 
-        <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+        <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
           <Link
             href="/privacy"
             target="_blank"
