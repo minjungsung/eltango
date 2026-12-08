@@ -39,7 +39,7 @@
     --burgundy: #8b1e24;
     --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
       "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-    --fs: clamp(15px, 4vw, 17px);
+    --fs: clamp(16px, 4.1vw, 17px);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -182,7 +182,7 @@
 
   .cal-cell {
     min-width: 0;
-    min-height: 53px;
+    min-height: 50px;
     padding: 5px 2px 4px;
     border-radius: 10px;
     border: 1px solid transparent;
@@ -205,7 +205,7 @@
   .dot.mute { background: #c9c3b6; }
 
   .cal-note {
-    margin: 10px 0 0;
+    margin: 9px 0 0;
     padding: 9px 11px;
     border-radius: 10px;
     background: var(--sage);
@@ -214,6 +214,13 @@
     color: var(--body);
   }
   .cal-note b { color: var(--ink); }
+  .cal-note .lg {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    margin-left: 6px;
+  }
 
   /* ───────── 선택일 ───────── */
   .day-nav {
@@ -339,8 +346,8 @@
     overflow: hidden;
     line-height: 1.25;
   }
-  .blk .b1 { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
-  .blk .b2 { font-size: 12.5px; font-weight: 600; opacity: 0.92; margin-top: 1px; }
+  .blk .b1 { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+  .blk .b2 { font-size: 13px; font-weight: 600; opacity: 0.92; margin-top: 1px; }
 
   .blk.free {
     background: #f2f9f4;
@@ -348,9 +355,9 @@
     color: #2c6a51;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 5px;
   }
   .blk.free .b1 { color: #2c6a51; }
   .blk.free .b2 { color: #4a7c66; }
@@ -361,14 +368,15 @@
     color: var(--ink);
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
+    padding-top: 5px;
   }
-  .blk.cls .b1 { font-size: 12.5px; }
-  .blk.cls .b2 { font-size: 12px; }
+  .blk.cls .b1 { font-size: 13px; }
+  .blk.cls .b2 { font-size: 12.5px; }
 
   .blk.bk { color: #fff; box-shadow: 0 2px 6px rgba(15, 61, 49, 0.16); }
-  .blk.bk .b1 { font-size: 13px; }
-  .blk.bk .b2 { font-size: 12.5px; }
+  .blk.bk .b1 { font-size: 13.5px; }
+  .blk.bk .b2 { font-size: 13px; }
   .blk.bk .bt { font-variant-numeric: tabular-nums; }
 
   .now-line {
@@ -515,7 +523,8 @@
       <div class="cal-grid" id="calGrid"></div>
       <p class="cal-note">
         <b>날짜를 누르면</b> 그날의 A·B홀 시간표가 열립니다.
-        <span class="dot a"></span> A홀 예약 · <span class="dot b"></span> B홀 예약
+        <span class="lg"><span class="dot a"></span>A홀 예약</span>
+        <span class="lg"><span class="dot b"></span>B홀 예약</span>
       </p>
     </section>
 
@@ -694,6 +703,8 @@
 
   var START_H = 10;
   var END_H = 23;
+  /* 이 표에 등록된 달 — 다른 달로 넘기면 일정이 없다고 알려 줍니다 */
+  var DATA_MONTH = "2026-12";
   var DOWS = ["일", "월", "화", "수", "목", "금", "토"];
 
   /* ── 날짜 도우미 ── */
@@ -716,6 +727,7 @@
 
   /* ── 정규 수업 뽑기 ── */
   function classesOn(dateStr) {
+    if (dateStr.slice(0, 7) !== DATA_MONTH) return [];
     var dow = parse(dateStr).getDay();
     var week = null;
     for (var i = 0; i < WEEK.length; i++) { if (WEEK[i].dow === dow) week = WEEK[i]; }
@@ -789,9 +801,6 @@
         var hasB = bookingsOn(ds).some(function (b) { return b.hall === "B"; });
         if (hasA) { var da = document.createElement("i"); da.className = "dot a"; dots.appendChild(da); }
         if (hasB) { var db = document.createElement("i"); db.className = "dot b"; dots.appendChild(db); }
-        if (!hasA && !hasB && classesOn(ds).length) {
-          var dm = document.createElement("i"); dm.className = "dot mute"; dots.appendChild(dm);
-        }
       }
       cell.appendChild(dots);
 
@@ -862,6 +871,19 @@
     var list = document.getElementById("clsList");
     list.textContent = "";
     var cls = classesOn(selDate);
+
+    if (selDate.slice(0, 7) !== DATA_MONTH) {
+      document.getElementById("clsCount").textContent = "—";
+      document.getElementById("dayMeta").textContent = "2026년 12월 일정만 등록되어 있습니다";
+      var notice = document.createElement("li");
+      notice.className = "cls-empty";
+      notice.style.borderLeft = "none";
+      notice.style.background = "var(--sage)";
+      notice.textContent = "이 달은 아직 일정이 등록되지 않았습니다. 2026년 12월 표만 확인해 주세요.";
+      list.appendChild(notice);
+      return;
+    }
+
     document.getElementById("clsCount").textContent = cls.length ? cls.length + "건" : "없음";
 
     if (!cls.length) {
@@ -927,6 +949,22 @@
     var total = (END_H - START_H) * 58;
     el.style.height = total + "px";
 
+    /* 등록된 달이 아니면 대관 가능/수업을 표시하지 않는다(없는 정보를 '비었다'로 보이지 않게) */
+    if (selDate.slice(0, 7) !== DATA_MONTH) {
+      var blank = document.createElement("div");
+      blank.className = "blk";
+      blank.style.top = "0";
+      blank.style.height = total + "px";
+      blank.style.display = "flex";
+      blank.style.alignItems = "center";
+      blank.style.justifyContent = "center";
+      blank.style.color = "var(--muted)";
+      blank.style.fontSize = "13px";
+      blank.textContent = "일정 없음";
+      el.appendChild(blank);
+      return;
+    }
+
     function px(min) { return (min - START_H * 60) / 60 * 58; }
 
     var books = bookingsOn(selDate).filter(function (b) { return b.hall === hall; });
@@ -991,7 +1029,7 @@
 
       var b1 = document.createElement("div");
       b1.className = "b1";
-      b1.textContent = b.who + (b.type === "대관" ? " · 대관" : "");
+      b1.textContent = b.who === "대관" ? "외부 대관" : b.who + (b.type === "대관" ? " · 대관" : "");
       var b2 = document.createElement("div");
       b2.className = "b2 bt";
       b2.textContent = b.start + "~" + b.end;
