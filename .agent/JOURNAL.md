@@ -6,6 +6,24 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-09 — `/rental` 강사 직접 등록·삭제 + 구글 시트 연동 라이브
+
+**Shipped:** 강사님이 `/rental`에서 **빈 시간을 눌러 4자리 비밀번호로 대관·개인레슨을 직접 등록·삭제**하고, 그 내용이 원장님 구글 시트 「엘땅고 A·B홀 대관일정표 DB」에 바로 쌓인다. 서버비 0원(Apps Script 무료 + Vercel 함수).
+
+- **저장소** — 시트 `bookings` 탭(id·date·hall·start·end·instructor·note·created_at), 12월 확정 일정 **13건**(태봉 B홀 목 5회 · 피쉬 A홀 금 4회 · 외부대관 B홀 토 4회)을 초기 행으로 넣었다. 시트 https://docs.google.com/spreadsheets/d/1PnijnHoYHOPa45bhjpjevI4izCbDTrdo0IIGZZUcUvc/edit
+- **백엔드** — 원장님 계정의 Apps Script 웹앱(「엘땅고 대관일정표 DB」, 모든 사용자 액세스). `GET action=list` · `POST action=add`(비밀번호 검증 + 겹침 검사 + 행 추가) · `POST action=delete`(비밀번호 검증 + 행 삭제), `LockService`로 동시 등록 직렬화. 등록 폼과 같은 이유로 **서비스 계정 대신 Apps Script**를 썼다(`.agent/decisions/2026-12-09-rental-sheet-backend.md`).
+- **사이트** — `app/api/rental/route.ts`가 서버에서 웹앱을 호출한다(브라우저 직접 호출은 CORS·302로 불가). 화면에 오류 코드를 400/401/409/404로 옮겨 주고, 12초 타임아웃·`Cache-Control: no-store`. 웹앱 주소는 `RENTAL_SCRIPT_URL`로 덮어쓸 수 있다.
+- **화면** (`public/rental.html`) — ① 상단 배지 `시트 연결됨 · N건`(실패하면 주황 + 기본 일정 안내 배너 + 다시 불러오기) ② `＋ 대관 등록` 버튼과 **대관 가능 블록 클릭**으로 등록 모달(날짜·홀·강사명·시작~종료·메모·비밀번호) ③ 등록된 블록 클릭 → 상세(강사·홀·날짜·시간·메모·등록시각) + **삭제하기**(비밀번호) ④ 겹치면 빨간 안내(`이미 그 시간에 일정이 있습니다 — 태봉 15:00~16:00 (A홀)` / `정규 수업 시간과 겹칩니다 — 걷기안기 19:30~20:30`) ⑤ 토스트·Esc·배경 클릭 닫기. 강사명은 피쉬·태봉·LEO·유미·라파엘·네니아·MK·조·둘쎄·외부대관 + 직접입력.
+- **비밀번호** — 4자리 공용 비밀번호는 **Apps Script `CONFIG.password`에만** 둔다(공개 저장소·화면·시트에 값 없음). 판정은 웹앱이 하고 사이트는 전달만 한다.
+- **정규 수업 겹침** — Apps Script `REGULAR_CLASSES`가 화면 `WEEK`와 같은 값. 홀 배정을 모르는 수업은 A·B홀 양쪽에서 막는다. 달이 바뀌면 `lib/timetable.ts`·`WEEK`·`REGULAR_CLASSES` 셋을 함께 고친다(`.agent/RENTAL-BACKEND.md`).
+- **유지** — noindex·nofollow 메타, 사이트맵·llms 제외, 안심번호 `0507-1404-9899`, 개인번호 0건, 12월 정규 시간표·A·B홀 타임테이블.
+
+**Measured (2026-12-09 04:20 KST):** 390px `scrollWidth 390 = clientWidth 390`·본문 16px, 1440px `1440/1440`. 흐름 실측(로컬 next dev + headless Chromium) — 초기 로드 `시트 연결됨 · 13건` → 12/8 A홀 15:00~16:00 등록(`등록했습니다 — 12월 8일 A홀 15:00~16:00`) → **새로고침 후에도 유지** → 같은 시간대 재등록 `409 이미 그 시간에 일정이 있습니다 — 태봉 15:00~16:00 (A홀)` → 화 20:00~21:00 등록 `409 정규 수업 시간과 겹칩니다 — 걷기안기 19:30~20:30` → 틀린 비밀번호 `401 비밀번호 4자리가 맞지 않습니다.` → 블록 클릭 상세(등록 2026-12-09 04:19) → 틀린 비밀번호 삭제 401 → 맞는 비밀번호로 삭제(`삭제했습니다 — 2026-12-08 A홀 15:00~16:00`) → **시트 13건 복구**. JS 오류 0(콘솔에는 의도한 409·401 응답만). 스크린샷 `downloads/eltango-rental/ui_*.png`.
+
+**Working on:** 원장님이 강사 카톡방에 링크를 올리기 전에 ① 강사 공용 비밀번호를 알려 줄 방법 ② 정규 수업 홀 배정(A/B) ③ 1월 시간표 — 셋이 정해지면 `WEEK`·`REGULAR_CLASSES`·`DATA_MONTH`를 함께 고친다.
+
+---
+
 ## 2026-12-09 — /guide 이전 판 비교용 임시 페이지 `/guide-v6` 라이브
 
 **Shipped:** 원장님이 폰에서 **현재 `/guide`(v7 다바코단식)와 이전 판(v6 큰 글씨 3파트)을 직접 눌러보고 고르실 수 있게** 이전 판을 `https://eltango.vercel.app/guide-v6` 로 같이 띄웠다. 고르신 뒤 되돌리기·정리는 원장님 지시로 한 번에 한다.
@@ -18,7 +36,6 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 **Cleanup (비교가 끝나면):** 파일 `public/guide-v6.html` + `next.config.mjs` rewrite 한 줄 + `proxy.ts` 의 `LOCALE_FREE_PATHS` 두 항목 + 이 JOURNAL·CURRENT 기록을 한 PR 로 지운다.
 
 **Measured (live):** 아래 CURRENT.md 참고 — `/guide-v6` 200 + noindex 메타, `/guide` v7 무변경, `/ko/guide-v6` 307 → `/guide-v6`.
-
 ---
 
 ## 2026-12-09 — 강사 공유용 숨은 대관일정표 `/rental` 라이브
