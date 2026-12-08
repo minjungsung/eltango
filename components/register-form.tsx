@@ -190,23 +190,31 @@ export function RegisterForm({ source = "web" }: { source?: string }) {
       )}
 
       <fieldset
+        aria-labelledby="register-consent-title"
         className={`rounded-xl border p-3 transition-colors ${
           consent
             ? "border-primary/50 bg-primary/5"
             : "border-border/60 bg-background/40"
         } ${disabled ? "opacity-60" : ""}`}
       >
-        <legend className="px-1.5 text-[12.5px] font-semibold text-foreground">
+        {/* legend 대신 div — 긴 제목이 두 줄이 되면 테두리와 겹쳐 보인다. */}
+        <div
+          id="register-consent-title"
+          className="text-[12.5px] font-semibold leading-relaxed text-foreground"
+        >
           {t("consentTitle")}
-        </legend>
-        <p className="text-[12px] leading-relaxed text-muted-foreground">{t("consentPurpose")}</p>
+        </div>
+        {/* .fp-section p 규칙이 font-size 를 덮어써서 여기서는 div 를 쓴다. */}
+        <div className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+          {t("consentPurpose")}
+        </div>
 
         {/* 긴 안내는 접어 둔다 — 영문 홈은 한 화면(슬라이드) 안에 폼이 다 들어와야 제출 버튼이 보인다. */}
         <details className="mt-1.5 rounded-lg bg-background/40 px-2.5 py-1">
           <summary className="cursor-pointer text-[11.5px] font-medium text-muted-foreground">
             {t("consentDetails")}
           </summary>
-          <dl className="mt-1.5 space-y-1 text-[12px] leading-relaxed">
+          <dl className="mt-1.5 space-y-1 text-[13px] leading-relaxed">
             <div>
               <dt className="inline font-semibold text-foreground/80">
                 {t("consentItemsLabel")}
@@ -252,12 +260,12 @@ export function RegisterForm({ source = "web" }: { source?: string }) {
             aria-required="true"
             aria-invalid={showConsentError}
           />
-          <span className="text-[12px] font-medium leading-relaxed text-foreground">
+          <span className="text-[12.5px] font-medium leading-relaxed text-foreground">
             {t("consentCheck")}
           </span>
         </label>
 
-        <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+        <div className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
           <Link
             href="/privacy"
             target="_blank"
@@ -266,7 +274,7 @@ export function RegisterForm({ source = "web" }: { source?: string }) {
           >
             {t("consentPolicyLink")}
           </Link>
-        </p>
+        </div>
       </fieldset>
 
       {status === "error" && errorMsg ? (
