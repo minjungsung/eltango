@@ -92,6 +92,19 @@
     margin: 0 auto;
   }
 
+  /* 이모티콘 포인트 — 뜻이 맞는 자리에만 한 개씩.
+     장식이라 화면 읽기에서는 건너뛰고(aria-hidden), 색은 글자색을 따르지 않는다. */
+  .e {
+    margin-right: 0.3em;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1;
+  }
+
+  .stit .e { margin-right: 0.26em; font-size: 0.8em; vertical-align: 3px; }
+  .book-cta .main .e { font-size: 0.92em; }
+
   /* ───────── 상단 고정 헤더 ───────── */
   .hdr {
     position: sticky;
@@ -876,15 +889,11 @@
     place-items: center;
     width: 30px;
     height: 30px;
-    margin-top: 2px;
-    border-radius: 50%;
-    font-size: 15px;
-    font-weight: 800;
-    color: #fff;
+    margin-top: 0;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    font-size: 23px;
+    line-height: 1;
   }
-
-  .ox .mark.x { background: var(--burgundy); }
-  .ox .mark.o { background: var(--ink); }
   .ox b { display: block; color: var(--ink); font-weight: 800; }
   .ox .why { display: block; margin-top: 5px; font-size: 17.5px; line-height: 1.65; color: var(--muted); }
 
@@ -993,10 +1002,19 @@
 
   .tracks .tn {
     display: inline-block;
-    font-size: 15px;
+    margin-bottom: 4px;
+    padding: 4px 9px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--wash);
+    font-size: 13.5px;
     font-weight: 800;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     color: var(--gold-deep);
+  }
+
+  .tracks .eb {
+    margin-bottom: 4px;
   }
 
   .tracks b {
@@ -1499,6 +1517,178 @@
     .quote { padding: 0; }
   }
 
+  /* ============================================================
+     v7.1 — 레퍼런스(다바코단) 디테일 추가
+       ① 아이콘 배지(둥근 사각 이모티콘 박스)  ② 섹션 리듬(밝음 ↔ 연그레이 ↔ 다크 ↔ 딥그린)
+       ③ 스텝 카드 연결 ∨  ④ 큼직한 사진 카드
+     ============================================================ */
+
+  /* ① 아이콘 배지 */
+  .eb {
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    font-size: 23px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1;
+    box-shadow: 0 1px 2px rgba(15, 61, 49, 0.05);
+  }
+  .eb.lg { width: 54px; height: 54px; border-radius: 17px; font-size: 27px; }
+  .eb.sm { width: 38px; height: 38px; border-radius: 12px; font-size: 19px; }
+  .eb.gold { background: #f8efdd; border-color: #ecdfc4; }
+  .eb.wine { background: #f7e8e6; border-color: #eed7d3; }
+  .eb.green { background: #e8f0ea; border-color: #d5e3da; }
+  .eb.gray { background: #f2f0e9; border-color: #e4e0d5; }
+
+  .chhead > .eb { display: grid; margin-bottom: 18px; }
+  .tracks > li > .eb { display: grid; margin-bottom: 10px; }
+  .flow .what > .eb { display: grid; margin-bottom: 7px; }
+  .crow { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+
+  /* 카드 번호를 네모 배지로 (레퍼런스의 01 → 02 → 03) */
+  .item .num {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--wash);
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+  }
+  .item > .num { margin-bottom: 9px; }
+  .prac .crow { margin-bottom: 0; }
+  .prac .crow + b { margin-top: 9px; }
+
+  /* ② 섹션 리듬 */
+  .chap { position: relative; }
+  .chap.wash { background: #ebe7db; }
+  .chap.dark { background: #1b1b1d; }
+  .chap.field { background: var(--ink); }
+  .chap.dark::before,
+  .chap.field::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1.3px);
+    background-size: 18px 18px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, rgba(0, 0, 0, 0.12) 92%);
+    mask-image: linear-gradient(180deg, #000 0, rgba(0, 0, 0, 0.12) 92%);
+  }
+  .chap.dark > .wrap,
+  .chap.field > .wrap { position: relative; z-index: 1; }
+
+  .chap.dark .chnet,
+  .chap.field .chnet { color: var(--gold-soft); }
+  .chap.dark .chnet .no,
+  .chap.field .chnet .no { background: rgba(255, 255, 255, 0.16); }
+  .chap.dark .chnet .count,
+  .chap.field .chnet .count { color: rgba(240, 237, 229, 0.55); }
+  .chap.dark .stit,
+  .chap.field .stit { color: #f7f4ec; }
+  .chap.dark .stit em { color: #e79a95; }
+  .chap.field .stit em { color: var(--gold-soft); }
+  .chap.dark .slead,
+  .chap.field .slead { color: rgba(240, 237, 229, 0.74); }
+  .chap.dark .label,
+  .chap.field .label { color: #f7f4ec; }
+  .chap.dark .note,
+  .chap.field .note { color: rgba(240, 237, 229, 0.62); }
+  .chap.dark .note a,
+  .chap.field .note a { color: var(--gold-soft); }
+  .chap.dark .rules,
+  .chap.field .rules { border-color: rgba(255, 255, 255, 0.18); }
+  .chap.dark .rules li,
+  .chap.field .rules li { border-color: rgba(255, 255, 255, 0.15); color: rgba(240, 237, 229, 0.78); }
+  .chap.dark .rules b,
+  .chap.field .rules b { color: #f7f4ec; }
+  .chap.dark .flow { border-color: rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.05); }
+  .chap.dark .flow .node { border-color: rgba(255, 255, 255, 0.16); }
+  .chap.dark .flow .what { color: #f7f4ec; }
+  .chap.dark .flow .min { color: #e79a95; }
+  .chap.field .cmp { border-color: rgba(255, 255, 255, 0.22); }
+
+  /* ③ 스텝 카드 연결 ∨ */
+  .chain > * { position: relative; }
+  .chain > * + *::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -21px;
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    background: var(--surface)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%238b1e24' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 12px 8px no-repeat;
+    box-shadow: 0 2px 8px rgba(15, 61, 49, 0.1);
+    z-index: 3;
+  }
+  .flow { overflow: visible; }
+  .flow.chain > * + *::before { top: -14px; }
+
+  /* ④ 큰 사진 카드 */
+  .pcard {
+    margin: 28px 0 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .pcard img { display: block; width: 100%; height: 224px; object-fit: cover; }
+  .pcard figcaption { padding: 14px 18px 16px; font-size: 16.5px; line-height: 1.62; color: var(--muted); }
+  .pcard figcaption b { color: var(--ink); }
+  .chap.dark .pcard,
+  .chap.field .pcard { border-color: rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06); }
+  .chap.dark .pcard figcaption,
+  .chap.field .pcard figcaption { color: rgba(240, 237, 229, 0.72); }
+  .chap.dark .pcard figcaption b,
+  .chap.field .pcard figcaption b { color: #f7f4ec; }
+
+  @media (min-width: 760px) {
+    .flow.chain > * + *::before {
+      left: -14px;
+      top: 50%;
+      margin-top: -14px;
+      margin-left: 0;
+    }
+    /* 4곡은 2×2 — 3열이면 마지막 한 장만 남는다 */
+    .tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pcard.split {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: stretch;
+    }
+    .pcard.split img { height: 340px; min-height: 0; }
+    .pcard.split figcaption {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 26px 28px;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+    .pcard img { height: 300px; }
+  }
+
+  /* 768~820px: 헤더 앵커·필 버튼이 13px 넘쳐 가로 스크롤이 생기던 것 보정 */
+  @media (min-width: 760px) and (max-width: 860px) {
+    .hbar { gap: 10px; }
+    .wm { font-size: 19px; }
+    .nav a { padding: 0 7px; font-size: 15.5px; }
+    .hcta { padding: 0 12px; font-size: 15px; }
+  }
+
   @media (min-width: 1200px) {
     :root { --pad-sec: 108px; }
   }
@@ -1553,7 +1743,7 @@
     <div class="wrap">
       <div class="hgrid">
         <div class="htx">
-          <span class="tag"><b>무료</b>10페이지 PDF · 엘땅고 강남본점</span>
+          <span class="tag"><span class="e" aria-hidden="true">🇦🇷</span><b>무료</b>10페이지 PDF · 엘땅고 강남본점</span>
           <h1 id="hero-title">첫 수업 가기 전,<br />90%가 몰라서<br /><em>손해 보는</em> 첫 탱고</h1>
           <p class="hlead">
             집에서 1분 자세 테스트부터 준비물·에티켓, 첫날 90분의 흐름, 4주 로드맵,
@@ -1571,7 +1761,7 @@
         </div>
         <div class="hart">
           <img src="/images/warmwhite/hero-hall.jpg" width="1600" height="1066" alt="엘땅고 강남본점 홀 — 딥그린 벽과 마룻바닥, 연습용 테이블과 의자" />
-          <p class="cap">엘땅고 강남본점 · 서초구 주흥길 12, 2층</p>
+          <p class="cap"><span class="e" aria-hidden="true">📍</span>엘땅고 강남본점 · 서초구 주흥길 12, 2층</p>
         </div>
       </div>
     </div>
@@ -1594,7 +1784,7 @@
         <article class="tpart p1" id="part-1">
           <div class="tp-head">
             <span class="tp-badge">PART 1</span>
-            <h3>방문 전 준비</h3>
+            <h3><span class="e" aria-hidden="true">👠</span>방문 전 준비</h3>
             <p>오기 전에 1분이면 끝나는 것 — 자세 테스트와 준비물</p>
           </div>
           <ol class="tlist">
@@ -1612,7 +1802,7 @@
         <article class="tpart p2" id="part-2">
           <div class="tp-head">
             <span class="tp-badge">PART 2</span>
-            <h3>첫날 90분 &amp; 기초</h3>
+            <h3><span class="e" aria-hidden="true">🎼</span>첫날 90분 &amp; 기초</h3>
             <p>첫날 쓰는 말 · 듣는 음악 · 4주 흐름</p>
           </div>
           <ol class="tlist">
@@ -1634,7 +1824,7 @@
         <article class="tpart p3" id="part-3">
           <div class="tp-head">
             <span class="tp-badge">PART 3</span>
-            <h3>밀롱가 · 비용 · Q&amp;A</h3>
+            <h3><span class="e" aria-hidden="true">🍷</span>밀롱가 · 비용 · Q&amp;A</h3>
             <p>수업 다음 자리와 돈 이야기 — 파티, 실부담, 자주 묻는 것</p>
           </div>
           <ol class="tlist">
@@ -1721,7 +1911,7 @@
                 <p>동의는 안내서 발송과 상담 연락에만 씁니다. 동의하지 않으시면 안내서 신청은 어렵습니다.</p>
               </details>
 
-              <button class="submit" type="submit">안내서 받기</button>
+              <button class="submit" type="submit"><span class="e" aria-hidden="true">📣</span>안내서 받기</button>
               <p class="form-note">신청하시면 이 화면에서 10페이지 PDF를 바로 내려받고, 안내서 본문도 이어서 열립니다.</p>
               <p class="error" id="g-error" role="alert" hidden></p>
             </form>
@@ -1745,6 +1935,7 @@
     <section class="chap" id="test" aria-labelledby="test-title">
       <div class="wrap">
         <div class="chhead">
+          <span class="eb lg wine" aria-hidden="true">🕺</span>
           <p class="chnet"><span class="no">01</span>PART 1 · 방문 전 준비<span class="count">3가지</span></p>
           <h2 class="stit" id="test-title">집에서 1분, <em>자세 테스트</em></h2>
           <p class="slead">
@@ -1793,39 +1984,56 @@
           한 곡에 맞춰 걷기, 걷다 멈추기, 앞·옆·뒤로 걸어보기. 함께 걷다 보면 한 곡이 짧게 느껴질 겁니다.
         </p>
 
-        <p class="label">첫날 90분은 이렇게 흐릅니다</p>
-        <div class="flow">
-          <div class="node"><span class="min">20분</span><span class="what">인사 &amp; 탱고 히스토리</span></div>
-          <div class="node"><span class="min">25분</span><span class="what">몸풀기 걷기</span></div>
-          <div class="node"><span class="min">15분</span><span class="what">Salida 탱고 기본스텝</span></div>
-          <div class="node"><span class="min">20분</span><span class="what">아브라소</span></div>
-          <div class="node"><span class="min">10분</span><span class="what">한 곡에 맞춰</span></div>
+        <figure class="pcard split">
+          <img src="/images/warmwhite/space-hall.jpg" alt="엘땅고 강남본점 홀 — 딥그린 벽과 넓은 마룻바닥, 연습용 테이블과 의자" loading="lazy" />
+          <figcaption>
+            <b>첫 90분은 이 홀에서.</b>
+            넓은 마룻바닥이라 앞·옆·뒤로 걷는 연습이 편합니다. 테이블과 의자는 벽 쪽으로 밀어 두고 씁니다.
+          </figcaption>
+        </figure>
+
+        <p class="label"><span class="e" aria-hidden="true">⏰</span>첫날 90분은 이렇게 흐릅니다</p>
+        <div class="flow chain">
+          <div class="node"><span class="min">20분</span><span class="what"><span class="eb sm gray" aria-hidden="true">💃</span>인사 &amp; 탱고 히스토리</span></div>
+          <div class="node"><span class="min">25분</span><span class="what"><span class="eb sm gray" aria-hidden="true">👞</span>몸풀기 걷기</span></div>
+          <div class="node"><span class="min">15분</span><span class="what"><span class="eb sm gray" aria-hidden="true">🕺</span>Salida 탱고 기본스텝</span></div>
+          <div class="node"><span class="min">20분</span><span class="what"><span class="eb sm gray" aria-hidden="true">🪭</span>아브라소</span></div>
+          <div class="node"><span class="min">10분</span><span class="what"><span class="eb sm gray" aria-hidden="true">🎼</span>한 곡에 맞춰</span></div>
         </div>
-        <p class="note">마지막 10분은 마무리 1곡 — 한 곡을 처음부터 끝까지 걷습니다.</p>
+        <p class="note"><span class="e" aria-hidden="true">⌛️</span>마지막 10분은 마무리 1곡 — 한 곡을 처음부터 끝까지 걷습니다.</p>
       </div>
     </section>
 
-    <section class="chap" id="first-day" aria-labelledby="firstday-title">
+    <section class="chap wash" id="first-day" aria-labelledby="firstday-title">
       <div class="wrap">
         <div class="chhead">
+          <span class="eb lg green" aria-hidden="true">👔</span>
           <p class="chnet"><span class="no">02</span>PART 1 · 방문 전 준비<span class="count">OX 5 · 에티켓 5</span></p>
           <h2 class="stit" id="firstday-title">준비물은? <em>슈즈 &amp; 의상</em>, 그리고 매너</h2>
           <p class="slead">사러 갈 것은 없습니다. 있던 옷으로 오시면 됩니다. 신발만 실내에서 신을 수 있는 것으로.</p>
         </div>
 
         <ul class="ox">
-          <li><span class="mark x" aria-hidden="true">X</span><span><b>굽 높은 구두·힐</b><span class="why">무게가 앞으로 쏠려 축이 흔들립니다. 탱고 슈즈는 4주 뒤에 사도 늦지 않습니다.</span></span></li>
-          <li><span class="mark x" aria-hidden="true">X</span><span><b>슬리퍼·크록스</b><span class="why">발이 신발 안에서 미끄러져 중심이 무너집니다. 발에 맞게 잡아 주는 신발이어야 합니다.</span></span></li>
-          <li><span class="mark x" aria-hidden="true">X</span><span><b>두꺼운 겨울 코트 그대로</b><span class="why">홀은 덥습니다. 갈아입을 옷 한 벌을 챙기면 훨씬 편합니다.</span></span></li>
-          <li><span class="mark o" aria-hidden="true">O</span><span><b>편한 평상복</b><span class="why">청바지·면바지에 셔츠나 니트면 충분합니다. 드레스는 아직 안 입으셔도 됩니다.</span></span></li>
-          <li><span class="mark o" aria-hidden="true">O</span><span><b>실내 운동화 한 켤레</b><span class="why">밑창이 미끄러워 턴이 잘되는 운동화나 재즈화. 실내에서만 신을 신발을 가방에 넣어 오세요.</span></span></li>
+          <li><span class="mark x" aria-hidden="true">❌</span><span><b><span class="e" aria-hidden="true">👠</span>굽 높은 구두·힐</b><span class="why">무게가 앞으로 쏠려 축이 흔들립니다. 탱고 슈즈는 4주 뒤에 사도 늦지 않습니다.</span></span></li>
+          <li><span class="mark x" aria-hidden="true">❌</span><span><b>슬리퍼·크록스</b><span class="why">발이 신발 안에서 미끄러져 중심이 무너집니다. 발에 맞게 잡아 주는 신발이어야 합니다.</span></span></li>
+          <li><span class="mark x" aria-hidden="true">❌</span><span><b>두꺼운 겨울 코트 그대로</b><span class="why">홀은 덥습니다. 갈아입을 옷 한 벌을 챙기면 훨씬 편합니다.</span></span></li>
+          <li><span class="mark o" aria-hidden="true">⭕️</span><span><b><span class="e" aria-hidden="true">👔</span>편한 평상복</b><span class="why">청바지·면바지에 셔츠나 니트면 충분합니다. 드레스는 아직 안 입으셔도 됩니다.</span></span></li>
+          <li><span class="mark o" aria-hidden="true">⭕️</span><span><b><span class="e" aria-hidden="true">👞</span>실내 운동화 한 켤레</b><span class="why">밑창이 미끄러워 턴이 잘되는 운동화나 재즈화. 실내에서만 신을 신발을 가방에 넣어 오세요.</span></span></li>
         </ul>
+
+        <figure class="pcard split">
+          <img src="/images/warmwhite/dress-room.jpg" alt="엘땅고 강남본점 2층 탈의실 — 사물함과 거울, 옷을 갈아입는 공간" loading="lazy" />
+          <figcaption>
+            <b>2층 탈의실 · 사물함.</b>
+            갈아입을 옷 한 벌만 챙기면 됩니다. 신발은 문 앞에서 갈아 신고, 코트는 사물함에 두세요.
+          </figcaption>
+        </figure>
 
         <p class="label">지켜야 할 에티켓 5 — 첫날부터</p>
         <div class="grid c3">
           <div class="item"><span class="num">01</span><b>론다 — 반시계 한 방향</b><p>바닥은 늘 반시계로 흐릅니다. 앞사람과 한 걸음(약 1m) 간격을 벌리고, 그 사이로 끼어들지 않습니다.</p></div>
           <div class="item"><span class="num">02</span><b>손과 거리 — 파트너 배려</b><p>리더는 오른손을 견갑골 아래, 왼손은 손바닥만. 잡아당기지 않고, 팔로우는 상대 가슴에 몸을 맡깁니다.</p></div>
-          <div class="item"><span class="num">03</span><b>땀·향수</b><p>수건과 여분 티셔츠를 챙기세요. 향수는 한 번만 — 서로 가까이서 대화하는 거리입니다.</p></div>
+          <div class="item"><span class="num">03</span><b><span class="e" aria-hidden="true">🛁</span>땀·향수</b><p>수건과 여분 티셔츠를 챙기세요. 향수는 한 번만 — 서로 가까이서 대화하는 거리입니다.</p></div>
           <div class="item"><span class="num">04</span><b>파트너가 바뀔 때</b><p>곡이 끝나면 “고마워요” 한마디. 다음 사람과는 눈을 맞춘 뒤 손을 잡습니다.</p></div>
           <div class="item"><span class="num">05</span><b>홀 안에서</b><p>신발은 문 앞에서 갈아 신고, 휴대폰은 무음. 못 따라가면 “한 번 더요” — 아무도 쳐다보지 않습니다.</p></div>
         </div>
@@ -1854,6 +2062,7 @@
     <section class="chap" id="terms" aria-labelledby="terms-title">
       <div class="wrap">
         <div class="chhead">
+          <span class="eb lg gold" aria-hidden="true">🪭</span>
           <p class="chnet"><span class="no">03</span>PART 2 · 첫날 90분 &amp; 기초<span class="count">아브라소 · 살리다 · 론다</span></p>
           <h2 class="stit" id="terms-title">딱 초급에 쓰는 <em>용어 3</em></h2>
           <p class="slead">
@@ -1864,15 +2073,15 @@
 
         <dl class="gloss">
           <div class="g">
-            <dt>아브라소 <em>abrazo</em></dt>
+            <dt><span class="e" aria-hidden="true">🪭</span>아브라소 <em>abrazo</em></dt>
             <dd><b>가슴을 맞대고 서는 포옹.</b> 탱고는 발이 아니라 여기서 시작합니다. 어깨를 올리지 않고 상대 가슴에 내 무게를 조금 맡깁니다. 팔로 힘을 주면 리드가 흔들리고, 몸으로 기대면 손을 거의 쓰지 않아도 걸음이 전해집니다.<span class="eg">첫날 — “아브라소 잡고 서 보세요” 할 때 등이 굽지 않게, 견갑골만 아래로.</span></dd>
           </div>
           <div class="g">
-            <dt>살리다 <em>salida</em></dt>
+            <dt><span class="e" aria-hidden="true">👞</span>살리다 <em>salida</em></dt>
             <dd><b>첫걸음, 걸음을 시작하는 것.</b> 기본 8보의 첫 걸음이 살리다입니다. 음악이 시작되면 무게를 한 발로 넘기고 그 발부터 내딛습니다. 언제 나가야 하나 싶으면 곡의 첫 프레이즈가 끝나는 자리에서 나가면 됩니다.<span class="eg">첫날 — “살리다부터 다시” 할 때 8보를 외우지 말고 무게 넘기고 한 걸음만.</span></dd>
           </div>
           <div class="g">
-            <dt>론다 <em>ronda</em></dt>
+            <dt><span class="e" aria-hidden="true">⭕️</span>론다 <em>ronda</em></dt>
             <dd><b>바닥을 도는 흐름.</b> 홀은 늘 반시계 한 방향으로 돕니다. 앞사람과 한 걸음(약 1m) 간격을 벌리고, 그 사이로 끼어들지 않습니다. 이 하나만 지켜도 첫날 민폐가 없습니다.<span class="eg">첫날 — 벽 쪽이 아니라 사람들이 도는 방향의 끝자리에 서기.</span></dd>
           </div>
         </dl>
@@ -1884,9 +2093,10 @@
       </div>
     </section>
 
-    <section class="chap" id="music" aria-labelledby="music-title">
+    <section class="chap dark" id="music" aria-labelledby="music-title">
       <div class="wrap">
         <div class="chhead">
+          <span class="eb lg wine" aria-hidden="true">🎼</span>
           <p class="chnet"><span class="no">04</span>PART 2 · 첫날 90분 &amp; 기초<span class="count">바로 듣기</span></p>
           <h2 class="stit" id="music-title">산책하듯 걷기 좋은<br /><em>탱고 4곡</em></h2>
           <p class="slead">
@@ -1900,7 +2110,7 @@
             <span class="tn">01</span>
             <b>Bahía Blanca</b><em>바이아 블랑카</em>
             <span class="who">카를로스 디 살리 · 1957 · 연주곡</span>
-            <p>피아노가 먼저 걷고 현이 따라옵니다. 서두르지 않는 3분, 첫 주엔 이 곡만 반복해도 됩니다.</p>
+            <p><span class="e" aria-hidden="true">🎹</span>피아노가 먼저 걷고 현이 따라옵니다. 서두르지 않는 3분, 첫 주엔 이 곡만 반복해도 됩니다.</p>
             <a class="yt" href="https://www.youtube.com/results?search_query=Carlos+Di+Sarli+Bahia+Blanca" target="_blank" rel="noopener">유튜브에서 듣기 →</a>
           </li>
           <li>
@@ -1943,19 +2153,20 @@
     <section class="chap" id="roadmap" aria-labelledby="roadmap-title">
       <div class="wrap">
         <div class="chhead">
+          <span class="eb lg wine" aria-hidden="true">💃</span>
           <p class="chnet"><span class="no">05</span>PART 2 · 첫날 90분 &amp; 기초<span class="count">1주 → 4주</span></p>
           <h2 class="stit" id="roadmap-title">4주 후 <em>내 모습</em></h2>
           <p class="slead">4주는 짧습니다. 그런데 순서대로 걸으면 마지막 주에 파티에서 한 곡이 남습니다. 주마다 하나씩만 가져가세요.</p>
         </div>
 
-        <ol class="roads">
+        <ol class="roads chain">
           <li><span class="wk">1</span><b>낯선 사람과 편안하게 안고 걷기</b><p>아브라소와 까미나타. 발을 외우지 않고 무게를 넘기는 것부터 시작합니다. 이 주의 목표는 잘 걷기가 아니라 긴장을 푸는 것입니다.</p></li>
           <li><span class="wk">2</span><b>음악에 맞춰 첫걸음 떼기</b><p>살리다. 한 걸음에 1~2초, 곡이 끝날 때까지 멈추지 않습니다. 느린 곡 한 곡이면 충분합니다.</p></li>
           <li><span class="wk">3</span><b>자연스러운 방향 전환 배우기</b><p>오초(8자). 앞으로만 걷던 몸이 돌기 시작하면 좁은 홀에서도 부딪히지 않습니다.</p></li>
           <li class="hot"><span class="wk">4</span><b>토요 밀롱가에서 1곡 완주</b><p>파티는 시험이 아닙니다. 아는 곡 한 곡, 아는 사람 한 명이면 충분합니다. 못 춰도 끝까지 서 있으면 성공입니다.</p></li>
         </ol>
 
-        <p class="label">4주 다음, 이어지는 과정</p>
+        <p class="label"><span class="e" aria-hidden="true">🔜</span>4주 다음, 이어지는 과정</p>
         <ul class="facts">
           <li><b>Lv.2 기초피구라 · 4개월</b> <span>응용동작 16개를 배웁니다.</span></li>
           <li><b>Lv.3 · 6개월</b> <span>클로즈 임브레이스(아브라소 세라도)로 좁은 공간에서 춤추는 법을 익힙니다.</span></li>
@@ -1965,21 +2176,30 @@
       </div>
     </section>
 
-    <section class="chap" id="milonga" aria-labelledby="milonga-title">
+    <section class="chap dark" id="milonga" aria-labelledby="milonga-title">
       <div class="wrap">
         <div class="chhead">
+          <span class="eb lg wine" aria-hidden="true">🍷</span>
           <p class="chnet"><span class="no">06</span>PART 3 · 밀롱가 · 비용 · Q&amp;A<span class="count">1장 요약</span></p>
           <h2 class="stit" id="milonga-title">첫 <em>밀롱가</em> 치트키</h2>
           <p class="slead">밀롱가는 시험이 아니라 파티입니다. 규칙은 다섯 개면 충분하고, 나머지는 앉아서 보면 배워집니다.</p>
         </div>
 
         <div class="grid c3">
-          <div class="item"><span class="num">01</span><b>까베세오 — 눈빛으로 신청</b><p>상대와 3초 눈을 맞추고 고개를 살짝 끄덕이면 상대도 끄덕입니다. 그때 일어나 손을 잡습니다. 말을 걸 필요도, 먼저 다가갈 필요도 없습니다.</p></div>
-          <div class="item"><span class="num">02</span><b>딴다 — 3~4곡이 한 세트</b><p>보통 한 사람과 한 딴다를 추고, 곡 사이에 멈추지 않고 이어서 춥니다. 중간에 손을 놓으면 다시 청해야 합니다.</p></div>
-          <div class="item"><span class="num">03</span><b>꼬르띠나 — 휴식곡</b><p>딴다 사이에 흐르는 짧은 다른 곡. 이때가 고맙다고 인사하고 자리로 돌아갈 시간입니다. 다음 딴다는 새 파트너와 춥니다.</p></div>
-          <div class="item"><span class="num">04</span><b>거절과 마무리 — 정중하게</b><p>“지금은 쉬고 있어요” 한마디와 미소면 충분합니다. 이유를 설명하지 않아도 되고, 거절은 사람이 아니라 타이밍입니다. 곡이 끝나면 자리까지 바래다주고 “고마워요”.</p></div>
-          <div class="item"><span class="num">05</span><b>처음엔 구경부터</b><p>앉아서 30분만 봐도 흐름이 보입니다. 음악이 끝나고 사람들이 움직이는 타이밍에 자리를 잡으면 됩니다.</p></div>
+          <div class="item"><span class="crow"><span class="num">01</span><span class="eb sm wine" aria-hidden="true">🍷</span></span><b>까베세오 — 눈빛으로 신청</b><p>상대와 3초 눈을 맞추고 고개를 살짝 끄덕이면 상대도 끄덕입니다. 그때 일어나 손을 잡습니다. 말을 걸 필요도, 먼저 다가갈 필요도 없습니다.</p></div>
+          <div class="item"><span class="crow"><span class="num">02</span><span class="eb sm gold" aria-hidden="true">🎼</span></span><b>딴다 — 3~4곡이 한 세트</b><p>보통 한 사람과 한 딴다를 추고, 곡 사이에 멈추지 않고 이어서 춥니다. 중간에 손을 놓으면 다시 청해야 합니다.</p></div>
+          <div class="item"><span class="crow"><span class="num">03</span><span class="eb sm gray" aria-hidden="true">⌛️</span></span><b>꼬르띠나 — 휴식곡</b><p>딴다 사이에 흐르는 짧은 다른 곡. 이때가 고맙다고 인사하고 자리로 돌아갈 시간입니다. 다음 딴다는 새 파트너와 춥니다.</p></div>
+          <div class="item"><span class="crow"><span class="num">04</span></span><b>거절과 마무리 — 정중하게</b><p>“지금은 쉬고 있어요” 한마디와 미소면 충분합니다. 이유를 설명하지 않아도 되고, 거절은 사람이 아니라 타이밍입니다. 곡이 끝나면 자리까지 바래다주고 “고마워요”.</p></div>
+          <div class="item"><span class="crow"><span class="num">05</span><span class="eb sm gold" aria-hidden="true">🧉</span></span><b>처음엔 구경부터</b><p>앉아서 30분만 봐도 흐름이 보입니다. 음악이 끝나고 사람들이 움직이는 타이밍에 자리를 잡으면 됩니다.</p></div>
         </div>
+
+        <figure class="pcard split">
+          <img src="/images/main.png" alt="엘땅고 공동 원장 부부 — 검은 드레스와 턱시도 차림으로 홀에 선 모습" loading="lazy" />
+          <figcaption>
+            <b>파티에 가면 옷도 조금 달라집니다.</b>
+            처음엔 편한 옷으로 와서 앉아 보기만 해도 됩니다. 한 곡 추고 나면 다음 주에 입을 옷이 눈에 들어옵니다.
+          </figcaption>
+        </figure>
 
         <div class="tipbox">
           <h3>엘땅고 정기 연습 · 파티</h3>
@@ -1989,9 +2209,10 @@
       </div>
     </section>
 
-    <section class="chap" id="discount" aria-labelledby="discount-title">
+    <section class="chap field" id="discount" aria-labelledby="discount-title">
       <div class="wrap">
         <div class="chhead">
+          <span class="eb lg gold" aria-hidden="true">🔻</span>
           <p class="chnet"><span class="no">07</span>PART 3 · 밀롱가 · 비용 · Q&amp;A<span class="count">안내서 본 사람만</span></p>
           <h2 class="stit" id="discount-title">같은 4주를, <em>가장 싸게</em><br />시작하는 순서</h2>
           <p class="slead">
@@ -2057,6 +2278,7 @@
     <section class="chap" id="qa" aria-labelledby="qa-title">
       <div class="wrap">
         <div class="chhead">
+          <span class="eb lg gray" aria-hidden="true">📌</span>
           <p class="chnet"><span class="no">08</span>PART 3 · 밀롱가 · 비용 · Q&amp;A<span class="count">남한테 물어보기 민망한</span></p>
           <h2 class="stit" id="qa-title">초보가 제일 많이 묻는<br /><em>다섯 가지</em></h2>
           <p class="slead">눌러서 펼쳐 보세요. 첫 질문은 열어 두었습니다.</p>
@@ -2087,9 +2309,10 @@
       </div>
     </section>
 
-    <section class="chap" id="after" aria-labelledby="after-title">
+    <section class="chap wash" id="after" aria-labelledby="after-title">
       <div class="wrap">
         <div class="chhead">
+          <span class="eb lg gold" aria-hidden="true">🧉</span>
           <p class="chnet"><span class="no">09</span>PART 3 · 밀롱가 · 비용 · Q&amp;A<span class="count">누구나 참석</span></p>
           <h2 class="stit" id="after-title">수업 다음에 오는 자리,<br /><em>뿌락</em>과 밀롱가</h2>
           <p class="slead">배운 것은 수업 다음 자리에서 몸에 남습니다. 처음엔 뿌락부터 오세요.</p>
@@ -2103,13 +2326,13 @@
             <p>낮에 몸을 풀고 가는 연습. 5060·오전반이 많이 옵니다.</p>
           </div>
           <div class="p">
-            <span class="day">일</span>
+            <span class="crow"><span class="day">일</span><span class="eb sm wine" aria-hidden="true">💃</span></span>
             <b>둘리쁘락 · 불꽃쁘락</b>
             <p class="time">11:00 / 18:00</p>
             <p>둘리 11:00, 불꽃 18:00. 처음엔 여기서 시작하세요.</p>
           </div>
           <div class="p">
-            <span class="day">토</span>
+            <span class="crow"><span class="day">토</span><span class="eb sm wine" aria-hidden="true">🍷</span></span>
             <b>밀롱가 ON</b>
             <p class="time">19:00 ~ 23:00</p>
             <p>12월은 12/5(토). 처음 오면 앉을 자리와 들어갈 때를 안내합니다.</p>
@@ -2125,7 +2348,7 @@
         <p class="note">뿌락·밀롱가 참가비는 자리마다 달라서, 오시기 전에 전화로 확인하시면 정확합니다.</p>
 
         <div class="subhead">
-          <h3>12월 초급반</h3>
+          <h3><span class="e" aria-hidden="true">⏰</span>12월 초급반</h3>
           <span class="count">4주 100,000원</span>
         </div>
         <ul class="facts">
@@ -2137,7 +2360,7 @@
         </ul>
 
         <div class="subhead">
-          <h3>오시는 길</h3>
+          <h3><span class="e" aria-hidden="true">📍</span>오시는 길</h3>
           <span class="count">신논현역 도보 4분</span>
         </div>
         <ul class="facts">
@@ -2147,10 +2370,19 @@
           <li><b>톡톡</b> <span>talk.naver.com/wcbkhh</span></li>
           <li><b>신청</b> <span>네이버 예약 · 프로필 링크</span></li>
         </ul>
+
+        <figure class="pcard split">
+          <img src="/images/warmwhite/entrance.jpg" alt="엘땅고 강남본점 2층 입구 — 금색 간판과 유리문" loading="lazy" />
+          <figcaption>
+            <b>2층, 유리문 앞 금색 간판을 보시면 됩니다.</b>
+            신논현역 1번 출구에서 도보 4분. 문을 열고 들어와 신발만 갈아 신으시면 됩니다.
+          </figcaption>
+        </figure>
       </div>
     </section>
 
   </div><!-- /guide-body -->
+
 
   <p class="quote">틀려도 괜찮아.<br /><em>스텝이 엉키면 그게 바로 탱고.</em></p>
 
@@ -2159,7 +2391,7 @@
     <div class="wrap">
       <a class="book-cta" href="https://m.booking.naver.com/booking/6/bizes/1663050/items/8200234" target="_blank" rel="noopener noreferrer">
         <span class="cap">원데이 90분 · 30,000원</span>
-        <span class="main">네이버 원데이 예약 바로가기<em>→</em></span>
+        <span class="main"><span class="e" aria-hidden="true">📣</span>네이버 원데이 예약 바로가기<em>→</em></span>
         <span class="sub2">리뷰를 쓰면 10,000원 환급 · 네이버 예약 화면으로 이동합니다</span>
       </a>
       <p class="phone-line">
