@@ -1029,7 +1029,7 @@
 
       var b1 = document.createElement("div");
       b1.className = "b1";
-      b1.textContent = b.who + (b.type === "대관" ? " · 대관" : "");
+      b1.textContent = b.who === "대관" ? "외부 대관" : b.who + (b.type === "대관" ? " · 대관" : "");
       var b2 = document.createElement("div");
       b2.className = "b2 bt";
       b2.textContent = b.start + "~" + b.end;
