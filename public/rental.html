@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>엘땅고 A·B홀 대관일정표 · 엘땅고 강남본점</title>
+<!-- 강사님 공유용 숨은 페이지 — 검색엔진에 노출하지 않습니다 (사이트맵에도 넣지 않음) -->
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="googlebot" content="noindex, nofollow" />
+<meta name="theme-color" content="#0F3D31" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="엘땅고 강남본점" />
+<meta property="og:title" content="엘땅고 A·B홀 대관일정표" />
+<meta property="og:description" content="강사님 공유용 · 로그인 없이 보는 A홀·B홀 대관·개인레슨 시간표" />
+<meta property="og:url" content="https://eltango.vercel.app/rental" />
+<meta property="og:image" content="https://eltango.vercel.app/images/warmwhite/og-cover.jpg" />
+<meta property="og:locale" content="ko_KR" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  /* ============================================================
+     엘땅고 강남본점 — A·B홀 대관일정표 (/rental)
+     강사님 공유용 · 로그인 없이 보기 · 검색 비노출(noindex)
+     웜화이트 #FBF9F5 · 세이지 #F4F8F5 · 딥그린 #0F3D31 · 버건디 #8B1E24 · 골드 #A87F38
+     ============================================================ */
+  :root {
+    --bg: #fbf9f5;
+    --card: #ffffff;
+    --sage: #f4f8f5;
+    --sage-2: #eaf2ed;
+    --sage-line: #d9e7df;
+    --ink: #0f3d31;
+    --body: #2c2b27;
+    --muted: #5d5b55;
+    --line: #e7e2d8;
+    --gold: #a87f38;
+    --gold-soft: #e3c68c;
+    --burgundy: #8b1e24;
+    --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    --fs: clamp(15px, 4vw, 17px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--body);
+    font-family: var(--sans);
+    font-size: var(--fs);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+  a { color: inherit; }
+
+  /* ───────── 상단 ───────── */
+  .top {
+    background: var(--ink);
+    color: #fff;
+    padding: 18px 16px 16px;
+    border-bottom: 3px solid var(--gold-soft);
+  }
+  .top-in { max-width: 1080px; margin: 0 auto; }
+  .brand {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    color: var(--gold-soft);
+  }
+  .top h1 {
+    margin: 6px 0 0;
+    font-size: clamp(22px, 6.2vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .top .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin: 9px 0 0;
+    font-size: 13px;
+    color: #d7e4de;
+  }
+  .pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(227, 198, 140, 0.45);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 14px 8px; }
+  .cols { display: block; }
+  @media (min-width: 920px) {
+    .cols { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 16px; align-items: start; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 13px;
+    margin: 0 0 14px;
+    box-shadow: 0 2px 10px rgba(15, 61, 49, 0.04);
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card h2 .h2-sub {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+
+  /* ───────── 월 달력 ───────── */
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .cal-month { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .cal-btns { display: flex; gap: 5px; }
+  .btn-nav {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-nav:active { background: var(--sage-2); }
+  .btn-text {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cal-dow, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .cal-dow {
+    padding: 0 0 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+  }
+  .cal-dow .sun { color: var(--burgundy); }
+  .cal-dow .sat { color: #2b5b84; }
+
+  .cal-cell {
+    min-width: 0;
+    min-height: 53px;
+    padding: 5px 2px 4px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: var(--sage);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .cal-cell.out { opacity: 0.32; }
+  .cal-cell.today { border-color: var(--gold); background: #fdf7ea; }
+  .cal-cell.sel { border: 2px solid var(--ink); background: var(--sage-2); }
+  .cal-num { font-size: 14px; font-weight: 800; line-height: 1.2; color: var(--ink); }
+  .cal-num.sun { color: var(--burgundy); }
+  .cal-num.sat { color: #2b5b84; }
+  .cal-dots { display: flex; gap: 3px; height: 6px; align-items: center; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .dot.a { background: var(--ink); }
+  .dot.b { background: var(--burgundy); }
+  .dot.mute { background: #c9c3b6; }
+
+  .cal-note {
+    margin: 10px 0 0;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--sage);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--body);
+  }
+  .cal-note b { color: var(--ink); }
+
+  /* ───────── 선택일 ───────── */
+  .day-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .day-title { text-align: center; min-width: 0; }
+  .day-title b { display: block; font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; word-break: keep-all; }
+  .day-title span { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+  .week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .wpill {
+    min-width: 0;
+    padding: 6px 1px 5px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+  .wpill .wd { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .wpill .wn { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .wpill.on { background: var(--ink); border-color: var(--ink); }
+  .wpill.on .wd { color: #cfe0d8; }
+  .wpill.on .wn { color: #fff; }
+  .wpill.on .dot { background: #fff; }
+  .wpill.today { border-color: var(--gold); }
+
+  /* 정규 수업 목록 */
+  .cls-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .cls-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: var(--sage-2);
+    border-left: 3px solid var(--ink);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .cls-list .ct { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cls-list .cn { font-weight: 600; color: var(--body); min-width: 0; }
+  .cls-list .cp { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .cls-empty {
+    margin: 0;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: var(--sage);
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* 타임테이블 */
+  .tt { margin-top: 14px; --tw: 42px; --hh: 58px; }
+  .tt-head {
+    display: grid;
+    grid-template-columns: var(--tw) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .tt-head .hd {
+    text-align: center;
+    padding: 6px 4px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .tt-head .hd.a { border-top: 3px solid var(--ink); }
+  .tt-head .hd.b { border-top: 3px solid var(--burgundy); color: var(--burgundy); }
+  .tt-head .hd.time { border: none; background: none; font-size: 12px; color: var(--muted); font-weight: 700; }
+
+  .tt-body {
+    display: grid;
+    grid-template-columns: var(--tw) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5px;
+  }
+  .axis { position: relative; height: calc(var(--hh) * 13); }
+  .tlabel {
+    position: absolute;
+    right: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .hall {
+    position: relative;
+    border-radius: 11px;
+    border: 1px solid var(--sage-line);
+    background: var(--sage);
+    overflow: hidden;
+  }
+  .hall .hline {
+    position: absolute;
+    left: 0; right: 0;
+    border-top: 1px dashed var(--line);
+  }
+  .hall .hline.half { border-top: 1px dotted #ece7dc; }
+
+  .blk {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    border-radius: 8px;
+    padding: 4px 6px;
+    overflow: hidden;
+    line-height: 1.25;
+  }
+  .blk .b1 { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
+  .blk .b2 { font-size: 12.5px; font-weight: 600; opacity: 0.92; margin-top: 1px; }
+
+  .blk.free {
+    background: #f2f9f4;
+    border: 1px dashed #b7d2c3;
+    color: #2c6a51;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .blk.free .b1 { color: #2c6a51; }
+  .blk.free .b2 { color: #4a7c66; }
+
+  .blk.cls {
+    background: repeating-linear-gradient(135deg, #e6efe9 0, #e6efe9 6px, #f5f9f6 6px, #f5f9f6 12px);
+    border-left: 3px solid var(--ink);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .blk.cls .b1 { font-size: 12.5px; }
+  .blk.cls .b2 { font-size: 12px; }
+
+  .blk.bk { color: #fff; box-shadow: 0 2px 6px rgba(15, 61, 49, 0.16); }
+  .blk.bk .b1 { font-size: 13px; }
+  .blk.bk .b2 { font-size: 12.5px; }
+  .blk.bk .bt { font-variant-numeric: tabular-nums; }
+
+  .now-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 0;
+    border-top: 2px solid var(--gold);
+    z-index: 9;
+  }
+  .now-line::after {
+    content: "";
+    position: absolute;
+    left: -3px; top: -5px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: 11px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { width: 13px; height: 13px; border-radius: 4px; display: inline-block; }
+  .sw.cls { background: repeating-linear-gradient(135deg, #e6efe9 0, #e6efe9 4px, #f5f9f6 4px, #f5f9f6 8px); border-left: 3px solid var(--ink); }
+  .sw.free { background: #f2f9f4; border: 1px dashed #b7d2c3; }
+  .sw.bk { background: #5a626a; }
+
+  .tt-note {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* ───────── 정규 수업 시간표(고정) ───────── */
+  .week-tt { display: grid; gap: 8px; }
+  .wt-row {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 9px;
+    padding: 9px 10px;
+    border-radius: 11px;
+    background: var(--sage);
+    border: 1px solid var(--sage-line);
+  }
+  .wt-day {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--card);
+    background: var(--ink);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+  }
+  .wt-day.sun { background: var(--burgundy); }
+  .wt-items { display: grid; gap: 4px; min-width: 0; }
+  .wt-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; font-size: 13.5px; }
+  .wt-t { font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .wt-n { font-weight: 600; color: var(--body); }
+  .wt-p { font-size: 12px; color: var(--muted); }
+
+  /* ───────── 안내 ───────── */
+  .guide { background: linear-gradient(180deg, #f6faf7 0%, #ffffff 70%); }
+  .guide p { margin: 0 0 9px; font-size: 14.5px; line-height: 1.6; }
+  .call {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 54px;
+    border-radius: 13px;
+    background: var(--ink);
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .call small { font-size: 12px; font-weight: 600; color: var(--gold-soft); }
+  .call-sub { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .mini-links { display: grid; gap: 7px; margin-top: 11px; }
+  .mini-links a {
+    display: block;
+    padding: 11px 13px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .mini-links a span { font-weight: 600; color: var(--muted); font-size: 12.5px; }
+
+  footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 4px 16px calc(30px + env(safe-area-inset-bottom));
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  footer b { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <p class="brand">EL TANGO</p>
+    <h1>A·B홀 대관일정표</h1>
+    <p class="meta">
+      <span class="pill">강사님 공유용</span>
+      <span class="pill">검색 비노출</span>
+      <span>엘땅고 강남본점 · 2026년 12월 기준</span>
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="cols">
+
+    <!-- 월 달력 -->
+    <section class="card" aria-label="월 달력">
+      <div class="cal-nav">
+        <span class="cal-month" id="monthLabel">2026년 12월</span>
+        <div class="cal-btns">
+          <button type="button" class="btn-nav" id="btnMonthPrev" aria-label="이전 달">‹</button>
+          <button type="button" class="btn-text" id="btnMonthToday">이번 달</button>
+          <button type="button" class="btn-nav" id="btnMonthNext" aria-label="다음 달">›</button>
+        </div>
+      </div>
+      <div class="cal-dow">
+        <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <p class="cal-note">
+        <b>날짜를 누르면</b> 그날의 A·B홀 시간표가 열립니다.
+        <span class="dot a"></span> A홀 예약 · <span class="dot b"></span> B홀 예약
+      </p>
+    </section>
+
+    <div>
+      <!-- 선택일 시간표 -->
+      <section class="card" aria-label="선택한 날의 시간표">
+        <div class="day-nav">
+          <button type="button" class="btn-nav" id="btnDayPrev" aria-label="이전 날">‹</button>
+          <div class="day-title">
+            <b id="dateTitle">12월 9일 (수)</b>
+            <span id="dayMeta">A홀 0건 · B홀 0건</span>
+          </div>
+          <button type="button" class="btn-nav" id="btnDayNext" aria-label="다음 날">›</button>
+        </div>
+
+        <div class="week" id="weekStrip"></div>
+
+        <h2>정규 수업 <span class="h2-sub" id="clsCount">0건</span></h2>
+        <ul class="cls-list" id="clsList"></ul>
+
+        <div class="tt">
+          <div class="tt-head">
+            <div class="hd time">시간</div>
+            <div class="hd a">A홀</div>
+            <div class="hd b">B홀</div>
+          </div>
+          <div class="tt-body">
+            <div class="axis" id="axis"></div>
+            <div class="hall" id="hallA"></div>
+            <div class="hall" id="hallB"></div>
+          </div>
+          <div class="legend">
+            <span><i class="sw free"></i>대관 가능</span>
+            <span><i class="sw cls"></i>정규 수업</span>
+            <span><i class="sw bk" style="background:#0F3D31"></i>개인레슨·대관</span>
+          </div>
+          <p class="tt-note">
+            정규 수업은 홀 구분 없이 <b>A·B홀 양쪽에 수업으로 표시</b>했습니다. 실제로 한 홀만 쓰는 날도 있으니
+            그 시간대 대관은 원장님께 확인해 주세요. 수업 종료 시각은 시간표에 안내된 시간 기준입니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- 정규 수업 시간표 (고정) -->
+      <section class="card" aria-label="정규 수업 시간표">
+        <h2>엘땅고 정규 수업 시간표 <span class="h2-sub">2026년 12월</span></h2>
+        <div class="week-tt" id="weekTT"></div>
+        <p class="tt-note">
+          시간은 수업 <b>시작 시각</b>입니다. 개강일·종강일은 표기된 기간을 따릅니다.
+        </p>
+      </section>
+
+      <!-- 강사 안내 -->
+      <section class="card guide" aria-label="대관 신청 안내">
+        <h2>대관 신청·변경</h2>
+        <p>이 표는 <b>보기용</b>입니다. 대관·개인레슨 신청이나 시간 변경은 원장님께 연락 주세요.</p>
+        <a class="call" href="tel:050714049899">0507-1404-9899 <small>안심번호</small></a>
+        <p class="call-sub">카톡은 원장님께 직접 보내 주세요 · 통화 어려우면 문자도 괜찮습니다</p>
+        <div class="mini-links">
+          <a href="https://talk.naver.com/wcbkhh" target="_blank" rel="noopener">네이버 톡톡으로 문의 <span>· 톡톡 채팅</span></a>
+          <a href="https://m.place.naver.com/place/20526245/location" target="_blank" rel="noopener">엘땅고 강남본점 위치 <span>· 서초구 주흥길 12, 2층</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <b>이 페이지는 강사님 공유용</b>으로, 검색엔진에 노출되지 않습니다. 주소(<b>eltango.vercel.app/rental</b>)를
+  카톡으로 받아 두시면 로그인 없이 언제든 볼 수 있습니다.<br />
+  엘땅고 강남본점 · 서울 서초구 주흥길 12 2층 · 0507-1404-9899
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============================================================
+     데이터 — 이 두 배열만 고치면 표 전체가 함께 바뀝니다.
+     (1) BOOKINGS : 개인레슨·대관 확정 예약  (2026년 12월)
+     (2) WEEK     : 정규 수업 시간표 (요일 · 시작 · 종료 · 이름 · 기간)
+     ============================================================ */
+
+  var BOOKINGS = [
+    // B홀 · 태봉 개인레슨 — 매주 목 17:00~18:00
+    { date: "2026-12-03", hall: "B", start: "17:00", end: "18:00", who: "태봉", type: "개인레슨" },
+    { date: "2026-12-10", hall: "B", start: "17:00", end: "18:00", who: "태봉", type: "개인레슨" },
+    { date: "2026-12-17", hall: "B", start: "17:00", end: "18:00", who: "태봉", type: "개인레슨" },
+    { date: "2026-12-24", hall: "B", start: "17:00", end: "18:00", who: "태봉", type: "개인레슨" },
+    { date: "2026-12-31", hall: "B", start: "17:00", end: "18:00", who: "태봉", type: "개인레슨" },
+    // A홀 · 피쉬 개인레슨 — 매주 금 18:00~19:00
+    { date: "2026-12-04", hall: "A", start: "18:00", end: "19:00", who: "피쉬", type: "개인레슨" },
+    { date: "2026-12-11", hall: "A", start: "18:00", end: "19:00", who: "피쉬", type: "개인레슨" },
+    { date: "2026-12-18", hall: "A", start: "18:00", end: "19:00", who: "피쉬", type: "개인레슨" },
+    { date: "2026-12-25", hall: "A", start: "18:00", end: "19:00", who: "피쉬", type: "개인레슨" },
+    // B홀 · 외부 대관 — 매주 토 12:00~13:00
+    { date: "2026-12-05", hall: "B", start: "12:00", end: "13:00", who: "대관", type: "대관" },
+    { date: "2026-12-12", hall: "B", start: "12:00", end: "13:00", who: "대관", type: "대관" },
+    { date: "2026-12-19", hall: "B", start: "12:00", end: "13:00", who: "대관", type: "대관" },
+    { date: "2026-12-26", hall: "B", start: "12:00", end: "13:00", who: "대관", type: "대관" }
+  ];
+
+  var WEEK = [
+    {
+      dow: 1, day: "월", items: [
+        { t: "11:30", e: "12:30", name: "웰니스탱고 Lv.1" },
+        { t: "12:30", e: "13:30", name: "웰니스탱고 Lv.2" },
+        { t: "13:30", e: "14:30", name: "웰니스탱고 Lv.3" },
+        { t: "19:10", e: "20:40", name: "엘도라도 20기" }
+      ]
+    },
+    {
+      dow: 2, day: "화", items: [
+        { t: "19:30", e: "20:30", name: "걷기안기", p: "12/1~12/22", from: "2026-12-01", to: "2026-12-22" },
+        { t: "20:30", e: "22:00", name: "Lv.3 아브라소 쎄라도", p: "12/1~12/22", from: "2026-12-01", to: "2026-12-22" }
+      ]
+    },
+    {
+      dow: 3, day: "수", items: [
+        { t: "10:30", e: "11:30", name: "크루즈 안무반" },
+        { t: "11:30", e: "13:00", name: "시니어 탱고 전문가 과정", p: "6개월 150만 원" },
+        { t: "13:00", e: "16:00", name: "낮밀롱가 Tarde", p: "12/30", from: "2026-12-30", to: "2026-12-30" },
+        { t: "19:00", e: "20:00", name: "Lv.1 초급 평일반", p: "12/9~12/30", from: "2026-12-09", to: "2026-12-30" },
+        { t: "20:00", e: "21:00", name: "Lv.2 기초피구라", p: "12/2~12/23", from: "2026-12-02", to: "2026-12-23" },
+        { t: "20:30", e: "22:00", name: "엘도라도 21기" }
+      ]
+    },
+    {
+      dow: 4, day: "목", items: [
+        { t: "11:30", e: "14:30", name: "웰니스 쁘락", p: "14:30까지" },
+        { t: "19:30", e: "20:30", name: "땅게라 Lv.2 · 땅게로", p: "12/3~12/24", from: "2026-12-03", to: "2026-12-24" },
+        { t: "20:30", e: "21:30", name: "Lv.5 상급 · 고도 위크샵 리뉴", p: "12/3~12/24", from: "2026-12-03", to: "2026-12-24" },
+        { t: "21:30", e: "22:00", name: "30분 미니 쁘락", p: "22:00까지" }
+      ]
+    },
+    {
+      dow: 5, day: "금", items: [
+        { t: "19:30", e: "20:40", name: "Lv.4 발스 기초", p: "12/4~12/25", from: "2026-12-04", to: "2026-12-25" },
+        { t: "20:40", e: "22:10", name: "엘도라도 인텐시브" },
+        { t: "20:40", e: "22:10", name: "엘프 36기" }
+      ]
+    },
+    {
+      dow: 6, day: "토", items: [
+        { t: "15:00", e: "16:30", name: "Lv.2 기초피구라", p: "12/5~12/26", from: "2026-12-05", to: "2026-12-26" },
+        { t: "15:00", e: "16:30", name: "엘도라도 22기" },
+        { t: "16:30", e: "17:30", name: "걷기안기", p: "12/5~12/26", from: "2026-12-05", to: "2026-12-26" },
+        { t: "17:30", e: "19:00", name: "Lv.3 아브라소 쎄라도", p: "12/5~12/26", from: "2026-12-05", to: "2026-12-26" },
+        { t: "17:30", e: "19:00", name: "Lv.4 사까다 응용", p: "12/5~12/26", from: "2026-12-05", to: "2026-12-26" },
+        { t: "19:00", e: "23:00", name: "밀롱가 ON", p: "12/5 · 23:00까지", from: "2026-12-05", to: "2026-12-05" }
+      ]
+    },
+    {
+      dow: 0, day: "일", items: [
+        { t: "11:00", e: "12:30", name: "둘리쁘락" },
+        { t: "15:00", e: "16:00", name: "땅게라 Lv.1", p: "12/6~12/27", from: "2026-12-06", to: "2026-12-27" },
+        { t: "16:00", e: "17:00", name: "Lv.4 실전피구라 볼레오&빠다", p: "12/6~12/27", from: "2026-12-06", to: "2026-12-27" },
+        { t: "17:00", e: "18:00", name: "Lv.1 초급 주말반", p: "12/6~12/27", from: "2026-12-06", to: "2026-12-27" },
+        { t: "18:00", e: "19:30", name: "불꽃쁘락" }
+      ]
+    }
+  ];
+
+  var WHO_COLOR = {
+    "피쉬": "#8b1e24",
+    "태봉": "#0f3d31",
+    "LEO": "#2b5b84",
+    "유미": "#9c4b7a",
+    "라파엘": "#4a5568",
+    "네니아": "#b45309",
+    "MK": "#1d6f63",
+    "조": "#6d4c41",
+    "둘쎄": "#7b3f61",
+    "대관": "#5a626a"
+  };
+
+  var START_H = 10;
+  var END_H = 23;
+  var DOWS = ["일", "월", "화", "수", "목", "금", "토"];
+
+  /* ── 날짜 도우미 ── */
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function parse(s) { return new Date(s + "T00:00:00"); }
+  function addDays(s, n) { var d = parse(s); d.setDate(d.getDate() + n); return ymd(d); }
+  function toMin(hhmm) { var p = hhmm.split(":"); return Number(p[0]) * 60 + Number(p[1]); }
+  function hhmm(m) { return pad(Math.floor(m / 60)) + ":" + pad(m % 60); }
+
+  var now = new Date();
+  var TODAY = ymd(now);
+
+  /* 첫 화면: 오늘이 2026년 12월이면 오늘, 아니면 12/9 */
+  var DEFAULT_DATE = (TODAY.slice(0, 7) === "2026-12") ? TODAY : "2026-12-09";
+
+  var selDate = DEFAULT_DATE;
+  var viewY = Number(selDate.slice(0, 4));
+  var viewM = Number(selDate.slice(5, 7)) - 1;
+
+  /* ── 정규 수업 뽑기 ── */
+  function classesOn(dateStr) {
+    var dow = parse(dateStr).getDay();
+    var week = null;
+    for (var i = 0; i < WEEK.length; i++) { if (WEEK[i].dow === dow) week = WEEK[i]; }
+    if (!week) return [];
+    return week.items.filter(function (it) {
+      if (it.from && dateStr < it.from) return false;
+      if (it.to && dateStr > it.to) return false;
+      return true;
+    });
+  }
+
+  function bookingsOn(dateStr) {
+    return BOOKINGS.filter(function (b) { return b.date === dateStr; });
+  }
+
+  /* ── 시간 구간 합치기 ── */
+  function mergeRanges(list) {
+    var sorted = list.slice().sort(function (a, b) { return a.s - b.s; });
+    var out = [];
+    sorted.forEach(function (r) {
+      var last = out[out.length - 1];
+      if (last && r.s <= last.e) { if (r.e > last.e) last.e = r.e; }
+      else out.push({ s: r.s, e: r.e });
+    });
+    return out;
+  }
+
+  function freeRanges(busy) {
+    var merged = mergeRanges(busy);
+    var out = [];
+    var cur = START_H * 60;
+    merged.forEach(function (r) {
+      if (r.s > cur) out.push({ s: cur, e: Math.min(r.s, END_H * 60) });
+      cur = Math.max(cur, r.e);
+    });
+    if (cur < END_H * 60) out.push({ s: cur, e: END_H * 60 });
+    return out.filter(function (r) { return r.e > r.s; });
+  }
+
+  /* ── 달력 ── */
+  function renderCalendar() {
+    document.getElementById("monthLabel").textContent = viewY + "년 " + (viewM + 1) + "월";
+    var grid = document.getElementById("calGrid");
+    grid.textContent = "";
+
+    var first = new Date(viewY, viewM, 1);
+    var startOffset = first.getDay();
+    var cells = 42;
+    var last = new Date(viewY, viewM + 1, 0).getDate();
+    if (startOffset + last <= 35) cells = 35;
+
+    for (var i = 0; i < cells; i++) {
+      var d = new Date(viewY, viewM, 1 - startOffset + i);
+      var ds = ymd(d);
+      var dow = d.getDay();
+      var out = d.getMonth() !== viewM;
+
+      var cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "cal-cell" + (out ? " out" : "") + (ds === TODAY ? " today" : "") + (ds === selDate ? " sel" : "");
+
+      var num = document.createElement("span");
+      num.className = "cal-num" + (dow === 0 ? " sun" : dow === 6 ? " sat" : "");
+      num.textContent = String(d.getDate());
+      cell.appendChild(num);
+
+      var dots = document.createElement("span");
+      dots.className = "cal-dots";
+      if (!out) {
+        var hasA = bookingsOn(ds).some(function (b) { return b.hall === "A"; });
+        var hasB = bookingsOn(ds).some(function (b) { return b.hall === "B"; });
+        if (hasA) { var da = document.createElement("i"); da.className = "dot a"; dots.appendChild(da); }
+        if (hasB) { var db = document.createElement("i"); db.className = "dot b"; dots.appendChild(db); }
+        if (!hasA && !hasB && classesOn(ds).length) {
+          var dm = document.createElement("i"); dm.className = "dot mute"; dots.appendChild(dm);
+        }
+      }
+      cell.appendChild(dots);
+
+      cell.addEventListener("click", (function (target, dd) {
+        return function () {
+          selDate = target;
+          viewY = dd.getFullYear();
+          viewM = dd.getMonth();
+          renderAll();
+        };
+      })(ds, new Date(d.getFullYear(), d.getMonth(), d.getDate())));
+
+      grid.appendChild(cell);
+    }
+  }
+
+  /* ── 주간 스트립 ── */
+  function renderWeekStrip() {
+    var box = document.getElementById("weekStrip");
+    box.textContent = "";
+    var dow = parse(selDate).getDay();
+    var sunday = addDays(selDate, -dow);
+    for (var i = 0; i < 7; i++) {
+      var ds = addDays(sunday, i);
+      var d = parse(ds);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wpill" + (ds === selDate ? " on" : "") + (ds === TODAY ? " today" : "");
+
+      var wd = document.createElement("span");
+      wd.className = "wd";
+      wd.textContent = DOWS[d.getDay()];
+      var wn = document.createElement("span");
+      wn.className = "wn";
+      wn.textContent = String(d.getDate());
+      btn.appendChild(wd);
+      btn.appendChild(wn);
+
+      var dots = document.createElement("span");
+      dots.className = "cal-dots";
+      if (bookingsOn(ds).some(function (b) { return b.hall === "A"; })) {
+        var da = document.createElement("i"); da.className = "dot a"; dots.appendChild(da);
+      }
+      if (bookingsOn(ds).some(function (b) { return b.hall === "B"; })) {
+        var db = document.createElement("i"); db.className = "dot b"; dots.appendChild(db);
+      }
+      btn.appendChild(dots);
+
+      btn.addEventListener("click", (function (target) {
+        return function () { selDate = target; renderAll(); };
+      })(ds));
+      box.appendChild(btn);
+    }
+  }
+
+  /* ── 선택일 머리 + 정규 수업 목록 ── */
+  function renderDayHead() {
+    var d = parse(selDate);
+    document.getElementById("dateTitle").textContent =
+      (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + DOWS[d.getDay()] + ")" +
+      (selDate === TODAY ? " · 오늘" : "");
+
+    var bk = bookingsOn(selDate);
+    document.getElementById("dayMeta").textContent =
+      "A홀 " + bk.filter(function (b) { return b.hall === "A"; }).length + "건 · " +
+      "B홀 " + bk.filter(function (b) { return b.hall === "B"; }).length + "건";
+
+    var list = document.getElementById("clsList");
+    list.textContent = "";
+    var cls = classesOn(selDate);
+    document.getElementById("clsCount").textContent = cls.length ? cls.length + "건" : "없음";
+
+    if (!cls.length) {
+      var empty = document.createElement("li");
+      empty.className = "cls-empty";
+      empty.style.background = "var(--sage)";
+      empty.style.borderLeft = "none";
+      empty.textContent = "이 날은 정규 수업이 없습니다.";
+      list.appendChild(empty);
+      return;
+    }
+
+    cls.forEach(function (it) {
+      var li = document.createElement("li");
+      var ct = document.createElement("span");
+      ct.className = "ct";
+      ct.textContent = it.t;
+      var cn = document.createElement("span");
+      cn.className = "cn";
+      cn.textContent = it.name;
+      li.appendChild(ct);
+      li.appendChild(cn);
+      if (it.p) {
+        var cp = document.createElement("span");
+        cp.className = "cp";
+        cp.textContent = it.p;
+        li.appendChild(cp);
+      }
+      list.appendChild(li);
+    });
+  }
+
+  /* ── 타임테이블 ── */
+  function renderAxis() {
+    var axis = document.getElementById("axis");
+    axis.textContent = "";
+    for (var h = START_H; h <= END_H; h++) {
+      var lab = document.createElement("span");
+      lab.className = "tlabel";
+      lab.textContent = pad(h);
+      var top = (h - START_H) * 100 / (END_H - START_H);
+      lab.style.top = top + "%";
+      lab.style.transform = h === START_H ? "translateY(-1px)" : h === END_H ? "translateY(-100%)" : "translateY(-50%)";
+      axis.appendChild(lab);
+    }
+  }
+
+  function renderHall(el, hall, cls) {
+    el.textContent = "";
+
+    // 시간 눈금
+    for (var h = START_H; h < END_H; h++) {
+      var line = document.createElement("div");
+      line.className = "hline";
+      line.style.top = ((h - START_H) * 58) + "px";
+      el.appendChild(line);
+      var half = document.createElement("div");
+      half.className = "hline half";
+      half.style.top = ((h - START_H) * 58 + 29) + "px";
+      el.appendChild(half);
+    }
+
+    var total = (END_H - START_H) * 58;
+    el.style.height = total + "px";
+
+    function px(min) { return (min - START_H * 60) / 60 * 58; }
+
+    var books = bookingsOn(selDate).filter(function (b) { return b.hall === hall; });
+    var busy = books.map(function (b) {
+      return { s: toMin(b.start), e: toMin(b.end), kind: "bk", data: b };
+    }).concat(cls.map(function (c) {
+      return { s: toMin(c.t), e: toMin(c.e), kind: "cls" };
+    }));
+
+    // 수업 구간은 하나로 합쳐서 표시
+    var classMerged = mergeRanges(cls.map(function (c) { return { s: toMin(c.t), e: toMin(c.e) }; }));
+
+    // 대관 가능 구간 (수업·예약 모두 비켜 줌)
+    freeRanges(busy.map(function (b) { return { s: b.s, e: b.e }; })).forEach(function (r) {
+      var h = px(r.e) - px(r.s);
+      if (h < 16) return;
+      var blk = document.createElement("div");
+      blk.className = "blk free";
+      blk.style.top = px(r.s) + "px";
+      blk.style.height = Math.max(h - 3, 14) + "px";
+
+      var b1 = document.createElement("div");
+      b1.className = "b1";
+      b1.textContent = "대관 가능";
+      var b2 = document.createElement("div");
+      b2.className = "b2";
+      b2.textContent = hhmm(r.s) + " ~ " + hhmm(r.e);
+
+      if (h >= 46) { blk.appendChild(b1); blk.appendChild(b2); }
+      else if (h >= 26) { b2.textContent = "가능 " + hhmm(r.s) + "~" + hhmm(r.e); blk.appendChild(b2); }
+      else { b2.textContent = hhmm(r.s) + "~"; blk.appendChild(b2); }
+      el.appendChild(blk);
+    });
+
+    classMerged.forEach(function (r) {
+      var h = px(r.e) - px(r.s);
+      var blk = document.createElement("div");
+      blk.className = "blk cls";
+      blk.style.top = px(r.s) + "px";
+      blk.style.height = Math.max(h - 3, 14) + "px";
+
+      var b1 = document.createElement("div");
+      b1.className = "b1";
+      b1.textContent = "정규 수업";
+      var b2 = document.createElement("div");
+      b2.className = "b2";
+      b2.textContent = hhmm(r.s) + "~" + hhmm(r.e);
+
+      if (h >= 46) { blk.appendChild(b1); blk.appendChild(b2); }
+      else if (h >= 26) { blk.appendChild(b2); }
+      el.appendChild(blk);
+    });
+
+    books.forEach(function (b) {
+      var s = toMin(b.start), e = toMin(b.end);
+      var h = px(e) - px(s);
+      var blk = document.createElement("div");
+      blk.className = "blk bk";
+      blk.style.top = px(s) + "px";
+      blk.style.height = Math.max(h - 3, 20) + "px";
+      blk.style.background = WHO_COLOR[b.who] || "#5a626a";
+
+      var b1 = document.createElement("div");
+      b1.className = "b1";
+      b1.textContent = b.who + (b.type === "대관" ? " · 대관" : "");
+      var b2 = document.createElement("div");
+      b2.className = "b2 bt";
+      b2.textContent = b.start + "~" + b.end;
+
+      blk.appendChild(b1);
+      if (h >= 42) blk.appendChild(b2);
+      el.appendChild(blk);
+    });
+
+    // 지금 시각 표시
+    if (selDate === TODAY) {
+      var nm = now.getHours() * 60 + now.getMinutes();
+      if (nm >= START_H * 60 && nm <= END_H * 60) {
+        var lineNow = document.createElement("div");
+        lineNow.className = "now-line";
+        lineNow.style.top = px(nm) + "px";
+        el.appendChild(lineNow);
+      }
+    }
+  }
+
+  /* ── 정규 수업 시간표(고정) ── */
+  function renderWeekTT() {
+    var box = document.getElementById("weekTT");
+    box.textContent = "";
+    WEEK.forEach(function (w) {
+      var row = document.createElement("div");
+      row.className = "wt-row";
+
+      var day = document.createElement("div");
+      day.className = "wt-day" + (w.dow === 0 ? " sun" : "");
+      day.textContent = w.day;
+      row.appendChild(day);
+
+      var items = document.createElement("div");
+      items.className = "wt-items";
+      w.items.forEach(function (it) {
+        var line = document.createElement("div");
+        line.className = "wt-item";
+        var t = document.createElement("span");
+        t.className = "wt-t";
+        t.textContent = it.t;
+        var n = document.createElement("span");
+        n.className = "wt-n";
+        n.textContent = it.name;
+        line.appendChild(t);
+        line.appendChild(n);
+        if (it.p) {
+          var p = document.createElement("span");
+          p.className = "wt-p";
+          p.textContent = "· " + it.p;
+          line.appendChild(p);
+        }
+        items.appendChild(line);
+      });
+      row.appendChild(items);
+      box.appendChild(row);
+    });
+  }
+
+  /* ── 전체 렌더 ── */
+  function renderAll() {
+    renderCalendar();
+    renderWeekStrip();
+    renderDayHead();
+    var cls = classesOn(selDate);
+    renderHall(document.getElementById("hallA"), "A", cls);
+    renderHall(document.getElementById("hallB"), "B", cls);
+  }
+
+  /* ── 버튼 ── */
+  document.getElementById("btnMonthPrev").addEventListener("click", function () {
+    viewM -= 1; if (viewM < 0) { viewM = 11; viewY -= 1; } renderCalendar();
+  });
+  document.getElementById("btnMonthNext").addEventListener("click", function () {
+    viewM += 1; if (viewM > 11) { viewM = 0; viewY += 1; } renderCalendar();
+  });
+  document.getElementById("btnMonthToday").addEventListener("click", function () {
+    var d = new Date();
+    viewY = d.getFullYear(); viewM = d.getMonth();
+    selDate = TODAY; renderAll();
+  });
+  document.getElementById("btnDayPrev").addEventListener("click", function () {
+    selDate = addDays(selDate, -1);
+    var d = parse(selDate); viewY = d.getFullYear(); viewM = d.getMonth();
+    renderAll();
+  });
+  document.getElementById("btnDayNext").addEventListener("click", function () {
+    selDate = addDays(selDate, 1);
+    var d = parse(selDate); viewY = d.getFullYear(); viewM = d.getMonth();
+    renderAll();
+  });
+
+  renderAxis();
+  renderWeekTT();
+  renderAll();
+})();
+</script>
+</body>
+</html>

@@ -23,6 +23,12 @@ const nextConfig = {
        * /link 와 같은 방식(확장자 없는 주소 + public/guide.html 단일 파일).
        */
       { source: "/guide", destination: "/guide.html" },
+      /**
+       * /rental — 강사님 공유용 A·B홀 대관일정표(숨은 페이지).
+       * 로그인 없이 카톡 링크로만 도는 화면이라 사이트맵·llms 에 넣지 않고
+       * public/rental.html 에 noindex 메타를 둔다. 라우팅 방식은 /link·/guide 와 같다.
+       */
+      { source: "/rental", destination: "/rental.html" },
     ];
   },
 };

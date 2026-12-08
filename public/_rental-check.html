@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<title>rental layout check</title>
+<style>
+  body { margin: 0; font: 13px/1.5 monospace; background: #556; color: #fff; }
+  #bar { padding: 8px; }
+  #bar a { color: #ffd; margin-right: 10px; }
+  #frame { display: block; border: 0; background: #fff; }
+  #out { margin: 0; padding: 8px; background: #113; color: #cfc; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <a href="?_rental-check.html?w=360">360</a>
+  <a href="?w=390">390</a>
+  <a href="?w=430">430</a>
+  <a href="?w=820">820</a>
+  <a href="?w=1280">1280</a>
+  <span id="who"></span>
+</div>
+<iframe id="frame" src="/rental" width="390" height="760"></iframe>
+<pre id="out">measuring…</pre>
+<script>
+  var q = new URLSearchParams(location.search);
+  var w = Number(q.get("w") || 390);
+  var h = Number(q.get("h") || 760);
+  var frame = document.getElementById("frame");
+  frame.width = w;
+  frame.height = h;
+  document.getElementById("who").textContent = "w=" + w;
+
+  frame.addEventListener("load", function () {
+    var d = frame.contentDocument;
+    var win = frame.contentWindow;
+    var lines = [];
+    lines.push("iframe width=" + w + "  innerWidth=" + win.innerWidth);
+    lines.push("doc scrollWidth=" + d.documentElement.scrollWidth + " clientWidth=" + d.documentElement.clientWidth);
+    lines.push("scrollHeight=" + d.documentElement.scrollHeight);
+    var over = [];
+    var all = d.querySelectorAll("body *");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      var r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) continue;
+      if (r.right > d.documentElement.clientWidth + 1 || r.left < -1) {
+        over.push(el.tagName.toLowerCase() + "." + String(el.className) + " right=" + Math.round(r.right) + " w=" + Math.round(r.width));
+      }
+    }
+    lines.push("overflow elements=" + over.length);
+    over.slice(0, 12).forEach(function (o) { lines.push("  " + o); });
+    function fs(sel, label) {
+      var el = d.querySelector(sel);
+      if (!el) { lines.push(label + ": (none)"); return; }
+      var cs = win.getComputedStyle(el);
+      lines.push(label + ": " + cs.fontSize + " / " + cs.fontWeight + " h=" + Math.round(el.getBoundingClientRect().height));
+    }
+    fs("body", "body");
+    fs("#dateTitle", "dateTitle");
+    fs(".cls-list .cn", "class name");
+    fs(".blk.bk .b1", "booking title");
+    fs(".blk.free .b1", "free label");
+    fs(".tt-head .hd.a", "hall head");
+    fs(".cal-num", "cal num");
+    fs(".wt-item", "week tt item");
+    fs(".call", "call button");
+    lines.push("dateTitle='" + (d.getElementById("dateTitle") || {}).textContent + "'");
+    lines.push("dayMeta='" + (d.getElementById("dayMeta") || {}).textContent + "'");
+    lines.push("clsCount=" + (d.getElementById("clsCount") || {}).textContent);
+    lines.push("class li=" + d.querySelectorAll(".cls-list li").length +
+      " free=" + d.querySelectorAll(".blk.free").length +
+      " cls=" + d.querySelectorAll(".blk.cls").length +
+      " bk=" + d.querySelectorAll(".blk.bk").length);
+    lines.push("hallA h=" + d.getElementById("hallA").style.height + " hallB h=" + d.getElementById("hallB").style.height);
+    lines.push("robots=" + ((d.querySelector('meta[name="robots"]') || {}).content || "none"));
+    document.getElementById("out").textContent = lines.join("\n");
+  });
+</script>
+</body>
+</html>
