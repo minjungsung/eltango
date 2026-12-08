@@ -2260,37 +2260,53 @@
     errEl.scrollIntoView({ block: "center", behavior: "smooth" });
   }
 
-  /* 스크롤 위치에 따라 상단 메뉴 표시 */
+  /* 스크롤 위치에 따라 상단 메뉴 표시 (목차 카드·본문 챕터를 같은 규칙으로) */
   var spyStarted = false;
+  var suppressUntil = 0;
+  /* 목차의 PART 카드 세 장은 같은 줄에 있어 위치로는 구분되지 않는다.
+     PART 표시는 클릭할 때 잡고, 스크롤 표시는 구역 단위로만 따라간다. */
+  var SPY_IDS = ["contents", "test", "terms", "milonga", "apply"];
 
-  function startSpy() {
-    if (spyStarted || !("IntersectionObserver" in window)) return;
-    spyStarted = true;
-    var targets = ["contents", "test", "terms", "milonga", "apply"];
-    var seen = {};
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        seen[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0;
-      });
-      var best = null;
-      var bestV = 0;
-      targets.forEach(function (id) {
-        var v = seen[id] || 0;
-        if (v > bestV) { bestV = v; best = id; }
-      });
-      if (!best) return;
-      navLinks.forEach(function (a) {
-        var href = (a.getAttribute("href") || "").replace("#", "");
-        var hit = href === best || (best === "apply" && a.getAttribute("data-sec") === "#apply");
-        a.classList.toggle("on", hit);
-      });
-    }, { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.2, 0.6, 1] });
-
-    targets.forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el && !el.hidden && el.offsetParent !== null) obs.observe(el);
+  function markActive(id) {
+    navLinks.forEach(function (a) {
+      var hit = a.getAttribute("data-sec") === "#" + id || a.getAttribute("data-toc") === "#" + id;
+      a.classList.toggle("on", hit);
     });
   }
+
+  function updateSpy() {
+    if (Date.now() < suppressUntil) return;
+    var line = window.scrollY + 150;
+    var best = null;
+    var bestTop = -1;
+    SPY_IDS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || el.hidden || el.offsetParent === null) return;
+      var top = el.getBoundingClientRect().top + window.scrollY;
+      if (top <= line && top > bestTop) { best = id; bestTop = top; }
+    });
+    if (best) markActive(best);
+  }
+
+  function startSpy() {
+    if (spyStarted) return;
+    spyStarted = true;
+    var queued = false;
+    window.addEventListener("scroll", function () {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(function () { queued = false; updateSpy(); });
+    }, { passive: true });
+    updateSpy();
+  }
+
+  navLinks.forEach(function (a) {
+    a.addEventListener("click", function () {
+      var target = (a.getAttribute("href") || "").replace("#", "");
+      if (target) markActive(target);
+      suppressUntil = Date.now() + 900;  /* 부드러운 이동 중에는 클릭한 표시를 유지 */
+    });
+  });
 
   /* 이미 신청한 기기면 다시 목차부터 보지 않도록 바로 열어 둡니다. */
   (function restore() {
@@ -2298,7 +2314,7 @@
     try {
       seen = window.localStorage.getItem(UNLOCK_KEY);
     } catch (e) {}
-    if (!seen) { startSpy(); return; }
+    if (!seen) return;  /* 신청 전에는 스크롤 표시 없이 클릭한 메뉴만 남긴다 */
     unlock();
     formCard.hidden = true;
     doneCard.hidden = false;
