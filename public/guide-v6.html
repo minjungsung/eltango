@@ -1663,7 +1663,7 @@
   <!-- 본문 — 신청 완료 후에만 열립니다 -->
   <div id="guide-body" hidden>
 
-  <p class="unlocked-note">신청해 주셔서 감사합니다. 여기부터 안내서 본문 전체입니다.</p>
+  <p class="unlocked-note">비교용으로 띄운 이전 판(v6)입니다. 신청하지 않아도 본문 전체가 보입니다. 지금 라이브 안내서는 <a href="/guide">/guide</a>(v7 · 다바코단식)입니다.</p>
 
   <section class="section" id="test">
     <header class="ch p1">
@@ -2153,6 +2153,11 @@
     pdfBtn.setAttribute("download", PDF_NAME);
     bodyEl.hidden = false;
   }
+
+  /* 이 파일(public/guide-v6.html)은 원장님이 /guide(v7)와 비교하려고 띄운 임시 판입니다.
+     비교하려면 본문이 보여야 해서, 이 판에서는 신청 여부와 상관없이 본문을 펼칩니다.
+     localStorage 는 건드리지 않으므로 /guide 쪽 상태에는 영향을 주지 않습니다. */
+  unlock();
 
   function remember() {
     try {
