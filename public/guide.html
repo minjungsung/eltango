@@ -23,25 +23,47 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap" />
 <style>
   /* ============================================================
-     엘땅고 강남본점 — 첫 수업 안내서 (/guide)
+     엘땅고 강남본점 — 첫 수업 안내서 (/guide)  ·  v6 (2026-12-09)
+     4050·시니어 가독성: 본문 20px급(모바일) / 소제목 27~32px / 대제목 31~46px
+     3묶음 분류: PART 1 방문 전 준비 · PART 2 첫날 90분 & 기초 · PART 3 밀롱가·비용·Q&A
      웜화이트 #FBF9F5 · 세이지 #F2F7F4 · 딥그린 #0F3D31 · 버건디 #8B1E24 · 골드
      ============================================================ */
   :root {
     --bg: #fbf9f5;
-    --sage: #f2f7f4;
-    --sage-line: #dce8e0;
+    --sage: #f4f8f5;
+    --sage-line: #d9e7df;
     --ink: #0f3d31;
-    --ink-soft: #1c1c1a;
-    --muted: #6e6c66;
-    --sage-muted: #4e6b5e;
-    --line: #e8e3d9;
+    --ink-soft: #1b1b19;
+    --body: #2c2b27;
+    --muted: #5d5b55;
+    --sage-muted: #3f5f4e;
+    --line: #e7e2d8;
+    --line-2: #cdded4;
     --card: #ffffff;
     --gold: #a87f38;
+    --gold-deep: #866222;
     --gold-soft: #e3c68c;
     --burgundy: #8b1e24;
+    --p1: #0f3d31;
+    --p1-bg: #f3f8f5;
+    --p1-line: #d9e7df;
+    --p2: #8b1e24;
+    --p2-bg: #fbf5f5;
+    --p2-line: #e9d6d7;
+    --p3: #866222;
+    --p3-bg: #faf6ec;
+    --p3-line: #e6dcc4;
     --serif: "Playfair Display", "Times New Roman", serif;
     --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
       "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+
+    /* 글자 크기 — 모바일 기준, 화면이 넓어지면 조금씩 커집니다 */
+    --fs-body: clamp(20px, 4.9vw, 22px);
+    --fs-small: clamp(16px, 3.9vw, 17px);
+    --fs-lead: clamp(18.5px, 4.6vw, 20px);
+    --fs-h1: clamp(31px, 7.9vw, 44px);
+    --fs-h2: clamp(27px, 6.6vw, 32px);
+    --fs-h3: clamp(21px, 5.4vw, 24px);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -51,8 +73,11 @@
   body {
     margin: 0;
     background: var(--bg);
-    color: var(--ink-soft);
+    color: var(--body);
     font-family: var(--sans);
+    font-size: var(--fs-body);
+    line-height: 1.75;
+    letter-spacing: -0.005em;
     word-break: keep-all;
     overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
@@ -60,16 +85,16 @@
   }
 
   .page {
-    max-width: 430px;
+    max-width: 440px;
     margin: 0 auto;
-    padding: 0 20px calc(34px + env(safe-area-inset-bottom));
+    padding: 0 20px calc(44px + env(safe-area-inset-bottom));
   }
 
   /* ───────── 상단 ───────── */
   .hero {
     position: relative;
     margin: 0 -20px;
-    padding: 30px 24px 28px;
+    padding: 34px 22px 32px;
     background: var(--sage);
     border-bottom: 1px solid var(--sage-line);
     text-align: center;
@@ -79,46 +104,46 @@
     content: "";
     position: absolute;
     left: 50%;
-    bottom: -1px;
-    width: 54px;
-    height: 2px;
-    margin-left: -27px;
+    bottom: -2px;
+    width: 64px;
+    height: 3px;
+    margin-left: -32px;
     background: var(--gold-soft);
   }
 
   .brand {
     margin: 0;
     font-family: var(--serif);
-    font-size: 14px;
+    font-size: 18px;
     font-weight: 600;
-    letter-spacing: 0.42em;
-    text-indent: 0.42em;
+    letter-spacing: 0.4em;
+    text-indent: 0.4em;
     color: var(--gold);
   }
 
   .eyebrow {
-    margin: 14px 0 0;
-    font-size: 10px;
+    margin: 16px 0 0;
+    font-size: 15px;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.12em;
     color: var(--sage-muted);
   }
 
   .hero h1 {
-    margin: 10px 0 0;
-    font-size: 25px;
-    line-height: 1.34;
-    letter-spacing: -0.02em;
-    font-weight: 700;
+    margin: 14px 0 0;
+    font-size: var(--fs-h1);
+    line-height: 1.32;
+    letter-spacing: -0.025em;
+    font-weight: 800;
     color: var(--ink);
   }
 
   .hero h1 .accent { color: var(--burgundy); }
 
   .hero .lead {
-    margin: 12px 0 0;
-    font-size: 13px;
-    line-height: 1.7;
+    margin: 18px 0 0;
+    font-size: var(--fs-lead);
+    line-height: 1.75;
     color: var(--sage-muted);
   }
 
@@ -126,56 +151,58 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px;
-    margin: 16px 0 0;
+    gap: 8px;
+    margin: 20px 0 0;
     padding: 0;
     list-style: none;
   }
 
   .chips li {
-    padding: 5px 10px;
-    border: 1px solid var(--sage-line);
+    padding: 7px 13px;
+    border: 1px solid var(--p1-line);
     border-radius: 999px;
     background: #fff;
-    font-size: 10.5px;
+    font-size: 15.5px;
     font-weight: 600;
     color: var(--ink);
   }
 
-  /* ───────── 카드 ───────── */
+  /* ───────── 카드 · 신청 폼 ───────── */
   .card {
-    margin-top: 18px;
-    padding: 20px 18px 18px;
+    margin-top: 22px;
+    padding: 24px 20px 22px;
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: 20px;
     background: var(--card);
   }
 
   .card h2 {
     margin: 0;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-size: var(--fs-h3);
+    line-height: 1.35;
+    font-weight: 800;
+    letter-spacing: -0.015em;
     color: var(--ink);
   }
 
   .card .sub {
-    margin: 6px 0 0;
-    font-size: 11.5px;
-    line-height: 1.65;
+    margin: 10px 0 0;
+    font-size: var(--fs-small);
+    line-height: 1.7;
     color: var(--muted);
   }
 
   .label {
     display: block;
-    margin: 16px 0 6px;
-    font-size: 11.5px;
+    margin: 24px 0 9px;
+    font-size: 18px;
     font-weight: 700;
     color: var(--ink);
   }
 
   .label .opt {
-    margin-left: 4px;
+    margin-left: 5px;
+    font-size: 16px;
     font-weight: 500;
     color: var(--muted);
   }
@@ -184,23 +211,23 @@
   input[type="tel"],
   select {
     width: 100%;
-    height: 46px;
-    padding: 0 12px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    height: 56px;
+    padding: 0 14px;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
     background: #fff;
-    color: var(--ink-soft);
+    color: var(--body);
     font-family: inherit;
-    font-size: 16px; /* iOS 확대 방지 */
+    font-size: 19px; /* iOS 자동 확대 방지 (16px 이상) */
     -webkit-appearance: none;
     appearance: none;
   }
 
   select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5l5-5' fill='none' stroke='%236e6c66' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5l5-5' fill='none' stroke='%235d5b55' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 14px center;
-    padding-right: 36px;
+    background-position: right 16px center;
+    padding-right: 44px;
   }
 
   input[type="text"]:focus,
@@ -208,45 +235,47 @@
   select:focus {
     outline: none;
     border-color: var(--sage-muted);
-    box-shadow: 0 0 0 3px rgba(78, 107, 94, 0.12);
+    box-shadow: 0 0 0 3px rgba(63, 95, 78, 0.14);
   }
 
   .consent {
     display: flex;
     align-items: flex-start;
-    gap: 9px;
-    margin-top: 18px;
-    padding: 13px 12px;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 16px 15px;
     border: 1px solid var(--sage-line);
-    border-radius: 12px;
+    border-radius: 14px;
     background: var(--sage);
   }
 
   .consent input {
-    width: 18px;
-    height: 18px;
-    margin: 1px 0 0;
+    width: 24px;
+    height: 24px;
+    margin: 0;
     accent-color: var(--ink);
     flex: 0 0 auto;
   }
 
   .consent label {
-    font-size: 11.5px;
-    line-height: 1.6;
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 600;
     color: var(--ink);
+    cursor: pointer;
   }
 
   .policy {
-    margin: 8px 0 0 27px;
-    font-size: 10.5px;
-    line-height: 1.65;
+    margin: 12px 0 0 2px;
+    font-size: 16px;
+    line-height: 1.75;
     color: var(--muted);
   }
 
   .policy summary {
     cursor: pointer;
     color: var(--sage-muted);
-    font-weight: 600;
+    font-weight: 700;
     list-style: none;
   }
 
@@ -259,22 +288,22 @@
 
   .policy[open] summary::before { content: "－ "; }
 
-  .policy p { margin: 6px 0 0; }
+  .policy p { margin: 8px 0 0; }
 
   .submit {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 54px;
-    margin-top: 18px;
+    height: 62px;
+    margin-top: 22px;
     border: 0;
-    border-radius: 14px;
+    border-radius: 16px;
     background: var(--ink);
     color: #fff;
     font-family: inherit;
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 20px;
+    font-weight: 800;
     letter-spacing: 0.01em;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
@@ -283,21 +312,24 @@
   .submit:disabled { opacity: 0.6; cursor: default; }
 
   .form-note {
-    margin: 10px 0 0;
-    font-size: 10.5px;
-    line-height: 1.65;
+    margin: 14px 0 0;
+    font-size: 16px;
+    line-height: 1.7;
     color: var(--muted);
     text-align: center;
   }
 
+  .note-l { text-align: left; }
+
   .error {
-    margin: 12px 0 0;
-    padding: 10px 12px;
-    border-radius: 10px;
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border-radius: 12px;
     background: #fdf1f2;
     color: var(--burgundy);
-    font-size: 11.5px;
-    line-height: 1.55;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.6;
   }
 
   [hidden] { display: none !important; }
@@ -311,31 +343,31 @@
 
   .done .badge {
     display: inline-block;
-    padding: 5px 12px;
+    padding: 7px 15px;
     border-radius: 999px;
     background: var(--ink);
     color: var(--gold-soft);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
   }
 
-  .done h2 { margin-top: 12px; }
+  .done h2 { margin-top: 16px; }
 
-  .done .sub { margin-top: 8px; }
+  .done .sub { margin-top: 10px; }
 
   .btn-pdf {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    height: 52px;
-    margin-top: 16px;
-    border-radius: 14px;
+    gap: 9px;
+    height: 62px;
+    margin-top: 20px;
+    border-radius: 16px;
     background: var(--burgundy);
     color: #fff;
-    font-size: 14.5px;
-    font-weight: 700;
+    font-size: 19px;
+    font-weight: 800;
     text-decoration: none;
   }
 
@@ -343,573 +375,889 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 48px;
-    margin-top: 8px;
+    height: 58px;
+    margin-top: 10px;
     border: 1px solid var(--sage-line);
-    border-radius: 14px;
-    background: #fff;
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  /* ───────── 본문(체크리스트·용어) ───────── */
-  .section { margin-top: 26px; }
-
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  .section-head h2 {
-    margin: 0;
-    font-size: 16.5px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-
-  .section-head .count {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-  }
-
-  .checklist {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--line);
-  }
-
-  .checklist li {
-    display: flex;
-    gap: 10px;
-    padding: 11px 2px;
-    border-bottom: 1px solid var(--line);
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: var(--ink-soft);
-  }
-
-  .checklist li span.box {
-    flex: 0 0 auto;
-    width: 15px;
-    height: 15px;
-    margin-top: 2px;
-    border: 1.2px solid var(--gold);
-    border-radius: 3px;
-  }
-
-  .gloss {
-    display: grid;
-    gap: 12px;
-    margin: 0;
-  }
-
-  .gloss div {
-    padding: 12px 13px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: #fff;
-  }
-
-  .gloss dt {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--burgundy);
-  }
-
-  .gloss dt em {
-    margin-left: 5px;
-    font-family: var(--serif);
-    font-style: normal;
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-  }
-
-  .gloss dd {
-    margin: 5px 0 0;
-    font-size: 11.5px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-  }
-
-  .facts {
-    display: grid;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .facts li {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 2px;
-    border-bottom: 1px solid var(--line);
-    font-size: 12px;
-  }
-
-  .facts li b { font-weight: 700; color: var(--ink); }
-  .facts li span { color: var(--muted); }
-
-  .quote {
-    margin: 24px 0 0;
-    padding: 16px 16px 16px 18px;
-    border-left: 2px solid var(--burgundy);
-    font-size: 14px;
-    line-height: 1.75;
-    color: var(--burgundy);
-  }
-
-  /* 하단 주 CTA — 원데이 예약 바로가기 (전화는 그 아래 보조 줄) */
-  .book-cta {
-    display: block;
-    margin: 22px 0 0;
-    padding: 18px 18px 17px;
     border-radius: 16px;
-    background: var(--ink);
-    box-shadow: 0 8px 18px rgba(15, 61, 49, 0.18);
-    text-align: center;
-    text-decoration: none;
-    color: #fff;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .book-cta .cap {
-    display: block;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--gold-soft);
-  }
-
-  .book-cta .main {
-    display: block;
-    margin-top: 7px;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: #fff;
-  }
-
-  .book-cta .main em {
-    font-style: normal;
-    margin-left: 5px;
-    color: var(--gold-soft);
-  }
-
-  .book-cta .sub2 {
-    display: block;
-    margin-top: 8px;
-    font-size: 11px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.74);
-  }
-
-  .phone-line {
-    margin: 12px 0 0;
-    text-align: center;
-    font-size: 11.5px;
-    line-height: 1.7;
-    color: var(--muted);
-  }
-
-  .phone-line a {
+    background: #fff;
     color: var(--ink);
+    font-size: 18px;
     font-weight: 700;
     text-decoration: none;
-    border-bottom: 1px solid var(--sage-line);
   }
 
-  .foot {
-    margin: 26px 0 0;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    text-align: center;
-    font-size: 10.5px;
-    line-height: 1.7;
+  /* ───────── 목차 (PART 3묶음) ───────── */
+  .toc { margin-top: 30px; }
+
+  .toc-parts { margin-top: 18px; }
+
+  .toc-part {
+    margin-top: 16px;
+    padding: 18px 16px 6px;
+    border: 1px solid var(--p1-line);
+    border-left: 7px solid var(--p1);
+    border-radius: 18px;
+    background: var(--p1-bg);
+  }
+
+  .toc-part.p2 {
+    border-color: var(--p2-line);
+    border-left-color: var(--p2);
+    background: var(--p2-bg);
+  }
+
+  .toc-part.p3 {
+    border-color: var(--p3-line);
+    border-left-color: var(--p3);
+    background: var(--p3-bg);
+  }
+
+  .toc-part-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(15, 61, 49, 0.12);
+  }
+
+  .part-badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: var(--p1);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+
+  .toc-part.p2 .part-badge { background: var(--p2); }
+  .toc-part.p3 .part-badge { background: var(--p3); }
+
+  .toc-part-head b {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .toc-part.p2 .toc-part-head b { color: #6f181d; }
+  .toc-part.p3 .toc-part-head b { color: #6b4e1b; }
+
+  .part-desc {
+    flex-basis: 100%;
+    font-size: 16.5px;
+    line-height: 1.5;
     color: var(--muted);
   }
 
-  .foot .name {
-    display: block;
-    font-family: var(--serif);
-    font-size: 11px;
-    letter-spacing: 0.24em;
-    text-indent: 0.24em;
-    color: var(--gold);
-  }
-
-  .foot a { color: var(--sage-muted); text-decoration: none; }
-
-  /* ───────── v2: 3요소 · Q&A · 뿌락 ───────── */
-  .section .lead2 {
-    margin: 8px 0 0;
-    font-size: 12px;
-    line-height: 1.7;
-    color: var(--muted);
-  }
-
-  .index-list {
-    margin: 12px 0 0;
+  .toc-items {
+    margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--line);
   }
 
-  .index-list li {
-    display: flex;
-    gap: 10px;
-    padding: 11px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 12px;
+  .toc-items li {
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    gap: 4px 10px;
+    align-items: baseline;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(15, 61, 49, 0.1);
+  }
+
+  .toc-items li:last-child { border-bottom: 0; }
+
+  .toc-items .n {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--p1);
+  }
+
+  .toc-part.p2 .toc-items .n { color: var(--p2); }
+  .toc-part.p3 .toc-items .n { color: var(--p3); }
+
+  .toc-items .tx { min-width: 0; }
+
+  .toc-items .tx b {
+    display: block;
+    font-size: 19.5px;
+    line-height: 1.45;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .toc-items .tx span {
+    display: block;
+    margin-top: 5px;
+    font-size: 16.5px;
     line-height: 1.55;
     color: var(--muted);
   }
 
-  .index-list .n {
-    flex: 0 0 auto;
-    width: 18px;
-    padding-top: 1px;
-    font-size: 10.5px;
+  .toc-items .pg {
+    font-size: 15px;
     font-weight: 700;
-    color: var(--gold);
-    letter-spacing: 0.08em;
+    color: var(--gold-deep);
+    white-space: nowrap;
   }
 
-  .index-list b {
+  .toc-note {
+    margin: 14px 0 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .btn-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 60px;
+    margin-top: 20px;
+    padding: 12px 16px;
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn-cta em {
+    font-style: normal;
+    font-size: 18px;
+    color: var(--gold-deep);
+  }
+
+  .unlocked-note {
+    margin: 30px 0 0;
+    padding: 15px 16px;
+    border: 1px solid var(--sage-line);
+    border-radius: 14px;
+    background: var(--sage);
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--sage-muted);
+  }
+
+  /* ───────── 본문 ───────── */
+  .section { margin-top: 46px; }
+
+  /* 챕터 머리 — 큰 번호 배지 + PART 라벨 + 굵은 구분선 */
+  .ch {
+    margin: 0 0 20px;
+    padding: 0 0 18px;
+    border-bottom: 2px solid var(--p1-line);
+  }
+
+  .ch.p2 { border-bottom-color: var(--p2-line); }
+  .ch.p3 { border-bottom-color: var(--p3-line); }
+
+  .ch-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .ch-no {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: var(--p1);
+    color: #fff;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+
+  .ch.p1 .ch-no { background: var(--p1); }
+  .ch.p2 .ch-no { background: var(--p2); }
+  .ch.p3 .ch-no { background: var(--p3); }
+
+  .ch-meta { min-width: 0; }
+
+  .ch-part {
     display: block;
-    margin-bottom: 2px;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    color: var(--p1);
+  }
+
+  .ch.p2 .ch-part { color: var(--p2); }
+  .ch.p3 .ch-part { color: var(--p3); }
+
+  .ch .count {
+    display: block;
+    margin-top: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .ch h2 {
+    margin: 15px 0 0;
+    font-size: var(--fs-h2);
+    line-height: 1.34;
+    font-weight: 800;
+    letter-spacing: -0.025em;
     color: var(--ink);
   }
 
-  .index-list a { color: inherit; text-decoration: none; }
+  /* 챕터 안 소제목 */
+  .subhead {
+    margin: 34px 0 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
 
+  .subhead h3 {
+    margin: 0;
+    font-size: var(--fs-h3);
+    line-height: 1.4;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .subhead .count {
+    display: block;
+    margin-top: 6px;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--gold-deep);
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: var(--fs-h3);
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .section-head .count {
+    display: block;
+    margin-top: 6px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--gold-deep);
+  }
+
+  .lead2 {
+    margin: 0 0 4px;
+    font-size: var(--fs-lead);
+    line-height: 1.8;
+    color: var(--body);
+  }
+
+  .lead2 + .test,
+  .lead2 + .ox,
+  .lead2 + .etq,
+  .lead2 + .gloss,
+  .lead2 + .tracks,
+  .lead2 + .road,
+  .lead2 + .compare,
+  .lead2 + .qa,
+  .lead2 + .prac { margin-top: 18px; }
+
+  /* 자세 테스트 카드 */
   .test {
-    margin-top: 12px;
-    padding: 14px;
+    margin-top: 16px;
+    padding: 18px 17px;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 16px;
     background: #fff;
   }
 
   .test .no {
-    font-size: 10px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 800;
     letter-spacing: 0.12em;
-    color: var(--gold);
+    color: var(--gold-deep);
   }
 
   .test h3 {
-    margin: 5px 0 0;
-    font-size: 14px;
-    font-weight: 700;
+    margin: 7px 0 0;
+    font-size: var(--fs-h3);
+    line-height: 1.4;
+    font-weight: 800;
     color: var(--ink);
   }
 
   .test p {
-    margin: 6px 0 0;
-    font-size: 12px;
-    line-height: 1.65;
-    color: var(--ink-soft);
+    margin: 9px 0 0;
+    font-size: 19.5px;
+    line-height: 1.75;
+    color: var(--body);
   }
 
   .test .judge {
-    margin-top: 9px;
-    padding-top: 9px;
-    border-top: 1px dashed var(--line);
-    font-size: 11.5px;
-    line-height: 1.6;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-2);
+    font-size: 18px;
+    line-height: 1.7;
+    font-weight: 600;
     color: var(--burgundy);
   }
 
+  /* 8:2 요약 박스 */
   .ratio {
-    margin-top: 16px;
-    padding: 16px;
+    margin-top: 22px;
+    padding: 20px 18px;
     border: 1px solid var(--sage-line);
-    border-radius: 16px;
+    border-radius: 18px;
     background: var(--sage);
   }
 
   .ratio .big {
-    font-size: 30px;
+    margin: 0;
+    font-size: 44px;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
     color: var(--burgundy);
   }
 
   .ratio .cap {
-    margin-top: 2px;
-    font-size: 11px;
-    font-weight: 700;
+    margin-top: 4px;
+    font-size: 17px;
+    font-weight: 800;
     color: var(--ink);
   }
 
   .ratio p {
-    margin: 9px 0 0;
-    font-size: 11.8px;
-    line-height: 1.7;
-    color: var(--ink-soft);
+    margin: 12px 0 0;
+    font-size: 19px;
+    line-height: 1.78;
+    color: var(--body);
   }
 
+  /* 3원칙 · 규칙 리스트 */
   .rules {
-    margin: 14px 0 0;
+    margin: 18px 0 0;
     padding: 0;
     list-style: none;
   }
 
   .rules li {
-    padding: 10px 0;
+    padding: 14px 0;
     border-bottom: 1px solid var(--line);
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--ink-soft);
+    font-size: 19.5px;
+    line-height: 1.72;
+    color: var(--body);
   }
+
+  .rules li:last-child { border-bottom: 0; }
 
   .rules b {
     display: inline-block;
-    min-width: 74px;
-    margin-right: 6px;
+    min-width: 96px;
+    margin-right: 8px;
     color: var(--burgundy);
-    font-weight: 700;
+    font-weight: 800;
   }
 
   .walk-note {
-    margin: 14px 0 0;
-    padding: 11px 13px;
+    margin: 18px 0 0;
+    padding: 16px 17px;
     border: 1px solid var(--sage-line);
-    border-radius: 8px;
+    border-radius: 14px;
     background: var(--sage);
-    font-size: 12px;
-    line-height: 1.65;
+    font-size: 19px;
+    line-height: 1.75;
     color: var(--sage-muted);
   }
 
-  .timeline {
-    display: flex;
-    margin-top: 12px;
-    border-radius: 8px;
+  /* 첫날 90분 타임라인 — 큰 글씨용 세로 단계 */
+  .steps {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: 16px;
     overflow: hidden;
-    height: 40px;
+    background: #fff;
   }
 
-  .timeline div {
+  .steps li {
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    font-weight: 700;
+    gap: 14px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
   }
 
-  .timeline .dark { background: var(--ink); color: #fff; }
-  .timeline .light { background: var(--sage-line); color: var(--ink); }
+  .steps li:last-child { border-bottom: 0; }
 
-  .tl-labels {
-    display: flex;
-    margin-top: 6px;
-    font-size: 9.5px;
-    color: var(--muted);
+  .steps .min {
+    flex: 0 0 auto;
+    min-width: 82px;
+    padding: 7px 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
     text-align: center;
-    line-height: 1.4;
+  }
+
+  .steps li:nth-child(even) .min {
+    background: var(--sage);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--sage-line);
+  }
+
+  .steps .what {
+    min-width: 0;
+    font-size: 19.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink);
   }
 
   .tl-note {
-    margin: 8px 0 0;
-    font-size: 11px;
-    line-height: 1.55;
+    margin: 12px 0 0;
+    font-size: 17px;
+    line-height: 1.65;
     color: var(--muted);
-    text-align: right;
+    text-align: left;
   }
 
+  /* 준비물 OX */
   .ox {
-    margin: 12px 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .ox li {
     display: flex;
-    gap: 10px;
-    padding: 10px 0;
+    gap: 13px;
+    padding: 14px 0;
     border-bottom: 1px solid var(--line);
-    font-size: 12.5px;
-    line-height: 1.55;
-    color: var(--ink-soft);
+    font-size: 19.5px;
+    line-height: 1.62;
+    color: var(--body);
   }
+
+  .ox li:last-child { border-bottom: 0; }
+
+  .ox li > span,
+  .etq li > span { min-width: 0; }
 
   .ox .mark {
     flex: 0 0 auto;
-    width: 20px;
-    height: 20px;
-    margin-top: 1px;
+    width: 28px;
+    height: 28px;
+    margin-top: 3px;
     border-radius: 50%;
     color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 20px;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 28px;
     text-align: center;
   }
 
   .ox .mark.x { background: var(--burgundy); }
   .ox .mark.o { background: var(--ink); }
-  .ox b { color: var(--ink); font-weight: 700; }
+  .ox b { color: var(--ink); font-weight: 800; }
+
   .ox .why {
     display: block;
-    margin-top: 2px;
-    font-size: 11.5px;
+    margin-top: 6px;
+    font-size: 17.5px;
+    line-height: 1.65;
     color: var(--muted);
   }
 
+  /* 에티켓 · 밀롱가 번호 리스트 */
   .etq {
-    margin: 12px 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .etq li {
     display: flex;
-    gap: 10px;
-    padding: 10px 0;
+    gap: 13px;
+    padding: 15px 0;
     border-bottom: 1px solid var(--line);
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--ink-soft);
+    font-size: 19px;
+    line-height: 1.72;
+    color: var(--body);
   }
+
+  .etq li:last-child { border-bottom: 0; }
 
   .etq .num {
     flex: 0 0 auto;
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--gold);
+    width: 30px;
     padding-top: 2px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gold-deep);
+    letter-spacing: 0.02em;
   }
 
-  .etq b { display: block; color: var(--ink); font-size: 12.5px; }
-
-  .stat3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-   gap: 8px;
-    margin-top: 14px;
+  .etq b {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ink);
+    font-size: 19.5px;
+    font-weight: 800;
   }
 
-  .stat3 div {
-    padding: 12px 10px;
+  .etq li > span:last-child { display: block; min-width: 0; }
+
+  /* 내 또래 반 */
+  .age { display: grid; gap: 12px; margin-top: 16px; }
+
+  .age-card {
+    padding: 17px 16px;
     border: 1px solid var(--sage-line);
-    border-radius: 12px;
+    border-radius: 16px;
     background: var(--sage);
-    text-align: center;
   }
 
-  .stat3 .big {
-    font-size: 17px;
+  .age-cap {
+    display: inline-block;
+    font-size: 21px;
     font-weight: 800;
     color: var(--burgundy);
   }
 
-  .stat3 .cap {
-    margin-top: 4px;
-    font-size: 10px;
-    line-height: 1.45;
-    color: var(--sage-muted);
-  }
-
-  .compare {
-    display: grid;
-    gap: 10px;
-    margin-top: 12px;
-  }
-
-  .cmp {
-    padding: 13px 14px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #fff;
-  }
-
-  .cmp.hot { border-color: var(--sage-line); background: var(--sage); }
-
-  .cmp h3 {
-    margin: 0;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 13px;
+  .age-time {
+    margin: 6px 0 0;
+    font-size: 19.5px;
     font-weight: 700;
     color: var(--ink);
   }
 
-  .cmp .tag {
-    font-size: 10px;
-    font-weight: 700;
+  .age-card p:last-child {
+    margin: 8px 0 0;
+    font-size: 18.5px;
+    line-height: 1.72;
+    color: var(--body);
+  }
+
+  .quote-in {
+    margin: 26px 0 0;
+    padding: 18px 18px 18px 20px;
+    border-left: 4px solid var(--burgundy);
+    border-radius: 0 12px 12px 0;
+    background: #fdf8f8;
+    font-size: 20px;
+    line-height: 1.85;
+    font-weight: 600;
     color: var(--burgundy);
+  }
+
+  /* 초급 용어 */
+  .gloss {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+  }
+
+  .gloss div {
+    padding: 18px 17px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+  }
+
+  .gloss dt {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--burgundy);
+  }
+
+  .gloss dt em {
+    margin-left: 7px;
+    font-family: var(--serif);
+    font-style: normal;
+    font-size: 16px;
+    font-weight: 500;
     letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .gloss dd {
+    margin: 9px 0 0;
+    font-size: 19.5px;
+    line-height: 1.78;
+    color: var(--body);
+  }
+
+  .gloss dd b { color: var(--ink); }
+
+  .gloss dd .eg {
+    display: block;
+    margin-top: 11px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line-2);
+    font-size: 17.5px;
+    line-height: 1.65;
+    color: var(--sage-muted);
+  }
+
+  /* 탱고 4곡 */
+  .tracks { margin: 0; padding: 0; list-style: none; }
+
+  .tracks li {
+    padding: 20px 0 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tracks li:first-child { border-top: 1px solid var(--line); }
+
+  .tracks .tn {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--sage);
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--gold-deep);
+  }
+
+  .tracks b {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .tracks em {
+    display: block;
+    margin-top: 3px;
+    font-style: normal;
+    font-size: 17px;
+    color: var(--muted);
+  }
+
+  .tracks .who {
+    display: block;
+    margin-top: 6px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .tracks p {
+    margin: 10px 0 0;
+    font-size: 19px;
+    line-height: 1.75;
+    color: var(--body);
+  }
+
+  .tracks .yt {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 11px 20px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* 4주 로드맵 */
+  .road { margin: 0; padding: 0; list-style: none; }
+
+  .road li {
+    position: relative;
+    margin-left: 15px;
+    padding: 0 0 24px 44px;
+    border-left: 2px solid var(--sage-line);
+  }
+
+  .road li:last-child { border-left: 0; padding-bottom: 0; }
+
+  .road .wk {
+    position: absolute;
+    left: -17px;
+    top: -2px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 34px;
+    text-align: center;
+  }
+
+  .road li.hot .wk { background: var(--burgundy); }
+
+  .road b {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .road p {
+    margin: 7px 0 0;
+    font-size: 19px;
+    line-height: 1.75;
+    color: var(--body);
+  }
+
+  /* 사실 표 (라벨 + 값) */
+  .facts {
+    display: grid;
+    gap: 0;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .facts li {
+    padding: 13px 2px;
+    border-bottom: 1px solid var(--line);
+    font-size: 19.5px;
+    line-height: 1.6;
+  }
+
+  .facts li b {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--gold-deep);
+  }
+
+  .facts li span {
+    display: block;
+    color: var(--body);
+  }
+
+  .facts.stack li { padding: 14px 2px; }
+
+  /* 강조 박스 */
+  .tipbox {
+    margin-top: 20px;
+    padding: 18px 17px;
+    border-radius: 16px;
+    background: #f8f3e7;
+    border: 1px solid #e8dcc0;
+  }
+
+  .tipbox h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .tipbox p {
+    margin: 9px 0 0;
+    font-size: 19px;
+    line-height: 1.78;
+    color: var(--body);
+  }
+
+  .tipbox a {
+    color: var(--burgundy);
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* 비용 비교 카드 */
+  .compare {
+    display: grid;
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .cmp {
+    padding: 17px 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+  }
+
+  .cmp.hot { border-color: var(--p2-line); background: var(--p2-bg); }
+
+  .cmp h3 {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 10px;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .cmp .tag {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--burgundy);
+    letter-spacing: 0.03em;
   }
 
   .cmp dl {
-    margin: 9px 0 0;
+    margin: 12px 0 0;
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 5px 10px;
-    font-size: 11.5px;
+    gap: 7px 12px;
+    font-size: 18.5px;
+    line-height: 1.55;
   }
 
   .cmp dt { color: var(--muted); }
-  .cmp dd { margin: 0; text-align: right; color: var(--ink-soft); }
+  .cmp dd { margin: 0; text-align: right; color: var(--body); font-weight: 600; }
 
   .cmp .real {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
-    font-size: 11.5px;
+    gap: 10px;
+    margin-top: 13px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(15, 61, 49, 0.12);
+    font-size: 18px;
+    font-weight: 700;
     color: var(--muted);
   }
 
   .cmp .real b {
-    font-size: 17px;
+    font-size: 27px;
     font-weight: 800;
     color: var(--ink);
   }
 
-  .tipbox {
-    margin-top: 14px;
-    padding: 14px 15px;
-    border-radius: 14px;
-    background: var(--cream, #f6f1e6);
-    border: 1px solid #ece4d3;
-  }
-
-  .tipbox h3 {
-    margin: 0;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .tipbox p {
-    margin: 7px 0 0;
-    font-size: 11.5px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-  }
-
-  .qa { margin: 12px 0 0; }
+  /* Q&A */
+  .qa { margin: 0; }
 
   .qa details {
     border-bottom: 1px solid var(--line);
@@ -917,10 +1265,12 @@
 
   .qa summary {
     display: flex;
-    gap: 8px;
-    padding: 13px 0;
-    font-size: 13px;
-    font-weight: 700;
+    align-items: baseline;
+    gap: 10px;
+    padding: 19px 0;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.5;
     color: var(--ink);
     cursor: pointer;
     list-style: none;
@@ -931,368 +1281,229 @@
   .qa summary::after {
     content: "＋";
     margin-left: auto;
-    color: var(--gold);
-    font-weight: 700;
+    flex: 0 0 auto;
+    color: var(--gold-deep);
+    font-weight: 800;
   }
 
   .qa details[open] summary::after { content: "－"; }
 
   .qa .q {
     flex: 0 0 auto;
-    font-size: 11px;
-    color: var(--gold);
-    letter-spacing: 0.08em;
-    padding-top: 2px;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--gold-deep);
+    letter-spacing: 0.02em;
   }
 
   .qa p {
-    margin: 0 0 14px 26px;
-    font-size: 12px;
-    line-height: 1.75;
-    color: var(--ink-soft);
+    margin: 0 0 20px 34px;
+    font-size: 19px;
+    line-height: 1.85;
+    color: var(--body);
   }
 
+  /* 뿌락 · 밀롱가 카드 */
   .prac {
     display: grid;
-    gap: 8px;
-    margin-top: 12px;
+    gap: 12px;
+    margin-top: 18px;
   }
 
   .prac div {
-    padding: 12px 13px;
+    padding: 17px 16px;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 16px;
     background: #fff;
   }
 
   .prac .day {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--gold);
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 8px;
+    background: var(--sage);
+    box-shadow: inset 0 0 0 1px var(--sage-line);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--sage-muted);
   }
 
   .prac b {
     display: block;
-    margin-top: 3px;
-    font-size: 13px;
-    font-weight: 700;
+    margin-top: 8px;
+    font-size: 21px;
+    font-weight: 800;
     color: var(--ink);
   }
 
   .prac .time {
-    margin-top: 4px;
-    font-size: 14px;
-    font-weight: 700;
+    margin-top: 6px;
+    font-size: 21px;
+    font-weight: 800;
     color: var(--burgundy);
   }
 
   .prac p {
-    margin: 6px 0 0;
-    font-size: 11.5px;
-    line-height: 1.6;
-    color: var(--muted);
+    margin: 8px 0 0;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--body);
   }
 
-  @media (min-width: 431px) {
-    .hero { border-radius: 0 0 22px 22px; }
-  }
-  /* ───────── 내 또래 반 · 용어 · 음악 · 로드맵 (v3) ───────── */
-  .age { display: grid; gap: 10px; margin-top: 10px; }
+  .prac .time + p { margin-top: 6px; }
 
-  .age-card {
-    padding: 14px 14px 13px;
-    border: 1px solid var(--sage-line);
-    border-radius: 14px;
-    background: var(--sage);
-  }
-
-  .age-cap {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--burgundy);
-  }
-
-  .age-time {
-    margin: 4px 0 0;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .age-card p:last-child {
-    margin: 6px 0 0;
-    font-size: 11.5px;
+  /* 마무리 한 줄 */
+  .quote {
+    margin: 34px 0 0;
+    padding: 22px 20px;
+    border-top: 2px solid var(--burgundy);
+    border-bottom: 2px solid var(--burgundy);
+    font-size: 24px;
     line-height: 1.65;
-    color: var(--muted);
-  }
-
-  .quote-in {
-    margin: 20px 0 0;
-    padding: 14px 14px 14px 16px;
-    border-left: 2px solid var(--burgundy);
-    font-size: 13px;
-    line-height: 1.8;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--burgundy);
-  }
-
-  .gloss dd .eg {
-    display: block;
-    margin-top: 7px;
-    font-size: 11px;
-    color: var(--sage-muted);
-  }
-
-  .tracks { margin: 12px 0 0; padding: 0; list-style: none; }
-
-  .tracks li {
-    padding: 14px 0 13px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .tracks li:first-child { border-top: 1px solid var(--line); }
-
-  .tracks .tn {
-    display: block;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    color: var(--gold);
-  }
-
-  .tracks b {
-    display: inline-block;
-    margin-top: 4px;
-    font-size: 14.5px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .tracks em {
-    margin-left: 6px;
-    font-style: normal;
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .tracks .who {
-    display: block;
-    margin-top: 3px;
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .tracks p {
-    margin: 7px 0 0;
-    font-size: 12px;
-    line-height: 1.65;
-    color: var(--ink-soft);
-  }
-
-  .tracks .yt {
-    display: inline-block;
-    margin-top: 9px;
-    padding: 8px 14px;
-    border: 1px solid var(--sage-line);
-    border-radius: 999px;
-    background: #fff;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--ink);
-    text-decoration: none;
-  }
-
-  .road { margin: 14px 0 0; padding: 0; list-style: none; }
-
-  .road li {
-    position: relative;
-    margin-left: 9px;
-    padding: 0 0 16px 30px;
-    border-left: 1px solid var(--sage-line);
-  }
-
-  .road li:last-child { border-left: 0; padding-bottom: 0; }
-
-  .road .wk {
-    position: absolute;
-    left: -10px;
-    top: 0;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: var(--ink);
-    color: #fff;
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 20px;
     text-align: center;
   }
 
-  .road li.hot .wk { background: var(--burgundy); }
-
-  .road b {
+  /* 하단 주 CTA — 원데이 예약 바로가기 (전화는 그 아래 보조 줄) */
+  .book-cta {
     display: block;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .road p {
-    margin: 5px 0 0;
-    font-size: 11.5px;
-    line-height: 1.65;
-    color: var(--ink-soft);
-  }
-
-  .tipbox a { color: var(--burgundy); font-weight: 700; text-decoration: none; white-space: nowrap; }
-
-  .note-l { text-align: left; font-size: 11px; }
-
-  .facts.stack li {
-    display: block;
-    padding: 9px 2px;
-  }
-
-  .facts.stack li b { display: block; }
-
-  .facts.stack li span {
-    display: block;
-    margin-top: 3px;
-    font-size: 11.5px;
-    line-height: 1.55;
-  }
-
-  /* ───────── v5: 목차만 공개 · 신청 후 본문 열림 ───────── */
-  .toc { margin-top: 22px; }
-
-  .toc-list {
-    margin: 14px 0 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--line);
-  }
-
-  .toc-list li {
-    display: grid;
-    grid-template-columns: 20px 1fr auto;
-    gap: 10px;
-    align-items: baseline;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .toc-list .n {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--gold);
-  }
-
-  .toc-list .tx b {
-    display: block;
-    font-size: 13.5px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-
-  .toc-list .tx span {
-    display: block;
-    margin-top: 3px;
-    font-size: 11.5px;
-    line-height: 1.55;
-    color: var(--muted);
-  }
-
-  .toc-list .pg {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--gold);
-    white-space: nowrap;
-  }
-
-  .toc-note {
-    margin: 11px 0 0;
-    font-size: 10.5px;
-    line-height: 1.65;
-    color: var(--muted);
-  }
-
-  .btn-cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    height: 50px;
-    margin-top: 16px;
-    border: 1px solid var(--ink);
-    border-radius: 14px;
-    background: #fff;
-    color: var(--ink);
-    font-size: 13.5px;
-    font-weight: 700;
+    margin: 26px 0 0;
+    padding: 22px 20px 21px;
+    border-radius: 20px;
+    background: var(--ink);
+    box-shadow: 0 10px 22px rgba(15, 61, 49, 0.2);
+    text-align: center;
     text-decoration: none;
+    color: #fff;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .btn-cta em {
+  .book-cta .cap {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--gold-soft);
+  }
+
+  .book-cta .main {
+    display: block;
+    margin-top: 10px;
+    font-size: clamp(23px, 6vw, 28px);
+    line-height: 1.35;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  .book-cta .main em {
     font-style: normal;
-    font-size: 12px;
+    margin-left: 6px;
+    color: var(--gold-soft);
+  }
+
+  .book-cta .sub2 {
+    display: block;
+    margin-top: 10px;
+    font-size: 16.5px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .phone-line {
+    margin: 16px 0 0;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .phone-line a {
+    color: var(--ink);
+    font-weight: 800;
+    text-decoration: none;
+    border-bottom: 2px solid var(--sage-line);
+  }
+
+  .foot {
+    margin: 32px 0 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 15.5px;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+
+  .foot .name {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--serif);
+    font-size: 16px;
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
     color: var(--gold);
   }
 
-  .unlocked-note {
-    margin: 26px 0 0;
-    padding: 12px 14px;
-    border: 1px solid var(--sage-line);
-    border-radius: 12px;
-    background: var(--sage);
-    font-size: 11.5px;
-    line-height: 1.6;
-    color: var(--sage-muted);
+  .foot a { color: var(--sage-muted); text-decoration: none; font-weight: 600; }
+
+  @media (min-width: 431px) {
+    .hero { border-radius: 0 0 24px 24px; }
   }
 
-  /* 데스크톱 — 목차(좌) · 신청 폼(우) 한눈에 */
+  /* ───────── 데스크톱 — 목차(좌) · 신청 폼(우) ───────── */
   @media (min-width: 860px) {
-    .page { max-width: 1000px; padding: 0 44px calc(56px + env(safe-area-inset-bottom)); }
+    :root {
+      --fs-body: 21px;
+      --fs-small: 17px;
+      --fs-lead: 20px;
+      --fs-h1: 46px;
+      --fs-h2: 33px;
+      --fs-h3: 25px;
+    }
 
-    .hero { margin: 0 -44px; padding: 54px 44px 50px; border-radius: 0 0 26px 26px; }
-    .hero h1 { font-size: 42px; line-height: 1.26; }
-    .hero .eyebrow { font-size: 11px; }
-    .hero .lead { margin-top: 15px; font-size: 15px; line-height: 1.85; }
-    .chips { margin-top: 20px; gap: 8px; }
-    .chips li { padding: 6px 13px; font-size: 11.5px; }
+    .page { max-width: 1080px; padding: 0 44px calc(64px + env(safe-area-inset-bottom)); }
+
+    .hero { margin: 0 -44px; padding: 60px 44px 54px; border-radius: 0 0 28px 28px; }
+    .hero h1 { font-size: 46px; line-height: 1.28; }
+    .hero .eyebrow { font-size: 16px; }
+    .hero .lead { margin-top: 18px; font-size: 21px; line-height: 1.85; }
+    .chips { margin-top: 22px; gap: 9px; }
+    .chips li { padding: 8px 15px; font-size: 16px; }
 
     .top-grid {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 30px;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 40px;
       align-items: start;
-      margin-top: 34px;
+      margin-top: 40px;
     }
 
     .top-grid .toc { margin-top: 0; }
-    .form-col { position: sticky; top: 30px; }
+    .form-col { position: sticky; top: 32px; }
     .form-col .card { margin-top: 0; }
-    .form-col .card + .card { margin-top: 14px; }
+    .form-col .card + .card { margin-top: 16px; }
 
-    .toc-list li { padding: 13px 0; }
-    .toc-list .tx b { font-size: 14.5px; }
-    .toc-list .tx span { font-size: 12px; }
+    .toc-part { padding: 20px 20px 8px; }
+    .toc-items li { padding: 16px 0; }
+    .toc-items .tx b { font-size: 20px; }
+    .toc-items .tx span { font-size: 17px; }
 
     #guide-body,
     .quote,
     .book-cta,
     .phone-line,
-    .foot { max-width: 760px; margin-left: auto; margin-right: auto; }
+    .foot { max-width: 800px; margin-left: auto; margin-right: auto; }
 
-    #guide-body { margin-top: 42px; }
+    #guide-body { margin-top: 52px; }
     .unlocked-note { margin-top: 0; }
-    .quote { font-size: 16px; }
+    .quote { font-size: 27px; }
     .book-cta,
-    .phone-line { max-width: 520px; }
+    .phone-line { max-width: 560px; }
   }
 </style>
 </head>
@@ -1328,20 +1539,52 @@
       <span class="count">10페이지</span>
     </div>
     <p class="lead2">
-      첫 수업 전날 밤에 한 번 읽으면 되는 분량입니다. 어떤 장이 내게 필요한지부터 보세요.
+      첫 수업 전날 밤에 한 번 읽으면 되는 분량입니다. 세 묶음으로 나눠 두었으니,
+      오늘 필요한 묶음부터 보세요.
     </p>
 
-    <ol class="toc-list">
-      <li><span class="n">01</span><span class="tx"><b>집에서 1분, 자세 테스트</b><span>벽·문틀·한 발로 1분, 셋 중 하나만 걸려도 첫날 고칩니다</span></span><span class="pg">p.2</span></li>
-      <li><span class="n">02</span><span class="tx"><b>준비물 OX · 첫날 에티켓 5</b><span>사러 갈 것은 없습니다. 신발만 다르게, 나머지는 있던 옷으로</span></span><span class="pg">p.3</span></li>
-      <li><span class="n">03</span><span class="tx"><b>딱 초급 용어 3</b><span>첫날 선생님이 쓰는 말, 이 셋이면 거의 다 들립니다</span></span><span class="pg">p.4</span></li>
-      <li><span class="n">04</span><span class="tx"><b>산책하듯 걷기 좋은 탱고 4곡</b><span>템포가 안정된 네 곡, 안내서에서 QR로 바로 듣기</span></span><span class="pg">p.5</span></li>
-      <li><span class="n">05</span><span class="tx"><b>4주 로드맵</b><span>1주부터 4주까지, 주마다 가져갈 것 하나와 숙제 한 줄</span></span><span class="pg">p.6</span></li>
-      <li><span class="n">06</span><span class="tx"><b>첫 밀롱가 치트키</b><span>눈빛으로 신청하고 3~4곡이 한 세트인 이유 — 다섯 가지만</span></span><span class="pg">p.7</span></li>
-      <li><span class="n">07</span><span class="tx"><b>실부담 계산표</b><span>같은 4주를 가장 싸게 시작하는 순서 (안내서 본 사람만)</span></span><span class="pg">p.8</span></li>
-      <li><span class="n">08</span><span class="tx"><b>초보 Q&amp;A 5</b><span>보강 · 남자 리더 · 무릎과 허리 · 혼자 오는 80% · 다음 레벨</span></span><span class="pg">p.9</span></li>
-      <li><span class="n">09</span><span class="tx"><b>수업 다음 자리, 뿌락과 밀롱가</b><span>12월 일정과 초급반 시간표까지 한 장에</span></span><span class="pg">p.10</span></li>
-    </ol>
+    <div class="toc-parts">
+
+      <section class="toc-part p1">
+        <div class="toc-part-head">
+          <span class="part-badge">PART 1</span>
+          <b>방문 전 준비</b>
+          <span class="part-desc">오기 전에 1분이면 끝나는 것 — 자세 테스트와 준비물</span>
+        </div>
+        <ol class="toc-items">
+          <li><span class="n">01</span><span class="tx"><b>집에서 1분, 자세 테스트</b><span>벽·문틀·한 발로 1분, 셋 중 하나만 걸려도 첫날 고칩니다</span></span><span class="pg">p.2</span></li>
+          <li><span class="n">02</span><span class="tx"><b>준비물 OX · 첫날 에티켓 5</b><span>사러 갈 것은 없습니다. 신발만 다르게, 나머지는 있던 옷으로</span></span><span class="pg">p.3</span></li>
+        </ol>
+      </section>
+
+      <section class="toc-part p2">
+        <div class="toc-part-head">
+          <span class="part-badge">PART 2</span>
+          <b>첫날 90분 &amp; 기초</b>
+          <span class="part-desc">첫날 쓰는 말 · 듣는 음악 · 4주 흐름</span>
+        </div>
+        <ol class="toc-items">
+          <li><span class="n">03</span><span class="tx"><b>딱 초급 용어 3</b><span>첫날 선생님이 쓰는 말, 이 셋이면 거의 다 들립니다</span></span><span class="pg">p.4</span></li>
+          <li><span class="n">04</span><span class="tx"><b>산책하듯 걷기 좋은 탱고 4곡</b><span>템포가 안정된 네 곡, 안내서에서 QR로 바로 듣기</span></span><span class="pg">p.5</span></li>
+          <li><span class="n">05</span><span class="tx"><b>4주 로드맵</b><span>1주부터 4주까지, 주마다 가져갈 것 하나와 숙제 한 줄</span></span><span class="pg">p.6</span></li>
+        </ol>
+      </section>
+
+      <section class="toc-part p3">
+        <div class="toc-part-head">
+          <span class="part-badge">PART 3</span>
+          <b>밀롱가 · 비용 · Q&amp;A</b>
+          <span class="part-desc">수업 다음 자리와 돈 이야기 — 파티, 실부담, 자주 묻는 것</span>
+        </div>
+        <ol class="toc-items">
+          <li><span class="n">06</span><span class="tx"><b>첫 밀롱가 치트키</b><span>눈빛으로 신청하고 3~4곡이 한 세트인 이유 — 다섯 가지만</span></span><span class="pg">p.7</span></li>
+          <li><span class="n">07</span><span class="tx"><b>실부담 계산표</b><span>같은 4주를 가장 싸게 시작하는 순서 (안내서 본 사람만)</span></span><span class="pg">p.8</span></li>
+          <li><span class="n">08</span><span class="tx"><b>초보 Q&amp;A 5</b><span>보강 · 남자 리더 · 무릎과 허리 · 혼자 오는 80% · 다음 레벨</span></span><span class="pg">p.9</span></li>
+          <li><span class="n">09</span><span class="tx"><b>수업 다음 자리, 뿌락과 밀롱가</b><span>12월 일정과 초급반 시간표까지 한 장에</span></span><span class="pg">p.10</span></li>
+        </ol>
+      </section>
+
+    </div>
 
     <p class="toc-note">
       표지(p.1) + 본문 9장 = 10페이지 · 신청 즉시 PDF로 내려받아 인쇄해 두셔도 좋습니다.
@@ -1420,10 +1663,16 @@
   <p class="unlocked-note">신청해 주셔서 감사합니다. 여기부터 안내서 본문 전체입니다.</p>
 
   <section class="section" id="test">
-    <div class="section-head">
-      <h2>01 · 집에서 1분, 자세 테스트</h2>
-      <span class="count">3가지</span>
-    </div>
+    <header class="ch p1">
+      <div class="ch-top">
+        <span class="ch-no">01</span>
+        <div class="ch-meta">
+          <span class="ch-part">PART 1 · 방문 전 준비</span>
+          <span class="count">3가지</span>
+        </div>
+      </div>
+      <h2>집에서 1분, 자세 테스트</h2>
+    </header>
     <p class="lead2">
       탱고는 화려한 발 동작보다 걷기가 먼저인 춤입니다. 걷기가 되려면 몸이 먼저 서야 합니다.
       아래 세 가지는 집에서 1분이면 되고, 하나라도 걸려도 괜찮습니다. 첫 90분에 그 셋을 하나씩 고칩니다.
@@ -1470,28 +1719,27 @@
     </p>
 
     <p class="label">첫날 90분은 이렇게 흐릅니다</p>
-    <div class="timeline" aria-hidden="true">
-      <div class="light" style="flex:20">20분</div>
-      <div class="dark" style="flex:25">25분</div>
-      <div class="light" style="flex:15">15분</div>
-      <div class="dark" style="flex:20">20분</div>
-      <div class="light" style="flex:10">10분</div>
-    </div>
-    <div class="tl-labels" aria-hidden="true">
-      <div style="flex:20">인사 &amp;<br />탱고 히스토리</div>
-      <div style="flex:25">몸풀기<br />걷기</div>
-      <div style="flex:15">Salida 탱고<br />기본스텝</div>
-      <div style="flex:20">아브라소</div>
-      <div style="flex:10">한 곡에<br />맞춰</div>
-    </div>
+    <ol class="steps">
+      <li><span class="min">20분</span><span class="what">인사 &amp; 탱고 히스토리</span></li>
+      <li><span class="min">25분</span><span class="what">몸풀기 걷기</span></li>
+      <li><span class="min">15분</span><span class="what">Salida 탱고 기본스텝</span></li>
+      <li><span class="min">20분</span><span class="what">아브라소</span></li>
+      <li><span class="min">10분</span><span class="what">한 곡에 맞춰</span></li>
+    </ol>
     <p class="tl-note">마지막 10분은 마무리 1곡 — 한 곡을 처음부터 끝까지 걷습니다.</p>
   </section>
 
   <section class="section" id="first-day">
-    <div class="section-head">
-      <h2>02 · 준비물은? 슈즈 &amp; 의상 그리고 매너</h2>
-      <span class="count">OX 5 · 에티켓 5</span>
-    </div>
+    <header class="ch p1">
+      <div class="ch-top">
+        <span class="ch-no">02</span>
+        <div class="ch-meta">
+          <span class="ch-part">PART 1 · 방문 전 준비</span>
+          <span class="count">OX 5 · 에티켓 5</span>
+        </div>
+      </div>
+      <h2>준비물은? 슈즈 &amp; 의상 그리고 매너</h2>
+    </header>
     <p class="lead2">사러 갈 것은 없습니다. 있던 옷으로 오시면 됩니다. 신발만 실내에서 신을 수 있는 것으로.</p>
 
     <ul class="ox">
@@ -1511,8 +1759,8 @@
       <li><span class="num">05</span><span><b>홀 안에서</b>신발은 문 앞에서 갈아 신고, 휴대폰은 무음. 못 따라가면 “한 번 더요” — 아무도 쳐다보지 않습니다.</span></li>
     </ul>
 
-    <div class="section-head" style="margin-top:24px">
-      <h2>나이가 걱정돼요 — 내 또래와 함께</h2>
+    <div class="subhead">
+      <h3>나이가 걱정돼요 — 내 또래와 함께</h3>
       <span class="count">3040 · 60+</span>
     </div>
     <div class="age">
@@ -1532,10 +1780,16 @@
   </section>
 
   <section class="section" id="terms">
-    <div class="section-head">
-      <h2>03 · 딱 초급에 쓰는 용어 3</h2>
-      <span class="count">아브라소 · 살리다 · 론다</span>
-    </div>
+    <header class="ch p2">
+      <div class="ch-top">
+        <span class="ch-no">03</span>
+        <div class="ch-meta">
+          <span class="ch-part">PART 2 · 첫날 90분 &amp; 기초</span>
+          <span class="count">아브라소 · 살리다 · 론다</span>
+        </div>
+      </div>
+      <h2>딱 초급에 쓰는 용어 3</h2>
+    </header>
     <p class="lead2">
       첫 수업에서 선생님이 쓰는 말은 이 셋이면 거의 다 됩니다. 어려운 용어는 나중에 배워도 늦지 않습니다.
       셋 다 스페인어지만, 외우지 말고 뜻만 알면 됩니다.
@@ -1554,10 +1808,16 @@
   </section>
 
   <section class="section" id="music">
-    <div class="section-head">
-      <h2>04 · 산책하듯 걷기 좋은 탱고 4곡</h2>
-      <span class="count">바로 듣기</span>
-    </div>
+    <header class="ch p2">
+      <div class="ch-top">
+        <span class="ch-no">04</span>
+        <div class="ch-meta">
+          <span class="ch-part">PART 2 · 첫날 90분 &amp; 기초</span>
+          <span class="count">바로 듣기</span>
+        </div>
+      </div>
+      <h2>산책하듯 걷기 좋은 탱고 4곡</h2>
+    </header>
     <p class="lead2">
       탱고 음악은 처음엔 다 빠르게 들립니다. 아래 네 곡은 템포가 안정되고 프레이즈가 길어서 한 걸음에 1~2초로 걷는 연습에 좋습니다.
       이어폰 끼고 동네 한 바퀴, 4주 동안 이 네 곡이면 충분합니다.
@@ -1608,10 +1868,16 @@
   </section>
 
   <section class="section" id="roadmap">
-    <div class="section-head">
-      <h2>05 · 4주 후 내 모습</h2>
-      <span class="count">1주 → 4주</span>
-    </div>
+    <header class="ch p2">
+      <div class="ch-top">
+        <span class="ch-no">05</span>
+        <div class="ch-meta">
+          <span class="ch-part">PART 2 · 첫날 90분 &amp; 기초</span>
+          <span class="count">1주 → 4주</span>
+        </div>
+      </div>
+      <h2>4주 후 내 모습</h2>
+    </header>
     <p class="lead2">4주는 짧습니다. 그런데 순서대로 걸으면 마지막 주에 파티에서 한 곡이 남습니다. 주마다 하나씩만 가져가세요.</p>
 
     <ol class="road">
@@ -1631,10 +1897,16 @@
   </section>
 
   <section class="section" id="milonga">
-    <div class="section-head">
-      <h2>06 · 첫 밀롱가 치트키</h2>
-      <span class="count">1장 요약</span>
-    </div>
+    <header class="ch p3">
+      <div class="ch-top">
+        <span class="ch-no">06</span>
+        <div class="ch-meta">
+          <span class="ch-part">PART 3 · 밀롱가 · 비용 · Q&A</span>
+          <span class="count">1장 요약</span>
+        </div>
+      </div>
+      <h2>첫 밀롱가 치트키</h2>
+    </header>
     <p class="lead2">밀롱가는 시험이 아니라 파티입니다. 규칙은 다섯 개면 충분하고, 나머지는 앉아서 보면 배워집니다.</p>
 
     <ul class="etq">
@@ -1655,10 +1927,16 @@
   </section>
 
   <section class="section" id="discount">
-    <div class="section-head">
-      <h2>07 · 같은 4주를, 가장 싸게 시작하는 순서</h2>
-      <span class="count">안내서 본 사람만</span>
-    </div>
+    <header class="ch p3">
+      <div class="ch-top">
+        <span class="ch-no">07</span>
+        <div class="ch-meta">
+          <span class="ch-part">PART 3 · 밀롱가 · 비용 · Q&A</span>
+          <span class="count">안내서 본 사람만</span>
+        </div>
+      </div>
+      <h2>같은 4주를, 가장 싸게 시작하는 순서</h2>
+    </header>
     <p class="lead2">
       원데이를 듣고 그날 등록하는 쪽이 정규반을 바로 등록하는 것보다 손해가 아닙니다.
       90분이 덤으로 붙고 총액은 1만 원 줄어듭니다. 순서가 핵심입니다.
@@ -1718,10 +1996,16 @@
   </section>
 
   <section class="section" id="qa">
-    <div class="section-head">
-      <h2>08 · 초보가 제일 많이 묻는 다섯 가지</h2>
-      <span class="count">남한테 물어보기 민망한</span>
-    </div>
+    <header class="ch p3">
+      <div class="ch-top">
+        <span class="ch-no">08</span>
+        <div class="ch-meta">
+          <span class="ch-part">PART 3 · 밀롱가 · 비용 · Q&A</span>
+          <span class="count">남한테 물어보기 민망한</span>
+        </div>
+      </div>
+      <h2>초보가 제일 많이 묻는 다섯 가지</h2>
+    </header>
 
     <div class="qa">
       <details>
@@ -1749,10 +2033,16 @@
   </section>
 
   <section class="section" id="after">
-    <div class="section-head">
-      <h2>09 · 수업 다음에 오는 자리, 뿌락과 밀롱가</h2>
-      <span class="count">누구나 참석</span>
-    </div>
+    <header class="ch p3">
+      <div class="ch-top">
+        <span class="ch-no">09</span>
+        <div class="ch-meta">
+          <span class="ch-part">PART 3 · 밀롱가 · 비용 · Q&A</span>
+          <span class="count">누구나 참석</span>
+        </div>
+      </div>
+      <h2>수업 다음에 오는 자리, 뿌락과 밀롱가</h2>
+    </header>
     <p class="lead2">배운 것은 수업 다음 자리에서 몸에 남습니다. 처음엔 뿌락부터 오세요.</p>
 
     <div class="prac">
@@ -1784,8 +2074,8 @@
 
     <p class="form-note">뿌락·밀롱가 참가비는 자리마다 달라서, 오시기 전에 전화로 확인하시면 정확합니다.</p>
 
-    <div class="section-head" style="margin-top:24px">
-      <h2>12월 초급반</h2>
+    <div class="subhead">
+      <h3>12월 초급반</h3>
       <span class="count">4주 100,000원</span>
     </div>
     <ul class="facts">
@@ -1796,8 +2086,8 @@
       <li><b>당일 등록</b> <span>첫 4주 70,000원 (원데이 비용 차감)</span></li>
     </ul>
 
-    <div class="section-head" style="margin-top:24px">
-      <h2>오시는 길</h2>
+    <div class="subhead">
+      <h3>오시는 길</h3>
       <span class="count">신논현역 도보 4분</span>
     </div>
     <ul class="facts">
