@@ -663,6 +663,17 @@
     font-weight: 700;
   }
 
+  .walk-note {
+    margin: 14px 0 0;
+    padding: 11px 13px;
+    border: 1px solid var(--sage-line);
+    border-radius: 8px;
+    background: var(--sage);
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--sage-muted);
+  }
+
   .timeline {
     display: flex;
     margin-top: 12px;
@@ -689,6 +700,14 @@
     color: var(--muted);
     text-align: center;
     line-height: 1.4;
+  }
+
+  .tl-note {
+    margin: 8px 0 0;
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--muted);
+    text-align: right;
   }
 
   .ox {
@@ -1210,7 +1229,7 @@
     </div>
     <ul class="index-list">
       <li><span class="n">01</span><a href="#test"><b>집에서 1분, 자세 테스트</b>거북목·굽은 등 자가체크 &amp; 90분에 걷게 되는 3가지 원리</a></li>
-      <li><span class="n">02</span><a href="#first-day"><b>준비물 &amp; 에티켓</b>슈즈·의상 OX 6 · 지켜야 할 에티켓 5 · 내 또래 반</a></li>
+      <li><span class="n">02</span><a href="#first-day"><b>준비물 &amp; 에티켓</b>슈즈·의상 OX 5 · 지켜야 할 에티켓 5 · 내 또래 반</a></li>
       <li><span class="n">03</span><a href="#terms"><b>딱 초급 용어 3</b>아브라소 · 살리다 · 론다, 이 셋이면 첫날 설명이 다 들립니다</a></li>
       <li><span class="n">04</span><a href="#music"><b>산책용 탱고 4곡</b>산책하듯 걷기 좋은 명곡 4곡 + 바로 듣기 링크</a></li>
       <li><span class="n">05</span><a href="#roadmap"><b>4주 후 내 모습</b>1주 아브라소 → 2주 살리다 → 3주 오초 → 4주 밀롱가 1곡</a></li>
@@ -1256,48 +1275,52 @@
       <p class="big">8:2</p>
       <p class="cap">몸 8 · 설명 2</p>
       <p>
-        90분 중 설명은 앞뒤 20분, 나머지 70분은 걷고 세우고 음악에 맞춰 봅니다.
+        90분 중 설명은 앞 20분, 나머지 70분은 걷고 세우고 음악에 맞춰 봅니다.
         그래서 머리로 외우기 전에 몸이 먼저 걷습니다. 첫날 한 곡을 걷는 이유입니다.
       </p>
     </div>
 
     <ul class="rules">
       <li><b>무게부터</b>발 순서를 외우지 않습니다. 어느 발로 무게를 넘기는지부터 익힙니다.</li>
-      <li><b>걷기 먼저</b>한 걸음에 1~2초. 천천히 걷는 것이 이 춤의 기본기입니다.</li>
+      <li><b>걷기 먼저</b>2박에 한 걸음이 탱고의 정박. 천천히 걷는 것이 이 춤의 기본기입니다.</li>
       <li><b>한 곡 통째로</b>중간에 멈추지 않고 끝까지 갑니다. 끊기면 몸이 굳습니다.</li>
     </ul>
 
+    <p class="walk-note">
+      한 곡에 맞춰 걷기, 걷다 멈추기, 앞·옆·뒤로 걸어보기. 함께 걷다 보면 한 곡이 짧게 느껴질 겁니다.
+    </p>
+
     <p class="label">첫날 90분은 이렇게 흐릅니다</p>
     <div class="timeline" aria-hidden="true">
-      <div class="light" style="flex:10">10분</div>
+      <div class="light" style="flex:20">20분</div>
       <div class="dark" style="flex:25">25분</div>
       <div class="light" style="flex:15">15분</div>
-      <div class="dark" style="flex:30">30분</div>
+      <div class="dark" style="flex:20">20분</div>
       <div class="light" style="flex:10">10분</div>
     </div>
     <div class="tl-labels" aria-hidden="true">
-      <div style="flex:10">인사·<br />몸풀기</div>
-      <div style="flex:25">걷기</div>
-      <div style="flex:15">축·<br />아브라소</div>
-      <div style="flex:30">음악에 맞춰<br />한 곡</div>
-      <div style="flex:10">질문·<br />정리</div>
+      <div style="flex:20">인사 &amp;<br />탱고 히스토리</div>
+      <div style="flex:25">몸풀기<br />걷기</div>
+      <div style="flex:15">Salida 탱고<br />기본스텝</div>
+      <div style="flex:20">아브라소</div>
+      <div style="flex:10">한 곡에<br />맞춰</div>
     </div>
+    <p class="tl-note">마지막 10분은 마무리 1곡 — 한 곡을 처음부터 끝까지 걷습니다.</p>
   </section>
 
   <section class="section" id="first-day">
     <div class="section-head">
       <h2>02 · 준비물은? 슈즈 &amp; 의상 그리고 매너</h2>
-      <span class="count">OX 6 · 에티켓 5</span>
+      <span class="count">OX 5 · 에티켓 5</span>
     </div>
-    <p class="lead2">사러 갈 것은 없습니다. 있던 옷으로 오시면 됩니다. 신발만 바닥이 잡히는 것으로.</p>
+    <p class="lead2">사러 갈 것은 없습니다. 있던 옷으로 오시면 됩니다. 신발만 실내에서 신을 수 있는 것으로.</p>
 
     <ul class="ox">
       <li><span class="mark x" aria-hidden="true">X</span><span><b>굽 높은 구두·힐</b><span class="why">무게가 앞으로 쏠려 축이 흔들립니다. 탱고 슈즈는 4주 뒤에 사도 늦지 않습니다.</span></span></li>
-      <li><span class="mark x" aria-hidden="true">X</span><span><b>슬리퍼·크록스</b><span class="why">발이 신발 안에서 미끄러져 중심이 무너집니다. 바닥이 잡히는 신발이어야 합니다.</span></span></li>
+      <li><span class="mark x" aria-hidden="true">X</span><span><b>슬리퍼·크록스</b><span class="why">발이 신발 안에서 미끄러져 중심이 무너집니다. 발에 맞게 잡아 주는 신발이어야 합니다.</span></span></li>
       <li><span class="mark x" aria-hidden="true">X</span><span><b>두꺼운 겨울 코트 그대로</b><span class="why">홀은 덥습니다. 갈아입을 옷 한 벌을 챙기면 훨씬 편합니다.</span></span></li>
       <li><span class="mark o" aria-hidden="true">O</span><span><b>편한 평상복</b><span class="why">청바지·면바지에 셔츠나 니트면 충분합니다. 드레스는 아직 안 입으셔도 됩니다.</span></span></li>
-      <li><span class="mark o" aria-hidden="true">O</span><span><b>실내 운동화 한 켤레</b><span class="why">밑창이 미끄럽지 않은 것. 실내에서만 신을 신발을 가방에 넣어 오세요.</span></span></li>
-      <li><span class="mark o" aria-hidden="true">O</span><span><b>양말 여분</b><span class="why">맨발로는 홀에 들어가지 않습니다. 갈아 신을 양말이 있으면 좋습니다.</span></span></li>
+      <li><span class="mark o" aria-hidden="true">O</span><span><b>실내 운동화 한 켤레</b><span class="why">밑창이 미끄러워 턴이 잘되는 운동화나 재즈화. 실내에서만 신을 신발을 가방에 넣어 오세요.</span></span></li>
     </ul>
 
     <p class="label">지켜야 할 에티켓 5 — 첫날부터</p>
