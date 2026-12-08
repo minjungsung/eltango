@@ -17,7 +17,9 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 - **카드화** — 자세 테스트·용어·4곡·비교표·뿌락 카드의 여백·테두리·글자를 키우고, `.facts` 는 라벨(골드) 위 / 값(본문색) 아래 2단 행으로 바꿔 표처럼 읽히게 했다.
 - **유지** — 게이트 구조(`#guide-body`·`done-card` hidden, `localStorage eltango-guide-unlocked-v1`, PDF 언락), 확정 팩트(2박에 한 걸음 · 90분 20/25/15/20/10 · 실내 운동화 한 켤레 · 볼레오/딴다/론다 · Lv.2~4 · 원데이 30,000 · 땅게라 35,000 · 4주 100,000 · 당일 70,000 · 리뷰 10,000 환급), 하단 `네이버 원데이 예약 바로가기` CTA 와 안심번호 `0507-1404-9899`.
 
-**Validation:** `<style>` 중괄호 225/225, 태그 25종 개수 일치, 미정의 클래스 0, 금지 문자열(양말·볼레오·뗀다·라운다·개인번호) 0, 필수 팩트 21건 존재. 라이브 390px·1440px에서 `scrollWidth <= clientWidth` 와 계산된 `fontSize` 측정(아래 리포트).
+**Validation:** `<style>` 중괄호 225/225, 태그 25종 개수 일치, 미정의 클래스 0, 금지 문자열(양말·볼레오·뗀다·라운다·개인번호) 0, 필수 팩트 21건 존재.
+
+**Measured (live, PR #168 → `f92e4c0`, 2026-12-09 01:33 KST):** 390px 콘텐츠 폭에서 `documentElement.scrollWidth 390 = clientWidth 390`(가로 스크롤 0), 넘침 요소 0건. 계산된 글자 크기 — 본문 `.ox li` 19.5px / `.test p` 19.5px / `.gloss dd` 19.5px / `.steps .what` 19.5px · 챕터 제목 `.ch h2` 27px · 히어로 h1 31px · 목차 항목 19.5px·티저 16.5px · 폼 라벨 18px·입력 19px·제출 20px · 실부담 `.real b` 27px · 하단 CTA `.main` 24.3px · 푸터 15.5px · `body` 20px. 데스크톱(1920px 뷰포트) — `scrollWidth = clientWidth 1905`, 넘침 0, `body` 21px · h1 46px · 챕터 33px · CTA 28px. 신청 전 화면에서 `#guide-body`·`#done-card` 가 `hidden` 인 채로 렌더되는 것도 확인(게이트 유지). 스크린샷 `downloads/eltango-guide/`.
 
 ## 2026-12-08 — `/guide` 하단 주 CTA를 원데이 예약 바로가기로 교체
 
