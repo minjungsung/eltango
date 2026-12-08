@@ -6,6 +6,22 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-09 — 강사 공유용 숨은 대관일정표 `/rental` 라이브
+
+**Shipped:** 피클을 쓰지 않는 강사님이 **로그인 없이 카톡 링크로 바로 보는 A·B홀 대관일정표** — `https://eltango.vercel.app/rental` (PR #170 · #172 / `3a42533`). 원장님이 12/3 미니앱(`mini-apps/eltango-schedule`)을 강사들과 공유할 방법으로 고른 **3번 = 공식 홈페이지 숨은 페이지**.
+
+- **화면** (`public/rental.html` 단일 파일, 외부 의존은 Pretendard 폰트뿐) — ① 월 달력(날짜마다 A홀 딥그린·B홀 버건디 점) ② 선택일 **A·B홀 2열 타임테이블**(10:00~23:00 — 빈 시간은 `대관 가능 13:00~19:00` 연세이지 점선 블록, 정규 수업은 빗금 블록, 예약은 강사 색 블록) ③ **정규 수업 시간표 고정 블록**(`lib/timetable.ts` 2026년 12월 값 그대로 — 월 11:30·수 11:30·수 19:00·일 17:00·목 11:30~14:30) ④ 강사 안내 박스(안심번호 `0507-1404-9899` 큰 버튼 + "카톡은 원장님께 직접" + 톡톡·위치, 개인번호 0건).
+- **숨은 페이지** — `<meta name="robots" content="noindex, nofollow, noarchive">` + `googlebot` noindex. `app/sitemap.ts`·`llms.txt`·`llms-full.txt`·`robots.ts` 무변경(차단하지 않고 색인만 막음). `/ko/rental` 307 → `/rental`, `/rental/` 308 → `/rental`.
+- **라우팅** — `next.config.mjs` rewrite `/rental → /rental.html` **+** `proxy.ts` `LOCALE_FREE_PATHS` 에 `/rental` 추가(없으면 next-intl 이 `/ko/rental` 로 rewrite 해 404). `/link`·`/guide` 와 같은 방식.
+- **데이터** — 개인레슨·대관은 12월 미니앱 기본 일정 그대로(태봉 B홀 목 17:00~18:00 5회, 피쉬 A홀 금 18:00~19:00 4회, B홀 외부 대관 토 12:00~13:00 4회). `BOOKINGS`·`WEEK` 두 배열만 고치면 달력·타임테이블·고정 시간표가 함께 바뀐다. `DATA_MONTH = "2026-12"` 밖의 달은 "일정 없음"으로 두고 '대관 가능'을 표시하지 않는다.
+- **홀 배정을 모르는 정규 수업은 A·B홀 양쪽에 '정규 수업'으로 표시**하고 그 이유를 페이지에 적었다 — 한 홀만 쓰는 날 대관을 막는 보수적 쪽으로 결정. 수업 종료 시각은 안내된 값(목 쁘락 14:30 · 토 밀롱가 ON 23:00 · 목 미니 쁘락 22:00 · 수 낮밀롱가 16:00) 외에는 다음 수업 시작 전까지로 잡았다.
+
+**Measured (live, 2026-12-09 03:15 KST):** 390px — `scrollWidth 390 = clientWidth 390`, 넘침 요소 0, JS 오류 0, 본문 16px · 시간표 블록 13.5px · 날짜 제목 20px. 1440px — `1440/1440`, 넘침 0, 본문 17px. 320·360·430·820px 동일(넘침 0). `/rental` 200 + noindex 메타, `sitemap.xml`·`llms.txt`·`llms-full.txt` 에 `rental` 0건. 12/3(목)·12/5(토)를 눌러 예약 블록(`태봉 17:00~18:00`, `외부 대관 12:00~13:00`)과 수업·가능 블록 배치 확인. 스크린샷 `downloads/eltango-rental/live*.png`.
+
+**Working on:** 원장님이 강사 카톡방에 링크를 올리기 전에 ① 정규 수업 홀 배정(A/B) ② 1월 이후 일정 ③ 개강일·휴강(12/25 등) 확정값을 주시면 `BOOKINGS`·`WEEK` 배열만 고쳐 반영한다. 개인레슨·대관이 늘면 같은 배열에 한 줄씩 추가.
+
+---
+
 ## 2026-12-09 — /guide 다바코단식 화면구성 리뉴얼 (PR #171)
 
 **Shipped:** 원장님이 보낸 레퍼런스 `https://dabakodan-aibot.vercel.app/` 의 **화면 구성**대로 `/guide`(`public/guide.html`)를 다시 지었다. 문구·수치·게이트 로직은 그대로 두고 구조와 시각 언어만 바꿨다.
