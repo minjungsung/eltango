@@ -124,7 +124,7 @@ export function RegisterForm({ source = "web" }: { source?: string }) {
   const showConsentError = status === "error" && errorMsg === t("errorConsent");
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 text-left">
+    <form onSubmit={handleSubmit} className="space-y-4 text-left">
       <div className="space-y-2">
         <Label htmlFor="name" className="text-sm font-medium">
           {t("nameLabel")}
@@ -190,7 +190,7 @@ export function RegisterForm({ source = "web" }: { source?: string }) {
       )}
 
       <fieldset
-        className={`rounded-xl border p-3.5 transition-colors ${
+        className={`rounded-xl border p-3 transition-colors ${
           consent
             ? "border-primary/50 bg-primary/5"
             : "border-border/60 bg-background/40"
@@ -202,7 +202,7 @@ export function RegisterForm({ source = "web" }: { source?: string }) {
         <p className="text-[12px] leading-relaxed text-muted-foreground">{t("consentPurpose")}</p>
 
         {/* 긴 안내는 접어 둔다 — 영문 홈은 한 화면(슬라이드) 안에 폼이 다 들어와야 제출 버튼이 보인다. */}
-        <details className="mt-1.5 rounded-lg bg-background/40 px-2.5 py-1.5">
+        <details className="mt-1.5 rounded-lg bg-background/40 px-2.5 py-1">
           <summary className="cursor-pointer text-[11.5px] font-medium text-muted-foreground">
             {t("consentDetails")}
           </summary>
@@ -257,7 +257,7 @@ export function RegisterForm({ source = "web" }: { source?: string }) {
           </span>
         </label>
 
-        <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
+        <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
           <Link
             href="/privacy"
             target="_blank"
