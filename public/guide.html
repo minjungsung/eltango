@@ -471,41 +471,64 @@
     color: var(--burgundy);
   }
 
-  .phone {
+  /* 하단 주 CTA — 원데이 예약 바로가기 (전화는 그 아래 보조 줄) */
+  .book-cta {
     display: block;
     margin: 22px 0 0;
-    padding: 16px 18px 15px;
-    border: 1px solid var(--sage-line);
+    padding: 18px 18px 17px;
     border-radius: 16px;
-    background: var(--sage);
+    background: var(--ink);
+    box-shadow: 0 8px 18px rgba(15, 61, 49, 0.18);
     text-align: center;
     text-decoration: none;
-    color: var(--ink);
+    color: #fff;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .phone .cap {
+  .book-cta .cap {
     display: block;
     font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.14em;
-    color: var(--gold);
+    color: var(--gold-soft);
   }
 
-  .phone .num {
+  .book-cta .main {
     display: block;
-    margin-top: 6px;
-    font-family: var(--serif);
-    font-size: 19px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    margin-top: 7px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #fff;
   }
 
-  .phone .sub2 {
+  .book-cta .main em {
+    font-style: normal;
+    margin-left: 5px;
+    color: var(--gold-soft);
+  }
+
+  .book-cta .sub2 {
     display: block;
-    margin-top: 5px;
+    margin-top: 8px;
     font-size: 11px;
     font-weight: 500;
-    color: var(--sage-muted);
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  .phone-line {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .phone-line a {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid var(--sage-line);
   }
 
   .foot {
@@ -1261,13 +1284,15 @@
 
     #guide-body,
     .quote,
-    .phone,
+    .book-cta,
+    .phone-line,
     .foot { max-width: 760px; margin-left: auto; margin-right: auto; }
 
     #guide-body { margin-top: 42px; }
     .unlocked-note { margin-top: 0; }
     .quote { font-size: 16px; }
-    .phone { max-width: 520px; }
+    .book-cta,
+    .phone-line { max-width: 520px; }
   }
 </style>
 </head>
@@ -1788,11 +1813,16 @@
 
   <p class="quote">틀려도 괜찮아.<br />스텝이 엉키면 그게 바로 탱고.</p>
 
-  <a class="phone" href="tel:0507-1404-9899">
-    <span class="cap">전화 문의</span>
-    <span class="num">0507-1404-9899</span>
-    <span class="sub2">안심번호 · 누르면 바로 연결됩니다</span>
+  <a class="book-cta" href="https://m.booking.naver.com/booking/6/bizes/1663050/items/8200234" target="_blank" rel="noopener noreferrer">
+    <span class="cap">원데이 90분 · 30,000원</span>
+    <span class="main">네이버 원데이 예약 바로가기<em>→</em></span>
+    <span class="sub2">리뷰를 쓰면 10,000원 환급 · 네이버 예약 화면으로 이동합니다</span>
   </a>
+
+  <p class="phone-line">
+    전화가 편하시면 <a href="tel:0507-1404-9899">0507-1404-9899</a> (안심번호)<br />
+    누르면 바로 연결됩니다
+  </p>
 
   <footer class="foot">
     <span class="name">EL TANGO</span>

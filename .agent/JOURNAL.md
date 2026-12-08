@@ -6,6 +6,19 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-08 — `/guide` 하단 주 CTA를 원데이 예약 바로가기로 교체
+
+**Shipped:** 안내서(`/guide`) 맨 아래 가장 큰 버튼을 전화 문의에서 **네이버 원데이 예약 바로가기**로 바꿨다.
+
+- **CTA** (`public/guide.html`) — `.phone`(안심번호 전화 버튼) 자리에 `.book-cta` 를 새로 넣었다: 캡션 `원데이 90분 · 30,000원`, 본문 `네이버 원데이 예약 바로가기 →`, 보조 `리뷰를 쓰면 10,000원 환급 · 네이버 예약 화면으로 이동합니다`. 딥그린(`--ink`) 채움 + 골드 캡션, 높이 약 100px(모바일 기준)로 페이지에서 가장 큰 버튼.
+- **URL** — 홈·`/link` 가 이미 쓰는 원데이 상품 링크 `https://m.booking.naver.com/booking/6/bizes/1663050/items/8200234` (`BOOK_ONEDAY`) 그대로, `target="_blank" rel="noopener noreferrer"`.
+- **전화 유지** — `0507-1404-9899` 는 삭제하지 않고 버튼 아래 `.phone-line` 보조 줄(`전화가 편하시면 0507-1404-9899 (안심번호) / 누르면 바로 연결됩니다`)로 남겼다. 굵기·크기를 줄여 주 CTA와 위계를 나눴다.
+- **CSS** — `.phone`/`.phone .cap`/`.phone .num`/`.phone .sub2` 규칙을 `.book-cta` 계열로 대체하고 데스크톱 미디어쿼리(760px·520px) 참조도 함께 바꿨다. 죽은 선택자 0건.
+
+**Validation:** 공개 페이지 정적 HTML/CSS — `<style>` 중괄호 198/198, `section`·`div`·`a`·`p`·`span`·`footer`·`main` 태그 수 일치, `class="phone"` 잔존 0, 원데이 URL 1건·`tel:` 2건(뿌락 안내 1 + 하단 보조 1). 이 환경에는 Node 런타임이 없어 `tsc`·`lint` 는 로컬에서 돌리지 못했고(변경 파일이 `public/*.html` 단일, TS/JSX 무변경), 빌드·CI 는 GitHub Actions `ci.yml`(`npm ci` → `npm run build`)로 확인했다.
+
+---
+
 ## 2026-12-08 — 개인정보 수집·이용 동의 + `/privacy` 개인정보처리방침
 
 **Shipped:** 홈페이지에서 개인정보를 받는 모든 지점에 수집·이용 동의 문구를 넣고, 사이트에 없던 개인정보처리방침 `/privacy` 를 만들었다.
