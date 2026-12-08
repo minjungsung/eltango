@@ -479,6 +479,147 @@
   }
   .mini-links a span { font-weight: 600; color: var(--muted); font-size: 12.5px; }
 
+  /* ───────── 시트 연동 · 등록/삭제 ───────── */
+  .sync { display: inline-flex; align-items: center; gap: 5px; }
+  .sync i { width: 7px; height: 7px; border-radius: 50%; background: #7fd3a6; display: inline-block; }
+  .sync.off i { background: #f0b37e; }
+  .sync.wait i { background: #cfe0d8; }
+
+  .banner {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: #fdf3e7;
+    border: 1px solid #efd2ab;
+    color: #6b4a1e;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .banner[hidden] { display: none; }
+  .banner button { margin-left: 4px; font-weight: 800; color: var(--burgundy); text-decoration: underline; padding: 0; }
+
+  .day-actions { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 10px; }
+  .add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 38px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(15, 61, 49, 0.16);
+  }
+  .add-btn:active { opacity: 0.86; }
+
+  .blk {
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .blk.free { cursor: pointer; }
+  .blk.bk:hover, .blk.free:hover { filter: brightness(0.98); }
+  .blk:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+  /* 모달 */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(9, 35, 28, 0.55);
+  }
+  .modal[hidden] { display: none; }
+  .sheet {
+    width: 100%;
+    max-width: 540px;
+    max-height: 92vh;
+    overflow: auto;
+    background: var(--card);
+    border-radius: 18px 18px 0 0;
+    padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+  }
+  @media (min-width: 720px) {
+    .modal { align-items: center; padding: 24px; }
+    .sheet { border-radius: 18px; padding-bottom: 18px; }
+  }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .sheet-head h2 { margin: 0; font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .x {
+    width: 36px; height: 36px; flex: 0 0 auto;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
+    font-size: 15px; font-weight: 700; color: var(--ink);
+  }
+  .field { margin: 0 0 11px; }
+  .field > label { display: block; margin: 0 0 5px; font-size: 13.5px; font-weight: 800; color: var(--ink); }
+  .field input, .field select {
+    width: 100%;
+    height: 46px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--body);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .field input:focus, .field select:focus { border-color: var(--ink); outline: none; }
+  .field .hint { margin: 5px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); font-weight: 600; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .submit {
+    width: 100%;
+    height: 52px;
+    border-radius: 13px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+  .submit[disabled] { opacity: 0.55; }
+  .submit.danger { background: var(--burgundy); }
+  .err {
+    margin: 0 0 11px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: #fdeceb;
+    border: 1px solid #f1c0bd;
+    color: #8b1e24;
+    font-size: 13.5px;
+    line-height: 1.5;
+    font-weight: 700;
+  }
+  .err[hidden] { display: none; }
+  .detail { display: grid; gap: 0; margin: 0 0 14px; }
+  .detail div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+  .detail dt { color: var(--muted); font-weight: 700; }
+  .detail dd { margin: 0; color: var(--ink); font-weight: 800; text-align: right; word-break: keep-all; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 70;
+    max-width: 90vw;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(15, 61, 49, 0.95);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.45;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  }
+  .toast[hidden] { display: none; }
+
   footer {
     max-width: 1080px;
     margin: 0 auto;
@@ -499,6 +640,7 @@
     <p class="meta">
       <span class="pill">강사님 공유용</span>
       <span class="pill">검색 비노출</span>
+      <span class="pill sync wait" id="syncState"><i></i>시트 연결 확인 중</span>
       <span>엘땅고 강남본점 · 2026년 12월 기준</span>
     </p>
   </div>
@@ -540,6 +682,15 @@
           <button type="button" class="btn-nav" id="btnDayNext" aria-label="다음 날">›</button>
         </div>
 
+        <div class="day-actions">
+          <button type="button" class="add-btn" id="btnAdd">＋ 대관 등록</button>
+        </div>
+
+        <div class="banner" id="loadBanner" hidden>
+          <span id="loadBannerText">일정을 불러오지 못했습니다.</span>
+          <button type="button" id="btnRetry">다시 불러오기</button>
+        </div>
+
         <div class="week" id="weekStrip"></div>
 
         <h2>정규 수업 <span class="h2-sub" id="clsCount">0건</span></h2>
@@ -562,6 +713,8 @@
             <span><i class="sw bk" style="background:#0F3D31"></i>개인레슨·대관</span>
           </div>
           <p class="tt-note">
+            <b>빈 시간(대관 가능)을 누르면</b> 바로 대관·개인레슨을 등록할 수 있고, <b>등록된 일정을 누르면</b>
+            상세 내용과 삭제가 열립니다. 등록·삭제에는 강사 공용 4자리 비밀번호가 필요합니다.<br />
             정규 수업은 홀 구분 없이 <b>A·B홀 양쪽에 수업으로 표시</b>했습니다. 실제로 한 홀만 쓰는 날도 있으니
             그 시간대 대관은 원장님께 확인해 주세요. 수업 종료 시각은 시간표에 안내된 시간 기준입니다.
           </p>
@@ -580,7 +733,11 @@
       <!-- 강사 안내 -->
       <section class="card guide" aria-label="대관 신청 안내">
         <h2>대관 신청·변경</h2>
-        <p>이 표는 <b>보기용</b>입니다. 대관·개인레슨 신청이나 시간 변경은 원장님께 연락 주세요.</p>
+        <p>
+          <b>＋ 대관 등록</b> 버튼이나 빈 시간을 눌러 직접 등록하시면 <b>구글 시트에 바로 저장</b>되고,
+          원장님도 같은 표에서 확인합니다. 등록·삭제에는 강사 공용 4자리 비밀번호를 씁니다.
+        </p>
+        <p>시간 변경이 필요하거나 표에 없는 사정은 원장님께 연락 주세요.</p>
         <a class="call" href="tel:050714049899">0507-1404-9899 <small>안심번호</small></a>
         <p class="call-sub">카톡은 원장님께 직접 보내 주세요 · 통화 어려우면 문자도 괜찮습니다</p>
         <div class="mini-links">
@@ -598,34 +755,115 @@
   엘땅고 강남본점 · 서울 서초구 주흥길 12 2층 · 0507-1404-9899
 </footer>
 
+<div class="modal" id="modalReg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+    <div class="sheet-head">
+      <h2 id="regTitle">대관·개인레슨 등록</h2>
+      <button type="button" class="x" data-close aria-label="닫기">✕</button>
+    </div>
+    <form id="regForm" autocomplete="off">
+      <p class="err" id="regErr" hidden></p>
+      <div class="field">
+        <label for="fDate">날짜</label>
+        <input type="date" id="fDate" required />
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="fHall">홀</label>
+          <select id="fHall">
+            <option value="A">A홀</option>
+            <option value="B">B홀</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fWho">강사명</label>
+          <select id="fWho"></select>
+        </div>
+      </div>
+      <div class="field" id="fCustomWrap" hidden>
+        <label for="fCustom">강사명 직접 입력</label>
+        <input type="text" id="fCustom" maxlength="20" placeholder="예: 홍길동" />
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="fStart">시작</label>
+          <select id="fStart"></select>
+        </div>
+        <div class="field">
+          <label for="fEnd">종료</label>
+          <select id="fEnd"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fNote">메모 (선택)</label>
+        <input type="text" id="fNote" maxlength="60" placeholder="예: 개인레슨 · 2명" />
+      </div>
+      <div class="field">
+        <label for="fPw">강사 비밀번호 (4자리)</label>
+        <input type="password" id="fPw" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="••••" />
+        <p class="hint">등록과 삭제에 같이 쓰는 강사 공용 비밀번호입니다. 원장님께 받으세요.</p>
+      </div>
+      <button type="submit" class="submit" id="regSubmit">등록하기</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modalDetail" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dtTitle">
+    <div class="sheet-head">
+      <h2 id="dtTitle">일정 상세</h2>
+      <button type="button" class="x" data-close aria-label="닫기">✕</button>
+    </div>
+    <dl class="detail" id="dtBody"></dl>
+    <form id="delForm" autocomplete="off">
+      <p class="err" id="delErr" hidden></p>
+      <div class="field">
+        <label for="dPw">삭제하려면 강사 비밀번호 4자리</label>
+        <input type="password" id="dPw" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="••••" />
+        <p class="hint">지우면 구글 시트에서도 함께 사라집니다.</p>
+      </div>
+      <button type="submit" class="submit danger" id="delSubmit">삭제하기</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
 <script>
 (function () {
   "use strict";
 
   /* ============================================================
-     데이터 — 이 두 배열만 고치면 표 전체가 함께 바뀝니다.
-     (1) BOOKINGS : 개인레슨·대관 확정 예약  (2026년 12월)
-     (2) WEEK     : 정규 수업 시간표 (요일 · 시작 · 종료 · 이름 · 기간)
+     데이터
+     (1) BOOKINGS : 구글 시트 「엘땅고 A·B홀 대관일정표 DB」에서 불러온 일정
+     (2) SEED     : 시트에 연결하지 못했을 때만 쓰는 기본값(2026년 12월 13건)
+     (3) WEEK     : 정규 수업 시간표 (요일 · 시작 · 종료 · 이름 · 기간)
      ============================================================ */
 
-  var BOOKINGS = [
+  var BOOKINGS = [];
+
+  var SEED = [
     // B홀 · 태봉 개인레슨 — 매주 목 17:00~18:00
-    { date: "2026-12-03", hall: "B", start: "17:00", end: "18:00", who: "태봉", type: "개인레슨" },
-    { date: "2026-12-10", hall: "B", start: "17:00", end: "18:00", who: "태봉", type: "개인레슨" },
-    { date: "2026-12-17", hall: "B", start: "17:00", end: "18:00", who: "태봉", type: "개인레슨" },
-    { date: "2026-12-24", hall: "B", start: "17:00", end: "18:00", who: "태봉", type: "개인레슨" },
-    { date: "2026-12-31", hall: "B", start: "17:00", end: "18:00", who: "태봉", type: "개인레슨" },
+    { date: "2026-12-03", hall: "B", start: "17:00", end: "18:00", who: "태봉", note: "개인레슨" },
+    { date: "2026-12-10", hall: "B", start: "17:00", end: "18:00", who: "태봉", note: "개인레슨" },
+    { date: "2026-12-17", hall: "B", start: "17:00", end: "18:00", who: "태봉", note: "개인레슨" },
+    { date: "2026-12-24", hall: "B", start: "17:00", end: "18:00", who: "태봉", note: "개인레슨" },
+    { date: "2026-12-31", hall: "B", start: "17:00", end: "18:00", who: "태봉", note: "개인레슨" },
     // A홀 · 피쉬 개인레슨 — 매주 금 18:00~19:00
-    { date: "2026-12-04", hall: "A", start: "18:00", end: "19:00", who: "피쉬", type: "개인레슨" },
-    { date: "2026-12-11", hall: "A", start: "18:00", end: "19:00", who: "피쉬", type: "개인레슨" },
-    { date: "2026-12-18", hall: "A", start: "18:00", end: "19:00", who: "피쉬", type: "개인레슨" },
-    { date: "2026-12-25", hall: "A", start: "18:00", end: "19:00", who: "피쉬", type: "개인레슨" },
+    { date: "2026-12-04", hall: "A", start: "18:00", end: "19:00", who: "피쉬", note: "개인레슨" },
+    { date: "2026-12-11", hall: "A", start: "18:00", end: "19:00", who: "피쉬", note: "개인레슨" },
+    { date: "2026-12-18", hall: "A", start: "18:00", end: "19:00", who: "피쉬", note: "개인레슨" },
+    { date: "2026-12-25", hall: "A", start: "18:00", end: "19:00", who: "피쉬", note: "개인레슨" },
     // B홀 · 외부 대관 — 매주 토 12:00~13:00
-    { date: "2026-12-05", hall: "B", start: "12:00", end: "13:00", who: "대관", type: "대관" },
-    { date: "2026-12-12", hall: "B", start: "12:00", end: "13:00", who: "대관", type: "대관" },
-    { date: "2026-12-19", hall: "B", start: "12:00", end: "13:00", who: "대관", type: "대관" },
-    { date: "2026-12-26", hall: "B", start: "12:00", end: "13:00", who: "대관", type: "대관" }
+    { date: "2026-12-05", hall: "B", start: "12:00", end: "13:00", who: "외부대관", note: "외부 대관" },
+    { date: "2026-12-12", hall: "B", start: "12:00", end: "13:00", who: "외부대관", note: "외부 대관" },
+    { date: "2026-12-19", hall: "B", start: "12:00", end: "13:00", who: "외부대관", note: "외부 대관" },
+    { date: "2026-12-26", hall: "B", start: "12:00", end: "13:00", who: "외부대관", note: "외부 대관" }
   ];
+
+  var API = "/api/rental";
+  var INSTRUCTORS = ["피쉬", "태봉", "LEO", "유미", "라파엘", "네니아", "MK", "조", "둘쎄", "외부대관", "직접입력"];
+  var live = false; // 시트에서 실제로 불러왔는지
 
   var WEEK = [
     {
@@ -698,6 +936,7 @@
     "MK": "#1d6f63",
     "조": "#6d4c41",
     "둘쎄": "#7b3f61",
+    "외부대관": "#5a626a",
     "대관": "#5a626a"
   };
 
@@ -874,12 +1113,11 @@
 
     if (selDate.slice(0, 7) !== DATA_MONTH) {
       document.getElementById("clsCount").textContent = "—";
-      document.getElementById("dayMeta").textContent = "2026년 12월 일정만 등록되어 있습니다";
       var notice = document.createElement("li");
       notice.className = "cls-empty";
       notice.style.borderLeft = "none";
       notice.style.background = "var(--sage)";
-      notice.textContent = "이 달은 아직 일정이 등록되지 않았습니다. 2026년 12월 표만 확인해 주세요.";
+      notice.textContent = "이 달은 정규 수업 시간표가 아직 등록되지 않았습니다. 대관 가능 여부는 원장님께 확인해 주세요.";
       list.appendChild(notice);
       return;
     }
@@ -949,19 +1187,27 @@
     var total = (END_H - START_H) * 58;
     el.style.height = total + "px";
 
-    /* 등록된 달이 아니면 대관 가능/수업을 표시하지 않는다(없는 정보를 '비었다'로 보이지 않게) */
+    /* 정규 수업 시간표가 등록된 달이 아니면 수업·대관 가능은 그리지 않고,
+       시트에 등록된 대관·개인레슨만 보여 준다(없는 정보를 '비었다'로 보이지 않게). */
     if (selDate.slice(0, 7) !== DATA_MONTH) {
-      var blank = document.createElement("div");
-      blank.className = "blk";
-      blank.style.top = "0";
-      blank.style.height = total + "px";
-      blank.style.display = "flex";
-      blank.style.alignItems = "center";
-      blank.style.justifyContent = "center";
-      blank.style.color = "var(--muted)";
-      blank.style.fontSize = "13px";
-      blank.textContent = "일정 없음";
-      el.appendChild(blank);
+      var booksOnly = bookingsOn(selDate).filter(function (b) { return b.hall === hall; });
+      if (!booksOnly.length) {
+        var blank = document.createElement("div");
+        blank.className = "blk";
+        blank.style.top = "0";
+        blank.style.height = total + "px";
+        blank.style.display = "flex";
+        blank.style.alignItems = "center";
+        blank.style.justifyContent = "center";
+        blank.style.color = "var(--muted)";
+        blank.style.fontSize = "13px";
+        blank.style.textAlign = "center";
+        blank.style.padding = "12px";
+        blank.textContent = "이 달은 등록된 대관이 없습니다";
+        el.appendChild(blank);
+      } else {
+        booksOnly.forEach(function (b) { paintBooking(el, b, px); });
+      }
       return;
     }
 
@@ -981,10 +1227,15 @@
     freeRanges(busy.map(function (b) { return { s: b.s, e: b.e }; })).forEach(function (r) {
       var h = px(r.e) - px(r.s);
       if (h < 16) return;
-      var blk = document.createElement("div");
+      var blk = document.createElement("button");
+      blk.type = "button";
       blk.className = "blk free";
       blk.style.top = px(r.s) + "px";
       blk.style.height = Math.max(h - 3, 14) + "px";
+      blk.setAttribute("aria-label", "빈 시간 " + hhmm(r.s) + "~" + hhmm(r.e) + " 대관 등록");
+      blk.addEventListener("click", (function (rs, re) {
+        return function () { openReg({ date: selDate, hall: hall, start: hhmm(rs), end: hhmm(re) }); };
+      })(r.s, r.e));
 
       var b1 = document.createElement("div");
       b1.className = "b1";
@@ -1018,26 +1269,7 @@
       el.appendChild(blk);
     });
 
-    books.forEach(function (b) {
-      var s = toMin(b.start), e = toMin(b.end);
-      var h = px(e) - px(s);
-      var blk = document.createElement("div");
-      blk.className = "blk bk";
-      blk.style.top = px(s) + "px";
-      blk.style.height = Math.max(h - 3, 20) + "px";
-      blk.style.background = WHO_COLOR[b.who] || "#5a626a";
-
-      var b1 = document.createElement("div");
-      b1.className = "b1";
-      b1.textContent = b.who === "대관" ? "외부 대관" : b.who + (b.type === "대관" ? " · 대관" : "");
-      var b2 = document.createElement("div");
-      b2.className = "b2 bt";
-      b2.textContent = b.start + "~" + b.end;
-
-      blk.appendChild(b1);
-      if (h >= 42) blk.appendChild(b2);
-      el.appendChild(blk);
-    });
+    books.forEach(function (b) { paintBooking(el, b, px); });
 
     // 지금 시각 표시
     if (selDate === TODAY) {
@@ -1049,6 +1281,31 @@
         el.appendChild(lineNow);
       }
     }
+  }
+
+  /* ── 등록된 대관 블록(누르면 상세·삭제) ── */
+  function paintBooking(el, b, px) {
+    var s = toMin(b.start), e = toMin(b.end);
+    var h = px(e) - px(s);
+    var blk = document.createElement("button");
+    blk.type = "button";
+    blk.className = "blk bk";
+    blk.style.top = px(s) + "px";
+    blk.style.height = Math.max(h - 3, 20) + "px";
+    blk.style.background = WHO_COLOR[b.who] || "#5a626a";
+    blk.setAttribute("aria-label", (b.who || "대관") + " " + b.start + "~" + b.end + " 상세 보기");
+
+    var b1 = document.createElement("div");
+    b1.className = "b1";
+    b1.textContent = (b.who === "외부대관" || b.who === "대관") ? "외부 대관" : (b.who || "대관");
+    var b2 = document.createElement("div");
+    b2.className = "b2 bt";
+    b2.textContent = b.start + "~" + b.end;
+
+    blk.appendChild(b1);
+    if (h >= 42) blk.appendChild(b2);
+    blk.addEventListener("click", function () { openDetail(b); });
+    el.appendChild(blk);
   }
 
   /* ── 정규 수업 시간표(고정) ── */
@@ -1123,9 +1380,291 @@
     renderAll();
   });
 
+  /* ============================================================
+     시트 연동 · 등록 / 삭제
+     · 일정은 /api/rental 이 구글 시트에서 읽어 온다(서버 프록시).
+     · 비밀번호는 브라우저에 저장하지 않고 서버(Apps Script)가 검사한다.
+     ============================================================ */
+
+  var banner = document.getElementById("loadBanner");
+  var bannerText = document.getElementById("loadBannerText");
+  var syncState = document.getElementById("syncState");
+  var modalReg = document.getElementById("modalReg");
+  var modalDetail = document.getElementById("modalDetail");
+  var regForm = document.getElementById("regForm");
+  var delForm = document.getElementById("delForm");
+  var regErr = document.getElementById("regErr");
+  var delErr = document.getElementById("delErr");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  var current = null;
+
+  function setSync(state, text) {
+    syncState.className = "pill sync" + (state ? " " + state : "");
+    syncState.innerHTML = "<i></i>" + text;
+  }
+
+  function showErr(el, msg) {
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3000);
+  }
+
+  function openModal(el) {
+    el.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal(el) {
+    el.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function toBooking(it) {
+    return {
+      id: it.id,
+      date: it.date,
+      hall: it.hall,
+      start: it.start,
+      end: it.end,
+      who: it.instructor,
+      note: it.note,
+      created_at: it.created_at
+    };
+  }
+
+  function loadBookings() {
+    setSync("wait", "시트 연결 확인 중");
+    fetch(API + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }); })
+      .then(function (res) {
+        if (!res.d || !res.d.ok) throw new Error((res.d && res.d.error) || "LOAD_FAIL");
+        BOOKINGS = (res.d.items || []).map(toBooking);
+        live = true;
+        banner.hidden = true;
+        setSync("", "시트 연결됨 · " + BOOKINGS.length + "건");
+        renderAll();
+      })
+      .catch(function () {
+        if (!live) BOOKINGS = SEED.slice();
+        bannerText.textContent = live
+          ? "최신 일정을 다시 불러오지 못했습니다. 잠시 뒤 다시 불러와 주세요."
+          : "구글 시트에 연결하지 못해 기본 일정으로 보여 주고 있습니다. 등록·삭제는 연결된 뒤에 됩니다.";
+        banner.hidden = false;
+        setSync("off", live ? "최신 동기화 실패" : "시트 연결 실패");
+        renderAll();
+      });
+  }
+
+  /* ── 폼 채우기 ── */
+  function fillSelect(sel, values, withBlank) {
+    sel.textContent = "";
+    if (withBlank) {
+      var z = document.createElement("option");
+      z.value = "";
+      z.textContent = withBlank;
+      sel.appendChild(z);
+    }
+    values.forEach(function (v) {
+      var o = document.createElement("option");
+      o.value = v;
+      o.textContent = v;
+      sel.appendChild(o);
+    });
+  }
+
+  function rangeTimes(fromMin, toMinValue, step) {
+    var out = [];
+    for (var m = fromMin; m <= toMinValue; m += step) out.push(hhmm(m));
+    return out;
+  }
+
+  function initForm() {
+    fillSelect(document.getElementById("fStart"), rangeTimes(START_H * 60, END_H * 60 - 30, 30), "");
+    fillSelect(document.getElementById("fEnd"), rangeTimes(START_H * 60 + 30, END_H * 60, 30), "");
+    fillSelect(document.getElementById("fWho"), INSTRUCTORS, "강사를 고르세요");
+
+    document.getElementById("fWho").addEventListener("change", function () {
+      var custom = document.getElementById("fCustomWrap");
+      custom.hidden = this.value !== "직접입력";
+      if (!custom.hidden) document.getElementById("fCustom").focus();
+    });
+
+    document.getElementById("fStart").addEventListener("change", function () {
+      var s = toMin(this.value), e = toMin(document.getElementById("fEnd").value);
+      if (e <= s) {
+        document.getElementById("fEnd").value = hhmm(Math.min(s + 60, END_H * 60));
+      }
+    });
+  }
+
+  function defaultStart() {
+    if (selDate !== TODAY) return "13:00";
+    var m = now.getHours() * 60 + now.getMinutes();
+    m = Math.ceil(m / 30) * 30;
+    if (m < START_H * 60) m = START_H * 60;
+    if (m > END_H * 60 - 60) m = END_H * 60 - 60;
+    return hhmm(m);
+  }
+
+  function openReg(pre) {
+    pre = pre || {};
+    regErr.hidden = true;
+    document.getElementById("fDate").value = pre.date || selDate;
+    document.getElementById("fHall").value = pre.hall || "A";
+    document.getElementById("fWho").value = pre.who || "";
+    document.getElementById("fCustomWrap").hidden = true;
+    document.getElementById("fCustom").value = "";
+    document.getElementById("fNote").value = "";
+    document.getElementById("fPw").value = "";
+
+    var s = pre.start || defaultStart();
+    var e = pre.end || hhmm(Math.min(toMin(s) + 60, END_H * 60));
+    if (toMin(e) <= toMin(s)) e = hhmm(Math.min(toMin(s) + 60, END_H * 60));
+    document.getElementById("fStart").value = s;
+    document.getElementById("fEnd").value = e;
+
+    openModal(modalReg);
+  }
+
+  function formatStamp(v) {
+    var m = String(v || "").match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    return m ? m[1] + "-" + m[2] + "-" + m[3] + " " + m[4] + ":" + m[5] : String(v || "");
+  }
+
+  function openDetail(b) {
+    current = b;
+    var body = document.getElementById("dtBody");
+    body.textContent = "";
+    var d = parse(b.date);
+    var rows = [
+      ["강사", (b.who === "외부대관" || b.who === "대관") ? "외부 대관" : (b.who || "대관")],
+      ["홀", b.hall === "A" ? "A홀" : "B홀"],
+      ["날짜", (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + DOWS[d.getDay()] + ")"],
+      ["시간", b.start + " ~ " + b.end],
+      ["메모", b.note || "—"]
+    ];
+    if (b.created_at) rows.push(["등록", formatStamp(b.created_at)]);
+    rows.forEach(function (r) {
+      var wrap = document.createElement("div");
+      var dt = document.createElement("dt");
+      dt.textContent = r[0];
+      var dd = document.createElement("dd");
+      dd.textContent = r[1];
+      wrap.appendChild(dt);
+      wrap.appendChild(dd);
+      body.appendChild(wrap);
+    });
+
+    delForm.reset();
+    delErr.hidden = !!b.id;
+    if (!b.id) delErr.textContent = "시트에 연결되기 전에는 삭제할 수 없습니다.";
+    document.getElementById("delSubmit").disabled = !b.id;
+    openModal(modalDetail);
+  }
+
+  /* ── 삭제 ── */
+  delForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!current || !current.id) return;
+    var pw = document.getElementById("dPw").value.trim();
+    if (!/^\d{4}$/.test(pw)) return showErr(delErr, "비밀번호 4자리를 넣어 주세요.");
+
+    var btn = document.getElementById("delSubmit");
+    btn.disabled = true;
+    btn.textContent = "삭제 중…";
+    delErr.hidden = true;
+
+    var target = current;
+    fetch(API, {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: target.id, password: pw })
+    })
+      .then(function (r) { return r.json().then(function (d) { return d; }).catch(function () { return { ok: false }; }); })
+      .then(function (d) {
+        if (!d || !d.ok) throw new Error((d && d.message) || "삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+        closeModal(modalDetail);
+        toast("삭제했습니다 — " + (d.deleted && d.deleted.date ? d.deleted.date + " " : "") + target.hall + "홀 " + target.start + "~" + target.end);
+        loadBookings();
+      })
+      .catch(function (e) { showErr(delErr, e.message || "삭제하지 못했습니다."); })
+      .then(function () { btn.disabled = false; btn.textContent = "삭제하기"; });
+  });
+
+  /* ── 등록 ── */
+  regForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var date = document.getElementById("fDate").value;
+    var hall = document.getElementById("fHall").value;
+    var whoSel = document.getElementById("fWho").value;
+    var custom = document.getElementById("fCustom").value.trim();
+    var instructor = whoSel === "직접입력" ? custom : whoSel;
+    var start = document.getElementById("fStart").value;
+    var end = document.getElementById("fEnd").value;
+    var note = document.getElementById("fNote").value.trim();
+    var pw = document.getElementById("fPw").value.trim();
+
+    if (!date) return showErr(regErr, "날짜를 골라 주세요.");
+    if (!instructor) return showErr(regErr, whoSel === "직접입력" ? "강사명을 적어 주세요." : "강사명을 골라 주세요.");
+    if (!/^\d{2}:\d{2}$/.test(start) || !/^\d{2}:\d{2}$/.test(end)) return showErr(regErr, "시작·종료 시각을 골라 주세요.");
+    if (toMin(end) <= toMin(start)) return showErr(regErr, "종료 시각이 시작 시각보다 빨라요. 시간을 다시 골라 주세요.");
+    if (!/^\d{4}$/.test(pw)) return showErr(regErr, "강사 비밀번호 4자리를 넣어 주세요.");
+
+    var btn = document.getElementById("regSubmit");
+    btn.disabled = true;
+    btn.textContent = "등록 중…";
+    regErr.hidden = true;
+
+    fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ date: date, hall: hall, start: start, end: end, instructor: instructor, note: note, password: pw })
+    })
+      .then(function (r) { return r.json().then(function (d) { return d; }).catch(function () { return { ok: false }; }); })
+      .then(function (d) {
+        if (!d || !d.ok) throw new Error((d && d.message) || "등록하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+        closeModal(modalReg);
+        selDate = date;
+        var dd = parse(date);
+        viewY = dd.getFullYear();
+        viewM = dd.getMonth();
+        toast("등록했습니다 — " + (dd.getMonth() + 1) + "월 " + dd.getDate() + "일 " + hall + "홀 " + start + "~" + end);
+        loadBookings();
+      })
+      .catch(function (e) { showErr(regErr, e.message || "등록하지 못했습니다."); })
+      .then(function () { btn.disabled = false; btn.textContent = "등록하기"; });
+  });
+
+  /* ── 모달 닫기 · 버튼 ── */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (btn) {
+    btn.addEventListener("click", function () { closeModal(btn.closest(".modal")); });
+  });
+  [modalReg, modalDetail].forEach(function (m) {
+    m.addEventListener("click", function (ev) { if (ev.target === m) closeModal(m); });
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") {
+      if (!modalReg.hidden) closeModal(modalReg);
+      if (!modalDetail.hidden) closeModal(modalDetail);
+    }
+  });
+
+  document.getElementById("btnAdd").addEventListener("click", function () {
+    openReg({ date: selDate, hall: "A" });
+  });
+  document.getElementById("btnRetry").addEventListener("click", function () { loadBookings(); });
+
+  initForm();
   renderAxis();
   renderWeekTT();
   renderAll();
+  loadBookings();
 })();
 </script>
 </body>
