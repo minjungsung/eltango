@@ -6,6 +6,22 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-08 — 개인정보 수집·이용 동의 + `/privacy` 개인정보처리방침
+
+**Shipped:** 홈페이지에서 개인정보를 받는 모든 지점에 수집·이용 동의 문구를 넣고, 사이트에 없던 개인정보처리방침 `/privacy` 를 만들었다.
+
+- **동의 문구(기준값)** — 제목 `개인정보 수집·이용 동의 (필수)`, 목적 문장, 수집 항목 `성명(닉네임), 연락처, 성별, 연령대`, 보유·이용 기간 `수강 종료 및 안내 완료 후 1년 (요청 시 즉시 삭제)`, 거부 시 안내, 체크 문구 `위 개인정보 수집 및 이용에 동의합니다.` — `messages/{ko,en}.json` `registerForm.consent*` 10개 키.
+- **영문 홈 상담 폼** (`components/register-form.tsx`) — 한 줄짜리 동의 문장을 `fieldset` 상세 안내(수집 항목·보유 기간·거부 시 3행) + 체크박스로 바꾸고 `개인정보처리방침 보기` 링크(새 창)를 넣었다. 동의 없이는 제출되지 않는 검증은 기존 클라이언트 검사 + `/api/register` 서버 검사(`CONSENT_REQUIRED`) 그대로.
+- **한국어 홈** (`components/warmwhite-home.tsx`) — 예약 밴드 바로 아래에 `개인정보 수집·이용 동의 (필수)` 접이식 안내(3행 표 + 방침 링크)를 넣었다. 한국어 홈은 직접 입력 폼이 없어(네이버 예약·구글 폼 접수) 동의는 신청서에서 받는다는 문장을 함께 적었다.
+- **`/privacy`** (ko/en) — 9개 조항(수집 항목·보유 기간·제3자 제공·위탁/국외 이전·정보주체 권리·파기·쿠키·거부권·고지) + 개인정보 보호책임자(이인경) + 권익침해 구제. 본문 `lib/privacy-policy.ts`, 화면 `app/[locale]/privacy/page.tsx`, 스타일 `app/warmwhite.css` `.ww-pp`.
+- **푸터** — 링크 없이 글자만 있던 `개인정보처리방침` 을 `/privacy` 링크로(영문 홈 `components/sections.tsx`, 웜화이트 푸터 두 곳).
+- **헤더** — 홈이 아닌 화면(`/blog`·`/privacy`)에서 섹션 링크가 `/privacy#steps` 같은 없는 앵커로 가던 문제를 `/#steps` 로 고쳤다(`components/warmwhite-nav.tsx`). 브랜드 로고도 `Link` 로 바꿔 lint 오류를 없앴다.
+- **sitemap** — `/privacy` ko/en 추가(priority 0.3, monthly).
+
+**Validation:** `npx tsc --noEmit` clean, `npm run lint` 0 errors(기존 warning 3), `npm run build` clean(`/ko/privacy`·`/en/privacy` 정적 생성), 로컬 `next start` 에서 두 주소 200·canonical·hreflang·`og:title`, sitemap 2건, 개인번호(`010-2415-0563`) 0건. 가격(원데이 30,000·땅게라 35,000)·시간표(월 11:30)·24년차·`1만 명+`·안심번호 값은 건드리지 않았다.
+
+---
+
 ## 2026-12-08 — /guide 안내서 v4: 걷기 설명 · 첫날 90분 타임라인 · 준비물(운동화·양말) 수정
 
 **Shipped:** 원장님 수정 원문(#56290·#56304) 반영. `public/guide.html` + `public/files/eltango-first-tango-guide.pdf`(10페이지 v4) 둘 다 같은 문장.

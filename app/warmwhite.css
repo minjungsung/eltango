@@ -1728,3 +1728,223 @@ body:has(.ww) {
     padding-bottom: 20px;
   }
 }
+
+/* ────────────── 개인정보처리방침 (/privacy) ────────────── */
+.ww-pp {
+  max-width: 760px;
+  padding: 40px var(--ww-pad) 64px;
+}
+
+.ww-pp h1 {
+  margin-top: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+  color: var(--ww-ink);
+}
+
+.ww-pp-updated {
+  margin-top: 8px;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: #9a978f;
+}
+
+.ww-pp-intro {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.85;
+  letter-spacing: -0.01em;
+  color: #3b3a35;
+}
+
+.ww-pp-sec {
+  margin-top: 26px;
+  border-top: 1px solid var(--ww-line);
+  padding-top: 20px;
+}
+
+.ww-pp-sec h2 {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  color: var(--ww-ink);
+}
+
+.ww-pp-p {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  letter-spacing: -0.01em;
+  color: var(--ww-muted);
+}
+
+.ww-pp-rows {
+  margin-top: 12px;
+}
+
+.ww-pp-row {
+  padding: 9px 0;
+  border-top: 1px solid var(--ww-soft);
+}
+
+.ww-pp-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.ww-pp-row dt {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ww-point);
+}
+
+.ww-pp-row dd {
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.78;
+  letter-spacing: -0.01em;
+  color: var(--ww-muted);
+}
+
+.ww-pp-list {
+  margin-top: 8px;
+}
+
+.ww-pp-list li {
+  position: relative;
+  padding-left: 11px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  letter-spacing: -0.01em;
+  color: var(--ww-muted);
+}
+
+.ww-pp-list li + li {
+  margin-top: 4px;
+}
+
+.ww-pp-list li::before {
+  content: "·";
+  position: absolute;
+  left: 2px;
+  color: var(--ww-point);
+}
+
+.ww-pp-back {
+  margin-top: 34px;
+  border-top: 1px solid var(--ww-line);
+  padding-top: 18px;
+  font-size: 12.5px;
+  color: var(--ww-muted);
+}
+
+.ww-pp-back a {
+  color: var(--ww-point);
+  font-weight: 600;
+  border-bottom: 1px solid #c9d3cd;
+}
+
+@media (min-width: 720px) {
+  .ww-pp {
+    padding: 60px var(--ww-pad) 80px;
+  }
+
+  .ww-pp h1 {
+    font-size: 30px;
+  }
+
+  .ww-pp-intro {
+    font-size: 13.5px;
+  }
+
+  .ww-pp-sec {
+    margin-top: 32px;
+    padding-top: 24px;
+  }
+
+  .ww-pp-sec h2 {
+    font-size: 16px;
+  }
+
+  .ww-pp-p,
+  .ww-pp-row dd,
+  .ww-pp-list li {
+    font-size: 13px;
+  }
+
+  .ww-pp-row {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 4px 16px;
+    padding: 10px 0;
+  }
+
+  .ww-pp-row dt {
+    font-size: 12px;
+  }
+
+  .ww-pp-row dd {
+    margin-top: 0;
+  }
+}
+
+/* ────────────── 홈 개인정보 수집·이용 안내 (예약 밴드 아래) ────────────── */
+.ww-consent {
+  margin-top: 28px;
+  border-top: 1px solid var(--ww-line);
+}
+
+.ww-consent summary {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ww-muted);
+}
+
+.ww-consent details[open] summary {
+  color: var(--ww-ink);
+}
+
+.ww-consent .a {
+  padding-bottom: 6px;
+}
+
+.ww-consent .a p + p {
+  margin-top: 8px;
+}
+
+.ww-consent .a dl {
+  margin-top: 10px;
+}
+
+.ww-consent .a dl div {
+  padding: 7px 0;
+  border-top: 1px solid var(--ww-soft);
+}
+
+.ww-consent .a dl div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.ww-consent .a dt {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ww-point);
+}
+
+.ww-consent .a dd {
+  margin-top: 1px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ww-muted);
+}
+
+.ww-consent .a a {
+  color: var(--ww-point);
+  font-weight: 600;
+  border-bottom: 1px solid #c9d3cd;
+}

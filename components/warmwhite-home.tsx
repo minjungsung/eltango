@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { TIMETABLE, TIMETABLE_LABEL } from "@/lib/timetable";
 import { HOME_FAQ } from "@/lib/home-faq";
+import { Link } from "@/i18n/navigation";
 
 /** 확정된 링크·연락처 (2026-11-17 기준) */
 const BOOK_ONEDAY = "https://m.booking.naver.com/booking/6/bizes/1663050/items/8200234";
@@ -673,6 +674,39 @@ export function WarmWhiteHome() {
         </div>
       </section>
 
+      {/* ─────────── 개인정보 수집·이용 안내 (신청 밴드 바로 아래) ─────────── */}
+      <section className="ww-wrap" aria-labelledby="privacy-consent-title">
+        <div className="ww-faq ww-consent">
+          <details>
+            <summary id="privacy-consent-title">개인정보 수집·이용 동의 (필수)</summary>
+            <div className="a">
+              <p>
+                서울탱고아카데미 엘땅고는 수강신청 접수, 수업 성비 배정 및 안내 연락을 위해
+                아래 개인정보를 수집·이용합니다.
+              </p>
+              <dl>
+                <div>
+                  <dt>수집 항목</dt>
+                  <dd>성명(닉네임), 연락처, 성별, 연령대</dd>
+                </div>
+                <div>
+                  <dt>보유·이용 기간</dt>
+                  <dd>수강 종료 및 안내 완료 후 1년 (요청 시 즉시 삭제)</dd>
+                </div>
+                <div>
+                  <dt>동의 거부 시</dt>
+                  <dd>동의를 거부하실 수 있으나, 수강신청 및 안내 연락이 제한될 수 있습니다.</dd>
+                </div>
+              </dl>
+              <p>
+                동의는 신청서(네이버 예약·구글 폼)에서 받습니다.{" "}
+                <Link href="/privacy">개인정보처리방침 전문 보기</Link>
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
       {/* ─────────── 오시는 길 ─────────── */}
       <section id="visit" className="ww-wrap ww-sec">
         <div className="ww-sec-head">
@@ -759,6 +793,7 @@ export function WarmWhiteHome() {
             <a href={KAKAO} target="_blank" rel="noopener noreferrer">
               카카오톡 문의
             </a>
+            <Link href="/privacy">개인정보처리방침</Link>
           </div>
         </div>
         <p className="copy">© 2026 EL TANGO</p>

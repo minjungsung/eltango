@@ -28,10 +28,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticPages,
     ...staticColumns,
     ...routing.locales.flatMap((locale) => [
-    ...["/", "/sns", "/blog"].map((pathname) => ({
+    ...["/", "/sns", "/blog", "/privacy"].map((pathname) => ({
       url: localizedUrl(locale, pathname),
-      changeFrequency: "weekly" as const,
-      priority: pathname === "/" ? 1 : 0.8,
+      changeFrequency: (pathname === "/privacy" ? "monthly" : "weekly") as "monthly" | "weekly",
+      priority:
+        pathname === "/" ? 1 : pathname === "/privacy" ? 0.3 : 0.8,
       alternates: { languages: localizedAlternates(pathname) },
     })),
     ...blogPosts.map((post) => ({

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -120,6 +121,7 @@ export function RegisterForm({ source = "web" }: { source?: string }) {
   }
 
   const disabled = status === "submitting" || status === "success";
+  const showConsentError = status === "error" && errorMsg === t("errorConsent");
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5 text-left">
@@ -187,32 +189,79 @@ export function RegisterForm({ source = "web" }: { source?: string }) {
         </button>
       )}
 
-      <label
-        className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-xs leading-relaxed transition-colors ${
+      <fieldset
+        className={`rounded-xl border p-4 transition-colors ${
           consent
             ? "border-primary/50 bg-primary/5"
-            : "border-border/60 bg-background/40 hover:border-border"
-        } ${disabled ? "pointer-events-none opacity-60" : ""}`}
+            : "border-border/60 bg-background/40"
+        } ${disabled ? "opacity-60" : ""}`}
       >
-        <span
-          aria-hidden
-          className={`mt-0.5 inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md border transition-colors ${
-            consent
-              ? "border-primary bg-primary text-primary-foreground"
-              : "border-border bg-background"
+        <legend className="px-1.5 text-sm font-semibold text-foreground">
+          {t("consentTitle")}
+        </legend>
+        <p className="text-xs leading-relaxed text-muted-foreground">{t("consentPurpose")}</p>
+
+        <dl className="mt-3 space-y-2 text-xs leading-relaxed">
+          <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+            <dt className="shrink-0 font-semibold text-foreground/80 sm:w-24">
+              {t("consentItemsLabel")}
+            </dt>
+            <dd className="text-muted-foreground">{t("consentItems")}</dd>
+          </div>
+          <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+            <dt className="shrink-0 font-semibold text-foreground/80 sm:w-24">
+              {t("consentRetentionLabel")}
+            </dt>
+            <dd className="text-muted-foreground">{t("consentRetention")}</dd>
+          </div>
+          <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+            <dt className="shrink-0 font-semibold text-foreground/80 sm:w-24">
+              {t("consentRefusalLabel")}
+            </dt>
+            <dd className="text-muted-foreground">{t("consentRefusal")}</dd>
+          </div>
+        </dl>
+
+        <label
+          className={`mt-3.5 flex cursor-pointer items-start gap-3 rounded-lg border border-border/50 bg-background/60 p-3 ${
+            disabled ? "pointer-events-none opacity-60" : ""
           }`}
         >
-          {consent ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : null}
-        </span>
-        <input
-          type="checkbox"
-          className="sr-only"
-          checked={consent}
-          onChange={(e) => setConsent(e.target.checked)}
-          disabled={disabled}
-        />
-        <span className="text-muted-foreground">{t("consent")}</span>
-      </label>
+          <span
+            aria-hidden
+            className={`mt-0.5 inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md border transition-colors ${
+              consent
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-background"
+            }`}
+          >
+            {consent ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : null}
+          </span>
+          <input
+            type="checkbox"
+            className="sr-only"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
+            disabled={disabled}
+            aria-required="true"
+            aria-invalid={showConsentError}
+          />
+          <span className="text-xs font-medium leading-relaxed text-foreground">
+            {t("consentCheck")}
+          </span>
+        </label>
+
+        <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+          <Link
+            href="/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-foreground"
+          >
+            {t("consentPolicyLink")}
+          </Link>
+        </p>
+      </fieldset>
 
       {status === "error" && errorMsg ? (
         <div className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
