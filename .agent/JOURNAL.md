@@ -6,6 +6,23 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-09 — /guide 다바코단식 화면구성 리뉴얼 (PR #171)
+
+**Shipped:** 원장님이 보낸 레퍼런스 `https://dabakodan-aibot.vercel.app/` 의 **화면 구성**대로 `/guide`(`public/guide.html`)를 다시 지었다. 문구·수치·게이트 로직은 그대로 두고 구조와 시각 언어만 바꿨다.
+
+- **상단 고정 헤더** — `position: sticky` + blur, 왼쪽 `EL TANGO` 워드마크(＋`GUIDE` 태그), 가운데 앵커 `목차 / PART 1 / PART 2 / PART 3 / 신청하기`, 오른쪽 버건디 필 버튼. 버튼은 신청 전 `안내서 받기`(→ `#apply`), 신청 후 `원데이 예약`(→ 네이버 원데이 상품). 앵커도 신청 전에는 목차의 PART 카드로, 신청 후에는 본문 챕터(`#test`·`#terms`·`#milonga`)로 `data-sec`/`data-toc` 로 갈아탄다. 모바일은 2줄(워드마크·버튼 / 가로 스크롤 앵커).
+- **화이트·오프화이트 + 1px 실선 + 여백** — 바탕 `#F8F7F3`, 카드 `#fff` 16px 라운드, 구역마다 `border-top: 1px`, 데스크톱(≥960px)은 1200px 본문에 양옆 세로 안내선(`.sec>.wrap`·`.chap>.wrap`). 구역 여백 64 → 96 → 108px.
+- **아이브로우 + 굵은 제목** — `— 목차 · CONTENTS`, `PART 1 · 방문 전 준비` 같은 라벨 아래 27~46px 제목, 핵심 단어만 버건디(`<em>`). 본문은 회색 `--muted`로 강약.
+- **카드 그리드** — 자세 테스트 3 · 에티켓 5 · 용어 3 · 4곡 · 4주 로드맵 · 실부담 3 · 뿌락 3을 카드로. 90분 타임라인은 데스크톱에서 **가로 5노드**(모바일은 세로 목록), 8:2 카드는 데스크톱 2단(숫자 | 설명).
+- **아코디언 Q&A** — `Q1`~`Q5` `details/summary`, 첫 항목 `open`, 열림 시 흰 카드 + 그림자, `＋/－` 원형 표시. 질문은 `h3`.
+- **히어로** — 왼쪽 글 / 오른쪽 홀 실사(`/images/warmwhite/hero-hall.jpg`) 2단, 오른쪽에 점 패턴. 모바일은 글 → 그림 순서.
+
+**유지:** 게이트(`#guide-body`·`#done-card` hidden, `localStorage eltango-guide-unlocked-v1`, PDF 언락, `/api/guide` 페이로드 동일), 확정 팩트(2박에 한 걸음 · 90분 20/25/15/20/10분 · 실내 운동화 한 켤레 · 아브라소/살리다/론다/딴다/까베세오/꼬르띠나 · Lv.2~4 · 원데이 30,000 · 땅게라 35,000 · 4주 100,000 · 당일 70,000 · 리뷰 10,000 환급 · 월 11:30 웰니스 낮반 · 온누리), 하단 `네이버 원데이 예약 바로가기` + 안심번호 `0507-1404-9899`.
+
+**Validation:** `<style>` 중괄호 282/282, HTML 파서 검사(태그 짝) 오류 0, 필수 팩트 31건 존재, 금지 문자열(양말·개인번호) 0. 폼 제출을 API 응답 목으로 흉내 내 확인 — 제출 전 `#guide-body`/`#done-card` hidden·`#pdf-btn` href 없음 → 제출 후 본문 열림·PDF href 설정·헤더 버튼 `원데이 예약`으로 교체·앵커 본문 타깃 전환·localStorage 저장.
+
+**Measured (headless Chromium):** 390px `scrollWidth 390 = clientWidth 390`, 넘침 요소 0 — body 20px · h1 31px · 섹션 제목 27px · 카드 본문 19px · Q&A 답 19px · 하단 CTA 23.4px · 목차 항목 19px. 1920px `scrollWidth 1920 = clientWidth 1920`, 넘침 0 — h1 60px · 섹션 제목 46px · 본문 19px · Q&A 질문 22px · CTA 30px. Q&A 열린 항목 1개.
+
 ## 2026-12-09 — /guide 글씨 2배 확대 + 3묶음 분류 개편
 
 **Shipped:** 원장님 요청 `"글씨 2배로 키우고 더 분류 명확히 보기 좋게 해줄래?"` 반영. `public/guide.html` 단일 파일(문구·수치는 그대로, 크기·구조만 개편).
