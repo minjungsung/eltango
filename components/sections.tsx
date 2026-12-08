@@ -6,6 +6,7 @@ import { Phone, Mail, MapPin, Heart, Clock, Users } from "lucide-react";
 import Image from "next/image";
 import { RegisterForm } from "@/components/register-form";
 import { NaverMap } from "@/components/naver-map";
+import { Link } from "@/i18n/navigation";
 
 /* ─── Hero (Slide 1) ─── */
 export function Hero() {
@@ -671,7 +672,9 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-1 border-t border-border/30 pt-2 text-xs text-muted-foreground sm:flex-row">
           <p>{t("rights", { year: new Date().getFullYear() })}</p>
           <div className="flex gap-4">
-            <span>{t("privacy")}</span>
+            <Link href="/privacy" className="transition-colors hover:text-foreground">
+              {t("privacy")}
+            </Link>
             <span>{t("terms")}</span>
           </div>
         </div>

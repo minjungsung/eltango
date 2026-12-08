@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Link, usePathname } from "@/i18n/navigation";
 
 const BOOK_ONEDAY = "https://m.booking.naver.com/booking/6/bizes/1663050/items/8200234";
 
@@ -17,18 +18,23 @@ const LINKS = [
 /** 웜화이트 에디토리얼 헤더 (한국어 홈 전용) */
 export function WarmWhiteNav() {
   const [open, setOpen] = useState(false);
+  // 홈이 아닌 화면(/blog · /privacy)에서는 섹션 링크를 홈 주소로 보낸다.
+  // 그대로 두면 /privacy#steps 처럼 없는 앵커로 이동해 아무 일도 일어나지 않는다.
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
 
   return (
     <header className="ww-head">
       <div className="ww-wrap ww-head-in">
-        <a href="/" className="ww-brand" aria-label="엘땅고 홈">
+        <Link href="/" className="ww-brand" aria-label="엘땅고 홈">
           <b>EL TANGO</b>
           <span>강남 탱고학원 · SINCE 2009</span>
-        </a>
+        </Link>
 
         <nav aria-label="주요 메뉴">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href}>
+            <a key={l.href} href={sectionHref(l.href)}>
               {l.label}
             </a>
           ))}
@@ -55,7 +61,7 @@ export function WarmWhiteNav() {
         <div className="ww-drawer">
           <div className="ww-wrap">
             {LINKS.map((l) => (
-              <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+              <a key={l.href} href={sectionHref(l.href)} onClick={() => setOpen(false)}>
                 {l.label}
               </a>
             ))}
