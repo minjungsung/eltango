@@ -52,9 +52,19 @@ function isCrawler(request: NextRequest): boolean {
  * /link — 인스타·유튜브·스레드 프로필에 꽂는 링크 모음 페이지(public/link.html).
  * /guide — 첫 수업 안내서 리드 페이지(public/guide.html).
  * /rental — 강사님 공유용 A·B홀 대관일정표(public/rental.html, noindex 숨은 페이지).
+ * /guide-v6 — 원장님 비교용 이전 판 /guide(public/guide-v6.html, noindex 임시 페이지).
  *         로케일 라우팅에 맡기면 /ko/link·/ko/guide 로 내부 rewrite 되어 404 가 되므로 비켜 준다.
  */
-const LOCALE_FREE_PATHS = new Set(["/link", "/link/", "/guide", "/guide/", "/rental", "/rental/"]);
+const LOCALE_FREE_PATHS = new Set([
+  "/link",
+  "/link/",
+  "/guide",
+  "/guide/",
+  "/rental",
+  "/rental/",
+  "/guide-v6",
+  "/guide-v6/",
+]);
 
 function hasExplicitLocalePrefix(pathname: string): boolean {
   return (

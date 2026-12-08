@@ -29,6 +29,13 @@ const nextConfig = {
        * public/rental.html 에 noindex 메타를 둔다. 라우팅 방식은 /link·/guide 와 같다.
        */
       { source: "/rental", destination: "/rental.html" },
+      /**
+       * /guide-v6 — 원장님이 현재 /guide(v7)와 직접 눌러보고 비교하는 임시 페이지.
+       * v6 판(커밋 f92e4c0)을 public/guide-v6.html 로 그대로 두고 확장자 없이 받는다.
+       * 검색엔진 중복 노출을 막기 위해 파일 안에 noindex 메타를 두었고, 비교가 끝나면
+       * 이 rewrite·proxy.ts 의 LOCALE_FREE_PATHS 항목·파일을 함께 지운다.
+       */
+      { source: "/guide-v6", destination: "/guide-v6.html" },
     ];
   },
 };

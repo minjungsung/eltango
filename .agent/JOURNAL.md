@@ -6,6 +6,21 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-09 — /guide 이전 판 비교용 임시 페이지 `/guide-v6` 라이브
+
+**Shipped:** 원장님이 폰에서 **현재 `/guide`(v7 다바코단식)와 이전 판(v6 큰 글씨 3파트)을 직접 눌러보고 고르실 수 있게** 이전 판을 `https://eltango.vercel.app/guide-v6` 로 같이 띄웠다. 고르신 뒤 되돌리기·정리는 원장님 지시로 한 번에 한다.
+
+- **파일** — 커밋 `f92e4c0`(`public/guide.html` v6 판)을 그대로 꺼내 `public/guide-v6.html` 로 저장. 문구·수치·게이트 로직·이미지 경로 무변경(라이브 `/guide` v7 은 손대지 않았다).
+- **noindex** — `<head>` 에 `<meta name="robots" content="noindex, nofollow, noarchive">` + `googlebot` noindex. `app/sitemap.ts`(`STATIC_PAGES` = `["/guide"]`)·`llms.txt`·`llms-full.txt`·`robots.ts` 무변경 — 사이트맵에 넣지 않았다.
+- **라우팅** — `next.config.mjs` rewrite `/guide-v6 → /guide-v6.html` **+** `proxy.ts` `LOCALE_FREE_PATHS` 에 `/guide-v6`·`/guide-v6/` 추가. `/link`·`/guide`·`/rental` 과 같은 방식(없으면 next-intl 이 `/ko/guide-v6` 로 rewrite 해 404).
+- **비교 화면 동작** — 게이트(`eltango-guide-unlocked-v1`)는 localStorage 키를 `/guide` 와 공유하므로, `/guide` 에서 안내서를 이미 받으신 폰에서는 `/guide-v6` 도 본문이 열린 채로 보인다(신청 폼 다시 안 채워도 됨).
+
+**Cleanup (비교가 끝나면):** 파일 `public/guide-v6.html` + `next.config.mjs` rewrite 한 줄 + `proxy.ts` 의 `LOCALE_FREE_PATHS` 두 항목 + 이 JOURNAL·CURRENT 기록을 한 PR 로 지운다.
+
+**Measured (live):** 아래 CURRENT.md 참고 — `/guide-v6` 200 + noindex 메타, `/guide` v7 무변경, `/ko/guide-v6` 307 → `/guide-v6`.
+
+---
+
 ## 2026-12-09 — 강사 공유용 숨은 대관일정표 `/rental` 라이브
 
 **Shipped:** 피클을 쓰지 않는 강사님이 **로그인 없이 카톡 링크로 바로 보는 A·B홀 대관일정표** — `https://eltango.vercel.app/rental` (PR #170 · #172 / `3a42533`). 원장님이 12/3 미니앱(`mini-apps/eltango-schedule`)을 강사들과 공유할 방법으로 고른 **3번 = 공식 홈페이지 숨은 페이지**.
