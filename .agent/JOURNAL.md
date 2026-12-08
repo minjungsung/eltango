@@ -13,7 +13,7 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 - **파일** — 커밋 `f92e4c0`(`public/guide.html` v6 판)을 그대로 꺼내 `public/guide-v6.html` 로 저장. 문구·수치·게이트 로직·이미지 경로 무변경(라이브 `/guide` v7 은 손대지 않았다).
 - **noindex** — `<head>` 에 `<meta name="robots" content="noindex, nofollow, noarchive">` + `googlebot` noindex. `app/sitemap.ts`(`STATIC_PAGES` = `["/guide"]`)·`llms.txt`·`llms-full.txt`·`robots.ts` 무변경 — 사이트맵에 넣지 않았다.
 - **라우팅** — `next.config.mjs` rewrite `/guide-v6 → /guide-v6.html` **+** `proxy.ts` `LOCALE_FREE_PATHS` 에 `/guide-v6`·`/guide-v6/` 추가. `/link`·`/guide`·`/rental` 과 같은 방식(없으면 next-intl 이 `/ko/guide-v6` 로 rewrite 해 404).
-- **비교 화면 동작** — 게이트(`eltango-guide-unlocked-v1`)는 localStorage 키를 `/guide` 와 공유하므로, `/guide` 에서 안내서를 이미 받으신 폰에서는 `/guide-v6` 도 본문이 열린 채로 보인다(신청 폼 다시 안 채워도 됨).
+- **비교 화면 동작** — v6 은 본문이 리드 폼 뒤에 잠겨 있어(`#guide-body hidden` + `localStorage eltango-guide-unlocked-v1`) 신청 안 한 기기에서는 상단·목차·폼만 보였다. 큰 글씨 본문이 v6 의 핵심이라 비교가 안 되므로, **이 판에서만** 로드 시 `unlock()` 을 한 번 불러 본문·PDF 링크를 펼쳤다. `localStorage` 는 건드리지 않아(`remember()` 호출 없음) 라이브 `/guide` 잠금 상태에 영향이 없다. 본문 위 안내를 `비교용으로 띄운 이전 판(v6)입니다. 신청하지 않아도 본문 전체가 보입니다…` 로 바꿨다.
 
 **Cleanup (비교가 끝나면):** 파일 `public/guide-v6.html` + `next.config.mjs` rewrite 한 줄 + `proxy.ts` 의 `LOCALE_FREE_PATHS` 두 항목 + 이 JOURNAL·CURRENT 기록을 한 PR 로 지운다.
 
