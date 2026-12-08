@@ -69,6 +69,13 @@ export async function generateMetadata({
       canonical: localizedUrl(locale),
       languages: localizedAlternates(),
     },
+    // 네이버 서치어드바이저 사이트 소유확인 — 루트 레이아웃이라 모든 페이지(/ 포함) <head> 에
+    // <meta name="naver-site-verification" content="..." /> 한 줄로 나간다.
+    verification: {
+      other: {
+        "naver-site-verification": ["48420c693acf07c275031a32261d60e5bd8946d3"],
+      },
+    },
   };
 }
 

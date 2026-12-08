@@ -1,3 +1,6 @@
+**Status:** **네이버 서치어드바이저 소유확인 메타태그 라이브** (2026-12-08). `app/[locale]/layout.tsx` 의 `generateMetadata` 에 `verification.other["naver-site-verification"] = 48420c693acf07c275031a32261d60e5bd8946d3` 를 넣어 루트 레이아웃 한 곳에서 모든 페이지(홈 포함) `<head>` 로 나가게 했다. 네이버 서치어드바이저에 `https://eltango.vercel.app` 등록·소유확인용.
+**Working on:** 서치어드바이저 소유확인이 통과하면 사이트맵(`/sitemap.xml`)·RSS(`/rss.xml`) 제출과 수집 요청은 원장님 계정 화면에서 진행.
+
 **Status:** **`/guide` 리드마그넷 업그레이드 라이브** (2026-12-08). 4 → **6페이지 PDF**(`public/files/eltango-first-tango-guide.pdf`)와 `public/guide.html` 전면 보강: ① 1분 자세 테스트 + 8:2 법칙 ② 복장·신발 OX 6 + 에티켓 5 + 혼자 80% ③ 최대 할인 실부담 계산표(2만/9만/10만) + 온누리 10% ④ 초보 Q&A 5 + 용어 6 ⑤ 뿌락(목 11:30~14:30·일 11:00/18:00)·토 밀롱가 ON 활용 팁. 제목 `첫 수업 가기 전, 90%가 몰라서 손해 보는 4050 첫 탱고 가이드 (무료 PDF)`. `/link` 카드 문구도 6페이지 기준으로 교체. 생성기 `_work/guide/build_v2.py`.
 **Working on:** 뿌락·밀롱가 참가비가 아직 미확인 — 숫자가 정해지면 `/guide` PDF·페이지의 "전화 확인" 문구를 실제 금액으로 교체.
 

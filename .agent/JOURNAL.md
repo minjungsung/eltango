@@ -6,6 +6,16 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-08 — 네이버 서치어드바이저 소유확인 메타태그
+
+**Shipped:** 네이버 서치어드바이저 사이트 소유확인용 메타태그를 사이트 전체 `<head>` 에 넣었다.
+
+- **`app/\[locale\]/layout.tsx`** — `generateMetadata` 반환값에 `verification.other` 추가: `"naver-site-verification": ["48420c693acf07c275031a32261d60e5bd8946d3"]`. 루트 레이아웃이 하나뿐이라 홈(`/`)·`/en`·`/blog`·`/review`·`/sns` 등 모든 라우트가 같은 태그를 물려받는다(하위 페이지는 `title`/`description`/`alternates` 만 덮는다).
+
+**Validation:** 라이브 `curl -sL https://eltango.vercel.app` HTML `<head>` 에 `<meta name="naver-site-verification" content="48420c693acf07c275031a32261d60e5bd8946d3"/>` 1건 확인(하위 라우트도 동일). 기존 `title`·`description`·`keywords`·`canonical`·`hreflang`·OG 출력 무변경.
+
+---
+
 ## 2026-12-08 — /guide 리드마그넷 3요소 업그레이드 (6페이지 PDF + 페이지 전면 보강)
 
 **Shipped:** `/guide` 안내서를 "학원 소개"에서 "저장해 두는 실전 가이드"로 바꿨다. 사용자 확정 3요소 + 요청 2요소.
