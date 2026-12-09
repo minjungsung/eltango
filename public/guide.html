@@ -1876,7 +1876,7 @@
             </li>
             <li>
               <span class="n">09</span>
-              <div class="tx"><b>수업 다음 자리, 뿌락과 밀롱가</b><span>12월 일정과 초급반 시간표까지 한 장에</span></div>
+              <div class="tx"><b>수업 다음 자리, 뿌락과 밀롱가</b><span>뿌락·밀롱가 일정과 초급반 시간표까지 한 장에</span></div>
             </li>
           </ol>
         </article>
@@ -1906,8 +1906,10 @@
         <div class="acard">
           <section class="card" id="form-card" aria-labelledby="form-title">
             <h2 id="form-title">안내서 받기</h2>
+            <p class="form-note" style="margin-top: -6px;">2009년 개원 · 2023 로마 부부 챔피언 · 누적 수강생 1만 명</p>
 
             <form id="guide-form" novalidate>
+              <input id="g-source" name="source" type="hidden" value="" />
               <label class="flabel" for="g-name">이름</label>
               <input id="g-name" name="name" type="text" autocomplete="name" placeholder="홍길동" maxlength="20" />
 
@@ -1916,12 +1918,12 @@
 
               <label class="flabel" for="g-class">관심 수업</label>
               <select id="g-class" name="classInterest">
+                <option value="아직 정하지 못함">아직 정하지 못했어요</option>
                 <option value="원데이 체험 (30,000원)">원데이 체험 · 30,000원</option>
-                <option value="초급반 일 17:00 (12/6 개강)">초급반 · 일 17:00 (12/6 개강)</option>
-                <option value="초급반 수 19:00 (12/9 개강)">초급반 · 수 19:00 (12/9 개강)</option>
+                <option value="초급반 일 17:00">초급반 · 일 17:00</option>
+                <option value="초급반 수 19:00">초급반 · 수 19:00</option>
                 <option value="초급반 월 11:30 낮반">초급반 · 월 11:30 낮반</option>
                 <option value="시니어 탱고 전문가 과정">시니어 탱고 전문가 과정</option>
-                <option value="아직 정하지 못함">아직 정하지 못했어요</option>
               </select>
 
               <label class="flabel" for="g-day">희망 요일 <span class="opt">선택</span></label>
@@ -1945,7 +1947,7 @@
                 <p>동의는 안내서 발송과 상담 연락에만 씁니다. 동의하지 않으시면 안내서 신청은 어렵습니다.</p>
               </details>
 
-              <button class="submit" type="submit"><span class="e" aria-hidden="true">📣</span>안내서 받기</button>
+              <button class="submit" type="submit"><span class="e" aria-hidden="true">📣</span>무료 10페이지 PDF 받기</button>
               <p class="form-note">신청하시면 이 화면에서 10페이지 PDF를 바로 내려받고, 안내서 본문도 이어서 열립니다.</p>
               <p class="error" id="g-error" role="alert" hidden></p>
             </form>
@@ -1957,6 +1959,8 @@
             <p class="sub" id="done-msg">아래에서 10페이지 PDF를 내려받으시고, 안내서 본문도 이 화면에서 바로 보실 수 있습니다.</p>
             <a class="btn-pdf" id="pdf-btn" download="4050_첫_탱고_가이드_엘땅고.pdf">⬇ 10페이지 PDF 내려받기</a>
             <a class="btn-ghost" href="#guide-body">안내서 본문 바로 보기</a>
+            <a class="btn act" href="https://m.booking.naver.com/booking/6/bizes/1663050/items/8200234" target="_blank" rel="noopener noreferrer" style="display: flex; justify-content: center; margin-top: 14px;">원데이 90분 예약 · 30,000원</a>
+            <p class="phone-line" style="margin-top: 12px;">리뷰를 남기면 10,000원을 돌려드립니다. 전화가 편하시면 <a href="tel:0507-1404-9899">0507-1404-9899</a> (안심번호)</p>
           </section>
         </div>
       </div>
@@ -2193,6 +2197,9 @@
           <li><span class="wk">3</span><b>자연스러운 방향 전환 배우기</b><p>오초(8자). 앞으로만 걷던 몸이 돌기 시작하면 좁은 홀에서도 부딪히지 않습니다.</p></li>
           <li class="hot"><span class="wk">4</span><b>토요 밀롱가에서 1곡 완주</b><p>파티는 시험이 아닙니다. 아는 곡 한 곡, 아는 사람 한 명이면 충분합니다. 못 춰도 끝까지 서 있으면 성공입니다.</p></li>
         </ol>
+
+        <p class="note">이 4주는 수 19:00 · 일 17:00 · 월 11:30 초급반에서 같은 순서로 갑니다. 먼저 90분 한 번으로 몸부터 확인해 보세요.</p>
+        <a class="btn act" href="https://m.booking.naver.com/booking/6/bizes/1663050/items/8200234" target="_blank" rel="noopener noreferrer" style="margin-top: 14px;">원데이 90분 예약 · 30,000원</a>
       </div>
     </section>
 
@@ -2310,7 +2317,7 @@
             <span class="crow"><span class="day">토</span><span class="eb sm wine" aria-hidden="true">🍷</span></span>
             <b>밀롱가 ON</b>
             <p class="time">19:00 ~ 23:00</p>
-            <p>12월은 12/5(토). 처음 오면 앉을 자리와 들어갈 때를 안내합니다.</p>
+            <p>매월 첫째 주 토요일. 처음 오면 앉을 자리와 들어갈 때를 안내합니다.</p>
           </div>
         </div>
 
@@ -2323,12 +2330,12 @@
         <p class="note">뿌락·밀롱가 참가비는 자리마다 달라서, 오시기 전에 전화로 확인하시면 정확합니다.</p>
 
         <div class="subhead">
-          <h3><span class="e" aria-hidden="true">⏰</span>12월 초급반</h3>
+          <h3><span class="e" aria-hidden="true">⏰</span>초급반 시간표</h3>
           <span class="count">4주 100,000원</span>
         </div>
         <ul class="facts">
-          <li><b>일 17:00</b> <span>Lv.1 초급 · 12/6~12/27</span></li>
-          <li><b>수 19:00</b> <span>Lv.1 초급 · 12/9~12/30</span></li>
+          <li><b>일 17:00</b> <span>Lv.1 초급 · 4주 과정</span></li>
+          <li><b>수 19:00</b> <span>Lv.1 초급 · 4주 과정</span></li>
           <li><b>월 11:30</b> <span>Lv.1 초급 · 웰니스 낮반</span></li>
           <li><b>원데이 체험</b> <span>90분 30,000원 · 리뷰 쓰면 10,000원 환급</span></li>
           <li><b>당일 등록</b> <span>첫 4주 70,000원 (원데이 비용 차감)</span></li>
@@ -2400,6 +2407,16 @@
   var classEl = document.getElementById("g-class");
   var dayEl = document.getElementById("g-day");
   var consentEl = document.getElementById("g-consent");
+  var sourceEl = document.getElementById("g-source");
+  var SOURCE_OK = ["threads", "ig", "reel", "yt", "blog", "naver", "daangn", "link"];
+  (function readSource() {
+    var raw = "";
+    try {
+      raw = new URLSearchParams(window.location.search).get("source") || "";
+    } catch (e) {}
+    raw = raw.toLowerCase();
+    if (SOURCE_OK.indexOf(raw) >= 0) sourceEl.value = raw;
+  })();
   var errEl = document.getElementById("g-error");
   var doneCard = document.getElementById("done-card");
   var formCard = document.getElementById("form-card");
@@ -2557,6 +2574,7 @@
         phone: digits,
         classInterest: classEl.value,
         preferredDay: dayEl.value,
+        source: sourceEl.value,
         consent: true,
       }),
     })
@@ -2572,7 +2590,7 @@
       })
       .catch(function () {
         btn.disabled = false;
-        btn.textContent = "안내서 받기";
+        btn.textContent = "무료 10페이지 PDF 받기";
         showError("잠시 후 다시 시도해 주세요. 계속 안 되면 0507-1404-9899로 전화 주세요.");
       });
   });

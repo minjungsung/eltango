@@ -15,19 +15,32 @@ type GuidePayload = {
   phone?: string;
   classInterest?: string;
   preferredDay?: string;
+  source?: string;
   consent?: boolean;
 };
 
 const CLASS_OPTIONS = [
   "원데이 체험 (30,000원)",
-  "초급반 일 17:00 (12/6 개강)",
-  "초급반 수 19:00 (12/9 개강)",
+  "초급반 일 17:00",
+  "초급반 수 19:00",
   "초급반 월 11:30 낮반",
   "시니어 탱고 전문가 과정",
   "아직 정하지 못함",
 ];
 
 const DAY_OPTIONS = ["", "평일 저녁", "주말 오후", "평일 낮"];
+
+/** 유입 경로 허용 목록 — 시트 `출처` 열은 guide로 두고, 메모에만 남깁니다. */
+const SOURCE_OPTIONS = [
+  "threads",
+  "ig",
+  "reel",
+  "yt",
+  "blog",
+  "naver",
+  "daangn",
+  "link",
+];
 
 function sanitizePhone(raw: string): string {
   return raw.replace(/[^\d+]/g, "");
@@ -53,6 +66,7 @@ export async function POST(request: Request) {
   const phone = sanitizePhone(body.phone ?? "");
   const classInterest = (body.classInterest ?? "").trim();
   const preferredDay = (body.preferredDay ?? "").trim();
+  const src = (body.source ?? "").trim().toLowerCase();
   const consent = body.consent === true;
 
   if (!name || name.length > 50) {
@@ -85,11 +99,18 @@ export async function POST(request: Request) {
       { status: 400 }
     );
   }
+  if (src && !SOURCE_OPTIONS.includes(src)) {
+    return NextResponse.json(
+      { ok: false, error: "INVALID_SOURCE" },
+      { status: 400 }
+    );
+  }
 
   const memo = [
     "요청: 첫 수업 안내서 PDF",
     `관심 수업: ${classInterest || "미선택"}`,
     preferredDay ? `희망 요일: ${preferredDay}` : "희망 요일: 상관없음",
+    `유입: ${src || "직접"}`,
   ].join(" / ");
 
   const scriptUrl = process.env.GOOGLE_SCRIPT_URL;
