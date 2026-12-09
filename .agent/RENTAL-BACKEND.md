@@ -28,17 +28,15 @@ public/rental.html  ──fetch──▶  app/api/rental/route.ts  ──▶  Ap
   (기존 URL 유지). 배포 후 `node`로 `{"action":"add",...}` 를 한 번 보내 확인한다.
 - 잊어버렸을 때: 위 편집기에서 값을 보면 되고, 강사님들께는 카톡방으로 따로 알린다.
 
-## 정규 수업 겹침 검사
+## 겹침 검사
 
-`REGULAR_CLASSES`(Apps Script 안)가 `public/rental.html`의 `WEEK` 배열과 같은 값이다.
-수업 시간이 바뀌면 **두 곳을 함께** 고친다. 검사는 홀 배정을 모르는 수업을 A·B홀 양쪽에서
-막는 보수적 방식이다(사이트 표기와 같은 기준).
+**정규 수업 겹침 차단은 없다**(2026-12-09 원장님 지시로 `REGULAR_CLASSES` 검사 제거) — 막는 것은
+**같은 날·같은 홀**에 이미 등록된 대관·개인레슨과 시간이 겹치는 경우뿐이다(`409 OVERLAP`).
 
 ## 달이 바뀔 때
 
 1. `lib/timetable.ts` · `public/images/schedule.png` — 홈·llms (기존 루틴)
-2. `public/rental.html`의 `WEEK`·`DATA_MONTH` — 대관일정표 화면
-3. Apps Script의 `REGULAR_CLASSES` — 등록 겹침 검사
+2. `public/rental.html`의 `DATA_MONTH` — 대관일정표 화면(정규 수업은 표시하지 않는다)
 
 시트의 `bookings`는 손대지 않는다(지난 달 행은 남겨 두어도 화면은 그 달만 그린다).
 
@@ -47,7 +45,7 @@ public/rental.html  ──fetch──▶  app/api/rental/route.ts  ──▶  Ap
 `/rental` 상단 탭으로 `📅 대관 달력`(`/rental`)과 `💰 월별 정산표`(`/rental#settlement`)를 오간다.
 
 - **달력** — 날짜 칸에는 **대관·개인레슨만** 파스텔 칩(`17:00 태봉` · A홀 골드 / B홀 세이지)으로 최대 3개, 넘치면 `+N`.
-  정규 수업은 달력에 그리지 않는다(일별 시간표에서만 보인다).
+  정규 수업은 화면 어디에도 그리지 않는다.
 - **정산표** — 그 달 `GET /api/rental?month=YYYY-MM` 결과로 강사별 건수·총 시간·정산 금액을 계산한다.
   **외부대관은 강사 정산에서 빼고** 강사 대관만 합산한다(달력 칩에는 그대로 표시).
   **1시간 15,000원**, 분 단위 비례(`Math.round(분/60*15000)`). 강사 행을 누르면 상세 내역이 펼쳐진다.
