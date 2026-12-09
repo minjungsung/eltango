@@ -335,6 +335,15 @@
     color: #6a4c13;
   }
   .rate-note b { color: #5a3f0c; }
+  .sum-excl {
+    margin: -2px 0 11px;
+    padding: 0 2px;
+    font-size: 12px;
+    line-height: 1.55;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .sum-excl[hidden] { display: none; }
 
   .sum-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table.sum-table {
@@ -1006,6 +1015,7 @@
       </div>
 
       <p class="rate-note">강사별 정산은 <b>1시간 15,000원</b> 기준입니다 · 분 단위 비례 계산(예: 1시간 30분 = 22,500원)</p>
+      <p class="sum-excl" id="sumExcl" hidden></p>
 
       <div class="sum-table-wrap">
         <table class="sum-table">
@@ -1028,6 +1038,7 @@
       <p class="sum-note">
         <b>강사명을 누르면</b> 그 달의 상세 내역(날짜 · 홀 · 시간 · 이용 시간 · 금액 · 메모)이 펼쳐집니다.
         금액은 <b>이용 시간 × 15,000원</b>으로 계산했고, 분 단위는 비례해서 반영했습니다.
+        <b>외부대관은 강사 정산 대상이 아니라</b> 위 합계에서 뺐습니다.
       </p>
     </section>
   </div>
@@ -1703,12 +1714,16 @@
     });
   }
 
-  /* ── 강사별 월별 대관료 정산표 ── */
+  /* ── 강사별 월별 대관료 정산표 (외부대관은 강사 정산에서 제외) ── */
+  function isInstructorBooking(b) { return whoLabel(b) !== "외부대관"; }
+
   function renderSettlement() {
     var month = monthKey(viewY, viewM);
     document.getElementById("setMonthLabel").textContent = viewY + "년 " + (viewM + 1) + "월";
 
-    var list = (MONTHS[month] || []).slice().sort(byStart);
+    var all = (MONTHS[month] || []).slice().sort(byStart);
+    var list = all.filter(isInstructorBooking);
+    var outside = all.filter(function (b) { return !isInstructorBooking(b); });
     var body = document.getElementById("sumBody");
     body.textContent = "";
 
@@ -1741,11 +1756,22 @@
     document.getElementById("sHours").textContent = durText(totalMin);
     document.getElementById("sTotal").textContent = won(totalAmt) + "원";
 
+    var excl = document.getElementById("sumExcl");
+    if (outside.length) {
+      var oMin = outside.reduce(function (s, b) { return s + minutesOf(b); }, 0);
+      var oAmt = outside.reduce(function (s, b) { return s + amountOf(b); }, 0);
+      excl.hidden = false;
+      excl.textContent = "외부대관 " + outside.length + "건 · " + durText(oMin) + " · " + won(oAmt) + "원은 강사 정산에서 뺐습니다(달력에는 그대로 보입니다).";
+    } else {
+      excl.hidden = true;
+      excl.textContent = "";
+    }
+
     var empty = document.getElementById("sumEmpty");
     if (!list.length) {
       empty.hidden = false;
       empty.textContent = MONTHS[month]
-        ? "이 달은 등록된 대관이 없습니다."
+        ? (outside.length ? "이 달은 강사 대관이 없습니다(외부대관만 있습니다)." : "이 달은 등록된 대관이 없습니다.")
         : "이 달 대관 일정을 불러오는 중입니다.";
     } else {
       empty.hidden = true;
