@@ -93,6 +93,9 @@ export async function GET(request: Request) {
 }
 
 type BookingPayload = {
+  action?: string;
+  id?: string;
+  items?: ItemPayload[];
   date?: string;
   hall?: string;
   start?: string;
@@ -102,7 +105,37 @@ type BookingPayload = {
   password?: string;
 };
 
+type ItemPayload = {
+  date?: string;
+  hall?: string;
+  start?: string;
+  end?: string;
+  instructor?: string;
+  note?: string;
+};
+
 const HALLS = ["A", "B"];
+
+/** 한 건을 다듬는다(여러 건 등록·수정 공통). */
+function cleanItem(raw: ItemPayload) {
+  return {
+    date: (raw.date ?? "").trim(),
+    hall: (raw.hall ?? "").trim().toUpperCase(),
+    start: (raw.start ?? "").trim(),
+    end: (raw.end ?? "").trim(),
+    instructor: (raw.instructor ?? "").trim(),
+    note: (raw.note ?? "").trim().slice(0, 120),
+  };
+}
+
+/** 단건과 같은 기준으로 미리 걸러 준다(세부 판정은 웹앱이 한다). */
+function itemError(item: ReturnType<typeof cleanItem>) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date)) return { error: "INVALID_DATE", message: "날짜를 다시 골라 주세요." };
+  if (!HALLS.includes(item.hall)) return { error: "INVALID_HALL", message: "홀은 A홀 또는 B홀만 고를 수 있습니다." };
+  if (!/^\d{2}:\d{2}$/.test(item.start) || !/^\d{2}:\d{2}$/.test(item.end)) return { error: "INVALID_TIME", message: "시작·종료 시각을 다시 골라 주세요." };
+  if (!item.instructor || item.instructor.length > 20) return { error: "INVALID_INSTRUCTOR", message: "강사명을 골라 주세요." };
+  return null;
+}
 
 export async function POST(request: Request) {
   let body: BookingPayload;
@@ -110,6 +143,58 @@ export async function POST(request: Request) {
     body = (await request.json()) as BookingPayload;
   } catch {
     return NextResponse.json({ ok: false, error: "INVALID_JSON" }, { status: 400 });
+  }
+
+  const action = (body.action ?? "").trim();
+
+  /* 반복 등록 — 한 번의 호출로 여러 건 */
+  if (action === "addMany") {
+    const password = (body.password ?? "").trim();
+    if (!/^\d{4}$/.test(password)) {
+      return NextResponse.json({ ok: false, error: "WRONG_PASSWORD", message: "비밀번호 4자리를 넣어 주세요." }, { status: 401 });
+    }
+    const raw = Array.isArray(body.items) ? body.items : [];
+    if (raw.length === 0) {
+      return NextResponse.json({ ok: false, error: "INVALID_ITEMS", message: "등록할 일정이 없습니다." }, { status: 400 });
+    }
+    if (raw.length > 60) {
+      return NextResponse.json({ ok: false, error: "INVALID_ITEMS", message: "한 번에 60건까지 등록할 수 있습니다." }, { status: 400 });
+    }
+    const items = raw.map(cleanItem);
+    for (const item of items) {
+      const bad = itemError(item);
+      if (bad) return NextResponse.json({ ok: false, ...bad }, { status: 400 });
+    }
+
+    const data = await callScript("", { method: "POST", body: JSON.stringify({ action: "addMany", password, items }) });
+    if ("transport" in data) return upstreamFail(data.transport);
+    if (!data.ok) return scriptError(data);
+    const added = (data as { added?: RentalItem[] }).added ?? [];
+    const skipped = (data as { skipped?: unknown[] }).skipped ?? [];
+    return NextResponse.json(
+      { ok: true, added, skipped, count: (data as { count?: number }).count ?? added.length },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
+  /* 수정 — 같은 id 행을 덮어쓴다 */
+  if (action === "update") {
+    const password = (body.password ?? "").trim();
+    const id = (body.id ?? "").trim();
+    if (!id) {
+      return NextResponse.json({ ok: false, error: "INVALID_ID", message: "수정할 일정을 다시 골라 주세요." }, { status: 400 });
+    }
+    if (!/^\d{4}$/.test(password)) {
+      return NextResponse.json({ ok: false, error: "WRONG_PASSWORD", message: "비밀번호 4자리를 넣어 주세요." }, { status: 401 });
+    }
+    const item = cleanItem(body);
+    const bad = itemError(item);
+    if (bad) return NextResponse.json({ ok: false, ...bad }, { status: 400 });
+
+    const data = await callScript("", { method: "POST", body: JSON.stringify({ action: "update", password, id, ...item }) });
+    if ("transport" in data) return upstreamFail(data.transport);
+    if (!data.ok) return scriptError(data);
+    return NextResponse.json({ ok: true, item: (data as { item?: RentalItem }).item }, { headers: { "Cache-Control": "no-store" } });
   }
 
   const date = (body.date ?? "").trim();
