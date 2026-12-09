@@ -1454,7 +1454,8 @@
       blk.style.height = Math.max(h - 3, 14) + "px";
       blk.setAttribute("aria-label", "빈 시간 " + hhmm(r.s) + "~" + hhmm(r.e) + " 대관 등록");
       blk.addEventListener("click", (function (rs, re) {
-        return function () { openReg({ date: selDate, hall: hall, start: hhmm(rs), end: hhmm(re) }); };
+        // 빈 시간이 길어도 처음 값은 1시간으로 잡아 준다(개인레슨 기본 단위)
+        return function () { openReg({ date: selDate, hall: hall, start: hhmm(rs), end: hhmm(Math.min(rs + 60, re)) }); };
       })(r.s, r.e));
 
       var b1 = document.createElement("div");
