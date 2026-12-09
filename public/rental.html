@@ -182,23 +182,67 @@
 
   .cal-cell {
     min-width: 0;
-    min-height: 50px;
-    padding: 5px 2px 4px;
+    min-height: 70px;
+    padding: 4px 3px 5px;
     border-radius: 10px;
     border: 1px solid transparent;
     background: var(--sage);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 2px;
+    align-items: stretch;
+    gap: 3px;
+    overflow: hidden;
   }
   .cal-cell.out { opacity: 0.32; }
   .cal-cell.today { border-color: var(--gold); background: #fdf7ea; }
   .cal-cell.sel { border: 2px solid var(--ink); background: var(--sage-2); }
-  .cal-num { font-size: 14px; font-weight: 800; line-height: 1.2; color: var(--ink); }
+  .cal-num { padding-left: 2px; font-size: 13px; font-weight: 800; line-height: 1.2; color: var(--ink); text-align: left; }
   .cal-num.sun { color: var(--burgundy); }
   .cal-num.sat { color: #2b5b84; }
   .cal-dots { display: flex; gap: 3px; height: 6px; align-items: center; }
+
+  /* 날짜 칸 안의 대관 일정 칩 — 정규 수업은 표시하지 않고 대관·개인레슨만 */
+  .cal-chips {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    min-width: 0;
+    align-self: stretch;
+  }
+  .chip {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    padding: 1px 2px 2px;
+    border-radius: 4px;
+    border-left: 2px solid transparent;
+    font-size: 9px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-align: left;
+  }
+  .chip .c-h { display: none; }
+  .chip .c-t { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chip .c-n {
+    font-size: 8.5px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chip.a { background: #f6ead0; color: #6a4c13; border-left-color: #c79a44; }
+  .chip.b { background: #e2efe6; color: #14432d; border-left-color: #4b8567; }
+  .cal-more {
+    padding-left: 2px;
+    font-size: 8.5px;
+    font-weight: 800;
+    color: var(--muted);
+    text-align: left;
+    letter-spacing: -0.02em;
+  }
   .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
   .dot.a { background: var(--ink); }
   .dot.b { background: var(--burgundy); }
@@ -221,6 +265,174 @@
     white-space: nowrap;
     margin-left: 6px;
   }
+
+  /* ───────── 보기 탭 (대관 달력 / 월별 정산표) ───────── */
+  .tabs { display: flex; gap: 8px; margin: 0 0 12px; }
+  .tab {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .tab.on {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(15, 61, 49, 0.16);
+  }
+  .tab:active { transform: translateY(1px); }
+
+  /* ───────── 월별 정산표 ───────── */
+  #viewSettle .card { max-width: 780px; margin: 0 auto 14px; }
+  .sum-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 2px 0 10px;
+  }
+  .sum-card {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px 12px 11px;
+    border-radius: 12px;
+    border: 1px solid var(--sage-line);
+    background: var(--sage);
+    min-width: 0;
+  }
+  .sum-card.wide { grid-column: 1 / -1; background: var(--ink); border-color: var(--ink); }
+  .sc-l { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
+  .sc-v {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .sum-card.wide .sc-l { color: #c8dcd2; }
+  .sum-card.wide .sc-v { color: #fff; font-size: 27px; }
+
+  .rate-note {
+    margin: 0 0 12px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: #fdf7ea;
+    border: 1px solid #ecdcb8;
+    font-size: 12.5px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: #6a4c13;
+  }
+  .rate-note b { color: #5a3f0c; }
+
+  .sum-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.sum-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    table-layout: fixed;
+  }
+  .sum-table th {
+    padding: 8px 3px 7px;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--muted);
+    text-align: left;
+    border-bottom: 2px solid var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .sum-table th.num, .sum-table td.num { text-align: right; padding-right: 5px; }
+  .sum-table col.c1 { width: 35%; }
+  .sum-table col.c2 { width: 16%; }
+  .sum-table col.c3 { width: 23%; }
+  .sum-table col.c4 { width: 26%; }
+  .sum-table td {
+    padding: 11px 3px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--body);
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sum-table td.name { color: var(--ink); font-weight: 800; }
+  .sum-row { cursor: pointer; }
+  .sum-row .caret {
+    display: inline-block;
+    margin: 0 4px 0 0;
+    font-size: 9px;
+    line-height: 1;
+    color: var(--gold);
+    transition: transform 0.15s ease;
+  }
+  .sum-row.open .caret { transform: rotate(90deg); }
+  .sum-row:hover td, .sum-row:focus-visible td { background: var(--sage); }
+  .sum-row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .sum-detail > td { padding: 0; border-bottom: 1px solid var(--line); background: var(--sage); }
+  .sum-detail[hidden] { display: none; }
+  .sd-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 7px;
+    padding: 7px 10px;
+    border-bottom: 1px dashed rgba(15, 61, 49, 0.14);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--body);
+  }
+  .sd-item:last-child { border-bottom: 0; }
+  .sd-date { color: var(--ink); font-weight: 800; }
+  .sd-hall {
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sd-hall.a { background: #f2e2bf; color: #6a4c13; }
+  .sd-hall.b { background: #dcebe2; color: #14432d; }
+  .sd-time { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 700; }
+  .sd-money { margin-left: auto; color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .sd-note { flex: 0 0 100%; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .sum-total > td {
+    border-top: 2px solid var(--ink);
+    border-bottom: 0;
+    background: #fdf7ea;
+    color: var(--ink);
+    font-weight: 800;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .sum-total > td:first-child { padding-left: 3px; }
+  .sum-empty {
+    margin: 14px 0 4px;
+    padding: 18px 12px;
+    border-radius: 11px;
+    background: var(--sage);
+    font-size: 13.5px;
+    line-height: 1.6;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+  }
+  .sum-empty[hidden] { display: none; }
+  .sum-note { margin: 10px 0 0; font-size: 12px; line-height: 1.65; color: var(--muted); }
+  .sum-note b { color: var(--ink); }
 
   /* ───────── 선택일 ───────── */
   .day-nav {
@@ -548,6 +760,17 @@
   @media (min-width: 720px) {
     .modal { align-items: center; padding: 24px; }
     .sheet { border-radius: 18px; padding-bottom: 18px; }
+    .chip { padding: 2px 3px 3px; font-size: 10px; }
+    .chip .c-n { font-size: 9.5px; }
+    .cal-cell { padding: 5px 3px 6px; gap: 4px; }
+    .cal-num { font-size: 14px; }
+    .cal-more { font-size: 10px; }
+    .sum-cards { grid-template-columns: repeat(3, 1fr); }
+    .sum-card.wide { grid-column: auto; }
+    .sum-table th { font-size: 12.5px; }
+    .sum-table td { font-size: 14px; padding: 12px 6px; }
+    .sum-table td:first-child { padding-left: 4px; }
+    .sum-row td:first-child { padding-left: 6px; }
   }
   .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
   .sheet-head h2 { margin: 0; font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
@@ -647,6 +870,12 @@
 </header>
 
 <div class="wrap">
+  <nav class="tabs" aria-label="보기 전환">
+    <a class="tab on" id="tabCal" href="#calendar" aria-current="page">📅 대관 달력</a>
+    <a class="tab" id="tabSet" href="#settlement">💰 월별 정산표</a>
+  </nav>
+
+  <div id="viewCal">
   <div class="cols">
 
     <!-- 월 달력 -->
@@ -664,9 +893,9 @@
       </div>
       <div class="cal-grid" id="calGrid"></div>
       <p class="cal-note">
-        <b>날짜를 누르면</b> 그날의 A·B홀 시간표가 열립니다.
-        <span class="lg"><span class="dot a"></span>A홀 예약</span>
-        <span class="lg"><span class="dot b"></span>B홀 예약</span>
+        <b>날짜를 누르면</b> 그날의 A·B홀 시간표가 열립니다. 달력 칸에는 <b>대관·개인레슨 일정만</b> 보입니다.
+        <span class="lg"><span class="chip a" style="display:inline-flex;padding:1px 5px;font-size:11px">A홀</span></span>
+        <span class="lg"><span class="chip b" style="display:inline-flex;padding:1px 5px;font-size:11px">B홀</span></span>
       </p>
     </section>
 
@@ -746,6 +975,61 @@
         </div>
       </section>
     </div>
+  </div>
+  </div><!-- /#viewCal -->
+
+  <!-- 강사별 월별 대관료 정산표 -->
+  <div id="viewSettle" hidden>
+    <section class="card" aria-label="강사별 월별 대관료 정산표">
+      <div class="cal-nav">
+        <span class="cal-month" id="setMonthLabel">2026년 12월</span>
+        <div class="cal-btns">
+          <button type="button" class="btn-nav" id="btnSetPrev" aria-label="이전 달">‹</button>
+          <button type="button" class="btn-text" id="btnSetToday">이번 달</button>
+          <button type="button" class="btn-nav" id="btnSetNext" aria-label="다음 달">›</button>
+        </div>
+      </div>
+
+      <div class="sum-cards">
+        <div class="sum-card">
+          <span class="sc-l">총 대관 건수</span>
+          <b class="sc-v" id="sCount">0건</b>
+        </div>
+        <div class="sum-card">
+          <span class="sc-l">총 대관 시간</span>
+          <b class="sc-v" id="sHours">0분</b>
+        </div>
+        <div class="sum-card wide">
+          <span class="sc-l">총 정산 금액</span>
+          <b class="sc-v" id="sTotal">0원</b>
+        </div>
+      </div>
+
+      <p class="rate-note">강사별 정산은 <b>1시간 15,000원</b> 기준입니다 · 분 단위 비례 계산(예: 1시간 30분 = 22,500원)</p>
+
+      <div class="sum-table-wrap">
+        <table class="sum-table">
+          <colgroup>
+            <col class="c1" /><col class="c2" /><col class="c3" /><col class="c4" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">강사명</th>
+              <th scope="col" class="num">건수</th>
+              <th scope="col" class="num">총 시간</th>
+              <th scope="col" class="num">정산 금액(원)</th>
+            </tr>
+          </thead>
+          <tbody id="sumBody"></tbody>
+        </table>
+      </div>
+      <p class="sum-empty" id="sumEmpty" hidden>이 달은 등록된 대관이 없습니다.</p>
+
+      <p class="sum-note">
+        <b>강사명을 누르면</b> 그 달의 상세 내역(날짜 · 홀 · 시간 · 이용 시간 · 금액 · 메모)이 펼쳐집니다.
+        금액은 <b>이용 시간 × 15,000원</b>으로 계산했고, 분 단위는 비례해서 반영했습니다.
+      </p>
+    </section>
   </div>
 </div>
 
@@ -835,12 +1119,15 @@
 
   /* ============================================================
      데이터
-     (1) BOOKINGS : 구글 시트 「엘땅고 A·B홀 대관일정표 DB」에서 불러온 일정
+     (1) BOOKINGS : 구글 시트 「엘땅고 A·B홀 대관일정표 DB」에서 그 달만 불러온 일정(MONTHS 캐시)
      (2) SEED     : 시트에 연결하지 못했을 때만 쓰는 기본값(2026년 12월 13건)
      (3) WEEK     : 정규 수업 시간표 (요일 · 시작 · 종료 · 이름 · 기간)
      ============================================================ */
 
-  var BOOKINGS = [];
+  /* 월 단위 캐시 — GET /api/rental?month=YYYY-MM 으로 그 달 일정만 받아 둔다 */
+  var MONTHS = {};   // "2026-12" -> [booking]
+  var PENDING = {};  // 받아 오는 중인 달
+  var TRIED = {};    // 실패해서 다시 시도하지 않을 달(주간 스트립 예비 요청) 
 
   var SEED = [
     // B홀 · 태봉 개인레슨 — 매주 목 17:00~18:00
@@ -953,6 +1240,33 @@
   function addDays(s, n) { var d = parse(s); d.setDate(d.getDate() + n); return ymd(d); }
   function toMin(hhmm) { var p = hhmm.split(":"); return Number(p[0]) * 60 + Number(p[1]); }
   function hhmm(m) { return pad(Math.floor(m / 60)) + ":" + pad(m % 60); }
+  function monthKey(y, m) { return y + "-" + pad(m + 1); }
+  function monthName(month) { return Number(month.slice(5, 7)) + "월"; }
+
+  /* ── 정산 계산 (1시간 15,000원) ── */
+  var RATE = 15000;
+
+  function minutesOf(b) { return Math.max(0, toMin(b.end) - toMin(b.start)); }
+  function amountOf(b) { return Math.round((minutesOf(b) / 60) * RATE); }
+  function won(n) { return Number(n).toLocaleString("ko-KR"); }
+  function durText(min) {
+    var h = Math.floor(min / 60);
+    var m = min % 60;
+    if (!h) return m + "분";
+    return m ? h + "시간 " + m + "분" : h + "시간";
+  }
+  function whoLabel(b) {
+    return (b.who === "외부대관" || b.who === "대관") ? "외부대관" : (b.who || "대관");
+  }
+  function chipWho(b) {
+    return (b.who === "외부대관" || b.who === "대관") ? "외부" : (b.who || "대관");
+  }
+  function byStart(a, b) {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    var d = toMin(a.start) - toMin(b.start);
+    if (d) return d;
+    return a.hall < b.hall ? -1 : a.hall > b.hall ? 1 : 0;
+  }
 
   var now = new Date();
   var TODAY = ymd(now);
@@ -979,7 +1293,9 @@
   }
 
   function bookingsOn(dateStr) {
-    return BOOKINGS.filter(function (b) { return b.date === dateStr; });
+    var list = MONTHS[dateStr.slice(0, 7)];
+    if (!list) return [];
+    return list.filter(function (b) { return b.date === dateStr; });
   }
 
   /* ── 시간 구간 합치기 ── */
@@ -1006,7 +1322,33 @@
     return out.filter(function (r) { return r.e > r.s; });
   }
 
-  /* ── 달력 ── */
+  /* ── 달력 (정규 수업은 빼고 대관·개인레슨만 칩으로) ── */
+  var MAX_CHIPS = 3;
+
+  function makeChip(b) {
+    var chip = document.createElement("span");
+    chip.className = "chip " + (b.hall === "A" ? "a" : "b");
+
+    var hall = document.createElement("span");
+    hall.className = "c-h";
+    hall.textContent = b.hall;
+    var t = document.createElement("span");
+    t.className = "c-t";
+    t.textContent = b.start;
+    var n = document.createElement("span");
+    n.className = "c-n";
+    n.textContent = chipWho(b);
+
+    chip.appendChild(hall);
+    chip.appendChild(t);
+    chip.appendChild(n);
+    chip.setAttribute(
+      "title",
+      (b.hall === "A" ? "A홀" : "B홀") + " " + b.start + "~" + b.end + " " + whoLabel(b) + (b.note ? " · " + b.note : "")
+    );
+    return chip;
+  }
+
   function renderCalendar() {
     document.getElementById("monthLabel").textContent = viewY + "년 " + (viewM + 1) + "월";
     var grid = document.getElementById("calGrid");
@@ -1033,15 +1375,22 @@
       num.textContent = String(d.getDate());
       cell.appendChild(num);
 
-      var dots = document.createElement("span");
-      dots.className = "cal-dots";
       if (!out) {
-        var hasA = bookingsOn(ds).some(function (b) { return b.hall === "A"; });
-        var hasB = bookingsOn(ds).some(function (b) { return b.hall === "B"; });
-        if (hasA) { var da = document.createElement("i"); da.className = "dot a"; dots.appendChild(da); }
-        if (hasB) { var db = document.createElement("i"); db.className = "dot b"; dots.appendChild(db); }
+        var list = bookingsOn(ds).slice().sort(byStart);
+        var chips = document.createElement("span");
+        chips.className = "cal-chips";
+        list.slice(0, MAX_CHIPS).forEach(function (b) { chips.appendChild(makeChip(b)); });
+        if (list.length > MAX_CHIPS) {
+          var more = document.createElement("span");
+          more.className = "cal-more";
+          more.textContent = "+" + (list.length - MAX_CHIPS);
+          chips.appendChild(more);
+        }
+        cell.appendChild(chips);
+        if (list.length) {
+          cell.setAttribute("aria-label", (d.getMonth() + 1) + "월 " + d.getDate() + "일 대관 " + list.length + "건 · 시간표 열기");
+        }
       }
-      cell.appendChild(dots);
 
       cell.addEventListener("click", (function (target, dd) {
         return function () {
@@ -1093,6 +1442,13 @@
       })(ds));
       box.appendChild(btn);
     }
+
+    /* 주가 달을 걸치면 그 달 일정도 조용히 마저 받아 둔다(점 표시·겹침 확인용) */
+    [sunday, addDays(sunday, 6)].forEach(function (ds) {
+      var m = ds.slice(0, 7);
+      if (MONTHS[m] || PENDING[m] || TRIED[m]) return;
+      loadMonth(m, { silent: true });
+    });
   }
 
   /* ── 선택일 머리 + 정규 수업 목록 ── */
@@ -1347,6 +1703,161 @@
     });
   }
 
+  /* ── 강사별 월별 대관료 정산표 ── */
+  function renderSettlement() {
+    var month = monthKey(viewY, viewM);
+    document.getElementById("setMonthLabel").textContent = viewY + "년 " + (viewM + 1) + "월";
+
+    var list = (MONTHS[month] || []).slice().sort(byStart);
+    var body = document.getElementById("sumBody");
+    body.textContent = "";
+
+    var groups = {};
+    var order = [];
+    var totalMin = 0;
+    var totalAmt = 0;
+
+    list.forEach(function (b) {
+      var name = whoLabel(b);
+      var min = minutesOf(b);
+      var amt = amountOf(b);
+      totalMin += min;
+      totalAmt += amt;
+      if (!groups[name]) {
+        groups[name] = { name: name, items: [], min: 0, amt: 0 };
+        order.push(name);
+      }
+      var g = groups[name];
+      g.items.push(b);
+      g.min += min;
+      g.amt += amt;
+    });
+
+    order.sort(function (a, b) {
+      return groups[b].min - groups[a].min || groups[b].amt - groups[a].amt || (a < b ? -1 : 1);
+    });
+
+    document.getElementById("sCount").textContent = list.length + "건";
+    document.getElementById("sHours").textContent = durText(totalMin);
+    document.getElementById("sTotal").textContent = won(totalAmt) + "원";
+
+    var empty = document.getElementById("sumEmpty");
+    if (!list.length) {
+      empty.hidden = false;
+      empty.textContent = MONTHS[month]
+        ? "이 달은 등록된 대관이 없습니다."
+        : "이 달 대관 일정을 불러오는 중입니다.";
+    } else {
+      empty.hidden = true;
+    }
+
+    order.forEach(function (name) {
+      var g = groups[name];
+
+      var tr = document.createElement("tr");
+      tr.className = "sum-row";
+      tr.tabIndex = 0;
+      tr.setAttribute("role", "button");
+      tr.setAttribute("aria-expanded", "false");
+
+      var tdName = document.createElement("td");
+      tdName.className = "name";
+      var caret = document.createElement("span");
+      caret.className = "caret";
+      caret.textContent = "▶";
+      caret.setAttribute("aria-hidden", "true");
+      tdName.appendChild(caret);
+      tdName.appendChild(document.createTextNode(g.name));
+
+      var tdCount = document.createElement("td");
+      tdCount.className = "num";
+      tdCount.textContent = g.items.length + "건";
+
+      var tdMin = document.createElement("td");
+      tdMin.className = "num";
+      tdMin.textContent = durText(g.min);
+
+      var tdAmt = document.createElement("td");
+      tdAmt.className = "num";
+      tdAmt.textContent = won(g.amt);
+
+      tr.appendChild(tdName);
+      tr.appendChild(tdCount);
+      tr.appendChild(tdMin);
+      tr.appendChild(tdAmt);
+
+      var detail = document.createElement("tr");
+      detail.className = "sum-detail";
+      detail.hidden = true;
+      var tdDetail = document.createElement("td");
+      tdDetail.colSpan = 4;
+      g.items.forEach(function (b) {
+        var d = parse(b.date);
+        var row = document.createElement("div");
+        row.className = "sd-item";
+
+        var sDate = document.createElement("span");
+        sDate.className = "sd-date";
+        sDate.textContent = (d.getMonth() + 1) + "/" + pad(d.getDate()) + " (" + DOWS[d.getDay()] + ")";
+
+        var sHall = document.createElement("span");
+        sHall.className = "sd-hall " + (b.hall === "A" ? "a" : "b");
+        sHall.textContent = b.hall + "홀";
+
+        var sTime = document.createElement("span");
+        sTime.className = "sd-time";
+        sTime.textContent = b.start + "~" + b.end;
+
+        var sMoney = document.createElement("b");
+        sMoney.className = "sd-money";
+        sMoney.textContent = durText(minutesOf(b)) + " · " + won(amountOf(b)) + "원";
+
+        row.appendChild(sDate);
+        row.appendChild(sHall);
+        row.appendChild(sTime);
+        row.appendChild(sMoney);
+
+        if (b.note) {
+          var sNote = document.createElement("span");
+          sNote.className = "sd-note";
+          sNote.textContent = b.note;
+          row.appendChild(sNote);
+        }
+        tdDetail.appendChild(row);
+      });
+      detail.appendChild(tdDetail);
+
+      function toggle() {
+        var open = detail.hidden;
+        detail.hidden = !open;
+        tr.classList.toggle("open", open);
+        tr.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      tr.addEventListener("click", toggle);
+      tr.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          toggle();
+        }
+      });
+
+      body.appendChild(tr);
+      body.appendChild(detail);
+    });
+
+    if (list.length) {
+      var trT = document.createElement("tr");
+      trT.className = "sum-total";
+      [["전체 합계", false], [list.length + "건", true], [durText(totalMin), true], [won(totalAmt), true]].forEach(function (c) {
+        var td = document.createElement("td");
+        if (c[1]) td.className = "num";
+        td.textContent = c[0];
+        trT.appendChild(td);
+      });
+      body.appendChild(trT);
+    }
+  }
+
   /* ── 전체 렌더 ── */
   function renderAll() {
     renderCalendar();
@@ -1355,29 +1866,75 @@
     var cls = classesOn(selDate);
     renderHall(document.getElementById("hallA"), "A", cls);
     renderHall(document.getElementById("hallB"), "B", cls);
+    renderSettlement();
+  }
+
+  /* ── 보기 전환 (대관 달력 / 월별 정산표, #settlement) ── */
+  var tabCal = document.getElementById("tabCal");
+  var tabSet = document.getElementById("tabSet");
+  var viewCal = document.getElementById("viewCal");
+  var viewSettle = document.getElementById("viewSettle");
+
+  function applyView() {
+    var settle = location.hash.replace("#", "") === "settlement";
+    tabCal.classList.toggle("on", !settle);
+    tabSet.classList.toggle("on", settle);
+    if (settle) {
+      tabSet.setAttribute("aria-current", "page");
+      tabCal.removeAttribute("aria-current");
+    } else {
+      tabCal.setAttribute("aria-current", "page");
+      tabSet.removeAttribute("aria-current");
+    }
+    viewCal.hidden = settle;
+    viewSettle.hidden = !settle;
+    if (settle) {
+      var m = monthKey(viewY, viewM);
+      renderSettlement();
+      if (!MONTHS[m]) loadMonth(m, {});
+    }
+  }
+
+  window.addEventListener("hashchange", applyView);
+
+  /* ── 달 이동 ── */
+  function onMonthChange() {
+    var m = monthKey(viewY, viewM);
+    renderAll();
+    if (!MONTHS[m]) loadMonth(m, {});
+  }
+
+  function shiftMonth(delta) {
+    viewM += delta;
+    if (viewM < 0) { viewM = 11; viewY -= 1; }
+    if (viewM > 11) { viewM = 0; viewY += 1; }
+    onMonthChange();
+  }
+
+  function goToday() {
+    var d = new Date();
+    viewY = d.getFullYear();
+    viewM = d.getMonth();
+    selDate = ymd(d);
+    onMonthChange();
   }
 
   /* ── 버튼 ── */
-  document.getElementById("btnMonthPrev").addEventListener("click", function () {
-    viewM -= 1; if (viewM < 0) { viewM = 11; viewY -= 1; } renderCalendar();
-  });
-  document.getElementById("btnMonthNext").addEventListener("click", function () {
-    viewM += 1; if (viewM > 11) { viewM = 0; viewY += 1; } renderCalendar();
-  });
-  document.getElementById("btnMonthToday").addEventListener("click", function () {
-    var d = new Date();
-    viewY = d.getFullYear(); viewM = d.getMonth();
-    selDate = TODAY; renderAll();
-  });
+  document.getElementById("btnMonthPrev").addEventListener("click", function () { shiftMonth(-1); });
+  document.getElementById("btnMonthNext").addEventListener("click", function () { shiftMonth(1); });
+  document.getElementById("btnMonthToday").addEventListener("click", goToday);
+  document.getElementById("btnSetPrev").addEventListener("click", function () { shiftMonth(-1); });
+  document.getElementById("btnSetNext").addEventListener("click", function () { shiftMonth(1); });
+  document.getElementById("btnSetToday").addEventListener("click", goToday);
   document.getElementById("btnDayPrev").addEventListener("click", function () {
     selDate = addDays(selDate, -1);
     var d = parse(selDate); viewY = d.getFullYear(); viewM = d.getMonth();
-    renderAll();
+    onMonthChange();
   });
   document.getElementById("btnDayNext").addEventListener("click", function () {
     selDate = addDays(selDate, 1);
     var d = parse(selDate); viewY = d.getFullYear(); viewM = d.getMonth();
-    renderAll();
+    onMonthChange();
   });
 
   /* ============================================================
@@ -1438,20 +1995,41 @@
     };
   }
 
-  function loadBookings() {
-    setSync("wait", "시트 연결 확인 중");
-    fetch(API + "?t=" + Date.now(), { cache: "no-store" })
+  function seedMonth(month) {
+    return SEED.filter(function (b) { return b.date.slice(0, 7) === month; }).map(function (b) {
+      return { id: "", date: b.date, hall: b.hall, start: b.start, end: b.end, who: b.who, note: b.note, created_at: "" };
+    });
+  }
+
+  /* 그 달 일정을 받아 온다. 이미 받아 둔 달은 다시 부르지 않는다. */
+  function loadMonth(month, opts) {
+    opts = opts || {};
+    if (MONTHS[month] || PENDING[month]) {
+      if (!opts.silent) renderAll();
+      return;
+    }
+    PENDING[month] = true;
+    if (!opts.silent) setSync("wait", "시트 연결 확인 중");
+
+    fetch(API + "?month=" + month + "&t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }); })
       .then(function (res) {
         if (!res.d || !res.d.ok) throw new Error((res.d && res.d.error) || "LOAD_FAIL");
-        BOOKINGS = (res.d.items || []).map(toBooking);
+        MONTHS[month] = (res.d.items || []).map(toBooking);
         live = true;
         banner.hidden = true;
-        setSync("", "시트 연결됨 · " + BOOKINGS.length + "건");
+        setSync("", "시트 연결됨 · " + monthName(month) + " " + MONTHS[month].length + "건");
+        delete PENDING[month];
         renderAll();
       })
       .catch(function () {
-        if (!live) BOOKINGS = SEED.slice();
+        delete PENDING[month];
+        TRIED[month] = true;
+        if (!live) MONTHS[month] = seedMonth(month);
+        if (opts.silent) {
+          renderAll();
+          return;
+        }
         bannerText.textContent = live
           ? "최신 일정을 다시 불러오지 못했습니다. 잠시 뒤 다시 불러와 주세요."
           : "구글 시트에 연결하지 못해 기본 일정으로 보여 주고 있습니다. 등록·삭제는 연결된 뒤에 됩니다.";
@@ -1459,6 +2037,13 @@
         setSync("off", live ? "최신 동기화 실패" : "시트 연결 실패");
         renderAll();
       });
+  }
+
+  /* 등록·삭제 뒤에는 그 달을 새로 받아 온다 */
+  function refreshMonth(month) {
+    delete MONTHS[month];
+    delete TRIED[month];
+    loadMonth(month, {});
   }
 
   /* ── 폼 채우기 ── */
@@ -1591,7 +2176,7 @@
         if (!d || !d.ok) throw new Error((d && d.message) || "삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
         closeModal(modalDetail);
         toast("삭제했습니다 — " + (d.deleted && d.deleted.date ? d.deleted.date + " " : "") + target.hall + "홀 " + target.start + "~" + target.end);
-        loadBookings();
+        refreshMonth(target.date.slice(0, 7));
       })
       .catch(function (e) { showErr(delErr, e.message || "삭제하지 못했습니다."); })
       .then(function () { btn.disabled = false; btn.textContent = "삭제하기"; });
@@ -1635,7 +2220,7 @@
         viewY = dd.getFullYear();
         viewM = dd.getMonth();
         toast("등록했습니다 — " + (dd.getMonth() + 1) + "월 " + dd.getDate() + "일 " + hall + "홀 " + start + "~" + end);
-        loadBookings();
+        refreshMonth(date.slice(0, 7));
       })
       .catch(function (e) { showErr(regErr, e.message || "등록하지 못했습니다."); })
       .then(function () { btn.disabled = false; btn.textContent = "등록하기"; });
@@ -1658,13 +2243,14 @@
   document.getElementById("btnAdd").addEventListener("click", function () {
     openReg({ date: selDate, hall: "A" });
   });
-  document.getElementById("btnRetry").addEventListener("click", function () { loadBookings(); });
+  document.getElementById("btnRetry").addEventListener("click", function () { refreshMonth(monthKey(viewY, viewM)); });
 
   initForm();
   renderAxis();
   renderWeekTT();
   renderAll();
-  loadBookings();
+  applyView();
+  loadMonth(monthKey(viewY, viewM), {});
 })();
 </script>
 </body>
