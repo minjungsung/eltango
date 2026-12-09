@@ -844,8 +844,6 @@
     <p class="brand">EL TANGO</p>
     <h1>A·B홀 대관일정표</h1>
     <p class="meta">
-      <span class="pill">강사님 공유용</span>
-      <span class="pill">검색 비노출</span>
       <span class="pill sync wait" id="syncState"><i></i>시트 연결 확인 중</span>
       <span>엘땅고 강남본점 · 2026년 12월 기준</span>
     </p>
@@ -876,7 +874,7 @@
       </div>
       <div class="cal-grid" id="calGrid"></div>
       <p class="cal-note">
-        <b>날짜를 누르면</b> 그날의 A·B홀 시간표가 열립니다. 달력 칸에는 <b>대관·개인레슨 일정만</b> 보입니다.
+        <b>날짜를 누르면</b> 그날의 A·B홀 시간표가 열립니다.
         <span class="lg"><span class="chip a" style="display:inline-flex;padding:1px 5px;font-size:11px">A홀</span></span>
         <span class="lg"><span class="chip b" style="display:inline-flex;padding:1px 5px;font-size:11px">B홀</span></span>
       </p>
@@ -923,23 +921,15 @@
             <span><i class="sw free"></i>대관 가능</span>
             <span><i class="sw bk" style="background:#0F3D31"></i>개인레슨·대관</span>
           </div>
-          <p class="tt-note">
-            <b>빈 시간(대관 가능)을 누르면</b> 바로 대관·개인레슨을 등록할 수 있고, <b>등록된 일정을 누르면</b>
-            상세 내용과 삭제가 열립니다. 등록·삭제에는 강사 공용 4자리 비밀번호가 필요합니다.
-          </p>
+          <p class="tt-note">빈 시간을 누르면 등록, 등록된 일정을 누르면 상세·삭제입니다.</p>
         </div>
       </section>
 
       <!-- 강사 안내 -->
       <section class="card guide" aria-label="대관 신청 안내">
         <h2>대관 신청·변경</h2>
-        <p>
-          <b>＋ 대관 등록</b> 버튼이나 빈 시간을 눌러 직접 등록하시면 <b>구글 시트에 바로 저장</b>되고,
-          원장님도 같은 표에서 확인합니다. 등록·삭제에는 강사 공용 4자리 비밀번호를 씁니다.
-        </p>
-        <p>시간 변경이 필요하거나 표에 없는 사정은 원장님께 연락 주세요.</p>
+        <p>등록한 일정은 <b>구글 시트에 바로 저장</b>되고 원장님도 같은 표에서 확인합니다.</p>
         <a class="call" href="tel:050714049899">0507-1404-9899 <small>안심번호</small></a>
-        <p class="call-sub">카톡은 원장님께 직접 보내 주세요 · 통화 어려우면 문자도 괜찮습니다</p>
         <div class="mini-links">
           <a href="https://talk.naver.com/wcbkhh" target="_blank" rel="noopener">네이버 톡톡으로 문의 <span>· 톡톡 채팅</span></a>
           <a href="https://m.place.naver.com/place/20526245/location" target="_blank" rel="noopener">엘땅고 강남본점 위치 <span>· 서초구 주흥길 12, 2층</span></a>
@@ -976,7 +966,7 @@
         </div>
       </div>
 
-      <p class="rate-note">강사별 정산은 <b>1시간 15,000원</b> 기준입니다 · 분 단위 비례 계산(예: 1시간 30분 = 22,500원)</p>
+      <p class="rate-note">강사별 정산은 <b>1시간 15,000원</b> 기준입니다.</p>
       <p class="sum-excl" id="sumExcl" hidden></p>
 
       <div class="sum-table-wrap">
@@ -997,18 +987,12 @@
       </div>
       <p class="sum-empty" id="sumEmpty" hidden>이 달은 등록된 대관이 없습니다.</p>
 
-      <p class="sum-note">
-        <b>강사명을 누르면</b> 그 달의 상세 내역(날짜 · 홀 · 시간 · 이용 시간 · 금액 · 메모)이 펼쳐집니다.
-        금액은 <b>이용 시간 × 15,000원</b>으로 계산했고, 분 단위는 비례해서 반영했습니다.
-        <b>외부대관은 강사 정산 대상이 아니라</b> 위 합계에서 뺐습니다.
-      </p>
+      <p class="sum-note"><b>강사명을 누르면</b> 상세 내역이 펼쳐집니다 · <b>외부대관은 정산에서 제외</b>합니다.</p>
     </section>
   </div>
 </div>
 
 <footer>
-  <b>이 페이지는 강사님 공유용</b>으로, 검색엔진에 노출되지 않습니다. 주소(<b>eltango.vercel.app/rental</b>)를
-  카톡으로 받아 두시면 로그인 없이 언제든 볼 수 있습니다.<br />
   엘땅고 강남본점 · 서울 서초구 주흥길 12 2층 · 0507-1404-9899
 </footer>
 
