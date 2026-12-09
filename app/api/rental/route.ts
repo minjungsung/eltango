@@ -11,11 +11,11 @@ export const dynamic = "force-dynamic";
  * 직접 부르면 CORS·리다이렉트 때문에 응답을 읽을 수 없어, 서버에서 대신 부른다.
  *
  *   GET    /api/rental?month=YYYY-MM   → { ok, items }
- *   POST   /api/rental  { date, hall, start, end, instructor, note, password }
- *   DELETE /api/rental  { id, password }
+ *   POST   /api/rental  { date, hall, start, end, instructor, note }
+ *   DELETE /api/rental  { id }
  *
- * 4자리 비밀번호는 이 저장소(공개)에 두지 않는다 — Apps Script 안에서만 검증한다.
- * 그래서 여기서는 비밀번호를 그대로 넘기기만 하고 판정은 웹앱이 한다.
+ * 비밀번호는 2026-12-09 원장님 지시로 없앴다 — 링크를 아는 사람은 등록·수정·삭제할 수 있다.
+ * `password`가 본문에 남아 있어도 그대로 무시한다.
  *
  * 웹앱 주소는 `RENTAL_SCRIPT_URL` 환경변수로 덮어쓸 수 있다. 시트·웹앱을 새로
  * 만들면 그 값만 바꾸면 되고, 없을 때는 아래 기본 배포 주소를 쓴다.
@@ -102,7 +102,6 @@ type BookingPayload = {
   end?: string;
   instructor?: string;
   note?: string;
-  password?: string;
 };
 
 type ItemPayload = {
@@ -149,10 +148,6 @@ export async function POST(request: Request) {
 
   /* 반복 등록 — 한 번의 호출로 여러 건 */
   if (action === "addMany") {
-    const password = (body.password ?? "").trim();
-    if (!/^\d{4}$/.test(password)) {
-      return NextResponse.json({ ok: false, error: "WRONG_PASSWORD", message: "비밀번호 4자리를 넣어 주세요." }, { status: 401 });
-    }
     const raw = Array.isArray(body.items) ? body.items : [];
     if (raw.length === 0) {
       return NextResponse.json({ ok: false, error: "INVALID_ITEMS", message: "등록할 일정이 없습니다." }, { status: 400 });
@@ -166,7 +161,7 @@ export async function POST(request: Request) {
       if (bad) return NextResponse.json({ ok: false, ...bad }, { status: 400 });
     }
 
-    const data = await callScript("", { method: "POST", body: JSON.stringify({ action: "addMany", password, items }) });
+    const data = await callScript("", { method: "POST", body: JSON.stringify({ action: "addMany", items }) });
     if ("transport" in data) return upstreamFail(data.transport);
     if (!data.ok) return scriptError(data);
     const added = (data as { added?: RentalItem[] }).added ?? [];
@@ -179,19 +174,15 @@ export async function POST(request: Request) {
 
   /* 수정 — 같은 id 행을 덮어쓴다 */
   if (action === "update") {
-    const password = (body.password ?? "").trim();
     const id = (body.id ?? "").trim();
     if (!id) {
       return NextResponse.json({ ok: false, error: "INVALID_ID", message: "수정할 일정을 다시 골라 주세요." }, { status: 400 });
-    }
-    if (!/^\d{4}$/.test(password)) {
-      return NextResponse.json({ ok: false, error: "WRONG_PASSWORD", message: "비밀번호 4자리를 넣어 주세요." }, { status: 401 });
     }
     const item = cleanItem(body);
     const bad = itemError(item);
     if (bad) return NextResponse.json({ ok: false, ...bad }, { status: 400 });
 
-    const data = await callScript("", { method: "POST", body: JSON.stringify({ action: "update", password, id, ...item }) });
+    const data = await callScript("", { method: "POST", body: JSON.stringify({ action: "update", id, ...item }) });
     if ("transport" in data) return upstreamFail(data.transport);
     if (!data.ok) return scriptError(data);
     return NextResponse.json({ ok: true, item: (data as { item?: RentalItem }).item }, { headers: { "Cache-Control": "no-store" } });
@@ -203,7 +194,6 @@ export async function POST(request: Request) {
   const end = (body.end ?? "").trim();
   const instructor = (body.instructor ?? "").trim();
   const note = (body.note ?? "").trim().slice(0, 120);
-  const password = (body.password ?? "").trim();
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     return NextResponse.json({ ok: false, error: "INVALID_DATE", message: "날짜를 다시 골라 주세요." }, { status: 400 });
@@ -217,13 +207,10 @@ export async function POST(request: Request) {
   if (!instructor || instructor.length > 20) {
     return NextResponse.json({ ok: false, error: "INVALID_INSTRUCTOR", message: "강사명을 골라 주세요." }, { status: 400 });
   }
-  if (!/^\d{4}$/.test(password)) {
-    return NextResponse.json({ ok: false, error: "WRONG_PASSWORD", message: "비밀번호 4자리를 넣어 주세요." }, { status: 401 });
-  }
 
   const data = await callScript("", {
     method: "POST",
-    body: JSON.stringify({ action: "add", password, date, hall, start, end, instructor, note }),
+    body: JSON.stringify({ action: "add", date, hall, start, end, instructor, note }),
   });
   if ("transport" in data) return upstreamFail(data.transport);
   if (!data.ok) return scriptError(data);
@@ -231,23 +218,19 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  let body: { id?: string; password?: string };
+  let body: { id?: string };
   try {
-    body = (await request.json()) as { id?: string; password?: string };
+    body = (await request.json()) as { id?: string };
   } catch {
     return NextResponse.json({ ok: false, error: "INVALID_JSON" }, { status: 400 });
   }
 
   const id = (body.id ?? "").trim();
-  const password = (body.password ?? "").trim();
   if (!id) {
     return NextResponse.json({ ok: false, error: "INVALID_ID", message: "삭제할 일정을 다시 골라 주세요." }, { status: 400 });
   }
-  if (!/^\d{4}$/.test(password)) {
-    return NextResponse.json({ ok: false, error: "WRONG_PASSWORD", message: "비밀번호 4자리를 넣어 주세요." }, { status: 401 });
-  }
 
-  const data = await callScript("", { method: "POST", body: JSON.stringify({ action: "delete", password, id }) });
+  const data = await callScript("", { method: "POST", body: JSON.stringify({ action: "delete", id }) });
   if ("transport" in data) return upstreamFail(data.transport);
   if (!data.ok) return scriptError(data);
   return NextResponse.json({ ok: true, deleted: (data as { deleted?: unknown }).deleted }, { headers: { "Cache-Control": "no-store" } });
@@ -257,7 +240,7 @@ export async function DELETE(request: Request) {
 function scriptError(data: ScriptFail) {
   const error = data.error ?? "UPSTREAM_ERROR";
   const status =
-    error === "WRONG_PASSWORD" ? 401 : error === "OVERLAP" ? 409 : error === "NOT_FOUND" ? 404 : error.startsWith("INVALID_") || error === "OUT_OF_HOURS" ? 400 : 502;
+    error === "OVERLAP" ? 409 : error === "NOT_FOUND" ? 404 : error.startsWith("INVALID_") || error === "OUT_OF_HOURS" ? 400 : 502;
   return NextResponse.json(
     { ok: false, error, message: data.message ?? "등록하지 못했습니다. 잠시 뒤 다시 시도해 주세요.", conflict: data.conflict },
     { status }

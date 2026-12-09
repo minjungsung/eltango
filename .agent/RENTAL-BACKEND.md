@@ -5,7 +5,7 @@
 
 ```
 public/rental.html  ──fetch──▶  app/api/rental/route.ts  ──▶  Apps Script 웹앱  ──▶  구글 시트
-   (화면)                        (CORS·비밀번호 가림)          (비밀번호 검증·겹침 검사)     「엘땅고 A·B홀 대관일정표 DB」
+   (화면)                        (CORS 가림)                   (겹침 검사)                   「엘땅고 A·B홀 대관일정표 DB」
 ```
 
 ## 구성 요소
@@ -21,15 +21,13 @@ public/rental.html  ──fetch──▶  app/api/rental/route.ts  ──▶  Ap
 
 ## 비밀번호
 
-- 강사 공용 4자리 비밀번호는 **Apps Script 프로젝트의 `CONFIG.password`에만** 있다.
-  저장소(공개)·시트·화면 어디에도 값이 없다. 화면은 입력값을 서버로 넘기기만 하고,
-  판정은 웹앱이 한다.
-- 화면은 등록에 성공한 비밀번호를 **그 브라우저 `localStorage`(`rental_pw`)에만** 기억해 두고,
-  다음에 모달을 열면 자동으로 채운다. `저장된 비밀번호 지우기`로 지우고, 401을 받으면 자동으로 지운다.
-- 머리말 `강사 선택`도 `localStorage`(`rental_instructor`)에 기억해 등록 모달의 기본 강사로 쓴다.
-- 바꾸려면: Apps Script 편집기 → `CONFIG.password` 수정 → 저장 → **배포 관리 → 수정 → 새 버전 → 배포**
-  (기존 URL 유지). 배포 후 `node`로 `{"action":"add",...}` 를 한 번 보내 확인한다.
-- 잊어버렸을 때: 위 편집기에서 값을 보면 되고, 강사님들께는 카톡방으로 따로 알린다.
+**비밀번호 없음 — 링크를 아는 사람은 등록·삭제 가능.**
+
+- 2026-12-09 원장님 지시(“강력한 암호 필요없어. 사실 아예 비번 필요없어”)로 4자리 비밀번호를
+  화면·API·Apps Script 세 곳에서 모두 없앴다. `password`가 본문에 와도 무시한다.
+- 그래서 화면에 남은 localStorage는 강사 선택 `rental_instructor` 하나뿐이다(등록 모달 기본 강사).
+- 비밀번호를 다시 넣으려면 Apps Script `doPost`에 검증을 되살리고 바로 그 전에 `CONFIG.password`를
+  넣은 뒤 **배포 관리 → 수정 → 새 버전 → 배포**(기존 URL 유지), 화면·라우트도 함께 되돌린다.
 
 ## 겹침 검사
 
@@ -49,22 +47,26 @@ public/rental.html  ──fetch──▶  app/api/rental/route.ts  ──▶  Ap
 
 - **달력** — 날짜 칸에는 **대관·개인레슨만** 파스텔 칩(`17:00 태봉` · A홀 골드 / B홀 세이지)으로 최대 3개, 넘치면 `+N`.
   정규 수업은 화면 어디에도 그리지 않는다.
+- **일별 시간표** — 날짜를 고르면 A홀·B홀 두 칸에 `대관 가능`·등록 일정 블록을 **시간 순서대로 위에서 아래로 쌓는다**.
+  2026-12-09 원장님 지시(“시간 칸 길 필요 없는 거 같아”)로 **왼쪽 시간 눈금(10~23)과 시간 비례 높이를 없앴다** —
+  블록 안에 시간 범위가 글자로 들어가고, 페이지가 눈에 띄게 짧다.
 - **정산표** — 그 달 `GET /api/rental?month=YYYY-MM` 결과로 강사별 건수·총 시간·정산 금액을 계산한다.
-  **외부대관은 강사 정산에서 빼고** 강사 대관만 합산한다(달력 칩에는 그대로 표시).
-  **1시간 15,000원**, 분 단위 비례(`Math.round(분/60*15000)`). 강사 행을 누르면 상세 내역이 펼쳐진다.
+  화면 맨 위 `SETTLE_EXCLUDE = ['피쉬','태봉','외부대관']` 한 곳에 적힌 강사는 정산에서 빼고 나머지만 합산한다
+  (달력 칩·일별 시간표에는 그대로 표시). **1시간 15,000원**, 분 단위 비례(`Math.round(분/60*15000)`).
+  강사 행을 누르면 상세 내역이 펼쳐진다. 화면은 **표가 먼저, 그 아래에 요약 카드** — 맨 마지막이 가장 큰 `총 정산 금액`이다.
 
 화면은 달 단위로 `GET /api/rental?month=` 를 호출해 `MONTHS` 에 캐시한다(달 이동·주간 스트립이 달을 걸칠 때만 추가 호출).
 
 ## API 계약
 
 - `GET /api/rental[?month=YYYY-MM]` → `{ ok, items:[{id,date,hall,start,end,instructor,note,created_at}], count }`
-- `POST /api/rental` `{ date, hall, start, end, instructor, note, password }` → `{ ok, item }`
-  - 400 `INVALID_*`·`OUT_OF_HOURS`, 401 `WRONG_PASSWORD`, 409 `OVERLAP`(+`conflict`, `message`)
-- `POST /api/rental` `{ action:"addMany", password, items:[{date,hall,start,end,instructor,note}] }` → `{ ok, added:[...], skipped:[{date,reason,message}], count }`
-  - 비밀번호는 한 번만 검증. 겹치는 항목만 건너뛰고 사유를 돌려준다(기존 일정과의 겹침, 같은 배치 안 항목끼리의 겹침 모두). 한 번에 60건까지.
-- `POST /api/rental` `{ action:"update", id, date, hall, start, end, instructor, note, password }` → `{ ok, item }`
+- `POST /api/rental` `{ date, hall, start, end, instructor, note }` → `{ ok, item }`
+  - 400 `INVALID_*`·`OUT_OF_HOURS`, 409 `OVERLAP`(+`conflict`, `message`)
+- `POST /api/rental` `{ action:"addMany", items:[{date,hall,start,end,instructor,note}] }` → `{ ok, added:[...], skipped:[{date,reason,message}], count }`
+  - 겹치는 항목만 건너뛰고 사유를 돌려준다(기존 일정과의 겹침, 같은 배치 안 항목끼리의 겹침 모두). 한 번에 60건까지.
+- `POST /api/rental` `{ action:"update", id, date, hall, start, end, instructor, note }` → `{ ok, item }`
   - 같은 id 행을 덮어쓴다. 겹침 검사는 자기 자신을 제외. 없는 id면 404 `NOT_FOUND`.
-- `DELETE /api/rental` `{ id, password }` → `{ ok, deleted }` — 401 `WRONG_PASSWORD`, 404 `NOT_FOUND`
+- `DELETE /api/rental` `{ id }` → `{ ok, deleted }` — 404 `NOT_FOUND`
 - 502 `TIMEOUT`·`NETWORK_ERROR` — 구글 쪽 응답 없음. 화면은 기본 일정으로 넘어가고 등록을 막는다.
 
 ## 주의

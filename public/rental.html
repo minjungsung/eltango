@@ -298,7 +298,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin: 2px 0 10px;
+    margin: 14px 0 0;
   }
   .sum-card {
     display: flex;
@@ -522,11 +522,11 @@
   }
   .bk-empty b { color: var(--ink); }
 
-  /* 타임테이블 */
-  .tt { margin-top: 14px; --tw: 42px; --hh: 58px; }
+  /* 타임테이블 — 시간 눈금 없이 A·B홀 블록을 시간순으로 위에서 아래로 쌓는다 */
+  .tt { margin-top: 14px; }
   .tt-head {
     display: grid;
-    grid-template-columns: var(--tw) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 5px;
     margin-bottom: 5px;
   }
@@ -542,46 +542,30 @@
   }
   .tt-head .hd.a { border-top: 3px solid var(--ink); }
   .tt-head .hd.b { border-top: 3px solid var(--burgundy); color: var(--burgundy); }
-  .tt-head .hd.time { border: none; background: none; font-size: 12px; color: var(--muted); font-weight: 700; }
 
   .tt-body {
     display: grid;
-    grid-template-columns: var(--tw) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 5px;
-  }
-  .axis { position: relative; height: calc(var(--hh) * 13); }
-  .tlabel {
-    position: absolute;
-    right: 3px;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
+    align-items: start;
   }
 
   .hall {
-    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 5px;
+    min-height: 46px;
     border-radius: 11px;
     border: 1px solid var(--sage-line);
     background: var(--sage);
-    overflow: hidden;
   }
-  .hall .hline {
-    position: absolute;
-    left: 0; right: 0;
-    border-top: 1px dashed var(--line);
-  }
-  .hall .hline.half { border-top: 1px dotted #ece7dc; }
 
   .blk {
-    position: absolute;
-    left: 3px;
-    right: 3px;
+    width: 100%;
     border-radius: 8px;
-    padding: 4px 6px;
-    overflow: hidden;
-    line-height: 1.25;
+    padding: 6px 8px;
+    line-height: 1.3;
   }
   .blk .b1 { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
   .blk .b2 { font-size: 13px; font-weight: 600; opacity: 0.92; margin-top: 1px; }
@@ -593,8 +577,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: flex-start;
-    padding-top: 5px;
+    gap: 1px;
   }
   .blk.free .b1 { color: #2c6a51; }
   .blk.free .b2 { color: #4a7c66; }
@@ -603,22 +586,6 @@
   .blk.bk .b1 { font-size: 13.5px; }
   .blk.bk .b2 { font-size: 13px; }
   .blk.bk .bt { font-variant-numeric: tabular-nums; }
-
-  .now-line {
-    position: absolute;
-    left: 0; right: 0;
-    height: 0;
-    border-top: 2px solid var(--gold);
-    z-index: 9;
-  }
-  .now-line::after {
-    content: "";
-    position: absolute;
-    left: -3px; top: -5px;
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--gold);
-  }
 
   .legend {
     display: flex;
@@ -779,9 +746,8 @@
   .field input:focus, .field select:focus { border-color: var(--ink); outline: none; }
   .field .hint { margin: 5px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); font-weight: 600; }
   .field .hint[hidden] { display: none; }
+  .del-hint { margin: 0 0 10px; font-size: 12px; line-height: 1.5; color: var(--muted); font-weight: 600; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-  .link-btn { padding: 0; font-size: 12px; font-weight: 700; color: var(--burgundy); text-decoration: underline; }
-  .link-btn[hidden] { display: none; }
   .top .who-pick { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; }
   .top .who-pick label { font-size: 12.5px; font-weight: 700; color: #d7e4de; }
   .top .who-pick select {
@@ -930,12 +896,10 @@
 
         <div class="tt">
           <div class="tt-head">
-            <div class="hd time">시간</div>
             <div class="hd a">A홀</div>
             <div class="hd b">B홀</div>
           </div>
           <div class="tt-body">
-            <div class="axis" id="axis"></div>
             <div class="hall" id="hallA"></div>
             <div class="hall" id="hallB"></div>
           </div>
@@ -973,23 +937,8 @@
         </div>
       </div>
 
-      <div class="sum-cards">
-        <div class="sum-card">
-          <span class="sc-l">총 대관 건수</span>
-          <b class="sc-v" id="sCount">0건</b>
-        </div>
-        <div class="sum-card">
-          <span class="sc-l">총 대관 시간</span>
-          <b class="sc-v" id="sHours">0분</b>
-        </div>
-        <div class="sum-card wide">
-          <span class="sc-l">총 정산 금액</span>
-          <b class="sc-v" id="sTotal">0원</b>
-        </div>
-      </div>
-
       <p class="rate-note">강사별 정산은 <b>1시간 15,000원</b> 기준입니다.</p>
-      <p class="sum-excl" id="sumExcl" hidden></p>
+      <p class="sum-excl" id="sumExcl">피쉬·태봉·외부대관은 정산에서 뺍니다(달력에는 그대로 보입니다).</p>
 
       <div class="sum-table-wrap">
         <table class="sum-table">
@@ -1007,9 +956,24 @@
           <tbody id="sumBody"></tbody>
         </table>
       </div>
-      <p class="sum-empty" id="sumEmpty" hidden>이 달은 등록된 대관이 없습니다.</p>
+      <p class="sum-empty" id="sumEmpty" hidden>이 달은 정산할 강사 일정이 없습니다.</p>
 
-      <p class="sum-note"><b>강사명을 누르면</b> 상세 내역이 펼쳐집니다 · <b>외부대관은 정산에서 제외</b>합니다.</p>
+      <div class="sum-cards">
+        <div class="sum-card">
+          <span class="sc-l">총 대관 건수</span>
+          <b class="sc-v" id="sCount">0건</b>
+        </div>
+        <div class="sum-card">
+          <span class="sc-l">총 대관 시간</span>
+          <b class="sc-v" id="sHours">0분</b>
+        </div>
+        <div class="sum-card wide">
+          <span class="sc-l">총 정산 금액</span>
+          <b class="sc-v" id="sTotal">0원</b>
+        </div>
+      </div>
+
+      <p class="sum-note"><b>강사명을 누르면</b> 상세 내역이 펼쳐집니다.</p>
     </section>
   </div>
 </div>
@@ -1070,11 +1034,6 @@
         <label for="fNote">메모 (선택)</label>
         <input type="text" id="fNote" maxlength="60" placeholder="예: 개인레슨 · 2명" />
       </div>
-      <div class="field">
-        <label for="fPw">강사 비밀번호 (4자리)</label>
-        <input type="password" id="fPw" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="••••" />
-        <p class="hint">비밀번호는 이 기기에만 저장됩니다. <button type="button" class="link-btn" id="btnPwClear" hidden>저장된 비밀번호 지우기</button></p>
-      </div>
       <button type="submit" class="submit" id="regSubmit">등록하기</button>
     </form>
   </div>
@@ -1090,11 +1049,7 @@
     <button type="button" class="submit ghost" id="btnEdit">수정</button>
     <form id="delForm" autocomplete="off">
       <p class="err" id="delErr" hidden></p>
-      <div class="field">
-        <label for="dPw">삭제하려면 강사 비밀번호 4자리</label>
-        <input type="password" id="dPw" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="••••" />
-        <p class="hint">지우면 구글 시트에서도 함께 사라집니다.</p>
-      </div>
+      <p class="hint del-hint">지우면 구글 시트에서도 함께 사라집니다.</p>
       <button type="submit" class="submit danger" id="delSubmit">삭제하기</button>
     </form>
   </div>
@@ -1422,112 +1377,68 @@
     });
   }
 
-  /* ── 타임테이블 ── */
-  function renderAxis() {
-    var axis = document.getElementById("axis");
-    axis.textContent = "";
-    for (var h = START_H; h <= END_H; h++) {
-      var lab = document.createElement("span");
-      lab.className = "tlabel";
-      lab.textContent = pad(h);
-      var top = (h - START_H) * 100 / (END_H - START_H);
-      lab.style.top = top + "%";
-      lab.style.transform = h === START_H ? "translateY(-1px)" : h === END_H ? "translateY(-100%)" : "translateY(-50%)";
-      axis.appendChild(lab);
-    }
-  }
-
+  /* ── 타임테이블 — A·B홀 블록을 시간순으로 쌓는다(시간 눈금 없음) ── */
   function renderHall(el, hall) {
     el.textContent = "";
 
-    // 시간 눈금
-    for (var h = START_H; h < END_H; h++) {
-      var line = document.createElement("div");
-      line.className = "hline";
-      line.style.top = ((h - START_H) * 58) + "px";
-      el.appendChild(line);
-      var half = document.createElement("div");
-      half.className = "hline half";
-      half.style.top = ((h - START_H) * 58 + 29) + "px";
-      el.appendChild(half);
-    }
+    var books = bookingsOn(selDate)
+      .filter(function (b) { return b.hall === hall; })
+      .sort(byStart);
 
-    var total = (END_H - START_H) * 58;
-    el.style.height = total + "px";
-
-    function px(min) { return (min - START_H * 60) / 60 * 58; }
-
-    var books = bookingsOn(selDate).filter(function (b) { return b.hall === hall; });
-
-    // 대관 가능 구간 (등록된 개인레슨·대관만 비켜 줌)
+    var rows = [];
     freeRanges(books.map(function (b) { return { s: toMin(b.start), e: toMin(b.end) }; })).forEach(function (r) {
-      var h = px(r.e) - px(r.s);
-      if (h < 16) return;
+      rows.push({ free: true, s: r.s, e: r.e });
+    });
+    books.forEach(function (b) {
+      rows.push({ free: false, s: toMin(b.start), e: toMin(b.end), b: b });
+    });
+    rows.sort(function (a, b) { return a.s - b.s || (a.free === b.free ? 0 : a.free ? -1 : 1); });
+
+    rows.forEach(function (row) {
       var blk = document.createElement("button");
       blk.type = "button";
-      blk.className = "blk free";
-      blk.style.top = px(r.s) + "px";
-      blk.style.height = Math.max(h - 3, 14) + "px";
-      blk.setAttribute("aria-label", "빈 시간 " + hhmm(r.s) + "~" + hhmm(r.e) + " 대관 등록");
-      blk.addEventListener("click", (function (rs, re) {
-        // 빈 시간이 길어도 처음 값은 1시간으로 잡아 준다(개인레슨 기본 단위)
-        return function () { openReg({ date: selDate, hall: hall, start: hhmm(rs), end: hhmm(Math.min(rs + 60, re)) }); };
-      })(r.s, r.e));
 
-      var b1 = document.createElement("div");
-      b1.className = "b1";
-      b1.textContent = "대관 가능";
-      var b2 = document.createElement("div");
-      b2.className = "b2";
-      b2.textContent = hhmm(r.s) + " ~ " + hhmm(r.e);
+      if (row.free) {
+        blk.className = "blk free";
+        blk.setAttribute("aria-label", "빈 시간 " + hhmm(row.s) + "~" + hhmm(row.e) + " 대관 등록");
+        blk.addEventListener("click", (function (rs, re) {
+          // 빈 시간이 길어도 처음 값은 1시간으로 잡아 준다(개인레슨 기본 단위)
+          return function () { openReg({ date: selDate, hall: hall, start: hhmm(rs), end: hhmm(Math.min(rs + 60, re)) }); };
+        })(row.s, row.e));
 
-      if (h >= 46) { blk.appendChild(b1); blk.appendChild(b2); }
-      else if (h >= 26) { b2.textContent = "가능 " + hhmm(r.s) + "~" + hhmm(r.e); blk.appendChild(b2); }
-      else { b2.textContent = hhmm(r.s) + "~"; blk.appendChild(b2); }
+        var fb1 = document.createElement("span");
+        fb1.className = "b1";
+        fb1.textContent = "대관 가능";
+        var fb2 = document.createElement("span");
+        fb2.className = "b2";
+        fb2.textContent = hhmm(row.s) + " ~ " + hhmm(row.e);
+        blk.appendChild(fb1);
+        blk.appendChild(fb2);
+      } else {
+        var b = row.b;
+        blk.className = "blk bk";
+        blk.style.background = WHO_COLOR[b.who] || "#5a626a";
+        blk.setAttribute("aria-label", (b.who || "대관") + " " + b.start + "~" + b.end + " 상세 보기");
+        blk.addEventListener("click", function () { openDetail(b); });
+
+        var kb1 = document.createElement("span");
+        kb1.className = "b1";
+        kb1.textContent = (b.who === "외부대관" || b.who === "대관") ? "외부 대관" : (b.who || "대관");
+        var kb2 = document.createElement("span");
+        kb2.className = "b2 bt";
+        kb2.textContent = b.start + " ~ " + b.end;
+        blk.appendChild(kb1);
+        blk.appendChild(kb2);
+      }
+
       el.appendChild(blk);
     });
-
-    books.forEach(function (b) { paintBooking(el, b, px); });
-
-    // 지금 시각 표시
-    if (selDate === TODAY) {
-      var nm = now.getHours() * 60 + now.getMinutes();
-      if (nm >= START_H * 60 && nm <= END_H * 60) {
-        var lineNow = document.createElement("div");
-        lineNow.className = "now-line";
-        lineNow.style.top = px(nm) + "px";
-        el.appendChild(lineNow);
-      }
-    }
   }
 
-  /* ── 등록된 대관 블록(누르면 상세·삭제) ── */
-  function paintBooking(el, b, px) {
-    var s = toMin(b.start), e = toMin(b.end);
-    var h = px(e) - px(s);
-    var blk = document.createElement("button");
-    blk.type = "button";
-    blk.className = "blk bk";
-    blk.style.top = px(s) + "px";
-    blk.style.height = Math.max(h - 3, 20) + "px";
-    blk.style.background = WHO_COLOR[b.who] || "#5a626a";
-    blk.setAttribute("aria-label", (b.who || "대관") + " " + b.start + "~" + b.end + " 상세 보기");
+  /* ── 강사별 월별 대관료 정산표 (정산 제외: 피쉬·태봉·외부대관) ── */
+  var SETTLE_EXCLUDE = ["피쉬", "태봉", "외부대관"];
 
-    var b1 = document.createElement("div");
-    b1.className = "b1";
-    b1.textContent = (b.who === "외부대관" || b.who === "대관") ? "외부 대관" : (b.who || "대관");
-    var b2 = document.createElement("div");
-    b2.className = "b2 bt";
-    b2.textContent = b.start + "~" + b.end;
-
-    blk.appendChild(b1);
-    if (h >= 42) blk.appendChild(b2);
-    blk.addEventListener("click", function () { openDetail(b); });
-    el.appendChild(blk);
-  }
-
-  /* ── 강사별 월별 대관료 정산표 (외부대관은 강사 정산에서 제외) ── */
-  function isInstructorBooking(b) { return whoLabel(b) !== "외부대관"; }
+  function isInstructorBooking(b) { return SETTLE_EXCLUDE.indexOf(whoLabel(b)) < 0; }
 
   function renderSettlement() {
     var month = monthKey(viewY, viewM);
@@ -1535,7 +1446,6 @@
 
     var all = (MONTHS[month] || []).slice().sort(byStart);
     var list = all.filter(isInstructorBooking);
-    var outside = all.filter(function (b) { return !isInstructorBooking(b); });
     var body = document.getElementById("sumBody");
     body.textContent = "";
 
@@ -1568,26 +1478,8 @@
     document.getElementById("sHours").textContent = durText(totalMin);
     document.getElementById("sTotal").textContent = won(totalAmt) + "원";
 
-    var excl = document.getElementById("sumExcl");
-    if (outside.length) {
-      var oMin = outside.reduce(function (s, b) { return s + minutesOf(b); }, 0);
-      var oAmt = outside.reduce(function (s, b) { return s + amountOf(b); }, 0);
-      excl.hidden = false;
-      excl.textContent = "외부대관 " + outside.length + "건 · " + durText(oMin) + " · " + won(oAmt) + "원은 강사 정산에서 뺐습니다(달력에는 그대로 보입니다).";
-    } else {
-      excl.hidden = true;
-      excl.textContent = "";
-    }
-
     var empty = document.getElementById("sumEmpty");
-    if (!list.length) {
-      empty.hidden = false;
-      empty.textContent = MONTHS[month]
-        ? (outside.length ? "이 달은 강사 대관이 없습니다(외부대관만 있습니다)." : "이 달은 등록된 대관이 없습니다.")
-        : "이 달 대관 일정을 불러오는 중입니다.";
-    } else {
-      empty.hidden = true;
-    }
+    empty.hidden = !!list.length;
 
     order.forEach(function (name) {
       var g = groups[name];
@@ -1775,9 +1667,9 @@
   });
 
   /* ============================================================
-     시트 연동 · 등록 / 삭제
+     시트 연동 · 등록 / 수정 / 삭제
      · 일정은 /api/rental 이 구글 시트에서 읽어 온다(서버 프록시).
-     · 비밀번호 판정은 서버(Apps Script)가 하고, 화면은 이 기기(localStorage)에만 기억해 둔다.
+     · 비밀번호는 없다 — 링크를 아는 사람은 등록·수정·삭제할 수 있다.
      ============================================================ */
 
   var banner = document.getElementById("loadBanner");
@@ -1795,26 +1687,11 @@
   var editId = null;
 
   /* ── 이 기기에만 기억하는 값 ── */
-  var LS_PW = "rental_pw";
   var LS_WHO = "rental_instructor";
 
   function lsGet(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
-  function savedPw() { var v = lsGet(LS_PW); return /^\d{4}$/.test(v) ? v : ""; }
-
-  function syncPwClear() {
-    document.getElementById("btnPwClear").hidden = !savedPw();
-  }
-  function savePw(v) {
-    if (/^\d{4}$/.test(v)) { lsSet(LS_PW, v); syncPwClear(); }
-  }
-  function forgetPw() {
-    lsDel(LS_PW);
-    document.getElementById("fPw").value = "";
-    document.getElementById("dPw").value = "";
-    syncPwClear();
-  }
 
   function setSync(state, text) {
     syncState.className = "pill sync" + (state ? " " + state : "");
@@ -1989,8 +1866,6 @@
     document.getElementById("fCustomWrap").hidden = whoDefault !== "직접입력";
     document.getElementById("fCustom").value = "";
     document.getElementById("fNote").value = "";
-    document.getElementById("fPw").value = savedPw();
-    syncPwClear();
 
     var s = pre.start || defaultStart();
     var e = pre.end || hhmm(Math.min(toMin(s) + 60, END_H * 60));
@@ -2021,8 +1896,6 @@
     document.getElementById("fStart").value = b.start;
     document.getElementById("fEnd").value = b.end;
     document.getElementById("fNote").value = b.note || "";
-    document.getElementById("fPw").value = savedPw();
-    syncPwClear();
 
     closeModal(modalDetail);
     openModal(modalReg);
@@ -2103,8 +1976,6 @@
     });
 
     delForm.reset();
-    document.getElementById("dPw").value = savedPw();
-    syncPwClear();
     delErr.hidden = !!b.id;
     if (!b.id) delErr.textContent = "시트에 연결되기 전에는 삭제할 수 없습니다.";
     document.getElementById("delSubmit").disabled = !b.id;
@@ -2116,8 +1987,6 @@
   delForm.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (!current || !current.id) return;
-    var pw = document.getElementById("dPw").value.trim();
-    if (!/^\d{4}$/.test(pw)) return showErr(delErr, "비밀번호 4자리를 넣어 주세요.");
 
     var btn = document.getElementById("delSubmit");
     btn.disabled = true;
@@ -2128,17 +1997,12 @@
     fetch(API, {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: target.id, password: pw })
+      body: JSON.stringify({ id: target.id })
     })
       .then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }).catch(function () { return { status: r.status, d: { ok: false } }; }); })
       .then(function (res) {
         var d = res.d;
-        if (res.status === 401 || (d && d.error === "WRONG_PASSWORD")) {
-          forgetPw();
-          throw new Error((d && d.message) || "비밀번호가 맞지 않습니다. 다시 넣어 주세요.");
-        }
         if (!d || !d.ok) throw new Error((d && d.message) || "삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
-        savePw(pw);
         closeModal(modalDetail);
         toast("삭제했습니다 — " + (d.deleted && d.deleted.date ? d.deleted.date + " " : "") + target.hall + "홀 " + target.start + "~" + target.end);
         refreshMonth(target.date.slice(0, 7));
@@ -2158,14 +2022,12 @@
     var start = document.getElementById("fStart").value;
     var end = document.getElementById("fEnd").value;
     var note = document.getElementById("fNote").value.trim();
-    var pw = document.getElementById("fPw").value.trim();
     var repeat = editId ? 1 : Number(document.getElementById("fRepeat").value || 1);
 
     if (!date) return showErr(regErr, "날짜를 골라 주세요.");
     if (!instructor) return showErr(regErr, whoSel === "직접입력" ? "강사명을 적어 주세요." : "강사명을 골라 주세요.");
     if (!/^\d{2}:\d{2}$/.test(start) || !/^\d{2}:\d{2}$/.test(end)) return showErr(regErr, "시작·종료 시각을 골라 주세요.");
     if (toMin(end) <= toMin(start)) return showErr(regErr, "종료 시각이 시작 시각보다 빨라요. 시간을 다시 골라 주세요.");
-    if (!/^\d{4}$/.test(pw)) return showErr(regErr, "강사 비밀번호 4자리를 넣어 주세요.");
 
     var mode = editId ? "edit" : repeat > 1 ? "repeat" : "one";
     var btn = document.getElementById("regSubmit");
@@ -2175,14 +2037,14 @@
 
     var payload;
     if (mode === "edit") {
-      payload = { action: "update", id: editId, date: date, hall: hall, start: start, end: end, instructor: instructor, note: note, password: pw };
+      payload = { action: "update", id: editId, date: date, hall: hall, start: start, end: end, instructor: instructor, note: note };
     } else if (mode === "repeat") {
       var items = repeatDates(date, repeat).map(function (d) {
         return { date: d, hall: hall, start: start, end: end, instructor: instructor, note: note };
       });
-      payload = { action: "addMany", password: pw, items: items };
+      payload = { action: "addMany", items: items };
     } else {
-      payload = { date: date, hall: hall, start: start, end: end, instructor: instructor, note: note, password: pw };
+      payload = { date: date, hall: hall, start: start, end: end, instructor: instructor, note: note };
     }
 
     var oldMonth = current && current.id ? current.date.slice(0, 7) : "";
@@ -2195,13 +2057,8 @@
       .then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }).catch(function () { return { status: r.status, d: { ok: false } }; }); })
       .then(function (res) {
         var d = res.d;
-        if (res.status === 401 || (d && d.error === "WRONG_PASSWORD")) {
-          forgetPw();
-          throw new Error((d && d.message) || "비밀번호가 맞지 않습니다. 다시 넣어 주세요.");
-        }
         if (!d || !d.ok) throw new Error((d && d.message) || "등록하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
 
-        savePw(pw);
         closeModal(modalReg);
 
         if (mode === "edit") {
@@ -2263,15 +2120,10 @@
   document.getElementById("btnEdit").addEventListener("click", function () {
     if (current) openEdit(current);
   });
-  document.getElementById("btnPwClear").addEventListener("click", function () {
-    forgetPw();
-    document.getElementById("fPw").focus();
-  });
   document.getElementById("btnRetry").addEventListener("click", function () { refreshMonth(monthKey(viewY, viewM)); });
 
   initForm();
   initTopWho();
-  renderAxis();
   renderAll();
   applyView();
   loadMonth(monthKey(viewY, viewM), {});
