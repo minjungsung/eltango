@@ -42,6 +42,17 @@ public/rental.html  ──fetch──▶  app/api/rental/route.ts  ──▶  Ap
 
 시트의 `bookings`는 손대지 않는다(지난 달 행은 남겨 두어도 화면은 그 달만 그린다).
 
+## 화면 두 가지 (2026-12-09 추가)
+
+`/rental` 상단 탭으로 `📅 대관 달력`(`/rental`)과 `💰 월별 정산표`(`/rental#settlement`)를 오간다.
+
+- **달력** — 날짜 칸에는 **대관·개인레슨만** 파스텔 칩(`17:00 태봉` · A홀 골드 / B홀 세이지)으로 최대 3개, 넘치면 `+N`.
+  정규 수업은 달력에 그리지 않는다(일별 시간표에서만 보인다).
+- **정산표** — 그 달 `GET /api/rental?month=YYYY-MM` 결과로 강사별 건수·총 시간·정산 금액을 계산한다.
+  **1시간 15,000원**, 분 단위 비례(`Math.round(분/60*15000)`). 강사 행을 누르면 상세 내역이 펼쳐진다.
+
+화면은 달 단위로 `GET /api/rental?month=` 를 호출해 `MONTHS` 에 캐시한다(달 이동·주간 스트립이 달을 걸칠 때만 추가 호출).
+
 ## API 계약
 
 - `GET /api/rental[?month=YYYY-MM]` → `{ ok, items:[{id,date,hall,start,end,instructor,note,created_at}], count }`
