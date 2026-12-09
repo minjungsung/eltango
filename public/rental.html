@@ -778,7 +778,24 @@
   }
   .field input:focus, .field select:focus { border-color: var(--ink); outline: none; }
   .field .hint { margin: 5px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); font-weight: 600; }
+  .field .hint[hidden] { display: none; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .link-btn { padding: 0; font-size: 12px; font-weight: 700; color: var(--burgundy); text-decoration: underline; }
+  .link-btn[hidden] { display: none; }
+  .top .who-pick { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; }
+  .top .who-pick label { font-size: 12.5px; font-weight: 700; color: #d7e4de; }
+  .top .who-pick select {
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(227, 198, 140, 0.45);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .top .who-pick select option { color: var(--ink); }
   .submit {
     width: 100%;
     height: 52px;
@@ -791,6 +808,7 @@
   }
   .submit[disabled] { opacity: 0.55; }
   .submit.danger { background: var(--burgundy); }
+  .submit.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); margin-bottom: 8px; }
   .err {
     margin: 0 0 11px;
     padding: 9px 11px;
@@ -843,6 +861,10 @@
   <div class="top-in">
     <p class="brand">EL TANGO</p>
     <h1>A·B홀 대관일정표</h1>
+    <div class="who-pick">
+      <label for="topWho">강사 선택</label>
+      <select id="topWho"></select>
+    </div>
     <p class="meta">
       <span class="pill sync wait" id="syncState"><i></i>시트 연결 확인 중</span>
       <span>엘땅고 강남본점 · 2026년 12월 기준</span>
@@ -1035,6 +1057,15 @@
           <select id="fEnd"></select>
         </div>
       </div>
+      <div class="field" id="fRepeatWrap">
+        <label for="fRepeat">반복</label>
+        <select id="fRepeat">
+          <option value="1">반복 없음</option>
+          <option value="4">4주 반복</option>
+          <option value="10">10주 반복</option>
+        </select>
+        <p class="hint" id="fRepeatHint" hidden></p>
+      </div>
       <div class="field">
         <label for="fNote">메모 (선택)</label>
         <input type="text" id="fNote" maxlength="60" placeholder="예: 개인레슨 · 2명" />
@@ -1042,7 +1073,7 @@
       <div class="field">
         <label for="fPw">강사 비밀번호 (4자리)</label>
         <input type="password" id="fPw" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="••••" />
-        <p class="hint">등록과 삭제에 같이 쓰는 강사 공용 비밀번호입니다. 원장님께 받으세요.</p>
+        <p class="hint">비밀번호는 이 기기에만 저장됩니다. <button type="button" class="link-btn" id="btnPwClear" hidden>저장된 비밀번호 지우기</button></p>
       </div>
       <button type="submit" class="submit" id="regSubmit">등록하기</button>
     </form>
@@ -1056,6 +1087,7 @@
       <button type="button" class="x" data-close aria-label="닫기">✕</button>
     </div>
     <dl class="detail" id="dtBody"></dl>
+    <button type="button" class="submit ghost" id="btnEdit">수정</button>
     <form id="delForm" autocomplete="off">
       <p class="err" id="delErr" hidden></p>
       <div class="field">
@@ -1745,7 +1777,7 @@
   /* ============================================================
      시트 연동 · 등록 / 삭제
      · 일정은 /api/rental 이 구글 시트에서 읽어 온다(서버 프록시).
-     · 비밀번호는 브라우저에 저장하지 않고 서버(Apps Script)가 검사한다.
+     · 비밀번호 판정은 서버(Apps Script)가 하고, 화면은 이 기기(localStorage)에만 기억해 둔다.
      ============================================================ */
 
   var banner = document.getElementById("loadBanner");
@@ -1760,6 +1792,29 @@
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
   var current = null;
+  var editId = null;
+
+  /* ── 이 기기에만 기억하는 값 ── */
+  var LS_PW = "rental_pw";
+  var LS_WHO = "rental_instructor";
+
+  function lsGet(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function savedPw() { var v = lsGet(LS_PW); return /^\d{4}$/.test(v) ? v : ""; }
+
+  function syncPwClear() {
+    document.getElementById("btnPwClear").hidden = !savedPw();
+  }
+  function savePw(v) {
+    if (/^\d{4}$/.test(v)) { lsSet(LS_PW, v); syncPwClear(); }
+  }
+  function forgetPw() {
+    lsDel(LS_PW);
+    document.getElementById("fPw").value = "";
+    document.getElementById("dPw").value = "";
+    syncPwClear();
+  }
 
   function setSync(state, text) {
     syncState.className = "pill sync" + (state ? " " + state : "");
@@ -1771,11 +1826,11 @@
     el.hidden = false;
   }
 
-  function toast(msg) {
+  function toast(msg, ms) {
     toastEl.textContent = msg;
     toastEl.hidden = false;
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3000);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, ms || 3000);
   }
 
   function openModal(el) {
@@ -1891,6 +1946,22 @@
         document.getElementById("fEnd").value = hhmm(Math.min(s + 60, END_H * 60));
       }
     });
+
+    document.getElementById("fRepeat").addEventListener("change", syncRepeatHint);
+    document.getElementById("fDate").addEventListener("change", syncRepeatHint);
+    document.getElementById("fStart").addEventListener("change", syncRepeatHint);
+  }
+
+  /* 머리말 강사 선택 — 고르면 이 기기에 기억하고, 등록 모달의 기본 강사가 된다. */
+  function initTopWho() {
+    var sel = document.getElementById("topWho");
+    fillSelect(sel, INSTRUCTORS, "강사 선택");
+    var saved = lsGet(LS_WHO);
+    if (saved && INSTRUCTORS.indexOf(saved) >= 0) sel.value = saved;
+    sel.addEventListener("change", function () {
+      if (this.value) lsSet(LS_WHO, this.value);
+      else lsDel(LS_WHO);
+    });
   }
 
   function defaultStart() {
@@ -1904,14 +1975,22 @@
 
   function openReg(pre) {
     pre = pre || {};
+    editId = null;
     regErr.hidden = true;
+    document.getElementById("regTitle").textContent = "대관·개인레슨 등록";
+    document.getElementById("regSubmit").textContent = "등록하기";
+    document.getElementById("fRepeatWrap").hidden = false;
+    document.getElementById("fRepeat").value = "1";
     document.getElementById("fDate").value = pre.date || selDate;
     document.getElementById("fHall").value = pre.hall || "A";
-    document.getElementById("fWho").value = pre.who || "";
-    document.getElementById("fCustomWrap").hidden = true;
+
+    var whoDefault = pre.who || lsGet(LS_WHO);
+    document.getElementById("fWho").value = whoDefault;
+    document.getElementById("fCustomWrap").hidden = whoDefault !== "직접입력";
     document.getElementById("fCustom").value = "";
     document.getElementById("fNote").value = "";
-    document.getElementById("fPw").value = "";
+    document.getElementById("fPw").value = savedPw();
+    syncPwClear();
 
     var s = pre.start || defaultStart();
     var e = pre.end || hhmm(Math.min(toMin(s) + 60, END_H * 60));
@@ -1919,7 +1998,79 @@
     document.getElementById("fStart").value = s;
     document.getElementById("fEnd").value = e;
 
+    syncRepeatHint();
     openModal(modalReg);
+  }
+
+  /* 수정 모드 — 같은 등록 모달을 기존 값으로 열고, 저장하면 그 행(id)을 덮어쓴다. */
+  function openEdit(b) {
+    if (!b || !b.id) return;
+    editId = b.id;
+    regErr.hidden = true;
+    document.getElementById("regTitle").textContent = "대관·개인레슨 수정";
+    document.getElementById("regSubmit").textContent = "저장";
+    document.getElementById("fRepeatWrap").hidden = true;
+    document.getElementById("fDate").value = b.date;
+    document.getElementById("fHall").value = b.hall === "B" ? "B" : "A";
+
+    var known = INSTRUCTORS.indexOf(b.who) >= 0 && b.who !== "직접입력";
+    document.getElementById("fWho").value = known ? b.who : "직접입력";
+    document.getElementById("fCustomWrap").hidden = known;
+    document.getElementById("fCustom").value = known ? "" : (b.who || "");
+
+    document.getElementById("fStart").value = b.start;
+    document.getElementById("fEnd").value = b.end;
+    document.getElementById("fNote").value = b.note || "";
+    document.getElementById("fPw").value = savedPw();
+    syncPwClear();
+
+    closeModal(modalDetail);
+    openModal(modalReg);
+  }
+
+  /* ── 반복 ── */
+  function repeatDates(date, n) {
+    var out = [];
+    var d = parse(date);
+    for (var i = 0; i < n; i++) {
+      out.push(ymd(new Date(d.getFullYear(), d.getMonth(), d.getDate() + i * 7)));
+    }
+    return out;
+  }
+
+  function syncRepeatHint() {
+    var el = document.getElementById("fRepeatHint");
+    var n = Number(document.getElementById("fRepeat").value || 1);
+    if (editId || n < 2) { el.hidden = true; return; }
+    var date = document.getElementById("fDate").value;
+    var start = document.getElementById("fStart").value;
+    if (!date || !start) { el.hidden = true; return; }
+    el.textContent = "매주 " + DOWS[parse(date).getDay()] + "요일 " + start + " · " + n + "회 등록됩니다.";
+    el.hidden = false;
+  }
+
+  function mmdd(date) {
+    var p = String(date || "").split("-");
+    return p.length === 3 ? Number(p[1]) + "/" + Number(p[2]) : date;
+  }
+
+  function repeatSummary(n, added, skipped) {
+    var total = (added ? added.length : 0) + (skipped ? skipped.length : 0);
+    if (!skipped || !skipped.length) return n + "주 반복 " + added.length + "건을 등록했습니다.";
+    var allOverlap = skipped.every(function (s) { return s.reason === "OVERLAP"; });
+    var why = allOverlap ? "이미 일정이 있어 건너뛰었습니다" : "건너뛰었습니다";
+    var dates = skipped.map(function (s) { return mmdd(s.date); }).join(", ");
+    if (!added || !added.length) return total + "건 등록하지 못했습니다 — " + why + " (" + dates + ").";
+    return total + "건 중 " + added.length + "건 등록 · " + skipped.length + "건은 " + why + " (" + dates + ").";
+  }
+
+  /* 등록·수정 뒤에 바뀐 달들을 다시 받아 온다 */
+  function refreshMonths(dates) {
+    var seen = {};
+    (dates || []).forEach(function (d) {
+      var m = String(d).slice(0, 7);
+      if (/^\d{4}-\d{2}$/.test(m) && !seen[m]) { seen[m] = true; refreshMonth(m); }
+    });
   }
 
   function formatStamp(v) {
@@ -1952,9 +2103,12 @@
     });
 
     delForm.reset();
+    document.getElementById("dPw").value = savedPw();
+    syncPwClear();
     delErr.hidden = !!b.id;
     if (!b.id) delErr.textContent = "시트에 연결되기 전에는 삭제할 수 없습니다.";
     document.getElementById("delSubmit").disabled = !b.id;
+    document.getElementById("btnEdit").disabled = !b.id;
     openModal(modalDetail);
   }
 
@@ -1976,9 +2130,15 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: target.id, password: pw })
     })
-      .then(function (r) { return r.json().then(function (d) { return d; }).catch(function () { return { ok: false }; }); })
-      .then(function (d) {
+      .then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }).catch(function () { return { status: r.status, d: { ok: false } }; }); })
+      .then(function (res) {
+        var d = res.d;
+        if (res.status === 401 || (d && d.error === "WRONG_PASSWORD")) {
+          forgetPw();
+          throw new Error((d && d.message) || "비밀번호가 맞지 않습니다. 다시 넣어 주세요.");
+        }
         if (!d || !d.ok) throw new Error((d && d.message) || "삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+        savePw(pw);
         closeModal(modalDetail);
         toast("삭제했습니다 — " + (d.deleted && d.deleted.date ? d.deleted.date + " " : "") + target.hall + "홀 " + target.start + "~" + target.end);
         refreshMonth(target.date.slice(0, 7));
@@ -1987,7 +2147,7 @@
       .then(function () { btn.disabled = false; btn.textContent = "삭제하기"; });
   });
 
-  /* ── 등록 ── */
+  /* ── 등록 · 반복 등록 · 수정 ── */
   regForm.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var date = document.getElementById("fDate").value;
@@ -1999,6 +2159,7 @@
     var end = document.getElementById("fEnd").value;
     var note = document.getElementById("fNote").value.trim();
     var pw = document.getElementById("fPw").value.trim();
+    var repeat = editId ? 1 : Number(document.getElementById("fRepeat").value || 1);
 
     if (!date) return showErr(regErr, "날짜를 골라 주세요.");
     if (!instructor) return showErr(regErr, whoSel === "직접입력" ? "강사명을 적어 주세요." : "강사명을 골라 주세요.");
@@ -2006,29 +2167,80 @@
     if (toMin(end) <= toMin(start)) return showErr(regErr, "종료 시각이 시작 시각보다 빨라요. 시간을 다시 골라 주세요.");
     if (!/^\d{4}$/.test(pw)) return showErr(regErr, "강사 비밀번호 4자리를 넣어 주세요.");
 
+    var mode = editId ? "edit" : repeat > 1 ? "repeat" : "one";
     var btn = document.getElementById("regSubmit");
     btn.disabled = true;
-    btn.textContent = "등록 중…";
+    btn.textContent = mode === "edit" ? "저장 중…" : "등록 중…";
     regErr.hidden = true;
+
+    var payload;
+    if (mode === "edit") {
+      payload = { action: "update", id: editId, date: date, hall: hall, start: start, end: end, instructor: instructor, note: note, password: pw };
+    } else if (mode === "repeat") {
+      var items = repeatDates(date, repeat).map(function (d) {
+        return { date: d, hall: hall, start: start, end: end, instructor: instructor, note: note };
+      });
+      payload = { action: "addMany", password: pw, items: items };
+    } else {
+      payload = { date: date, hall: hall, start: start, end: end, instructor: instructor, note: note, password: pw };
+    }
+
+    var oldMonth = current && current.id ? current.date.slice(0, 7) : "";
 
     fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ date: date, hall: hall, start: start, end: end, instructor: instructor, note: note, password: pw })
+      body: JSON.stringify(payload)
     })
-      .then(function (r) { return r.json().then(function (d) { return d; }).catch(function () { return { ok: false }; }); })
-      .then(function (d) {
+      .then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }).catch(function () { return { status: r.status, d: { ok: false } }; }); })
+      .then(function (res) {
+        var d = res.d;
+        if (res.status === 401 || (d && d.error === "WRONG_PASSWORD")) {
+          forgetPw();
+          throw new Error((d && d.message) || "비밀번호가 맞지 않습니다. 다시 넣어 주세요.");
+        }
         if (!d || !d.ok) throw new Error((d && d.message) || "등록하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+
+        savePw(pw);
         closeModal(modalReg);
+
+        if (mode === "edit") {
+          var item = d.item || {};
+          current = null;
+          editId = null;
+          selDate = item.date || date;
+          var ed = parse(selDate);
+          viewY = ed.getFullYear();
+          viewM = ed.getMonth();
+          toast("수정했습니다 — " + (ed.getMonth() + 1) + "월 " + ed.getDate() + "일 " + hall + "홀 " + start + "~" + end);
+          refreshMonths([item.date || date, oldMonth]);
+          return;
+        }
+
+        if (mode === "repeat") {
+          var added = d.added || [];
+          selDate = (added[0] && added[0].date) || date;
+          var rd = parse(selDate);
+          viewY = rd.getFullYear();
+          viewM = rd.getMonth();
+          var msg = repeatSummary(repeat, added, d.skipped || []);
+          toast(msg, 6000);
+          refreshMonths(added.map(function (it) { return it.date; }));
+          return;
+        }
+
         selDate = date;
         var dd = parse(date);
         viewY = dd.getFullYear();
         viewM = dd.getMonth();
-        toast("등록했습니다 — " + (dd.getMonth() + 1) + "월 " + dd.getDate() + "일 " + hall + "홀 " + start + "~" + end);
+        toast("등록했습니다 — " + (dd.getMonth() + 1) + "월 " + dd.getDate() + "일 " + hall + " " + start + "~" + end);
         refreshMonth(date.slice(0, 7));
       })
       .catch(function (e) { showErr(regErr, e.message || "등록하지 못했습니다."); })
-      .then(function () { btn.disabled = false; btn.textContent = "등록하기"; });
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = document.getElementById("regTitle").textContent === "대관·개인레슨 수정" ? "저장" : "등록하기";
+      });
   });
 
   /* ── 모달 닫기 · 버튼 ── */
@@ -2048,9 +2260,17 @@
   document.getElementById("btnAdd").addEventListener("click", function () {
     openReg({ date: selDate, hall: "A" });
   });
+  document.getElementById("btnEdit").addEventListener("click", function () {
+    if (current) openEdit(current);
+  });
+  document.getElementById("btnPwClear").addEventListener("click", function () {
+    forgetPw();
+    document.getElementById("fPw").focus();
+  });
   document.getElementById("btnRetry").addEventListener("click", function () { refreshMonth(monthKey(viewY, viewM)); });
 
   initForm();
+  initTopWho();
   renderAxis();
   renderAll();
   applyView();

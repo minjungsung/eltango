@@ -24,6 +24,9 @@ public/rental.html  ──fetch──▶  app/api/rental/route.ts  ──▶  Ap
 - 강사 공용 4자리 비밀번호는 **Apps Script 프로젝트의 `CONFIG.password`에만** 있다.
   저장소(공개)·시트·화면 어디에도 값이 없다. 화면은 입력값을 서버로 넘기기만 하고,
   판정은 웹앱이 한다.
+- 화면은 등록에 성공한 비밀번호를 **그 브라우저 `localStorage`(`rental_pw`)에만** 기억해 두고,
+  다음에 모달을 열면 자동으로 채운다. `저장된 비밀번호 지우기`로 지우고, 401을 받으면 자동으로 지운다.
+- 머리말 `강사 선택`도 `localStorage`(`rental_instructor`)에 기억해 등록 모달의 기본 강사로 쓴다.
 - 바꾸려면: Apps Script 편집기 → `CONFIG.password` 수정 → 저장 → **배포 관리 → 수정 → 새 버전 → 배포**
   (기존 URL 유지). 배포 후 `node`로 `{"action":"add",...}` 를 한 번 보내 확인한다.
 - 잊어버렸을 때: 위 편집기에서 값을 보면 되고, 강사님들께는 카톡방으로 따로 알린다.
@@ -57,6 +60,10 @@ public/rental.html  ──fetch──▶  app/api/rental/route.ts  ──▶  Ap
 - `GET /api/rental[?month=YYYY-MM]` → `{ ok, items:[{id,date,hall,start,end,instructor,note,created_at}], count }`
 - `POST /api/rental` `{ date, hall, start, end, instructor, note, password }` → `{ ok, item }`
   - 400 `INVALID_*`·`OUT_OF_HOURS`, 401 `WRONG_PASSWORD`, 409 `OVERLAP`(+`conflict`, `message`)
+- `POST /api/rental` `{ action:"addMany", password, items:[{date,hall,start,end,instructor,note}] }` → `{ ok, added:[...], skipped:[{date,reason,message}], count }`
+  - 비밀번호는 한 번만 검증. 겹치는 항목만 건너뛰고 사유를 돌려준다(기존 일정과의 겹침, 같은 배치 안 항목끼리의 겹침 모두). 한 번에 60건까지.
+- `POST /api/rental` `{ action:"update", id, date, hall, start, end, instructor, note, password }` → `{ ok, item }`
+  - 같은 id 행을 덮어쓴다. 겹침 검사는 자기 자신을 제외. 없는 id면 404 `NOT_FOUND`.
 - `DELETE /api/rental` `{ id, password }` → `{ ok, deleted }` — 401 `WRONG_PASSWORD`, 404 `NOT_FOUND`
 - 502 `TIMEOUT`·`NETWORK_ERROR` — 구글 쪽 응답 없음. 화면은 기본 일정으로 넘어가고 등록을 막는다.
 
