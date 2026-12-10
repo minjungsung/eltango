@@ -6,6 +6,23 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-10 — GA4 · Meta Pixel 전환 퍼널 통일 (앱 · /guide · /link)
+
+**Shipped (PR 대기):** 광고·검색 유입에서 `무료 안내서 신청 → 원데이 예약`까지 어디서 몇 명이 멈추는지 볼 수 있게, 흩어져 있던 집계를 GA4 `G-0GSVQHS3YE` + Meta Pixel `1755151798087402` 두 곳으로 통일했다.
+
+- **기본값 내장** — `NEXT_PUBLIC_META_PIXEL_ID`·`NEXT_PUBLIC_GA_ID` 를 비워 두면 엘땅고 기본 ID 를 쓴다(환경변수가 있으면 그 값 우선). 환경변수가 없어서 픽셀이 통째로 꺼져 있던 상태를 없앴다.
+- **단일 출구** — `lib/tracking.ts` 가 클릭 전환·체류·스크롤을 메타·GA4 양쪽으로 한 번에 보낸다. 같은 클릭이 두 번 집계되지 않도록 클릭 위임은 `components/conversion-tracker.tsx` 한 곳에만 두고, `components/meta-pixel.tsx` 의 클릭 리스너는 걷어냈다.
+- **이벤트** — `Lead`→GA4 `generate_lead`, `InitiateCheckout`→`begin_checkout`, `Contact`→`contact`(GA4 권장 이름, `meta_event` 파라미터로 양쪽 연결). 체류 `engaged_30s`(탭 가려진 시간 제외), 스크롤 `scroll_50`·`scroll_80` 은 메타 `trackCustom` + GA4 커스텀.
+- **`/guide`** — 30초 체류·50/80% 스크롤·폼 성공 `Lead`(classInterest 포함)·원데이 예약 `InitiateCheckout`·전화/톡톡/카톡 `Contact`, `?source=` 를 모든 이벤트에 실음.
+- **`/link`** — 버튼 클릭(예약·구글 폼·톡톡·전화)과 페이지뷰. 두 정적 페이지는 `public/eltango-track.js` 한 파일을 같이 쓰고 `guide-v6.html` 은 무변경.
+- **`/review`** — 메타 픽셀과 같은 규칙으로 GA4 page_view 도 보내지 않는다.
+
+**검증 (로컬 프로덕션 빌드 + 실제 브라우저)** — lint 0 errors(기존 warning 3) · build 89/89 · JS 오류 0. 홈 `page_view → Contact(전화) → InitiateCheckout(원데이) → Contact(톡톡)`, `/guide?source=threads` `page_view(source) → scroll_50 → scroll_80 → generate_lead(폼 성공, API 목 응답) → begin_checkout`, `/link` `begin_checkout(초급 정규반) → generate_lead(수강 신청서) → contact(톡톡)`, `/review` 이벤트 0건. gtag.js·`collect` 요청 200, fbevents.js·픽셀 config(1755151798087402) 200, fbq 큐 소진 확인. 검증 스크립트 `_work/ga4check/`.
+
+**Working on:** ① GA4 관리 화면에서 `generate_lead`·`begin_checkout`·`contact` 를 '키 이벤트'로 표시하고 광고 계정과 연결 ② 메타 이벤트 관리자에서 `Lead`·`InitiateCheckout`·`Contact` 우선순위 설정 ③ `/link` → `/guide` 이동 클릭은 아직 집계하지 않는다(필요하면 `ViewContent` 후보) ④ 머지 뒤 GA4 실시간 보고서에서 값이 보이는지 확인.
+
+---
+
 ## 2026-12-10 — AEO 위치 교정(강남본점 vs 홍대 특강) · 원데이 상시 · /guide FAQPage · /blog 서울 탱고 1편
 
 **Shipped:** 대형 키워드 4종 AEO 실측에서 Gemini가 엘땅고를 "홍대 소규모 커뮤니티"로, 네이버 AI 탭이 "원데이는 매월 첫째 주"로 인용한 문제를 한 PR 로 교정했다. 원장님이 확인한 사실(2026-12-10) — **정규반·원데이 체험은 모두 서울 서초구 신논현역 1번 출구 도보 4분 강남본점(주흥길 12, 2층, 2009년 개원 17년)**에서 하고, **홍대는 연 1회 1~2월 시즌 특강만** 진행한다. **원데이 90분 3만 원은 매월 첫째 주가 아니라 매주 상시**(수 19:00 · 일 17:00 · 월 11:30 정규반과 연계).

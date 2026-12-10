@@ -13,6 +13,8 @@ import { WarmWhiteCTA } from "@/components/warmwhite-cta";
 import { HideOnReview } from "@/components/hide-on-review";
 import { JsonLd } from "@/components/json-ld";
 import { MetaPixel } from "@/components/meta-pixel";
+import { Ga4 } from "@/components/ga4";
+import { ConversionTracker } from "@/components/conversion-tracker";
 import { routing } from "@/i18n/routing";
 import { SITE_URL, localizedAlternates, localizedUrl } from "@/lib/site";
 import { Playfair_Display } from "next/font/google";
@@ -101,8 +103,11 @@ export default async function LocaleLayout({
         <JsonLd locale={locale} />
       </head>
       <body className={`${playfair.variable} font-sans antialiased`}>
-        {/* 메타 픽셀 — NEXT_PUBLIC_META_PIXEL_ID 가 있을 때만 스크립트를 넣는다(없으면 null). */}
+        {/* 메타 픽셀 · GA4 — 환경변수가 비어 있으면 기본 ID(데이터셋 1755151798087402 · G-0GSVQHS3YE)로 켜진다. */}
         <MetaPixel />
+        <Ga4 />
+        {/* 클릭 전환(Lead·InitiateCheckout·Contact) + 체류(engaged_30s) + 스크롤(scroll_50·scroll_80) */}
+        <ConversionTracker />
         <NextIntlClientProvider>
           <ThemeProvider attribute="class" forcedTheme="dark">
             <HideOnReview>{isKo ? <WarmWhiteNav /> : <Navbar />}</HideOnReview>

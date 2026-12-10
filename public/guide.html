@@ -16,6 +16,11 @@
 <meta property="og:image" content="https://eltango.vercel.app/images/warmwhite/og-cover.jpg" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
+<!-- 유입·전환 집계: GA4 G-0GSVQHS3YE + Meta Pixel 1755151798087402 (public/eltango-track.js)
+     이 페이지는 공개 리드 페이지라 /review 제외 규칙은 필요 없다. 체류·스크롤까지 잰다. -->
+<script>window.ELTANGO_ENGAGE = true;</script>
+<script src="/eltango-track.js" defer></script>
+<noscript><img height="1" width="1" style="display: none" alt="" src="https://www.facebook.com/tr?id=1755151798087402&amp;ev=PageView&amp;noscript=1" /></noscript>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2794,6 +2799,14 @@
         if (!r.ok || !r.data.ok) throw new Error(r.data.error || "FAILED");
         remember();
         unlock();
+        /* 전환 — 무료 안내서 신청 성공. GA4(generate_lead)·메타(Lead) 양쪽으로 나간다. */
+        if (typeof window.eltangoTrack === "function") {
+          window.eltangoTrack("Lead", {
+            content_name: "무료 안내서 신청",
+            content_category: "guide_form",
+            class_interest: classEl.value,
+          });
+        }
         formCard.hidden = true;
         doneCard.hidden = false;
         doneMsg.textContent = name + "님, 아래에서 10페이지 PDF를 내려받으시고 안내서 본문도 바로 보세요.";
