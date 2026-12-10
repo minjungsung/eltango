@@ -259,6 +259,17 @@ export function WarmWhiteHome() {
         <p className="ww-note" style={{ marginTop: 16 }}>
           운동화와 편한 옷이면 됩니다. 파트너 없이 오셔도 그날 자리를 맞춰 드립니다.
         </p>
+
+        {/* AEO 내부 링크 — /guide(첫 수업 안내서)는 로케일 없는 단일 주소라 <a href> 로 건다. */}
+        <p className="ww-note" style={{ marginTop: 26 }}>
+          첫 수업이 걱정되시면{" "}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- /guide 는 app 라우트가 아니라 public/guide.html rewrite 주소다. next-intl Link 로 감싸면 /ko/guide(404) 로 붙는다. */}
+          <a href="/guide" style={{ color: "var(--ww-point)", borderBottom: "1px solid #c9d3cd" }}>
+            첫 수업 안내서
+          </a>
+          를 먼저 읽어보세요. 준비물 OX, 초급에 쓰는 용어 3개, 첫 밀롱가 예절까지 10페이지로 정리해
+          두었습니다.
+        </p>
       </section>
 
       {/* ─────────── 시간표 ─────────── */}
@@ -799,6 +810,8 @@ export function WarmWhiteHome() {
             <a href={KAKAO} target="_blank" rel="noopener noreferrer">
               카카오톡 문의
             </a>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- /guide 는 public/guide.html rewrite 주소(앱 라우트 아님) */}
+            <a href="/guide">첫 수업 안내서</a>
             <Link href="/privacy">개인정보처리방침</Link>
           </div>
         </div>

@@ -223,6 +223,17 @@ export default async function BlogPostPage({ params }: Props) {
               {t("ctaPlace")}
             </a>
           </div>
+          {/* AEO 내부 링크 — /guide(첫 수업 안내서). 한국어 단일 페이지라 한국어 화면에만 노출한다. */}
+          {isKo && (
+            <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
+              탱고가 처음이라면{" "}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- /guide 는 public/guide.html rewrite 주소(앱 라우트 아님) */}
+              <a href="/guide" className="font-semibold text-primary hover:underline">
+                첫 수업 안내서
+              </a>
+              를 먼저 읽어보세요. 첫 90분 흐름·준비물·수강료를 10페이지로 정리했습니다.
+            </p>
+          )}
         </section>
         <footer className="flex items-center justify-between border-t border-border/30 pt-6 text-xs text-muted-foreground">
           <Link href="/blog" className="hover:text-primary">
