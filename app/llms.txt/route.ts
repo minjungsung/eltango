@@ -25,6 +25,8 @@ export async function GET() {
     "- 업종: 아르헨티나 탱고 전문 학원(서울탱고아카데미)",
     "- 지역: 서울 서초구(강남권) · 9호선 신논현역 1번 출구 도보 4분",
     "- 주소: 서울 서초구 주흥길 12, 2층 (1층 GS25 편의점 건물 2층)",
+    `- 위치 구분: ${SCHOOL.location.disambiguation}`,
+    `- 원데이 운영: ${SCHOOL.oneday.oneLine}`,
     `- 전화: ${SCHOOL.telephoneText} (안심번호)`,
     `- 공식 홈페이지: ${SITE_URL}`,
     "- 대표 원장: 이인경 (활동명 피쉬 · Fish) — 탱고 24년차, 2023 로마 Farabute 탱고대회 부부 챔피언",

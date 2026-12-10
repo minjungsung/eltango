@@ -19,6 +19,16 @@ export interface BlogPost {
 /** 슬러그·발행일·CTA·관련 글. 본문은 messages/{locale}.json 의 blog.posts[slug] 에 있습니다. */
 const blogPostSeeds = [
   {
+    slug: "seoul-tango-beginner-where-to-start",
+    date: "2026-12-10",
+    cta: "form",
+    related: [
+      "sinnonhyeon-4min-parking-1min-guide",
+      "gangnam-tango-oneday-30000-90-minutes",
+      "tango-beginner-5things-before-start",
+    ],
+  },
+  {
     slug: "4050-dance-comparison-salsa-swing-ballroom-latin-vs-tango",
     date: "2026-12-08",
     cta: "form",

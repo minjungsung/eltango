@@ -42,6 +42,11 @@ export async function JsonLd({ locale }: { locale: Locale }) {
     name: t("name"),
     alternateName: t("alternateName"),
     description: t("description"),
+    /**
+     * 같은 이름의 다른 동네 학원과 헷갈리지 않게 하는 한 문장 (AEO 2026-12-10)
+     * — 정규·원데이는 신논현역 강남본점, 홍대는 연 1회(1~2월) 시즌 특강만.
+     */
+    disambiguatingDescription: SCHOOL.location.disambiguation,
     url: localizedUrl(locale),
     image: [`${SITE_URL}/og/cover.png`],
     logo: `${SITE_URL}/og/logo.png`,
@@ -61,6 +66,24 @@ export async function JsonLd({ locale }: { locale: Locale }) {
     },
     hasMap: "https://m.place.naver.com/place/20526245",
     areaServed: SCHOOL.areaServed.map((name) => ({ "@type": "Place", name })),
+    /** 정규·원데이 수업이 열리는 장소를 따로 명시 — 구글 지도·로컬 인용용 */
+    location: {
+      "@type": "Place",
+      name: `${t("name")} (정규반·원데이 체험)`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: SCHOOL.address.streetAddress,
+        addressLocality: SCHOOL.address.addressLocality,
+        addressRegion: SCHOOL.address.addressRegion,
+        postalCode: SCHOOL.address.postalCode,
+        addressCountry: SCHOOL.address.addressCountry,
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: SCHOOL.geo.latitude,
+        longitude: SCHOOL.geo.longitude,
+      },
+    },
     priceRange: SCHOOL.priceRange,
     currenciesAccepted: "KRW",
     paymentAccepted: "현금, 카드, 계좌이체, 온누리상품권",

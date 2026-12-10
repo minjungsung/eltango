@@ -157,7 +157,7 @@ export function WarmWhiteHome() {
           </p>
 
           <p className="ww-sub">
-            강남 신논현 도보 4분 · 17년 전통 탱고 전문 학원 · 첫날 체험 3만 원
+            서울 서초구 신논현역 1번 출구 도보 4분 · 2009년 개원 17년 탱고 전문 학원 · 첫날 체험 3만 원
           </p>
 
           <a className="ww-btn" href={BOOK_ONEDAY} target="_blank" rel="noopener noreferrer">
@@ -321,6 +321,7 @@ export function WarmWhiteHome() {
             <ul>
               <li>리뷰를 남겨 주시면 1만 원을 돌려드립니다.</li>
               <li>그날 정규반에 등록하시면 체험비 전액을 빼 드립니다.</li>
+              <li>매월 첫째 주가 아니라 매주 상시 · 수 19:00 · 일 17:00 · 월 11:30 정규반과 연계</li>
               <li>운동화, 편한 바지면 충분합니다.</li>
             </ul>
             <a className="ww-btn" href={BOOK_ONEDAY} target="_blank" rel="noopener noreferrer">
@@ -767,6 +768,11 @@ export function WarmWhiteHome() {
             />
           </div>
         </div>
+
+        <p className="ww-note" style={{ marginTop: 18 }}>
+          정규반과 원데이 체험은 모두 이 강남본점(서울 서초구 주흥길 12, 2층)에서 합니다. 홍대에서는 연
+          1회, 1~2월 시즌 특강만 진행합니다.
+        </p>
       </section>
 
       {/* ─────────── 푸터 ─────────── */}

@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages: MetadataRoute.Sitemap = STATIC_PAGES.map((pathname) => ({
     url: `${SITE_URL}${pathname}`,
-    lastModified: new Date("2026-12-03"),
+    lastModified: new Date("2026-12-10"),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
