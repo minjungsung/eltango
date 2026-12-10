@@ -12,6 +12,8 @@ const LINKS = [
   { href: "#director", label: "원장" },
   { href: "#space", label: "공간" },
   { href: "#visit", label: "오시는 길" },
+  /** /guide — 첫 수업 안내서(public/guide.html). 로케일 없는 단일 주소라 반드시 <a href> 로 건다. */
+  { href: "/guide", label: "안내서" },
   { href: "/blog", label: "칼럼" },
 ];
 
@@ -20,9 +22,11 @@ export function WarmWhiteNav() {
   const [open, setOpen] = useState(false);
   // 홈이 아닌 화면(/blog · /privacy)에서는 섹션 링크를 홈 주소로 보낸다.
   // 그대로 두면 /privacy#steps 처럼 없는 앵커로 이동해 아무 일도 일어나지 않는다.
+  // "/guide"·"/blog" 처럼 경로로 시작하는 링크는 앞에 "/"를 붙이지 않는다(//blog 가 되어 다른 사이트로 나간다).
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
+  const sectionHref = (hash: string) =>
+    hash.startsWith("/") ? hash : isHome ? hash : `/${hash}`;
 
   return (
     <header className="ww-head">

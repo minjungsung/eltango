@@ -104,6 +104,24 @@ export default async function BlogIndexPage({ params }: Props) {
           </h1>
           <p className="mt-4 text-sm text-muted-foreground sm:text-base">{t("description")}</p>
         </div>
+        {/* AEO 내부 링크 — /guide(첫 수업 안내서). 로케일 없는 한국어 단일 페이지라 한국어 화면에만 노출한다. */}
+        {isKo && (
+          /* eslint-disable-next-line @next/next/no-html-link-for-pages -- /guide 는 app 라우트가 아니라 public/guide.html rewrite 주소다. next-intl Link 는 /ko/guide(404) 로 붙인다. */
+          <a
+            href="/guide"
+            className="mb-10 flex flex-col gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-5 transition-colors hover:border-primary/60 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <span>
+              <span className="block text-xs font-semibold tracking-wide text-primary">
+                처음 배우는 분께
+              </span>
+              <span className="mt-1 block text-sm font-medium leading-relaxed text-foreground">
+                탱고 첫 수업 안내서 — 첫 90분 흐름·준비물·수강료를 10페이지로
+              </span>
+            </span>
+            <span className="shrink-0 text-sm font-semibold text-primary">안내서 보기 →</span>
+          </a>
+        )}
         <div className="grid gap-6">
           {posts.map((post) => (
             <article

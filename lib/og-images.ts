@@ -8,6 +8,7 @@ import { SITE_URL } from "@/lib/site";
  * 새 글을 쓰면 그 슬러그 이름으로 PNG 한 장을 추가하고 아래 목록에 슬러그를 더하세요.
  */
 const OG_SLUGS: readonly string[] = [
+  "tango-four-great-orchestras-beginner-guide",
   "seoul-tango-beginner-where-to-start",
   "4050-dance-comparison-salsa-swing-ballroom-latin-vs-tango",
   "40s-hobby-dance-why-tango-picked",

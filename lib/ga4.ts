@@ -3,6 +3,9 @@
  *
  * - `NEXT_PUBLIC_GA_ID` 가 있으면 그 값을, 비어 있으면 기본값 `G-0GSVQHS3YE` 를 쓴다.
  * - 형식(`G-XXXXXXXXXX`)이 어긋나면 조용히 끈다. 잘못 심는 것보다 끄는 편이 안전하다.
+ * - 문서를 새로 열 때의 `page_view` 1건은 gtag.js 가 스스로 보낸다(향상된 측정의 '페이지 조회'가
+ *   잠겨 있어 `send_page_view:false` 로도 막히지 않는다). 우리가 직접 보내는 것은 앱 라우터
+ *   화면 전환뿐이다 — `components/ga4.tsx` 주석 참고.
  *
  * 화면에 스크립트를 붙이는 일은 `components/ga4.tsx` 가 하고,
  * 클릭 전환·체류·스크롤을 한 곳에서 양쪽(Meta Pixel·GA4)으로 보내는 일은
@@ -18,6 +21,8 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    /** gtag 함수·설정을 한 번만 깔기 위한 표시(컴포넌트가 다시 붙어도 config 가 두 번 처리되지 않게). */
+    __eltangoGaInit?: number;
     /** gtag 스크립트가 도착하기 전에 발생한 이벤트를 잠시 쌓아 두는 자리. */
     __eltangoGaQueue?: QueuedGaEvent[];
     /** 위 큐를 한 번만 밀어 보기 위한 타이머 핸들. */

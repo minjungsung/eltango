@@ -48,7 +48,13 @@ export function sendEngagement(
   });
 }
 
-/** 페이지뷰를 GA4 에 보낸다(메타 PageView 는 `components/meta-pixel.tsx` 가 보낸다). */
+/**
+ * 화면 전환(앱 라우터) 페이지뷰를 GA4 에 보낸다(메타 PageView 는 `components/meta-pixel.tsx` 가 보낸다).
+ *
+ * 문서를 새로 여는 첫 화면은 gtag.js 가 스스로 `page_view` 1건을 보내므로 여기서 부르지 않는다
+ * (GA4 향상된 측정의 '페이지 조회'가 잠겨 있어 `send_page_view:false` 로도 막히지 않는다).
+ * 부르는 곳은 `components/ga4.tsx` 의 화면 전환 효과 한 곳뿐이다.
+ */
 export function sendGaPageView(path: string, source?: string): void {
   trackGaEvent("page_view", {
     page_path: path,
