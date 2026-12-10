@@ -6,6 +6,19 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-10 — GA4 page_view 1회만 (로드당 2건 → 1건)
+
+**Shipped (PR 대기):** 페이지 로드 1회에 GA4 `page_view` 가 2건(자동 1 + 수동 1)으로 잡히던 것을 1건으로 줄였다.
+
+- **원인(로컬 실측)** — 데이터 스트림 `16518774047` 의 향상된 측정 '페이지 조회'가 잠겨 있어(UI 에서 끌 수 없음) gtag.js 가 `config` 를 처리할 때 `page_view` 1건을 스스로 보낸다. `send_page_view:false` 로도, config 를 gtag.js 로드 앞/뒤 어느 쪽에 보내도 같았다. 사이트가 따로 보내던 1건이 더해져 2건이 됐다.
+- **`components/ga4.tsx`** — 태그를 처음 싣는 화면(문서 첫 화면)은 gtag.js 자동 1건에 맡기고, **경로가 바뀔 때만** `sendGaPageView` 로 1건. `/review` 는 태그 자체를 싣지 않아 자동 page_view 까지 0건(전에는 자동 1건이 남았다). 컴포넌트가 다시 붙어도 config 가 두 번 처리되어 page_view 가 늘지 않게 `window.__eltangoGaInit` 한 번 가드.
+- **`public/eltango-track.js`** (`/guide`·`/link`) — GA4 page_view 수동 전송 삭제, 메타 픽셀 `PageView` 는 그대로 한 번(`?source=` 동봉).
+- **무변경** — 메타 `PageView`·`Lead`/`InitiateCheckout`/`Contact`, GA4 `generate_lead`/`begin_checkout`/`contact`, `engaged_30s`·`scroll_50`/`80`, `?source=` 동봉 규칙.
+- **트레이드오프** — 첫 화면의 page_view 는 gtag.js 자동 1건이라 그 1건에는 `source` 이벤트 파라미터가 없다(대신 `page_location` 에 `?source=threads` 가 남고, 모든 전환 이벤트에는 그대로 실린다). `source` 를 page_view 필터로도 쓰려면 GA4 맞춤 정의에서 쿼리 파라미터 차원을 등록하면 된다.
+- **검증** (`next start` + Chromium 390×844) — `/guide?source=test`·`/link?source=test`·`/blog`·`/`·`/ko/blog`·같은 방문 새로고침 각 **1건**, `/blog`→글 클라이언트 이동 2회 각 **1건**(문서 유지 확인, `collect` POST 배치 본문까지 합산), `/review`·`/rental` **0건**, JS 오류 0. 메타 `PageView` 각 1건·`/review` 0건, `/link` 예약 클릭 `InitiateCheckout`/`begin_checkout`·전화 클릭 `Contact`/`contact`, `/guide` 전화 클릭 `contact` 확인. lint 0 errors(기존 warning 3) · build 89/89.
+
+---
+
 ## 2026-12-10 — GA4 · Meta Pixel 전환 퍼널 통일 (앱 · /guide · /link)
 
 **Shipped (PR 대기):** 광고·검색 유입에서 `무료 안내서 신청 → 원데이 예약`까지 어디서 몇 명이 멈추는지 볼 수 있게, 흩어져 있던 집계를 GA4 `G-0GSVQHS3YE` + Meta Pixel `1755151798087402` 두 곳으로 통일했다.

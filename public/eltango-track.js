@@ -8,7 +8,9 @@
    체류·스크롤까지 재려면 그 앞에 <script>window.ELTANGO_ENGAGE = true;</script> 한 줄을 둔다.
 
    보내는 이벤트
-     page_view        페이지뷰 (?source= 를 함께 싣는다)
+     page_view        메타 픽셀 PageView (?source= 를 함께 싣는다).
+                      GA4 page_view 는 gtag.js 가 config 처리 때 문서당 1건 스스로 보낸다
+                      (향상된 측정 '페이지 조회'가 잠겨 있어 send_page_view:false 로도 막히지 않는다).
      Lead             무료 PDF 신청 폼 성공 · 구글 폼/외부 신청 링크 클릭
      InitiateCheckout 네이버 예약(원데이·정규반) 클릭
      Contact          전화(tel:) · 카카오톡 · 네이버 톡톡 클릭
@@ -177,12 +179,19 @@
     return null;
   }
 
-  /* ── 페이지뷰 ── */
-  track("page_view", {
-    page_path: window.location.pathname,
-    page_location: window.location.href,
-    page_title: document.title,
-  });
+  /* ── 페이지뷰 ──
+     GA4 page_view 는 gtag.js 가 config 를 처리하며 문서당 1건 스스로 보낸다
+     (GA4 향상된 측정 '페이지 조회'가 잠겨 있어 send_page_view:false 로도 막히지 않는다).
+     여기서 한 번 더 보내면 로드 1회에 2건이 되므로, 이 파일은 메타 픽셀 PageView 만 보낸다. */
+  try {
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "PageView", {
+        page_path: window.location.pathname,
+        page_location: window.location.href,
+        page_title: document.title,
+      });
+    }
+  } catch (e) {}
 
   /* ── 버튼 클릭 전환 (문서 한 곳에서 모든 <a href> 를 본다) ── */
   document.addEventListener(
