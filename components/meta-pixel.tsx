@@ -7,31 +7,19 @@ import {
   META_PIXEL_ENABLED,
   META_PIXEL_ID,
   flushMetaQueue,
-  metaConversionForLink,
   trackMetaEvent,
 } from "@/lib/meta-pixel";
+import { isTrackedPath } from "@/lib/tracking";
 
 /**
- * 수강생 전용 복습실 — 비밀번호로 잠긴 내부 화면이라 광고 픽셀 집계에서 뺀다.
- * `/review` 는 로케일 없이(/review), 또는 /ko/review·/en/review 로도 열린다.
- * (스크립트는 레이아웃에 한 번만 실리므로, 여기서는 PageView 만 건너뛴다)
- */
-const REVIEW_PATH = /(^|\/)review(\/|$)/;
-
-function isTrackedPath(pathname: string | null): boolean {
-  if (!pathname) return true;
-  return !REVIEW_PATH.test(pathname);
-}
-
-/**
- * 메타 픽셀 (Meta Pixel · 데이터셋) — `NEXT_PUBLIC_META_PIXEL_ID` 가 있을 때만 동작한다.
+ * 메타 픽셀 (Meta Pixel · 데이터셋) — `NEXT_PUBLIC_META_PIXEL_ID` 우선, 비어 있으면 기본값 사용.
  *
  * 1) 픽셀 스크립트 로드 + `PageView`: `next/script` afterInteractive, `<noscript>` 이미지 태그 동봉
  * 2) 앱 라우터 화면 전환마다 `PageView` 재전송 (init 의 첫 PageView 는 건너뛴다)
- * 3) 신청·예약·문의 CTA 클릭 → `Lead` / `InitiateCheckout` / `Contact`
- *    (문서 클릭 위임이라 홈·블로그·영문·새 페이지 어디에 CTA 를 추가해도 자동으로 잡힌다)
+ * 3) `/review`(수강생 복습실)는 PageView 를 보내지 않는다
  *
- * 픽셀 ID 가 비어 있으면 이 컴포넌트는 아무것도 렌더하지 않고, 각 훅도 즉시 반환한다.
+ * CTA 클릭(`Lead`·`InitiateCheckout`·`Contact`)과 체류·스크롤은
+ * `components/conversion-tracker.tsx` 가 GA4 와 함께 한 번에 보낸다(이벤트가 두 번 나가지 않게).
  */
 export function MetaPixel() {
   const pathname = usePathname();
@@ -48,25 +36,6 @@ export function MetaPixel() {
     if (!isTrackedPath(pathname)) return;
     trackMetaEvent("PageView");
   }, [pathname]);
-
-  // CTA 클릭 추적: 캡처 단계에서 문서 한 곳이 모든 링크를 판정한다.
-  // (target=_blank 이동·tel: 앱 호출도 클릭 시점에 전송되므로 유실되지 않는다)
-  useEffect(() => {
-    if (!META_PIXEL_ENABLED) return;
-
-    function handleClick(event: MouseEvent) {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      const anchor = target.closest("a[href]");
-      if (!anchor) return;
-      const conversion = metaConversionForLink(anchor.getAttribute("href"));
-      if (!conversion) return;
-      trackMetaEvent(conversion.event, conversion.params);
-    }
-
-    document.addEventListener("click", handleClick, { capture: true });
-    return () => document.removeEventListener("click", handleClick, { capture: true });
-  }, []);
 
   if (!META_PIXEL_ENABLED) return null;
 

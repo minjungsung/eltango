@@ -1,9 +1,12 @@
 /**
  * 메타 픽셀(Meta Pixel · 데이터셋) 연동 — 환경변수 하나로 켜고 끈다.
  *
- * - `NEXT_PUBLIC_META_PIXEL_ID` 가 있으면: 픽셀 스크립트를 넣고 PageView + 전환 이벤트를 보낸다.
- * - 값이 없거나 숫자 ID 형식이 아니면: 아무 스크립트도 넣지 않고 아래 함수들이 전부 즉시 반환한다.
- *   → 픽셀 ID를 아직 발급받지 않았어도 이 코드가 사이트 동작에 영향을 주지 않는다.
+ * - `NEXT_PUBLIC_META_PIXEL_ID` 가 있으면: 그 ID로 픽셀 스크립트를 넣고 PageView + 전환 이벤트를 보낸다.
+ * - 값이 비어 있으면(환경변수 미설정): 기본값 `1755151798087402`(엘땅고 데이터셋)를 쓴다.
+ * - 값이 있는데 숫자 ID 형식이 아니면: 잘못 심는 것보다 끄는 편이 안전하므로 아무것도 넣지 않는다.
+ *   → 아래 함수들은 전부 즉시 반환하고 사이트 동작에 영향을 주지 않는다.
+ *
+ * 같은 클릭을 GA4 로도 보내는 일은 `lib/tracking.ts` 가 한 곳에서 처리한다.
  *
  * 화면에 붙이는 일은 `components/meta-pixel.tsx` 가 하고, 이 파일은
  * "무엇을 어떤 이름으로 보낼지"만 정의한다(테스트·교체가 쉬운 자리).
@@ -33,7 +36,7 @@ export type MetaStandardEvent =
 /** fbq 로 넘기는 파라미터(문자열·숫자·불리언만). */
 export type MetaEventParams = Record<string, string | number | boolean>;
 
-type QueuedMetaEvent = { event: string; params?: MetaEventParams };
+type QueuedMetaEvent = { event: string; params?: MetaEventParams; custom?: boolean };
 
 declare global {
   interface Window {
@@ -45,6 +48,12 @@ declare global {
     __eltangoMetaFlushTimer?: ReturnType<typeof setTimeout>;
   }
 }
+
+/**
+ * 엘땅고 데이터셋(픽셀) ID. Vercel 환경변수 `NEXT_PUBLIC_META_PIXEL_ID` 가 비어 있을 때 쓰는 값이라
+ * 환경변수를 넣지 않아도 픽셀이 켜진다. 다른 데이터셋으로 옮기려면 환경변수만 갈아 끼우면 된다.
+ */
+const DEFAULT_META_PIXEL_ID = "1755151798087402";
 
 /** 메타 픽셀 ID는 숫자 15~16자리. 형식이 어긋나면 잘못 심는 것보다 끄는 편이 안전하다. */
 function normalizePixelId(raw: string | undefined): string {
@@ -62,7 +71,12 @@ function normalizePixelId(raw: string | undefined): string {
 }
 
 // NEXT_PUBLIC_ 값은 빌드 때 문자열로 치환되므로 반드시 이 형태로 읽는다.
-export const META_PIXEL_ID = normalizePixelId(process.env.NEXT_PUBLIC_META_PIXEL_ID);
+const ENV_PIXEL_ID = (process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "").trim();
+
+/** 이 값이 환경변수에서 왔는지 기본값인지 — 디버깅·보고용. */
+export const META_PIXEL_ID_SOURCE: "env" | "default" = ENV_PIXEL_ID ? "env" : "default";
+
+export const META_PIXEL_ID = normalizePixelId(ENV_PIXEL_ID || DEFAULT_META_PIXEL_ID);
 
 /** 픽셀을 실제로 심을지 여부. 이 값이 false 면 스크립트·이벤트가 전부 없다. */
 export const META_PIXEL_ENABLED = META_PIXEL_ID.length > 0;
@@ -93,6 +107,31 @@ export function trackMetaEvent(event: MetaStandardEvent | string, params?: MetaE
   }, 1500);
 }
 
+/**
+ * 임의(사용자 지정) 이벤트 전송 — `fbq('trackCustom', …)`.
+ * 메타 표준 목록에 없는 체류·스크롤(`engaged_30s`·`scroll_50`·`scroll_80`)에 쓴다.
+ */
+export function trackMetaCustomEvent(event: string, params?: MetaEventParams): void {
+  if (typeof window === "undefined" || !META_PIXEL_ENABLED) return;
+
+  const { fbq } = window;
+  if (typeof fbq === "function") {
+    try {
+      fbq("trackCustom", event, params ?? {});
+    } catch {
+      // 픽셀 쪽 오류가 페이지 동작(클릭·이동)을 막지 않게 삼킨다.
+    }
+    return;
+  }
+
+  (window.__eltangoMetaQueue ??= []).push({ event, params, custom: true });
+
+  window.__eltangoMetaFlushTimer ??= setTimeout(() => {
+    window.__eltangoMetaFlushTimer = undefined;
+    flushMetaQueue();
+  }, 1500);
+}
+
 /** 픽셀 스크립트가 준비된 뒤 밀린 이벤트를 순서대로 보낸다. 아직이면 큐를 그대로 둔다. */
 export function flushMetaQueue(): void {
   if (typeof window === "undefined") return;
@@ -102,7 +141,7 @@ export function flushMetaQueue(): void {
   const queued = window.__eltangoMetaQueue?.splice(0) ?? [];
   for (const item of queued) {
     try {
-      fbq("track", item.event, item.params ?? {});
+      fbq(item.custom ? "trackCustom" : "track", item.event, item.params ?? {});
     } catch {
       // 픽셀 쪽 오류가 페이지 동작을 막지 않게 삼킨다.
     }
@@ -157,6 +196,18 @@ export function metaConversionForLink(rawHref: string | null | undefined): MetaC
     };
     if (itemId) params.content_ids = itemId;
     return { event: "InitiateCheckout", params };
+  }
+
+  // 네이버 톡톡 빠른 문의
+  if (host === "talk.naver.com") {
+    return {
+      event: "Contact",
+      params: {
+        content_name: "네이버 톡톡 상담",
+        content_category: "contact",
+        contact_method: "naver_talktalk",
+      },
+    };
   }
 
   // 카카오톡 오픈채팅 상담
