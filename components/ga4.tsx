@@ -35,12 +35,22 @@ export function Ga4() {
   if (!GA4_ENABLED) return null;
 
   return (
-    <Script id="ga4-gtag" strategy="afterInteractive" onReady={flushGaQueue}>
-      {`window.dataLayer=window.dataLayer||[];
+    <>
+      {/* 1) gtag 함수·설정을 먼저 깔아 둔다(이후 이벤트는 dataLayer 에 쌓였다가 gtag.js 가 읽는다). */}
+      <Script id="ga4-gtag" strategy="afterInteractive">
+        {`window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 window.gtag=gtag;
 gtag('js',new Date());
 gtag('config','${GA4_ID}',{send_page_view:false});`}
-    </Script>
+      </Script>
+      {/* 2) gtag.js 본체 — dataLayer 에 쌓인 명령을 실제로 구글에 보낸다. */}
+      <Script
+        id="ga4-loader"
+        src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}
+        strategy="afterInteractive"
+        onReady={flushGaQueue}
+      />
+    </>
   );
 }
