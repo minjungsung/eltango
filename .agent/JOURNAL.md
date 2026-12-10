@@ -6,6 +6,19 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-11 — /blog 4대 악단 글 (칼럼 36편, ko/en)
+
+**Shipped (PR 대기):** 예비 목록에서 고른 「탱고 초보가 귀에 익혀두면 춤이 확 편해지는 4대 악단」을 `/blog` 글로 발행했다. 슬러그 `tango-four-great-orchestras-beginner-guide`.
+
+- **왜 이 글이 먹히는가** — 밀롱가 음악은 곡이 아니라 악단 묶음(딴다)으로 나오므로, 네 악단만 구분하면 처음 듣는 곡도 속도와 분위기를 미리 알 수 있다는 원리 하나로 글 전체를 세웠다.
+- **본문(ko 2,192자)** — 결론 → 오르케스타 티피카 정의 → 오해 깨기 → 5열 비교표(성격·박자와 리듬·걸음·입문곡) → 들을 순서 4단(다렌조→디 사를리→트로일로→푸글리에세) → 1분 맛보기 → 초보 실수 3 → 초급반·밀롱가 연결 → 오시는 길 → 인용구 + `/guide?source=blog`.
+- **사실 확인** — 악단 별명(박자의 왕·신사·반도네온 명인·윰바), `dos por cuatro`·`la yumba`, 입문곡(D'Arienzo 9 de Julio·El Choclo / Di Sarli Bahía Blanca·Verdemar / Troilo Garúa·Sur / Pugliese Recuerdo·La Yumba)을 외부 자료로 대조했다.
+- **고정값** — 24년차·17년째·원데이 30,000·정규 4주 100,000·당일 70,000·수 19:00·일 17:00·월 11:30·토 밀롱가 ON(첫째 주)·주흥길 12 2층·안심번호. 땅게라 35,000원은 쓰지 않았다.
+- **부속** — en 재작성(4,416자), FAQ 5, 관련 글 3, OG 카드 1장 + `lib/og-images.ts` 등록.
+- **검증** — 발행 전 12항 자동 검사 통과, lint 0 errors(기존 warning 3), build 91/91, 프리렌더 HTML(제목·표·FAQPage·OG) 확인.
+
+---
+
 ## 2026-12-10 — GA4 page_view 1회만 (로드당 2건 → 1건)
 
 **Shipped (PR 대기):** 페이지 로드 1회에 GA4 `page_view` 가 2건(자동 1 + 수동 1)으로 잡히던 것을 1건으로 줄였다.
