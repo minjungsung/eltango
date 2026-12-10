@@ -6,6 +6,22 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-10 — AEO 위치 교정(강남본점 vs 홍대 특강) · 원데이 상시 · /guide FAQPage · /blog 서울 탱고 1편
+
+**Shipped:** 대형 키워드 4종 AEO 실측에서 Gemini가 엘땅고를 "홍대 소규모 커뮤니티"로, 네이버 AI 탭이 "원데이는 매월 첫째 주"로 인용한 문제를 한 PR 로 교정했다. 원장님이 확인한 사실(2026-12-10) — **정규반·원데이 체험은 모두 서울 서초구 신논현역 1번 출구 도보 4분 강남본점(주흥길 12, 2층, 2009년 개원 17년)**에서 하고, **홍대는 연 1회 1~2월 시즌 특강만** 진행한다. **원데이 90분 3만 원은 매월 첫째 주가 아니라 매주 상시**(수 19:00 · 일 17:00 · 월 11:30 정규반과 연계).
+
+- **단일 출처** — `lib/school-info.ts` 에 `location`(label·full·mainBranch·hongdae·disambiguation)과 `oneday`(head·body·oneLine)를 신설하고 `description` 에 위치 문장을 넣었다. llms·JSON-LD·블로그가 이 값을 읽으므로 다음 수정도 한 곳에서 끝난다.
+- **JSON-LD** — `components/json-ld.tsx` 에 `disambiguatingDescription` + `location`(Place: 주소·좌표) 를 더했다. `public/guide.html` 은 구조화 데이터가 아예 없었는데, LocalBusiness/DanceSchool(`@id` `https://eltango.vercel.app/#school`, 주소·좌표·sameAs·OfferCatalog 에 원데이 30,000·4주 100,000)과 **FAQPage 7문항**을 넣었다. `/guide` 는 raw-HTML 리드 페이지라 next-intl 스키마가 닿지 않던 구멍이었다.
+- **/guide** — Q&A 에 Q6 `원데이 체험은 매월 첫째 주에만 하나요?`, Q7 `홍대에 있는 학원인가요?` 를 더하고 섹션 제목을 `탱고 배우기 전에 제일 많이 묻는 것들` 로. 웹 전용 챕터 두 개를 09장 뒤에 붙였다 — `#check` **탱고 배우기 전에 꼭 확인하는 것**(강남본점/홍대 구분 카드 + 원데이 상시 facts), `#choose` **서울 탱고학원 고르는 기준**(한 장르 · 첫 시간에 무엇을 가르치는지 · 4주 뒤 다음 과정). 목차 PART 3 에 `+` 두 줄, chnet 배지는 `웹 전용`(PDF 10페이지는 01~09 그대로). 메타 설명에 위치·원데이 상시 문장 추가.
+- **홈** — 히어로 서브 `서울 서초구 신논현역 1번 출구 도보 4분 · 2009년 개원 17년 탱고 전문 학원 · 첫날 체험 3만 원`, 원데이 카드에 `매월 첫째 주가 아니라 매주 상시 · 수 19:00 · 일 17:00 · 월 11:30 정규반과 연계`, 오시는 길 아래 `정규반과 원데이 체험은 모두 이 강남본점… 홍대에서는 연 1회, 1~2월 시즌 특강만` 한 줄. `lib/home-faq.ts` 15 → **17문항**(홍대에 있는 학원인가요 / 원데이 체험은 매월 첫째 주에만 하나요).
+- **AI 표면** — `llms.txt`·`llms-full.txt` 에 `위치 구분`·`원데이 운영` 한 줄과 FAQ 2건. AI 검색이 가장 먼저 읽는 파일이라 여기서부터 막았다.
+- **/blog** — `seoul-tango-beginner-where-to-start` 신규(제목 `서울에서 탱고 배우기 — 아르헨티나 탱고, 처음 알아볼 때 확인하는 것들`), ko/en 동시 발행, FAQ 5, 관련 글 3, 1200×630 OG 카드. `sitemap`·`rss`·`llms` 는 `blogPosts` 에서 자동으로 따라오고, `/guide` lastModified 를 2026-12-10 으로 올렸다. 본문 구성은 4단 8:2(문제 → 오해 깨기 `박자를 세는 춤이 아니다` → 첫 90분 맛보기 → 혼자 영상으로 안 되는 이유와 수업 연결).
+- **지킨 것** — `public/guide-v6.html` 무변경, 원장님이 지운 3곳(무게/걷기/한 곡 3원칙 · Lv.2~4 로드맵 · 실부담 비교카드)과 신청 전 목차 게이트 무변경, 개인 휴대폰 번호 0건(안심번호 `0507-1404-9899` 만), 없는 마감·잔여석 표현 없음.
+
+**Measured (로컬 프로덕션 빌드 `next start`, 390×844 dpr2 / 1440×900):** `scrollWidth = clientWidth` 390/390 · 1440/1440 (홈·`/guide`·새 글 모두), JS 오류 0. `/guide` Q&A 7문항 렌더, **화면 문구 ↔ FAQPage 스키마 문구 불일치 0건**(공백 제외 비교), LocalBusiness `@id` 확인. 새 글 `BlogPosting` + `FAQPage 5` + OG `…/og/seoul-tango-beginner-where-to-start.png`, 관련 글 3, 목록 첫 항목. 홈 FAQ 17문항, `홍대`·`매주 상시`·`서초구 신논현역` 문구 노출 확인. `/llms.txt`·`/llms-full.txt` 200, `/sitemap.xml` 에 새 글 포함. `npm run lint` 0 errors(기존 warning 3), `npm run build` 통과. 스크린샷 `downloads/eltango-aeo-faq/`.
+
+**남긴 것:** `/guide` 본문은 신청 전 잠금(원장님 결정)이라 FAQPage 가 잠긴 상태의 HTML 에 있다 — 크롤러는 읽지만 구글 FAQ 리치결과 노출은 홈·블로그 쪽이 확실하다. `lib/home-faq.ts`·블로그 글 일부에 남은 `12/9 개강` 같은 12월 날짜는 별건. 앱 내 `G-0GSVQHS3YE`·Meta Pixel 은 이번 PR 범위 밖.
+
 ## 2026-12-10 — /guide CRO 패치 · 지나간 날짜를 상시 요일로 정리
 
 **Shipped:** 원장님이 승인한 `/guide` 전환 패치 + `"지나간 날짜는 일단 상시 요일로 정리"` 지시를 한 PR 로 넣었다(PR #192 squash `3b09646`, `public/guide.html` · `app/api/guide/route.ts` 두 파일 +51/−12, 디자인·클래스 무변경). 근거는 `downloads/eltango/2026-12-10_마케팅스킬_1_2단계_적용안.md` 3.4(G1·G2·G4·G5·G6).
