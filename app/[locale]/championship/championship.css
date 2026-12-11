@@ -1494,3 +1494,229 @@ html:has(.champ) {
     animation: none !important;
   }
 }
+
+/* ============================================================
+   2026-12-11 추가 — 카페 공지 보강
+   잭앤질·초급 환영 태그 / 초대문 리드·설명 카드 / 시상·상품 / 신청 안내
+   ============================================================ */
+
+/* ───────────── 히어로 특징 태그 ───────────── */
+.champ-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.champ-hero-tags li {
+  padding: 6px 13px;
+  border: 1px solid rgba(232, 197, 123, 0.34);
+  border-radius: 999px;
+  background: rgba(14, 7, 9, 0.36);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(246, 227, 180, 0.92);
+}
+
+/* ───────────── 초대 — 리드 문장과 설명 카드 ───────────── */
+.champ-invite-copy p.champ-invite-lead {
+  margin-top: 24px;
+  font-size: clamp(1rem, 1.7vw, 1.16rem);
+  line-height: 1.9;
+  color: rgba(251, 247, 240, 0.97);
+}
+
+.champ-notes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.champ-notes li {
+  padding: 18px 20px 20px;
+  border: 1px solid var(--champ-line);
+  background: linear-gradient(150deg, rgba(232, 197, 123, 0.09), rgba(232, 197, 123, 0.012));
+}
+
+.champ-note-label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: var(--champ-gold);
+}
+
+.champ-notes b {
+  display: block;
+  margin-top: 7px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--champ-cream);
+}
+
+.champ-invite-copy .champ-notes p {
+  margin-top: 7px;
+  font-size: 0.85rem;
+  line-height: 1.72;
+  color: var(--champ-muted);
+}
+
+.champ-notes em {
+  font-style: normal;
+  color: var(--champ-gold);
+}
+
+/* ───────────── 시상·상품 ───────────── */
+.champ-prizes {
+  border-top: 1px solid rgba(232, 197, 123, 0.14);
+  background: linear-gradient(180deg, #0e0709 0%, #1a0a10 52%, #120709 100%);
+}
+
+.champ-sec-sub {
+  margin-top: 14px;
+  font-size: clamp(0.92rem, 1.4vw, 1rem);
+  line-height: 1.75;
+  color: var(--champ-muted);
+}
+
+.champ-prize-all {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  margin-top: clamp(26px, 4vw, 38px);
+  padding: 19px 22px;
+  border: 1px solid rgba(232, 197, 123, 0.55);
+  background: linear-gradient(115deg, rgba(232, 197, 123, 0.17), rgba(232, 197, 123, 0.035) 62%);
+}
+
+.champ-prize-all-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--champ-gold);
+}
+
+.champ-prize-all-item {
+  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--champ-cream);
+}
+
+.champ-prize-all-item span {
+  margin: 0 5px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--champ-muted);
+}
+
+.champ-prize-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.champ-prize-card {
+  padding: clamp(20px, 3.4vw, 30px);
+  border: 1px solid var(--champ-line);
+  background: rgba(255, 253, 249, 0.022);
+}
+
+.champ-prize-card > header {
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--champ-line);
+}
+
+.champ-prize-en {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--champ-gold);
+}
+
+.champ-prize-card h3 {
+  margin-top: 7px;
+  font-size: clamp(1.06rem, 2vw, 1.28rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--champ-cream);
+}
+
+.champ-prize-list {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.champ-prize-list li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(232, 197, 123, 0.13);
+}
+
+.champ-prize-list li:last-child {
+  padding-bottom: 2px;
+  border-bottom: 0;
+}
+
+.champ-rank {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(232, 197, 123, 0.42);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 197, 123, 0.14), transparent 74%);
+  font-family: var(--champ-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--champ-gold);
+}
+
+.champ-rank--1 {
+  border-color: rgba(232, 197, 123, 0.85);
+  color: #f6e3b4;
+  box-shadow: 0 0 22px -8px rgba(232, 197, 123, 0.6);
+}
+
+.champ-prize-item {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(251, 247, 240, 0.94);
+}
+
+.champ-prize-item b {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--champ-gold);
+}
+
+/* ───────────── 신청 안내 한 줄 ───────────── */
+.champ-apply-hint {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.65;
+  color: #8a5a16;
+}
+
+@media (min-width: 760px) {
+  .champ-prize-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}
