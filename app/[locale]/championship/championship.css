@@ -1,0 +1,1485 @@
+/* ============================================================
+   2026 Eltango Championship — 참가 신청 페이지 (/championship)
+   포스터 무드: 다크 버건디 #0E0709 · 샴페인 골드 #E8C57B · 웜크림 #FBF7F0
+   모든 선택자는 .champ 아래로 스코프한다(기존 페이지에 영향 없음).
+   이 페이지에서만 사이트 공통 헤더·하단 고정 바를 감춘다.
+   ============================================================ */
+
+.champ {
+  --champ-bg: #0e0709;
+  --champ-burgundy: #2b0912;
+  --champ-gold: #e8c57b;
+  --champ-gold-deep: #b98f45;
+  --champ-cream: #fbf7f0;
+  --champ-muted: rgba(251, 247, 240, 0.66);
+  --champ-line: rgba(232, 197, 123, 0.2);
+  --champ-serif: var(--font-serif), "Playfair Display", Georgia, serif;
+  --champ-face: var(--font-sans), "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+
+  position: relative;
+  overflow-x: clip;
+  background: var(--champ-bg);
+  color: var(--champ-cream);
+  font-family: var(--champ-face);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+.champ *,
+.champ *::before,
+.champ *::after {
+  box-sizing: border-box;
+}
+
+.champ img {
+  display: block;
+  max-width: 100%;
+}
+
+:where(.champ) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.champ h1,
+.champ h2,
+.champ h3 {
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+.champ dl,
+.champ dd,
+.champ dt,
+.champ figure,
+.champ p {
+  margin: 0;
+}
+
+.champ fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* 사이트 공통 웜화이트 헤더·모바일 고정 바는 이 페이지에서만 감춘다. */
+body:has(.champ) {
+  background: #0e0709;
+}
+
+body:has(.champ) .ww-head,
+body:has(.champ) .ww-bar {
+  display: none !important;
+}
+
+html:has(.champ) {
+  scroll-behavior: smooth;
+}
+
+.champ-wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 56px);
+}
+
+/* ───────────── 상단 브랜드 바 ───────────── */
+.champ-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px clamp(20px, 5vw, 56px);
+}
+
+.champ-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--champ-serif);
+  font-size: 1rem;
+  letter-spacing: 0.22em;
+  color: var(--champ-cream);
+}
+
+.champ-brand span {
+  font-family: var(--champ-face);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--champ-muted);
+}
+
+.champ-top-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.82rem;
+  color: rgba(251, 247, 240, 0.82);
+}
+
+.champ-top-nav a {
+  transition: color 0.15s ease;
+}
+
+.champ-top-nav a:hover {
+  color: var(--champ-gold);
+}
+
+.champ-top-nav .is-cta {
+  padding: 8px 15px;
+  border: 1px solid rgba(232, 197, 123, 0.55);
+  color: var(--champ-gold);
+  letter-spacing: 0.04em;
+}
+
+/* ───────────── 히어로 ───────────── */
+.champ-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: max(620px, 100svh);
+  overflow: hidden;
+  background: var(--champ-bg);
+}
+
+.champ-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.champ-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+
+.champ-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(14, 7, 9, 0.78) 0%,
+      rgba(14, 7, 9, 0.24) 26%,
+      rgba(14, 7, 9, 0.38) 52%,
+      rgba(14, 7, 9, 0.9) 84%,
+      #0e0709 100%
+    ),
+    linear-gradient(90deg, rgba(14, 7, 9, 0.45) 0%, rgba(14, 7, 9, 0) 65%);
+}
+
+.champ-hero-in {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: 108px;
+  padding-bottom: clamp(48px, 8vw, 88px);
+}
+
+.champ-hero-copy {
+  max-width: 600px;
+}
+
+.champ-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: var(--champ-gold);
+  text-transform: uppercase;
+}
+
+.champ-eyebrow > span {
+  display: block;
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.65;
+}
+
+.champ-title {
+  margin-top: 16px;
+  font-weight: 400;
+}
+
+.champ-title-year {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--champ-serif);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: 0.42em;
+  color: var(--champ-gold);
+  opacity: 0.92;
+}
+
+.champ-title-en {
+  display: block;
+  font-family: var(--champ-serif);
+  font-size: clamp(2.9rem, 8.4vw, 5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  padding-bottom: 0.04em;
+  background: linear-gradient(180deg, #f9ebcd 0%, #e8c57b 52%, #c39a52 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.champ-title-ko {
+  margin-top: 18px;
+  font-size: clamp(0.92rem, 1.6vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--champ-cream);
+  opacity: 0.94;
+}
+
+.champ-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 26px;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: rgba(251, 247, 240, 0.86);
+}
+
+.champ-hero-meta b {
+  font-family: var(--champ-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--champ-gold);
+}
+
+.champ-hero-meta i {
+  display: block;
+  width: 1px;
+  height: 12px;
+  background: rgba(232, 197, 123, 0.4);
+}
+
+.champ-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.champ-hero-note {
+  margin-top: 18px;
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  color: var(--champ-muted);
+}
+
+/* ───────────── 버튼 ───────────── */
+.champ-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: filter 0.18s ease, background 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.champ-btn--gold {
+  background: linear-gradient(180deg, #f4dfae 0%, #e3bd74 55%, #d3a95f 100%);
+  color: #2b0912;
+  box-shadow: 0 10px 26px -14px rgba(232, 197, 123, 0.7);
+}
+
+.champ-btn--gold:hover {
+  filter: brightness(1.05);
+}
+
+.champ-btn--ghost {
+  border: 1px solid rgba(232, 197, 123, 0.45);
+  background: rgba(14, 7, 9, 0.28);
+  color: var(--champ-cream);
+  backdrop-filter: blur(4px);
+}
+
+.champ-btn--ghost:hover {
+  border-color: rgba(232, 197, 123, 0.8);
+  color: var(--champ-gold);
+}
+
+.champ-btn--dark {
+  background: linear-gradient(180deg, #3a0d18, #240810);
+  color: #f6e3b4;
+}
+
+.champ-btn--line {
+  border: 1px solid rgba(43, 9, 18, 0.25);
+  background: transparent;
+  color: #2b0912;
+}
+
+/* ───────────── 공통 섹션 ───────────── */
+.champ-sec {
+  position: relative;
+  padding: clamp(64px, 9vw, 108px) 0;
+  scroll-margin-top: 24px;
+}
+
+.champ-h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--champ-cream);
+}
+
+.champ-h2--dark {
+  color: var(--champ-burgundy);
+}
+
+.champ-sec-head {
+  max-width: 760px;
+}
+
+/* ───────────── 대회 안내 ───────────── */
+.champ-info {
+  background: linear-gradient(180deg, #0e0709 0%, #160a0e 42%, #0e0709 100%);
+}
+
+.champ-rows {
+  margin-top: clamp(28px, 4vw, 42px);
+  border-top: 1px solid var(--champ-line);
+}
+
+.champ-rows > div {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--champ-line);
+}
+
+.champ-rows dt {
+  padding-top: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--champ-gold);
+}
+
+.champ-rows dd {
+  font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+  line-height: 1.62;
+  color: rgba(251, 247, 240, 0.94);
+}
+
+.champ-dd-sub {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--champ-muted);
+}
+
+.champ-tel {
+  border-bottom: 1px solid rgba(232, 197, 123, 0.45);
+  color: var(--champ-gold) !important;
+}
+
+.champ-br {
+  display: block;
+}
+
+/* 참가비 */
+.champ-fee {
+  margin-top: clamp(32px, 4.5vw, 44px);
+}
+
+.champ-fee-label {
+  margin: 0 0 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--champ-gold);
+}
+
+.champ-fee-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.champ-fee-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 20px 18px 18px;
+  border: 1px solid var(--champ-line);
+  background: rgba(232, 197, 123, 0.04);
+}
+
+.champ-fee-card > span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--champ-gold);
+}
+
+.champ-fee-card b {
+  font-family: var(--champ-serif);
+  font-size: clamp(1.65rem, 3.6vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--champ-cream);
+}
+
+.champ-fee-card b small {
+  margin-left: 3px;
+  font-family: var(--champ-face);
+  font-size: 0.85rem;
+  color: rgba(251, 247, 240, 0.8);
+}
+
+.champ-fee-card em {
+  font-style: normal;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--champ-muted);
+}
+
+.champ-fee-card.is-gold {
+  border-color: rgba(232, 197, 123, 0.5);
+  background: linear-gradient(160deg, rgba(232, 197, 123, 0.17), rgba(232, 197, 123, 0.03));
+}
+
+/* 입금 계좌 */
+.champ-account-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 18px;
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid var(--champ-line);
+  background: rgba(232, 197, 123, 0.05);
+}
+
+.champ-account-label {
+  margin: 0 0 5px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--champ-gold);
+}
+
+.champ-account-number {
+  font-family: var(--champ-face);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--champ-cream);
+}
+
+.champ-account-holder {
+  margin: 5px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--champ-muted);
+}
+
+.champ-copy {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(232, 197, 123, 0.5);
+  border-radius: 2px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--champ-gold);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.champ-copy:hover {
+  background: rgba(232, 197, 123, 0.12);
+}
+
+.champ-copy.is-copied {
+  background: var(--champ-gold);
+  color: #2b0912;
+}
+
+/* ───────────── 초대 ───────────── */
+.champ-invite {
+  border-top: 1px solid rgba(232, 197, 123, 0.14);
+  border-bottom: 1px solid rgba(232, 197, 123, 0.14);
+  background: #120709;
+}
+
+.champ-invite-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 34px;
+  align-items: center;
+}
+
+.champ-invite-photo {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+.champ-invite-photo img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 660 / 730;
+  object-fit: cover;
+}
+
+.champ-invite-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transform: translate(12px, 12px);
+  border: 1px solid rgba(232, 197, 123, 0.45);
+  pointer-events: none;
+}
+
+.champ-invite-copy p {
+  margin-top: 20px;
+  font-size: clamp(0.96rem, 1.4vw, 1.04rem);
+  line-height: 1.85;
+  color: var(--champ-muted);
+}
+
+.champ-invite-copy p:first-of-type {
+  color: rgba(251, 247, 240, 0.92);
+}
+
+.champ-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(232, 197, 123, 0.5);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--champ-gold);
+}
+
+.champ-link span {
+  transition: transform 0.18s ease;
+}
+
+.champ-link:hover span {
+  transform: translateX(4px);
+}
+
+/* ───────────── 신청 (웜크림) ───────────── */
+.champ-apply {
+  position: relative;
+  padding: clamp(56px, 8vw, 96px) 0 clamp(60px, 9vw, 104px);
+  background-color: #fbf7f0;
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(232, 197, 123, 0.26), transparent 46%),
+    radial-gradient(circle at 92% 100%, rgba(43, 9, 18, 0.05), transparent 42%);
+  color: var(--champ-burgundy);
+  scroll-margin-top: 0;
+}
+
+.champ-apply::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(185, 143, 69, 0.7), transparent);
+}
+
+.champ-eyebrow--dark {
+  color: #8a5a16;
+}
+
+.champ-apply-head {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.champ-apply-head .champ-eyebrow {
+  justify-content: center;
+}
+
+.champ-apply-sub {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #6e5a50;
+}
+
+.champ-card {
+  max-width: 680px;
+  margin: clamp(26px, 4vw, 36px) auto 0;
+  padding: clamp(22px, 4.4vw, 44px);
+  border: 1px solid rgba(43, 9, 18, 0.12);
+  background: #fffdf9;
+  box-shadow: 0 30px 70px -42px rgba(43, 9, 18, 0.5);
+}
+
+.champ-nowrap {
+  white-space: nowrap;
+}
+
+.champ-form-foot {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.76rem;
+  color: #8a7a70;
+}
+
+.champ-privacy-note {
+  max-width: 680px;
+  margin: 20px auto 0;
+  text-align: center;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: #6e5a50;
+}
+
+.champ-privacy-note a {
+  color: #6e5a50;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── 폼 필드 ── */
+.champ-field {
+  margin-bottom: 26px;
+}
+
+.champ fieldset.champ-field {
+  margin-bottom: 26px;
+}
+
+.champ-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 9px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--champ-burgundy);
+  letter-spacing: -0.01em;
+}
+
+.champ-label em {
+  font-style: normal;
+  color: #a8342f;
+}
+
+.champ-label small {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #8a7a70;
+}
+
+.champ-num {
+  min-width: 20px;
+  font-family: var(--champ-serif);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: #b08a45;
+}
+
+.champ-input {
+  width: 100%;
+  height: 54px;
+  padding: 0 14px;
+  border: 1px solid rgba(43, 9, 18, 0.18);
+  border-radius: 2px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--champ-burgundy);
+  appearance: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.champ-input::placeholder {
+  color: #a2938c;
+}
+
+.champ-input:focus {
+  outline: none;
+  border-color: #b08a45;
+  box-shadow: 0 0 0 3px rgba(176, 138, 69, 0.16);
+}
+
+.champ-textarea {
+  height: auto;
+  min-height: 96px;
+  padding: 13px 14px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.has-error .champ-input {
+  border-color: #b23a48;
+  background: #fff8f7;
+}
+
+.champ-error {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #a8342f;
+}
+
+.champ-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 7px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #7a6a60;
+}
+
+.champ-copy--inline {
+  min-height: 30px;
+  padding: 0 10px;
+  border-color: rgba(43, 9, 18, 0.25);
+  color: #6b4a20;
+  font-size: 0.72rem;
+}
+
+.champ-copy--inline:hover {
+  background: rgba(176, 138, 69, 0.12);
+}
+
+.champ-copy--inline.is-copied {
+  background: #b08a45;
+  color: #fff;
+}
+
+/* 부문 선택 카드 */
+.champ-choices {
+  display: grid;
+  gap: 8px;
+}
+
+.champ-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 62px;
+  padding: 12px 14px;
+  border: 1px solid rgba(43, 9, 18, 0.16);
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.champ-choice:hover {
+  border-color: rgba(176, 138, 69, 0.6);
+}
+
+.champ-choice.is-on {
+  border-color: #b08a45;
+  background: #faf1df;
+  box-shadow: inset 0 0 0 1px #c9a35c;
+}
+
+.champ-choice-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.champ-dot {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(43, 9, 18, 0.3);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.champ-choice.is-on .champ-dot {
+  border-color: #a67c33;
+}
+
+.champ-choice.is-on .champ-dot::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #b08a45;
+}
+
+.champ-choice-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.champ-choice-txt b {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--champ-burgundy);
+}
+
+.champ-choice-txt small {
+  font-size: 0.75rem;
+  color: #7a6a60;
+}
+
+.champ-choice-price {
+  flex: none;
+  font-family: var(--champ-serif);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--champ-burgundy);
+  white-space: nowrap;
+}
+
+.champ-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.champ-choice:has(input:focus-visible),
+.champ-position:has(input:focus-visible) {
+  outline: 2px solid #b08a45;
+  outline-offset: 2px;
+}
+
+/* 포지션 */
+.champ-positions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.champ-position {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  border: 1px solid rgba(43, 9, 18, 0.16);
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.champ-position b {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--champ-burgundy);
+}
+
+.champ-position small {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: #8a7a70;
+}
+
+.champ-position.is-on {
+  border-color: var(--champ-burgundy);
+  background: var(--champ-burgundy);
+}
+
+.champ-position.is-on b {
+  color: var(--champ-cream);
+}
+
+.champ-position.is-on small {
+  color: var(--champ-gold);
+}
+
+/* 동의 */
+.champ-consent .champ-label {
+  margin-bottom: 10px;
+}
+
+.champ-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--champ-burgundy);
+  cursor: pointer;
+}
+
+.champ-check input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.champ-check-box {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1px solid rgba(43, 9, 18, 0.35);
+  background: #fff;
+}
+
+.champ-check input:checked + .champ-check-box {
+  border-color: var(--champ-burgundy);
+  background: var(--champ-burgundy);
+}
+
+.champ-check input:checked + .champ-check-box::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--champ-gold);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.champ-check input:focus-visible + .champ-check-box {
+  box-shadow: 0 0 0 3px rgba(176, 138, 69, 0.25);
+}
+
+.champ-help--consent {
+  display: block;
+  margin-top: 10px;
+  padding-left: 30px;
+  font-size: 0.73rem;
+  line-height: 1.65;
+  color: #8a7a70;
+}
+
+/* 제출 */
+.champ-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 6px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f4dfae 0%, #e3bd74 55%, #d3a95f 100%);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #2b0912;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -18px rgba(176, 138, 69, 0.85);
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.champ-submit:hover {
+  filter: brightness(1.04);
+}
+
+.champ-submit:disabled {
+  opacity: 0.62;
+  cursor: wait;
+}
+
+.champ-submit svg {
+  width: 18px;
+  height: 18px;
+}
+
+.champ-fail {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid #d8a3a9;
+  background: #fdf1f1;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #8e1f2e;
+}
+
+/* ── 신청 완료 ── */
+.champ-done {
+  text-align: center;
+}
+
+.champ-done-badge {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 16px;
+  border: 1px solid #c9a35c;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 197, 123, 0.3), rgba(232, 197, 123, 0.02) 72%);
+  color: #a67c33;
+}
+
+.champ-done-badge svg {
+  width: 32px;
+  height: 32px;
+}
+
+.champ-done-eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #a67c33;
+}
+
+.champ-done h3 {
+  font-size: clamp(1.3rem, 3.6vw, 1.7rem);
+  font-weight: 700;
+  color: var(--champ-burgundy);
+}
+
+.champ-done-sub {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #6e5a50;
+}
+
+.champ-done-list {
+  margin-top: 26px;
+  border-top: 1px solid rgba(43, 9, 18, 0.14);
+  text-align: left;
+}
+
+.champ-done-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(43, 9, 18, 0.1);
+  font-size: 0.9rem;
+}
+
+.champ-done-list dt {
+  flex: none;
+  color: #7a6a60;
+}
+
+.champ-done-list dd {
+  font-weight: 600;
+  text-align: right;
+  color: var(--champ-burgundy);
+}
+
+.champ-done-list .is-amount dd {
+  font-family: var(--champ-serif);
+  font-size: 1.16rem;
+  color: #8a5a16;
+}
+
+.champ-card .champ-account-card {
+  margin-top: 22px;
+  border-color: rgba(176, 138, 69, 0.5);
+  background: #faf1df;
+  text-align: left;
+}
+
+.champ-card .champ-account-label {
+  color: #8a5a16;
+}
+
+.champ-card .champ-account-number {
+  color: var(--champ-burgundy);
+}
+
+.champ-card .champ-account-holder {
+  color: #6e5a50;
+}
+
+.champ-card .champ-copy {
+  border-color: rgba(43, 9, 18, 0.25);
+  color: #6b4a20;
+}
+
+.champ-card .champ-copy:hover {
+  background: rgba(176, 138, 69, 0.14);
+}
+
+.champ-card .champ-copy.is-copied {
+  background: #b08a45;
+  border-color: #b08a45;
+  color: #fff;
+}
+
+.champ-done-note {
+  margin-top: 20px;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #6e5a50;
+}
+
+.champ-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.champ-done-actions .champ-btn {
+  flex: 1 1 140px;
+}
+
+/* ───────────── 포스터 ───────────── */
+.champ-poster-sec {
+  background: #0e0709;
+}
+
+.champ-poster-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.champ-poster-copy p {
+  margin-top: 18px;
+  font-size: 0.94rem;
+  line-height: 1.8;
+  color: var(--champ-muted);
+}
+
+.champ-poster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.champ-poster-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+  padding: 8px;
+  border: 1px solid rgba(232, 197, 123, 0.4);
+}
+
+.champ-poster-frame img {
+  width: 100%;
+  height: auto;
+}
+
+.champ-poster-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(14, 7, 9, 0.6);
+  pointer-events: none;
+}
+
+/* ───────────── 푸터 ───────────── */
+.champ-foot {
+  padding: 46px 0 26px;
+  border-top: 1px solid var(--champ-line);
+  background: #0a0507;
+}
+
+.champ-foot-in {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+.champ-foot-brand {
+  font-family: var(--champ-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.22em;
+  color: var(--champ-cream);
+}
+
+.champ-foot-sub {
+  margin-top: 6px;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--champ-muted);
+}
+
+.champ-foot-info {
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--champ-muted);
+}
+
+.champ-foot-info a {
+  color: rgba(251, 247, 240, 0.9);
+}
+
+.champ-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.82rem;
+  color: var(--champ-muted);
+}
+
+.champ-foot-links a:hover {
+  color: var(--champ-gold);
+}
+
+.champ-copyline {
+  margin-top: 28px;
+  padding: 0 clamp(20px, 5vw, 56px);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: rgba(251, 247, 240, 0.38);
+}
+
+/* ───────────── 모바일 하단 고정 신청 바 ───────────── */
+.champ-sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(232, 197, 123, 0.3);
+  background: rgba(20, 8, 12, 0.94);
+  backdrop-filter: blur(12px);
+  transform: translateY(112%);
+  transition: transform 0.32s ease;
+  pointer-events: none;
+}
+
+.champ-sticky.is-show {
+  transform: none;
+  pointer-events: auto;
+}
+
+.champ-sticky-txt b {
+  display: block;
+  font-family: var(--champ-serif);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #f6e3b4;
+}
+
+.champ-sticky-txt span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.7rem;
+  color: rgba(251, 247, 240, 0.62);
+}
+
+.champ-sticky-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f4dfae 0%, #e3bd74 55%, #d3a95f 100%);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #2b0912;
+}
+
+/* ───────────── 데스크톱 ───────────── */
+@media (min-width: 900px) {
+  .champ-hero {
+    min-height: max(680px, 92svh);
+  }
+
+  .champ-hero-media {
+    left: auto;
+    width: 58%;
+  }
+
+  .champ-hero-media img {
+    object-position: 50% 30%;
+  }
+
+  .champ-hero::after {
+    background:
+      linear-gradient(
+        90deg,
+        #0e0709 0%,
+        rgba(14, 7, 9, 0.96) 30%,
+        rgba(14, 7, 9, 0.64) 54%,
+        rgba(14, 7, 9, 0.32) 76%,
+        rgba(14, 7, 9, 0.45) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(14, 7, 9, 0.6) 0%,
+        rgba(14, 7, 9, 0.04) 30%,
+        rgba(14, 7, 9, 0.1) 62%,
+        #0e0709 100%
+      );
+  }
+
+  .champ-hero-in {
+    padding-top: 140px;
+    padding-bottom: 92px;
+  }
+
+  .champ-brand {
+    font-size: 1.1rem;
+  }
+
+  .champ-brand span {
+    font-size: 0.64rem;
+  }
+
+  .champ-rows > div {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 24px;
+    padding: 22px 0;
+  }
+
+  .champ-invite-grid {
+    grid-template-columns: 0.82fr 1.18fr;
+    gap: clamp(44px, 6vw, 76px);
+  }
+
+  .champ-invite-photo {
+    max-width: 100%;
+  }
+
+  .champ-poster-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(44px, 6vw, 80px);
+  }
+
+  .champ-poster-frame {
+    max-width: 380px;
+    margin: 0 0 0 auto;
+  }
+
+  .champ-foot-in {
+    grid-template-columns: 1.2fr 1fr auto;
+    align-items: start;
+  }
+
+  .champ-sticky {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .champ-choice {
+    padding: 14px 18px;
+  }
+
+  .champ-choice-txt b {
+    font-size: 0.98rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .champ-top-nav a:not(.is-cta) {
+    display: none;
+  }
+
+  .champ-title-en {
+    font-size: clamp(2.3rem, 9.8vw, 3.2rem);
+  }
+
+  .champ-title-ko {
+    letter-spacing: 0.18em;
+  }
+
+  .champ-hero-meta {
+    gap: 8px 10px;
+    font-size: 0.78rem;
+  }
+
+  .champ-hero-meta b {
+    font-size: 1.05rem;
+  }
+
+  .champ-fee-card {
+    padding: 16px 14px;
+  }
+
+  .champ-choice-price {
+    font-size: 0.92rem;
+  }
+
+  .champ-account-card {
+    padding: 16px;
+  }
+
+  .champ-copy {
+    min-height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.champ) {
+    scroll-behavior: auto;
+  }
+
+  .champ *,
+  .champ *::before,
+  .champ *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
