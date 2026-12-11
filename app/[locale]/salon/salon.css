@@ -1,0 +1,1104 @@
+/* ============================================================
+   /salon — 「몸치인데, 나이도 있는데, 탱고 배워도 될까요」
+   카스페이스 분당판교점 홈페이지의 리듬을 엘땅고 색으로 옮긴 독립 화면.
+   모든 선택자는 .sal 아래로만 스코프한다(기존 다크 테마·웜화이트 홈과 섞이지 않게).
+   ============================================================ */
+
+.sal {
+  --sal-bg: #fbf9f5;
+  --sal-ink: #1c1c1a;
+  --sal-green: #0f3d31;
+  --sal-green-deep: #0a2a22;
+  --sal-gold: #b8873b;
+  --sal-gold-soft: #e9c88a;
+  --sal-muted: #6e6c66;
+  --sal-line: #e7e1d5;
+  --sal-soft: #f4f0e7;
+  --sal-wrap-w: 1120px;
+  --sal-pad: 20px;
+
+  background: var(--sal-bg);
+  color: var(--sal-ink);
+  font-family: var(--font-sans), "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+body:has(.sal) {
+  background: #fbf9f5;
+}
+
+.sal *,
+.sal *::before,
+.sal *::after {
+  box-sizing: border-box;
+}
+
+.sal h1,
+.sal h2,
+.sal h3,
+.sal p,
+.sal ul,
+.sal ol,
+.sal dl,
+.sal dd,
+.sal blockquote,
+.sal figure {
+  margin: 0;
+  padding: 0;
+}
+
+.sal ul,
+.sal ol {
+  list-style: none;
+}
+
+.sal a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sal img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.sal-wrap {
+  width: 100%;
+  max-width: var(--sal-wrap-w);
+  margin: 0 auto;
+  padding-left: var(--sal-pad);
+  padding-right: var(--sal-pad);
+}
+
+.sal-center {
+  text-align: center;
+}
+
+/* ───────────── 공통 글자 ───────────── */
+
+.sal-kicker {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: rgba(247, 243, 234, 0.72);
+}
+
+.sal-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--sal-gold);
+}
+
+.sal-label-gap {
+  margin-top: 34px;
+}
+
+.sal-sec-dark .sal-label,
+.sal-report .sal-label {
+  color: var(--sal-gold-soft);
+}
+
+.sal-h2 {
+  margin-top: 14px;
+  font-size: clamp(24px, 3.3vw, 38px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.sal-sub {
+  margin-top: 16px;
+  max-width: 640px;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--sal-muted);
+}
+
+.sal-center.sal-sub {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sal-sub-dark {
+  color: rgba(247, 243, 234, 0.76);
+}
+
+.sal-small {
+  margin-top: 16px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--sal-muted);
+}
+
+/* ───────────── 첫 화면 ───────────── */
+
+.sal-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: 580px;
+  padding: 88px 0 60px;
+  background: var(--sal-green-deep);
+}
+
+/* .sal img 의 height:auto 를 이기려면 선택자를 한 단계 더 특정하게 쓴다 */
+.sal .sal-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.sal-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      100deg,
+      rgba(6, 26, 20, 0.9) 0%,
+      rgba(6, 26, 20, 0.74) 42%,
+      rgba(6, 26, 20, 0.32) 100%
+    ),
+    linear-gradient(to top, rgba(6, 26, 20, 0.7), rgba(6, 26, 20, 0) 55%);
+}
+
+.sal-hero-inner {
+  position: relative;
+  z-index: 1;
+  color: #f7f3ea;
+}
+
+.sal-hero h1 {
+  margin-top: 22px;
+  font-size: clamp(30px, 5.2vw, 58px);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.035em;
+}
+
+.sal-hero h1 em {
+  font-style: normal;
+  color: var(--sal-gold-soft);
+}
+
+.sal-lead {
+  margin-top: 22px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: rgba(247, 243, 234, 0.88);
+}
+
+.sal-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 30px;
+  font-size: 12.5px;
+  color: rgba(247, 243, 234, 0.7);
+}
+
+.sal-hero-meta span + span {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(247, 243, 234, 0.28);
+}
+
+/* ───────────── 섹션 ───────────── */
+
+.sal-sec {
+  padding: 64px 0;
+  border-top: 1px solid var(--sal-line);
+}
+
+.sal-sec:first-of-type {
+  border-top: 0;
+}
+
+.sal-sec-soft {
+  background: var(--sal-soft);
+}
+
+.sal-sec-dark {
+  background: var(--sal-green);
+  color: #f7f3ea;
+  border-top: 0;
+}
+
+.sal-sec-dark .sal-h2 {
+  color: #f7f3ea;
+}
+
+/* ───────────── 공감(다크) ───────────── */
+
+.sal-say {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sal-say p {
+  display: inline-block;
+  padding: 13px 24px;
+  border: 1px solid rgba(247, 243, 234, 0.2);
+  border-radius: 999px;
+  background: rgba(247, 243, 234, 0.05);
+  font-size: clamp(15px, 2vw, 21px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: rgba(247, 243, 234, 0.92);
+}
+
+.sal-dark-lead {
+  margin-top: 40px;
+  font-size: clamp(15px, 1.9vw, 18px);
+  line-height: 1.9;
+  color: rgba(247, 243, 234, 0.8);
+}
+
+.sal-homework {
+  display: grid;
+  gap: 8px;
+  max-width: 720px;
+  margin: 18px auto 0;
+  counter-reset: hw;
+}
+
+.sal-homework li {
+  position: relative;
+  padding: 13px 16px 13px 46px;
+  border: 1px solid rgba(247, 243, 234, 0.16);
+  border-radius: 8px;
+  background: rgba(247, 243, 234, 0.04);
+  font-size: 14.5px;
+  color: rgba(247, 243, 234, 0.92);
+  counter-increment: hw;
+}
+
+.sal-homework li::before {
+  content: counter(hw, decimal-leading-zero);
+  position: absolute;
+  left: 16px;
+  top: 13px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sal-gold-soft);
+}
+
+/* ───────────── 검색 피로 ───────────── */
+
+.sal-phone {
+  width: 100%;
+  max-width: 372px;
+  margin: 36px auto 0;
+  padding: 10px;
+  border-radius: 30px;
+  background: #17140f;
+  box-shadow: 0 24px 60px rgba(24, 20, 14, 0.18);
+}
+
+.sal-phone-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px 10px;
+  font-size: 11px;
+  color: rgba(247, 243, 234, 0.6);
+}
+
+.sal-battery {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(190, 62, 33, 0.2);
+  color: #e8a08a;
+  font-weight: 600;
+}
+
+.sal-phone-body {
+  padding: 14px 12px 16px;
+  border-radius: 22px;
+  background: var(--sal-soft);
+}
+
+.sal-search {
+  margin-bottom: 9px;
+  padding: 12px 14px;
+  border: 1px solid var(--sal-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.sal-search-q {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sal-ink);
+}
+
+.sal-search-src {
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--sal-gold);
+}
+
+.sal-search ul {
+  margin-top: 8px;
+}
+
+.sal-search li {
+  position: relative;
+  padding-left: 9px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--sal-muted);
+}
+
+.sal-search li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  color: #c9c2b4;
+}
+
+.sal-phone-end {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px dashed #d5cec0;
+  text-align: center;
+}
+
+.sal-phone-end-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #b4451f;
+}
+
+.sal-phone-end p + p {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--sal-ink);
+}
+
+.sal-after-phone {
+  margin-top: 36px;
+  font-size: clamp(15px, 1.9vw, 18px);
+  font-weight: 600;
+  line-height: 1.9;
+  letter-spacing: -0.02em;
+}
+
+/* ───────────── 실제 반응 ───────────── */
+
+.sal-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.sal-keys li {
+  padding: 7px 13px;
+  border: 1px solid var(--sal-line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sal-green);
+}
+
+.sal-keys li::before {
+  content: "✓ ";
+  color: var(--sal-gold);
+}
+
+.sal-voices {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.sal-voice {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px;
+  border: 1px solid var(--sal-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.sal-voice-key {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--sal-gold);
+}
+
+.sal-voice blockquote {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  letter-spacing: -0.01em;
+  color: var(--sal-ink);
+}
+
+.sal-voice-meta {
+  margin-top: 16px;
+  font-size: 11.5px;
+  color: var(--sal-muted);
+}
+
+/* ───────────── 두 칸 블록 ───────────── */
+
+.sal-two {
+  display: grid;
+  gap: 28px;
+}
+
+.sal-two-media img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.sal-person {
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--sal-muted);
+}
+
+.sal-person strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--sal-ink);
+}
+
+.sal-person span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+}
+
+.sal-checks {
+  display: grid;
+  gap: 9px 18px;
+  margin-top: 22px;
+}
+
+.sal-checks li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--sal-ink);
+}
+
+.sal-checks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--sal-green);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.sal-price-line {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--sal-line);
+  font-size: 13.5px;
+  color: var(--sal-muted);
+}
+
+.sal-price-line b {
+  margin-left: 6px;
+  font-size: 19px;
+  color: var(--sal-green);
+}
+
+/* ───────────── 세 번 챙김 ───────────── */
+
+.sal-three {
+  display: grid;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.sal-three-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.sal-three-stage {
+  margin-top: 18px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--sal-green);
+}
+
+.sal-three-stage span {
+  margin-right: 6px;
+  font-weight: 800;
+  color: var(--sal-gold);
+}
+
+.sal-three-q {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--sal-muted);
+}
+
+.sal-three-card h3 {
+  margin-top: 8px;
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.sal-three-card > p:last-of-type {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--sal-muted);
+}
+
+.sal .sal-inline-link {
+  display: inline-block;
+  margin-top: 14px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--sal-green);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sal-green);
+}
+
+/* ───────────── 고민 지우기 ───────────── */
+
+.sal-concerns {
+  margin-top: 36px;
+  border-top: 1px solid var(--sal-line);
+}
+
+.sal-concerns li {
+  display: grid;
+  gap: 14px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--sal-line);
+}
+
+.sal-concern-worry {
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+}
+
+.sal-concern-worry span,
+.sal-concern-solve > span {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: 2px;
+}
+
+.sal-concern-worry span {
+  border: 1px solid var(--sal-line);
+  color: var(--sal-muted);
+}
+
+.sal-concern-solve > span {
+  background: var(--sal-green);
+  color: #fff;
+}
+
+.sal-concern-solve strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--sal-green);
+  letter-spacing: -0.02em;
+}
+
+.sal-concern-solve p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--sal-muted);
+}
+
+/* ───────────── 검수 리포트 ───────────── */
+
+.sal-report {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.sal-report-card {
+  padding: 20px 18px 16px;
+  border-radius: 14px;
+  background: var(--sal-bg);
+  color: var(--sal-ink);
+}
+
+.sal-report-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--sal-line);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--sal-green);
+}
+
+.sal-report-stamp {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--sal-green);
+  color: #fff;
+  font-size: 10.5px;
+}
+
+.sal-report-card ul li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed #dcd5c7;
+}
+
+.sal-report-card b {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sal-report-card span {
+  grid-column: 1;
+  font-size: 12px;
+  color: var(--sal-muted);
+}
+
+.sal-report-card em {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  padding: 3px 8px;
+  border: 1px solid var(--sal-line);
+  border-radius: 999px;
+  font-size: 11px;
+  font-style: normal;
+  color: var(--sal-muted);
+}
+
+.sal-report-foot {
+  padding-top: 14px;
+  text-align: center;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--sal-muted);
+}
+
+/* ───────────── 원장 한마디 ───────────── */
+
+.sal-quote {
+  display: grid;
+  gap: 26px;
+  align-items: center;
+}
+
+.sal-quote-media img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.sal-blockquote {
+  margin-top: 16px;
+  font-size: clamp(18px, 2.3vw, 25px);
+  font-weight: 600;
+  line-height: 1.8;
+  letter-spacing: -0.025em;
+}
+
+.sal-quote-cite {
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--sal-muted);
+}
+
+/* ───────────── 가격·시간표 ───────────── */
+
+.sal-prices {
+  max-width: 720px;
+  margin: 34px auto 0;
+  border-top: 1px solid var(--sal-line);
+}
+
+.sal-price-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--sal-line);
+}
+
+.sal-price-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sal-price-note {
+  grid-column: 1;
+  font-size: 12px;
+  color: var(--sal-muted);
+}
+
+.sal-price-row b {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--sal-green);
+  white-space: nowrap;
+}
+
+.sal-classes {
+  display: grid;
+  gap: 12px;
+  max-width: 900px;
+  margin: 34px auto 0;
+}
+
+.sal-class {
+  padding: 20px 18px;
+  border: 1px solid var(--sal-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.sal-class-day {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sal-green);
+}
+
+.sal-class-time {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--sal-muted);
+}
+
+.sal-class h3 {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sal-class p {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--sal-muted);
+}
+
+/* ───────────── 오시는 길 ───────────── */
+
+.sal-info {
+  margin-top: 20px;
+  border-top: 1px solid var(--sal-line);
+}
+
+.sal-info > div {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--sal-line);
+}
+
+.sal-info dt {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sal-muted);
+}
+
+.sal-info dd {
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.sal-info dd a {
+  border-bottom: 1px solid var(--sal-green);
+  color: var(--sal-green);
+  font-weight: 600;
+}
+
+/* ───────────── 자주 묻는 것 ───────────── */
+
+.sal-faq-wrap {
+  max-width: 820px;
+}
+
+.sal-faq {
+  margin-top: 30px;
+  border-top: 1px solid var(--sal-line);
+}
+
+.sal-faq details {
+  border-bottom: 1px solid var(--sal-line);
+}
+
+.sal-faq summary {
+  padding: 17px 26px 17px 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+}
+
+.sal-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.sal-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 15px;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--sal-gold);
+}
+
+.sal-faq details[open] summary::after {
+  content: "−";
+}
+
+.sal-faq p {
+  padding: 0 8px 18px 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--sal-muted);
+}
+
+/* ───────────── 버튼 ───────────── */
+
+.sal-act {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.sal-act-left {
+  justify-content: flex-start;
+}
+
+/* .sal a 의 color:inherit 를 이기려면 .sal .sal-btn 처럼 특정도를 올린다 */
+.sal .sal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1px solid var(--sal-green);
+  border-radius: 6px;
+  background: var(--sal-green);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: opacity 0.15s ease;
+}
+
+.sal .sal-btn:hover {
+  opacity: 0.88;
+}
+
+.sal .sal-btn.ghost {
+  background: transparent;
+  color: var(--sal-green);
+}
+
+.sal .sal-btn.light {
+  border-color: #f7f3ea;
+  background: #f7f3ea;
+  color: var(--sal-green);
+}
+
+.sal .sal-btn.light.ghost {
+  background: transparent;
+  color: #f7f3ea;
+}
+
+/* ───────────── 하단 ───────────── */
+
+.sal-foot {
+  padding: 40px 0 48px;
+  border-top: 1px solid var(--sal-line);
+  background: var(--sal-bg);
+}
+
+.sal-foot-by {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--sal-muted);
+}
+
+.sal-foot-by span {
+  display: block;
+  margin-top: 2px;
+}
+
+.sal-foot-brand {
+  margin-top: 22px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--sal-green);
+}
+
+.sal-foot p + p {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.85;
+  color: var(--sal-muted);
+}
+
+/* ============================================================
+   태블릿 / 데스크톱
+   ============================================================ */
+
+@media (min-width: 640px) {
+  .sal {
+    --sal-pad: 28px;
+  }
+
+  .sal-homework {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sal-voices {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sal-checks {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sal-classes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sal-concerns li {
+    grid-template-columns: 290px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .sal-concern-solve strong {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .sal {
+    --sal-pad: 40px;
+    padding-bottom: 0;
+  }
+
+  .sal-hero {
+    min-height: 640px;
+    padding: 128px 0 76px;
+  }
+
+  .sal-sec {
+    padding: 88px 0;
+  }
+
+  .sal-say {
+    gap: 12px;
+  }
+
+  .sal-two {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .sal-two-rev .sal-two-media {
+    order: 2;
+  }
+
+  .sal-three {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .sal-voices {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .sal-report {
+    grid-template-columns: 1fr 372px;
+    gap: 56px;
+  }
+
+  .sal-quote {
+    grid-template-columns: 340px 1fr;
+    gap: 52px;
+  }
+
+  .sal-prices {
+    max-width: 760px;
+  }
+
+  .sal-info > div {
+    grid-template-columns: 96px 1fr;
+  }
+}

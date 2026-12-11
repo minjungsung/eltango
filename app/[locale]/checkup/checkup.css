@@ -1,0 +1,913 @@
+/* ============================================================
+   /checkup — 「눈으로 한 번, 리듬으로 한 번 더」 첫 90분 검수 리포트
+   카톡으로 링크를 보내는 모바일 우선 화면. .chk 아래로만 스코프한다.
+   ============================================================ */
+
+.chk {
+  --chk-bg: #f4f5f2;
+  --chk-paper: #ffffff;
+  --chk-ink: #1c1c1a;
+  --chk-green: #0f3d31;
+  --chk-muted: #6e6c66;
+  --chk-line: #e3e6e0;
+  --chk-soft: #edf0ec;
+  --chk-gold: #b8873b;
+
+  background: var(--chk-bg);
+  color: var(--chk-ink);
+  font-family: var(--font-sans), "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  padding: 0 0 calc(84px + env(safe-area-inset-bottom));
+}
+
+body:has(.chk) {
+  background: #f4f5f2;
+}
+
+.chk *,
+.chk *::before,
+.chk *::after {
+  box-sizing: border-box;
+}
+
+.chk h1,
+.chk h2,
+.chk h3,
+.chk p,
+.chk ul,
+.chk ol,
+.chk dl,
+.chk dd,
+.chk figure,
+.chk blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+.chk ul,
+.chk ol {
+  list-style: none;
+}
+
+.chk a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.chk img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.chk-wrap {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 22px 18px 20px;
+}
+
+/* ───────────── 머리 ───────────── */
+
+.chk-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--chk-muted);
+}
+
+.chk-crumb a {
+  border-bottom: 1px solid #cfd5cd;
+  color: var(--chk-green);
+}
+
+.chk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.chk-chips li {
+  padding: 5px 10px;
+  border: 1px solid var(--chk-line);
+  border-radius: 999px;
+  background: var(--chk-paper);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--chk-green);
+}
+
+.chk h1 {
+  margin-top: 20px;
+  font-size: clamp(27px, 5vw, 42px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+
+.chk-lead {
+  margin-top: 14px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--chk-muted);
+}
+
+/* ───────────── 카드 ───────────── */
+
+.chk-card {
+  margin-top: 22px;
+  padding: 20px 18px;
+  border: 1px solid var(--chk-line);
+  border-radius: 12px;
+  background: var(--chk-paper);
+}
+
+.chk-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--chk-line);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #8b918a;
+}
+
+.chk-stamp {
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--chk-green);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.chk-name {
+  margin-top: 16px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.chk-name span {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--chk-muted);
+  letter-spacing: -0.01em;
+}
+
+.chk-meta {
+  margin-top: 14px;
+  border-top: 1px dashed #dfe3dd;
+}
+
+.chk-meta > div {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #dfe3dd;
+}
+
+.chk-meta dt {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8b918a;
+}
+
+.chk-meta dd {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #3d3b37;
+}
+
+.chk-notice {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--chk-gold);
+  border-radius: 0 6px 6px 0;
+  background: #fbf4e7;
+  font-size: 12px;
+  line-height: 1.75;
+  color: #5d5647;
+}
+
+.chk-notice b {
+  color: var(--chk-green);
+}
+
+/* ───────────── 섹션 ───────────── */
+
+.chk-sec {
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid #dfe3dd;
+}
+
+.chk-sec-soft {
+  margin-top: 32px;
+  padding: 24px 18px;
+  border-top: 0;
+  border-radius: 12px;
+  background: var(--chk-soft);
+}
+
+.chk-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--chk-gold);
+}
+
+.chk-h2 {
+  margin-top: 10px;
+  font-size: clamp(19px, 2.6vw, 25px);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.03em;
+}
+
+.chk-h3 {
+  margin-top: 26px;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.chk-sub {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--chk-muted);
+}
+
+.chk-small {
+  margin-top: 12px;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: #86887f;
+}
+
+/* ───────────── 한눈에 보기 ───────────── */
+
+.chk-summary {
+  margin-top: 16px;
+  border-top: 1px solid var(--chk-line);
+}
+
+.chk-summary > div {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--chk-line);
+}
+
+.chk-summary dt {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--chk-green);
+}
+
+.chk-summary dd {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #3d3b37;
+}
+
+.chk-figure {
+  margin-top: 18px;
+}
+
+.chk-figure img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.chk-figure figcaption {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: #86887f;
+}
+
+/* ───────────── 방법 ───────────── */
+
+.chk-eyes {
+  display: grid;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.chk-eyes li {
+  position: relative;
+  padding: 14px 14px 14px 46px;
+  border: 1px solid var(--chk-line);
+  border-radius: 10px;
+  background: var(--chk-paper);
+}
+
+.chk-eyes-no {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--chk-gold);
+}
+
+.chk-eyes h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.chk-eyes p {
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--chk-muted);
+}
+
+/* ───────────── 표 ───────────── */
+
+.chk-table-wrap {
+  margin-top: 16px;
+  border: 1px solid var(--chk-line);
+  border-radius: 10px;
+  background: var(--chk-paper);
+  overflow: hidden;
+}
+
+.chk-table,
+.chk-compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+
+
+.chk-table thead th,
+.chk-compare thead th {
+  padding: 9px 10px;
+  background: #eef1ec;
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #6f756e;
+  border-bottom: 1px solid var(--chk-line);
+}
+
+.chk-area-row th {
+  padding: 9px 10px;
+  background: #e3e8e1;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--chk-green);
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+
+.chk-area-row th span {
+  margin-right: 4px;
+  color: var(--chk-gold);
+}
+
+.chk-table tbody tr th[scope="row"] {
+  width: 44%;
+  padding: 10px;
+  border-bottom: 1px solid #eef0eb;
+  text-align: left;
+  font-weight: 600;
+  vertical-align: top;
+}
+
+.chk-item-no {
+  margin-right: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #a3a89f;
+}
+
+.chk-table tbody tr th[scope="row"] b {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--chk-ink);
+}
+
+.chk-table tbody tr th[scope="row"] em {
+  display: block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #86887f;
+}
+
+.chk-table tbody td {
+  padding: 10px;
+  border-bottom: 1px solid #eef0eb;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #3d3b37;
+  vertical-align: top;
+}
+
+.chk-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chk-badge.ok {
+  background: #e2efe6;
+  color: #1c6a45;
+}
+
+.chk-badge.fix {
+  background: #fbf0d9;
+  color: #8a5a12;
+}
+
+.chk-badge.next {
+  background: #e6eaee;
+  color: #33475b;
+}
+
+/* 비교 표 */
+
+.chk-compare {
+  margin-top: 0;
+}
+
+.chk-compare tbody th {
+  width: 26%;
+  padding: 10px;
+  border-bottom: 1px solid #eef0eb;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--chk-green);
+  vertical-align: top;
+}
+
+.chk-compare tbody td {
+  padding: 10px;
+  border-bottom: 1px solid #eef0eb;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #3d3b37;
+  vertical-align: top;
+}
+
+.chk-compare tbody tr td:last-child {
+  font-weight: 600;
+  color: var(--chk-ink);
+}
+
+/* ───────────── 진단 ───────────── */
+
+.chk-diag {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.chk-diag li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 12px;
+}
+
+.chk-diag-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--chk-green);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chk-diag h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.chk-diag p {
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--chk-muted);
+}
+
+/* ───────────── 원칙 ───────────── */
+
+.chk-rules {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chk-rules li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.chk-rules span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1px solid #cfd5cd;
+  border-radius: 50%;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--chk-green);
+}
+
+.chk-rules p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #3d3b37;
+}
+
+/* ───────────── 비용 ───────────── */
+
+.chk-calc {
+  margin-top: 18px;
+  padding: 4px 16px;
+  border: 1px solid #dfe3dd;
+  border-radius: 10px;
+  background: var(--chk-paper);
+}
+
+.chk-calc-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed #e3e6e0;
+  font-size: 13px;
+  color: #3d3b37;
+}
+
+.chk-calc-row:last-child {
+  border-bottom: 0;
+}
+
+.chk-calc-row b {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chk-calc-row.minus b {
+  color: #8a5a12;
+}
+
+.chk-calc-row.total {
+  font-weight: 700;
+  color: var(--chk-green);
+}
+
+.chk-calc-row.total b {
+  font-size: 21px;
+  color: var(--chk-green);
+}
+
+.chk-classes {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.chk-class {
+  padding: 14px;
+  border: 1px solid #dfe3dd;
+  border-radius: 10px;
+  background: var(--chk-paper);
+}
+
+.chk-class-day {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--chk-green);
+}
+
+.chk-class-time {
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: var(--chk-muted);
+}
+
+.chk-class h3 {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.chk-class p {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--chk-muted);
+}
+
+/* ───────────── FAQ ───────────── */
+
+.chk-faq {
+  margin-top: 16px;
+  border-top: 1px solid #dfe3dd;
+}
+
+.chk-faq details {
+  border-bottom: 1px solid #dfe3dd;
+}
+
+.chk-faq summary {
+  position: relative;
+  padding: 14px 26px 14px 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+}
+
+.chk-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.chk-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 2px;
+  top: 12px;
+  font-size: 16px;
+  color: var(--chk-gold);
+}
+
+.chk-faq details[open] summary::after {
+  content: "−";
+}
+
+.chk-faq p {
+  padding: 0 0 16px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--chk-muted);
+}
+
+/* ───────────── 마무리 ───────────── */
+
+.chk-last {
+  margin-top: 34px;
+  padding: 26px 20px;
+  border-radius: 14px;
+  background: var(--chk-green);
+  color: #f7f3ea;
+}
+
+.chk-last .chk-label {
+  color: #e9c88a;
+}
+
+.chk-last h2 {
+  margin-top: 10px;
+  font-size: clamp(21px, 3vw, 27px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+}
+
+.chk-last .chk-sub {
+  color: rgba(247, 243, 234, 0.78);
+}
+
+.chk-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* .chk a 의 color:inherit 를 이기려면 .chk .chk-btn 처럼 특정도를 올린다 */
+.chk .chk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid #f7f3ea;
+  border-radius: 6px;
+  background: #f7f3ea;
+  color: var(--chk-green);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.chk .chk-btn.ghost {
+  background: transparent;
+  color: #f7f3ea;
+}
+
+/* ───────────── 하단 ───────────── */
+
+.chk-foot {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid #dfe3dd;
+}
+
+.chk-foot p {
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: #86887f;
+}
+
+.chk-foot-by span {
+  display: block;
+}
+
+.chk-foot-brand {
+  margin-top: 14px !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--chk-green) !important;
+}
+
+.chk-foot p + p {
+  margin-top: 6px;
+}
+
+.chk-foot a {
+  border-bottom: 1px solid #cfd5cd;
+}
+
+/* ============================================================
+   작은 화면 — 표를 카드처럼 쌓는다
+   ============================================================ */
+
+@media (max-width: 639px) {
+  .chk-table thead,
+  .chk-compare thead {
+    display: none;
+  }
+
+  .chk-table,
+  .chk-table tbody,
+  .chk-table tr,
+  .chk-table th,
+  .chk-table td,
+  .chk-compare,
+  .chk-compare tbody,
+  .chk-compare tr,
+  .chk-compare th,
+  .chk-compare td {
+    display: block;
+    width: 100%;
+  }
+
+  .chk-table tr.chk-area-row th {
+    display: block;
+    padding: 8px 12px;
+  }
+
+  .chk-table tbody tr:not(.chk-area-row) {
+    padding: 11px 12px;
+    border-bottom: 1px solid #eef0eb;
+  }
+
+  .chk-table tbody tr:not(.chk-area-row) th[scope="row"],
+  .chk-table tbody tr:not(.chk-area-row) td {
+    width: 100%;
+    padding: 0;
+    border: 0;
+  }
+
+  .chk-table td[data-label] {
+    margin-top: 5px;
+  }
+
+  .chk-table td[data-label]::before {
+    content: attr(data-label);
+    display: inline-block;
+    margin-right: 6px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #a3a89f;
+  }
+
+  .chk-table td[data-label="상태"] {
+    margin-top: 7px;
+  }
+
+  .chk-compare tbody tr {
+    padding: 11px 12px;
+    border-bottom: 1px solid #eef0eb;
+  }
+
+  .chk-compare tbody th {
+    width: 100%;
+    padding: 0 0 4px;
+    border: 0;
+    font-size: 11px;
+  }
+
+  .chk-compare tbody td {
+    width: 100%;
+    padding: 0;
+    border: 0;
+  }
+
+  .chk-compare td[data-label] {
+    margin-top: 3px;
+    font-size: 11.5px;
+  }
+
+  .chk-compare td[data-label]::before {
+    content: attr(data-label);
+    display: inline-block;
+    margin-right: 6px;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #a3a89f;
+  }
+}
+
+/* ============================================================
+   데스크톱
+   ============================================================ */
+
+@media (min-width: 900px) {
+  .chk-wrap {
+    padding: 36px 32px 28px;
+  }
+
+  .chk-card {
+    padding: 26px 26px 22px;
+  }
+
+  .chk-sec {
+    margin-top: 40px;
+    padding-top: 32px;
+  }
+
+  .chk-sec-soft {
+    padding: 30px 26px;
+  }
+
+  .chk-eyes {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .chk-classes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .chk-table,
+  .chk-compare {
+    font-size: 12.5px;
+  }
+
+  .chk-table tbody tr th[scope="row"] b {
+    font-size: 13px;
+  }
+
+  .chk-table tbody td,
+  .chk-compare tbody td {
+    font-size: 12px;
+  }
+
+  .chk-last {
+    padding: 32px 30px;
+  }
+}
