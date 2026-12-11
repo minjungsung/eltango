@@ -404,6 +404,17 @@ html:has(.champ) {
   color: var(--champ-muted);
 }
 
+/* 신청 마감 — 2026년 12월 24일(목) 자정 · 입금 완료 기준 */
+.champ-deadline-gold {
+  font-weight: 600;
+  color: var(--champ-gold);
+}
+
+.champ-deadline {
+  font-weight: 700;
+  color: #2b0912;
+}
+
 .champ-tel {
   border-bottom: 1px solid rgba(232, 197, 123, 0.45);
   color: var(--champ-gold) !important;

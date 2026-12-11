@@ -245,7 +245,9 @@ export function ChampionshipForm() {
         </div>
 
         <p className="champ-done-note">
-          입금까지 확인되면 참가가 최종 확정됩니다.
+          <strong className="champ-deadline">
+            12월 24일(목) 자정까지 입금 완료 시 참가가 최종 확정됩니다.
+          </strong>
           <br />
           12월 26일(토) 오후 7시, 강남 엘땅고에서 뵙겠습니다.
         </p>
@@ -459,7 +461,8 @@ export function ChampionshipForm() {
       </button>
 
       <p className="champ-form-foot">
-        입금까지 확인되면 신청이 완료됩니다 · 문의 <span className="champ-nowrap">{TEL}</span>
+        신청 마감 12월 24일(목) 자정 · 입금 완료 기준 · 문의{" "}
+        <span className="champ-nowrap">{TEL}</span>
       </p>
     </form>
   );

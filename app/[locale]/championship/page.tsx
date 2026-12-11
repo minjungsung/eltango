@@ -87,6 +87,8 @@ const eventJsonLd = {
     availability: "https://schema.org/InStock",
     url: PAGE_URL,
     description: "1인 1부문 25,000원 / 2부문 40,000원",
+    // 신청 마감: 2026년 12월 24일(목) 자정(24:00) 입금 완료 기준.
+    validThrough: "2026-12-25T00:00:00+09:00",
   },
 };
 
@@ -159,6 +161,10 @@ export default async function ChampionshipPage({
 
             <p className="champ-hero-note">
               2026년 엘땅고 수강생 대상 · 1부문 25,000원 / 2부문 40,000원
+              <br />
+              <b className="champ-deadline-gold">
+                신청 마감 12. 24 (목) 자정 · 입금 완료 기준
+              </b>
             </p>
           </div>
         </div>
@@ -196,6 +202,17 @@ export default async function ChampionshipPage({
                 강남 엘땅고
                 <span className="champ-dd-sub">
                   서울 서초구 주흥길 12, 2층 · 신논현역 1번 출구 도보 4분
+                </span>
+              </dd>
+            </div>
+            <div>
+              <dt>신청 마감</dt>
+              <dd>
+                <strong className="champ-deadline-gold">
+                  2026년 12월 24일 (목) 자정 · 입금 완료 기준
+                </strong>
+                <span className="champ-dd-sub">
+                  12월 24일(목) 24:00까지 입금이 확인되어야 참가가 최종 확정됩니다.
                 </span>
               </dd>
             </div>
@@ -286,7 +303,11 @@ export default async function ChampionshipPage({
             <p className="champ-apply-sub">
               2026년 12월 26일(토) · 강남 엘땅고
               <br />
-              입금까지 확인되면 참가가 최종 확정됩니다.
+              신청 마감: 2026년 12월 24일(목) 자정 · 입금 완료 기준
+              <br />
+              <strong className="champ-deadline">
+                12월 24일(목) 자정까지 입금 완료 시 참가가 최종 확정됩니다.
+              </strong>
             </p>
           </div>
 
