@@ -1,0 +1,545 @@
+/* ============================================================
+   /b2b — 기업 워크샵 1페이지 제안서
+   문서처럼 보이는 화면: 크림 종이 + 딥그린 표지 + 얇은 괘선.
+   전부 .b2 아래로 스코프한다.
+   ============================================================ */
+
+.b2 {
+  --b2-paper: #fbf9f5;
+  --b2-cream: #f7f3ea;
+  --b2-ink: #1c1c1a;
+  --b2-green: #0f3d31;
+  --b2-gold: #f2b95a;
+  --b2-line: #e6e0d3;
+  --b2-muted: #6e6c66;
+  --b2-pad: 20px;
+  --b2-wrap: 1020px;
+  background: var(--b2-paper);
+  color: var(--b2-ink);
+  font-family: var(--font-sans), "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+body:has(.b2) {
+  background: #fbf9f5;
+}
+
+.b2 *,
+.b2 *::before,
+.b2 *::after {
+  box-sizing: border-box;
+}
+
+.b2 h1,
+.b2 h2,
+.b2 h3,
+.b2 p {
+  margin: 0;
+  padding: 0;
+}
+
+.b2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.b2-wrap {
+  width: 100%;
+  max-width: var(--b2-wrap);
+  margin: 0 auto;
+  padding: 0 var(--b2-pad);
+}
+
+/* ───────────── 표지 ───────────── */
+.b2-hero {
+  position: relative;
+  padding: 30px 0 36px;
+  background: var(--b2-green);
+  color: #f4efe4;
+  overflow: hidden;
+}
+
+.b2-hero::after {
+  content: "";
+  position: absolute;
+  right: -80px;
+  bottom: -100px;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(242, 185, 90, 0.28);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.b2-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(242, 185, 90, 0.32);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.b2-brand {
+  font-family: var(--font-serif), Georgia, serif;
+  letter-spacing: 0.2em;
+  color: var(--b2-gold);
+}
+
+.b2-doc {
+  color: #a9bdb4;
+}
+
+.b2-hero h1 {
+  position: relative;
+  margin-top: 28px;
+  font-size: 27px;
+  line-height: 1.45;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  color: #fff8ea;
+}
+
+.b2-lead {
+  position: relative;
+  margin-top: 16px;
+  max-width: 34em;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: #cfd8d2;
+}
+
+.b2-facts {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 28px;
+  background: rgba(242, 185, 90, 0.22);
+  border: 1px solid rgba(242, 185, 90, 0.22);
+}
+
+.b2-facts div {
+  background: rgba(11, 48, 39, 0.9);
+  padding: 12px 10px;
+}
+
+.b2-facts span {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: #93a89f;
+}
+
+.b2-facts b {
+  display: block;
+  margin-top: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #fff8ea;
+  letter-spacing: -0.02em;
+}
+
+.b2-act {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+/* 버튼 글자색이 .b2 a 의 상속색에 덮이지 않게 요소를 붙여 잡는다. */
+a.b2-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 18px;
+  background: var(--b2-gold);
+  color: #221a08;
+  font-size: 14.5px;
+  font-weight: 600;
+  border-radius: 3px;
+  letter-spacing: -0.01em;
+}
+
+.b2-btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(242, 185, 90, 0.55);
+  color: var(--b2-gold);
+}
+
+/* ───────────── 섹션 ───────────── */
+.b2-sec {
+  padding: 48px 0;
+}
+
+.b2-sec-cream {
+  background: var(--b2-cream);
+}
+
+.b2-sec-green {
+  background: var(--b2-green);
+  color: #f4efe4;
+}
+
+.b2-head {
+  max-width: 34em;
+}
+
+.b2-label {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: #a97f2c;
+  text-transform: uppercase;
+}
+
+.b2-sec-green .b2-label {
+  color: var(--b2-gold);
+}
+
+.b2-head h2,
+.b2-contact h2 {
+  margin-top: 10px;
+  font-size: 23px;
+  line-height: 1.45;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  color: var(--b2-green);
+}
+
+.b2-sec-green .b2-head h2 {
+  color: #fff8ea;
+}
+
+.b2-sub {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--b2-muted);
+}
+
+.b2-small {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--b2-line);
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--b2-muted);
+}
+
+/* ───────────── 왜 탱고 ───────────── */
+.b2-why {
+  margin-top: 26px;
+  border-top: 1px solid var(--b2-line);
+}
+
+.b2-why article {
+  position: relative;
+  padding: 20px 0 20px 40px;
+  border-bottom: 1px solid var(--b2-line);
+}
+
+.b2-num {
+  position: absolute;
+  left: 0;
+  top: 22px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 12px;
+  color: #b08c4a;
+}
+
+.b2-why h3 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--b2-green);
+}
+
+.b2-why p {
+  margin-top: 7px;
+  font-size: 13px;
+  line-height: 1.82;
+  color: #4a4843;
+}
+
+/* ───────────── 검증 ───────────── */
+.b2-record {
+  margin-top: 26px;
+  border-top: 1px solid #ded7c7;
+}
+
+.b2-record div {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid #ded7c7;
+  align-items: baseline;
+}
+
+.b2-record dt {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--b2-green);
+  white-space: nowrap;
+}
+
+.b2-record dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #3f3e3a;
+}
+
+/* ───────────── 프로그램 표 ───────────── */
+.b2-table-wrap {
+  margin-top: 26px;
+  overflow-x: auto;
+}
+
+.b2-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.b2-table thead th {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--b2-green);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--b2-muted);
+  text-align: right;
+}
+
+.b2-table thead th:first-child {
+  text-align: left;
+}
+
+.b2-table tbody th {
+  padding: 13px 8px 13px 0;
+  border-bottom: 1px solid var(--b2-line);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  color: #2a2925;
+}
+
+.b2-table tbody td {
+  padding: 13px 8px;
+  border-bottom: 1px solid var(--b2-line);
+  text-align: right;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 13.5px;
+  color: var(--b2-green);
+  white-space: nowrap;
+}
+
+.b2-table tbody tr.total th,
+.b2-table tbody tr.total td {
+  border-bottom: 0;
+  border-top: 1px solid var(--b2-green);
+  font-weight: 600;
+  color: var(--b2-green);
+}
+
+/* ───────────── 장소 ───────────── */
+.b2-venue {
+  margin-top: 26px;
+  display: grid;
+  gap: 14px;
+}
+
+.b2-venue > div {
+  padding: 20px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(242, 185, 90, 0.24);
+}
+
+.b2-venue h3 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff8ea;
+}
+
+.b2-venue p {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: #cfd8d2;
+}
+
+.b2-venue-note {
+  margin-top: 18px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #a9bdb4;
+}
+
+/* ───────────── 문의 ───────────── */
+.b2-contact {
+  text-align: center;
+}
+
+.b2-contact h2 {
+  font-size: 24px;
+}
+
+.b2-contact > p {
+  margin: 14px auto 0;
+  max-width: 30em;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--b2-muted);
+}
+
+.b2-contacts {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.b2-contacts a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid #cfd8d2;
+  background: #fffdf8;
+  text-align: left;
+}
+
+.b2-contacts span {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--b2-muted);
+}
+
+.b2-contacts b {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--b2-green);
+  letter-spacing: -0.01em;
+  word-break: break-all;
+}
+
+/* ───────────── 푸터 ───────────── */
+.b2-foot {
+  padding: 28px 0 38px;
+  background: var(--b2-cream);
+  border-top: 1px solid var(--b2-line);
+}
+
+.b2-foot p {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--b2-muted);
+}
+
+/* ───────────── 태블릿 / 데스크톱 ───────────── */
+@media (min-width: 720px) {
+  .b2 {
+    --b2-pad: 40px;
+    padding-bottom: 0;
+  }
+
+  .b2-hero {
+    padding: 48px 0 56px;
+  }
+
+  .b2-hero h1 {
+    font-size: 40px;
+    max-width: 22em;
+  }
+
+  .b2-lead {
+    font-size: 14.5px;
+  }
+
+  .b2-facts {
+    max-width: 560px;
+  }
+
+  .b2-act {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    max-width: 480px;
+  }
+
+  .b2-act .b2-btn {
+    min-width: 210px;
+  }
+
+  .b2-sec {
+    padding: 76px 0;
+  }
+
+  .b2-head h2,
+  .b2-contact h2 {
+    font-size: 30px;
+  }
+
+  .b2-why {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 32px;
+    border-top: 0;
+  }
+
+  .b2-why article {
+    padding: 22px 0 8px;
+    border-top: 1px solid var(--b2-line);
+    border-bottom: 0;
+  }
+
+  .b2-why h3 {
+    margin-top: 10px;
+  }
+
+  .b2-record div {
+    grid-template-columns: 110px 1fr;
+  }
+
+  .b2-table {
+    font-size: 14px;
+  }
+
+  .b2-table thead th,
+  .b2-table tbody td {
+    padding-right: 24px;
+  }
+
+  .b2-table-wrap {
+    max-width: 640px;
+  }
+
+  .b2-venue {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .b2-contacts {
+    grid-template-columns: 1fr 1fr;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 1000px) {
+  .b2-hero h1 {
+    font-size: 44px;
+  }
+}

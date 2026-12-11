@@ -1,0 +1,656 @@
+/* ============================================================
+   /home-v2 — 홈페이지 새 시안 (PNB 풍년제과 구조 벤치마킹)
+   대표 이미지 → 헤리티지 → 대표 클래스 카드 → 이유 → 영상 → 철학 → 오시는 길
+   전부 .hv 아래로만 스코프한다.
+   ============================================================ */
+
+.hv {
+  --hv-paper: #fbf9f5;
+  --hv-cream: #f7f3ea;
+  --hv-ink: #1c1c1a;
+  --hv-green: #0f3d31;
+  --hv-gold: #f2b95a;
+  --hv-line: #e6e0d3;
+  --hv-muted: #6e6c66;
+  --hv-pad: 20px;
+  --hv-wrap: 1140px;
+  background: var(--hv-paper);
+  color: var(--hv-ink);
+  font-family: var(--font-sans), "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+body:has(.hv) {
+  background: #fbf9f5;
+}
+
+.hv *,
+.hv *::before,
+.hv *::after {
+  box-sizing: border-box;
+}
+
+.hv h1,
+.hv h2,
+.hv h3,
+.hv p,
+.hv ol,
+.hv ul,
+.hv figure {
+  margin: 0;
+  padding: 0;
+}
+
+.hv ol,
+.hv ul {
+  list-style: none;
+}
+
+.hv a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hv img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.hv-wrap {
+  width: 100%;
+  max-width: var(--hv-wrap);
+  margin: 0 auto;
+  padding: 0 var(--hv-pad);
+}
+
+/* ───────────── 히어로 ───────────── */
+.hv-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--hv-green);
+}
+
+.hv-hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.hv-hero-media img {
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.hv-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 40, 32, 0.72) 0%,
+    rgba(11, 40, 32, 0.62) 42%,
+    rgba(11, 40, 32, 0.86) 100%
+  );
+}
+
+.hv-hero-in {
+  position: relative;
+  padding-top: 72px;
+  padding-bottom: 44px;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.hv-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: rgba(255, 248, 234, 0.72);
+}
+
+.hv-hero h1 {
+  margin-top: 16px;
+  font-size: 40px;
+  line-height: 1.28;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+  color: #fff8ea;
+}
+
+.hv-lead {
+  margin-top: 16px;
+  max-width: 30em;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #e2ddd0;
+}
+
+.hv-hero-act {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  max-width: 420px;
+}
+
+/* 버튼 글자색이 .hv a 의 상속색에 덮이지 않게 요소를 붙여 잡는다. */
+a.hv-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 18px;
+  background: var(--hv-gold);
+  color: #221a08;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-radius: 2px;
+}
+
+.hv-btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 248, 234, 0.42);
+  color: #fff8ea;
+}
+
+.hv-hero-note {
+  margin-top: 16px;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 248, 234, 0.66);
+}
+
+/* ───────────── 공통 섹션 ───────────── */
+.hv-sec {
+  padding: 54px 0;
+}
+
+.hv-sec-cream {
+  background: var(--hv-cream);
+}
+
+.hv-sec-green {
+  background: var(--hv-green);
+  color: #f4efe4;
+}
+
+.hv-head {
+  max-width: 36em;
+}
+
+.hv-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: #a97f2c;
+  text-transform: uppercase;
+}
+
+.hv-sec-green .hv-label {
+  color: var(--hv-gold);
+}
+
+.hv-head h2 {
+  margin-top: 12px;
+  font-size: 26px;
+  line-height: 1.42;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  color: var(--hv-green);
+}
+
+.hv-sec-green .hv-head h2 {
+  color: #fff8ea;
+}
+
+.hv-sub {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--hv-muted);
+}
+
+.hv-note {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hv-line);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--hv-muted);
+}
+
+.hv-note a {
+  color: var(--hv-green);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(15, 61, 49, 0.3);
+}
+
+/* ───────────── 헤리티지 ───────────── */
+.hv-heritage {
+  margin-top: 28px;
+  display: grid;
+  gap: 26px;
+}
+
+.hv-heritage-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.hv-years {
+  border-top: 1px solid var(--hv-line);
+}
+
+.hv-years li {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--hv-line);
+}
+
+.hv-year {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--hv-green);
+  padding-top: 1px;
+}
+
+.hv-years h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.hv-years p {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #4a4843;
+}
+
+/* ───────────── 대표 클래스 카드 ───────────── */
+.hv-grid {
+  margin-top: 28px;
+  display: grid;
+  gap: 14px;
+}
+
+.hv-card {
+  background: #fffdf8;
+  border: 1px solid #ded7c7;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hv-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--hv-green);
+  overflow: hidden;
+}
+
+.hv-card-media img {
+  object-fit: cover;
+}
+
+.hv-tag {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 4px 9px;
+  background: rgba(15, 61, 49, 0.88);
+  color: #fff8ea;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.hv-card-body {
+  padding: 16px 16px 18px;
+}
+
+.hv-card h3 {
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--hv-green);
+}
+
+.hv-spec {
+  margin-top: 4px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: #a97f2c;
+}
+
+.hv-body {
+  margin-top: 9px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #4a4843;
+}
+
+/* ───────────── 세 가지 이유 ───────────── */
+.hv-reasons {
+  margin-top: 30px;
+  border-top: 1px solid rgba(242, 185, 90, 0.28);
+}
+
+.hv-reasons article {
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(242, 185, 90, 0.28);
+}
+
+.hv-big {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--hv-gold);
+}
+
+.hv-reasons h3 {
+  margin-top: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff8ea;
+}
+
+.hv-reasons article > p:last-child {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #cfd8d2;
+}
+
+/* ───────────── 영상 ───────────── */
+.hv-film {
+  margin-top: 26px;
+}
+
+.hv-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.hv-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.hv-film figcaption {
+  margin-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--hv-muted);
+}
+
+/* ───────────── 철학 ───────────── */
+.hv-philosophy {
+  display: grid;
+  gap: 26px;
+}
+
+.hv-philosophy-photo img {
+  width: 100%;
+  border-radius: 2px;
+}
+
+.hv-credit {
+  margin-top: 8px;
+  font-size: 10.5px;
+  color: #8a877e;
+}
+
+.hv-philosophy-h {
+  margin-top: 12px;
+  font-size: 25px;
+  line-height: 1.42;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  color: var(--hv-green);
+}
+
+.hv-philosophy p {
+  margin-top: 13px;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: #3f3e3a;
+}
+
+.hv-sign {
+  margin-top: 18px !important;
+  padding-top: 14px;
+  border-top: 1px solid #ded7c7;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 14px !important;
+  color: var(--hv-green) !important;
+}
+
+.hv-sign span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--hv-muted);
+}
+
+/* ───────────── 오시는 길 ───────────── */
+.hv-visit {
+  margin-top: 24px;
+  display: grid;
+  gap: 22px;
+}
+
+.hv-visit-rows {
+  border-top: 1px solid var(--hv-line);
+}
+
+.hv-visit-rows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hv-line);
+}
+
+.hv-visit-rows span {
+  font-size: 11.5px;
+  color: var(--hv-muted);
+  flex: 0 0 auto;
+}
+
+.hv-visit-rows b,
+.hv-visit-rows a {
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: right;
+  line-height: 1.6;
+}
+
+.hv-visit-rows a {
+  color: var(--hv-green);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(15, 61, 49, 0.3);
+}
+
+.hv-visit-photo img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.hv-cta {
+  margin-top: 28px;
+  padding: 24px 20px;
+  background: var(--hv-green);
+  color: #fff8ea;
+}
+
+.hv-cta > p {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+}
+
+.hv-cta-act {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.hv-cta .hv-btn.ghost {
+  border-color: rgba(255, 248, 234, 0.4);
+}
+
+/* ───────────── 푸터 ───────────── */
+.hv-foot {
+  padding: 28px 0 38px;
+  background: var(--hv-cream);
+  border-top: 1px solid var(--hv-line);
+}
+
+.hv-foot-brand {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  color: var(--hv-green);
+}
+
+.hv-foot p {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--hv-muted);
+}
+
+/* ───────────── 태블릿 / 데스크톱 ───────────── */
+@media (min-width: 720px) {
+  .hv {
+    --hv-pad: 40px;
+    padding-bottom: 0;
+  }
+
+  .hv-hero-in {
+    min-height: 600px;
+    padding-top: 96px;
+    padding-bottom: 64px;
+  }
+
+  .hv-hero h1 {
+    font-size: 62px;
+  }
+
+  .hv-lead {
+    font-size: 15.5px;
+  }
+
+  .hv-hero-act {
+    grid-template-columns: max-content max-content;
+    justify-content: start;
+    max-width: 100%;
+  }
+
+  .hv-hero-act .hv-btn {
+    min-width: 210px;
+  }
+
+  .hv-sec {
+    padding: 84px 0;
+  }
+
+  .hv-head h2 {
+    font-size: 34px;
+  }
+
+  .hv-heritage {
+    grid-template-columns: 380px 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .hv-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .hv-reasons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 40px;
+    border-top: 0;
+  }
+
+  .hv-reasons article {
+    border-top: 1px solid rgba(242, 185, 90, 0.28);
+    border-bottom: 0;
+    padding: 24px 0 6px;
+  }
+
+  .hv-big {
+    font-size: 46px;
+  }
+
+  .hv-frame {
+    max-width: 900px;
+  }
+
+  .hv-philosophy {
+    grid-template-columns: 440px 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .hv-philosophy-h {
+    font-size: 32px;
+  }
+
+  .hv-visit {
+    grid-template-columns: 1fr 340px;
+    gap: 44px;
+    align-items: start;
+  }
+
+  .hv-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 26px 28px;
+  }
+
+  .hv-cta-act {
+    margin-top: 0;
+    grid-template-columns: auto auto;
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 1000px) {
+  .hv-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hv-hero h1 {
+    font-size: 76px;
+  }
+}

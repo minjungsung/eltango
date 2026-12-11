@@ -1,0 +1,511 @@
+/* ============================================================
+   /after — 수업 직후 「오늘의 첫걸음 리포트」
+   딥그린 바탕 위에 크림색 리포트 종이 한 장. .af 아래로만 스코프한다.
+   ============================================================ */
+
+.af {
+  --af-paper: #fbf9f5;
+  --af-cream: #f7f3ea;
+  --af-ink: #1c1c1a;
+  --af-green: #0f3d31;
+  --af-gold: #f2b95a;
+  --af-line: #e6e0d3;
+  --af-muted: #6e6c66;
+  --af-pad: 20px;
+  --af-wrap: 960px;
+  background: var(--af-green);
+  color: var(--af-ink);
+  font-family: var(--font-sans), "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+body:has(.af) {
+  background: #0f3d31;
+}
+
+.af *,
+.af *::before,
+.af *::after {
+  box-sizing: border-box;
+}
+
+.af h1,
+.af h2,
+.af h3,
+.af p,
+.af ol,
+.af ul {
+  margin: 0;
+  padding: 0;
+}
+
+.af ol,
+.af ul {
+  list-style: none;
+}
+
+.af a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.af-wrap {
+  width: 100%;
+  max-width: var(--af-wrap);
+  margin: 0 auto;
+  padding: 0 var(--af-pad);
+}
+
+/* ───────────── 리포트 종이 ───────────── */
+.af-hero {
+  padding: 24px 0 0;
+}
+
+.af-paper {
+  position: relative;
+  background: #fffdf8;
+  padding: 26px 20px 30px;
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+
+.af-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--af-line);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--af-muted);
+}
+
+.af-stamp {
+  padding: 4px 10px;
+  border: 1px solid var(--af-gold);
+  color: #a97f2c;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  transform: rotate(-2deg);
+}
+
+.af-paper h1 {
+  margin-top: 26px;
+  font-size: 29px;
+  line-height: 1.42;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  color: var(--af-green);
+}
+
+.af-lead {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #3f3e3a;
+}
+
+.af-dash {
+  margin: 24px 0 4px;
+  border-top: 1px dashed #d9d2c2;
+}
+
+.af-today {
+  padding: 14px 0 6px;
+}
+
+.af-today li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.af-no {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 12px;
+  color: #b08c4a;
+  padding-top: 3px;
+}
+
+.af-today h2 {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--af-green);
+}
+
+.af-today p {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #4a4843;
+}
+
+.af-foot-note {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--af-muted);
+}
+
+/* ───────────── 공통 섹션 ───────────── */
+.af-sec {
+  padding: 48px 0;
+  background: var(--af-paper);
+}
+
+.af-sec-cream {
+  background: var(--af-cream);
+}
+
+.af-head {
+  max-width: 34em;
+}
+
+.af-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #a97f2c;
+}
+
+.af-head h2,
+.af-last h2 {
+  margin-top: 10px;
+  font-size: 23px;
+  line-height: 1.45;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  color: var(--af-green);
+}
+
+.af-sub {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--af-muted);
+}
+
+.af-small {
+  max-width: 660px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--af-line);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--af-muted);
+}
+
+.af-act {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+/* 버튼 글자색이 .af a 의 상속색에 덮이지 않게 요소를 붙여 잡는다. */
+a.af-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 16px;
+  background: var(--af-green);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-radius: 3px;
+  text-align: center;
+}
+
+.af-btn.ghost {
+  background: transparent;
+  border: 1px solid #cfd8d2;
+  color: var(--af-green);
+}
+
+.af-btn.light {
+  background: var(--af-gold);
+  color: #221a08;
+}
+
+.af-btn.light.ghost {
+  background: transparent;
+  border-color: rgba(242, 185, 90, 0.55);
+  color: var(--af-gold);
+}
+
+/* ───────────── 금액 계산 ───────────── */
+.af-calc {
+  margin-top: 24px;
+  background: #fffdf8;
+  border: 1px solid var(--af-line);
+  padding: 6px 16px;
+}
+
+.af-calc-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--af-line);
+  font-size: 13.5px;
+  color: #3f3e3a;
+}
+
+.af-calc-row b {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.af-calc-row.minus b {
+  color: #8a6a2a;
+}
+
+.af-calc-row.total {
+  border-bottom: 0;
+  padding: 15px 0;
+  color: var(--af-green);
+  font-weight: 600;
+}
+
+.af-calc-row.total b {
+  font-size: 24px;
+  color: var(--af-green);
+}
+
+/* ───────────── 시간표 ───────────── */
+.af-classes {
+  margin-top: 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.af-class {
+  position: relative;
+  background: #fffdf8;
+  border: 1px solid #ded7c7;
+  padding: 16px 18px 16px 62px;
+}
+
+.af-day {
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--af-green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.af-time {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  color: #8a6a2a;
+}
+
+.af-class h3 {
+  margin-top: 3px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--af-green);
+}
+
+.af-class p {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--af-muted);
+}
+
+/* ───────────── 리뷰 단계 ───────────── */
+.af-steps {
+  margin-top: 24px;
+  border-top: 1px solid var(--af-line);
+}
+
+.af-steps li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--af-line);
+}
+
+.af-step-no {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c9bfa8;
+  border-radius: 50%;
+  font-size: 11.5px;
+  color: #8a6a2a;
+}
+
+.af-steps h3 {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.af-steps p {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--af-muted);
+}
+
+/* ───────────── 마무리 ───────────── */
+.af-last {
+  padding: 52px 0;
+  background: var(--af-green);
+  text-align: center;
+}
+
+.af-last .af-label {
+  color: var(--af-gold);
+}
+
+.af-last h2 {
+  color: #fff8ea;
+  font-size: 25px;
+  line-height: 1.45;
+}
+
+.af-last-p {
+  margin: 14px auto 0;
+  max-width: 28em;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #cfd8d2;
+}
+
+.af-last .af-act {
+  max-width: 380px;
+  margin: 22px auto 0;
+}
+
+/* ───────────── 푸터 ───────────── */
+.af-foot {
+  padding: 26px 0 36px;
+  background: #0b3027;
+}
+
+.af-foot-brand {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  color: var(--af-gold);
+}
+
+.af-foot p {
+  margin-top: 7px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #93a89f;
+}
+
+/* ───────────── 태블릿 / 데스크톱 ───────────── */
+@media (min-width: 720px) {
+  .af {
+    --af-pad: 40px;
+    padding-bottom: 0;
+  }
+
+  .af-hero {
+    padding: 48px 0 0;
+  }
+
+  .af-paper {
+    padding: 42px 52px 46px;
+  }
+
+  .af-paper h1 {
+    font-size: 42px;
+  }
+
+  .af-lead {
+    font-size: 15px;
+    max-width: 36em;
+  }
+
+  .af-today {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 28px;
+  }
+
+  .af-today li {
+    display: block;
+    padding: 8px 0 4px;
+  }
+
+  .af-today h2 {
+    margin-top: 6px;
+    font-size: 16.5px;
+  }
+
+  .af-sec {
+    padding: 72px 0;
+  }
+
+  .af-head h2,
+  .af-last h2 {
+    font-size: 30px;
+  }
+
+  .af-act {
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
+
+  .af-act .af-btn {
+    min-width: 220px;
+    padding: 0 26px;
+  }
+
+  .af-calc {
+    max-width: 560px;
+  }
+
+  .af-classes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .af-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 26px;
+    border-top: 0;
+  }
+
+  .af-steps li {
+    display: block;
+    border-top: 1px solid var(--af-line);
+    border-bottom: 0;
+    padding: 18px 0 6px;
+  }
+
+  .af-steps h3 {
+    margin-top: 10px;
+  }
+}
