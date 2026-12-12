@@ -1,136 +1,70 @@
 "use client";
 
 /* ============================================================
-   /staff · /student 공용 — 성장 검수 화면 조각
+   /staff · /student 공용 — 심플 성장 기록 조각
 
-   · CheckupSummary : 잡아야 할 영역(흔들림·집중 교정)만 자동 집계
-   · CheckupTable   : 4대 영역 4항목 + 3상태 (강사는 입력, 수강생은 조회 + 셀프 체크)
-   · MirrorCases    : 혼자 거울로는 안 보이는 3곳
-   · DiagnosisBlock : 3갈래 진단 + Before/After
-   · MediaBoard     : 사진(리사이즈) · 영상 링크 · 현장 클립(IndexedDB)
+   · AreaChecks  : 4대 항목(축·아브라소·피구라·뮤지컬리티) 3상태 + 한 줄 메모
+   · ThreeWay    : 3갈래 진단 — ✨ 반짝였던 순간 · 🌿 몸에 스며든 변화 · 🌷 다음 달 기대
+   · BeforeAfter : 한 달에 한 번 10초 영상 두 편(파일 또는 링크)을 나란히
+   · DemoVideo   : 유튜브 시연영상 (원장님이 넣고, 수강생이 본다)
+   · ThanksBox   : 수강생이 보내는 감사카드 (정모 추첨)
+   · ThanksBoard : 강사가 보는 정모 추첨 감사카드 모음
    ============================================================ */
 
 import { useEffect, useState } from "react";
 import {
   AREAS,
   LEVELS,
-  MIRROR_CASES,
-  checkedCount,
-  countLevel,
+  THREE_WAY,
   fileSize,
-  getClip,
+  getBaClip,
   levelLabel,
-  linkLabel,
-  markedAreas,
   monthLabel,
-  monthStamp,
-  newId,
   normalizeLink,
-  photosFromFiles,
-  putClip,
-  removeClip,
+  putBaClip,
+  removeBaClip,
   stamp,
+  useBa,
   useCheckup,
-  useClips,
-  useLinks,
-  usePhotos,
+  useDemo,
   useSelfCheck,
+  useThanks,
   youtubeId,
-  type ClipMeta,
+  type BaEntry,
+  type BaSlot,
+  type BaState,
+  type Demo,
   type Level,
-  type Photo,
-  type PhotoTag,
   type SavedCheckup,
-  type VideoLink,
+  type ThankTarget,
 } from "./checkup-core";
 
 type Variant = "staff" | "student";
 
 const EMPTY_MARK = { level: null as Level | null, memo: "" };
 
-/* ───────────── 집계 박스 ───────────── */
+/* ───────────── 4대 항목 ───────────── */
 
-export function CheckupSummary({ id, variant = "student" }: { id: string; variant?: Variant }) {
-  const { value } = useCheckup(id);
-  const marked = markedAreas(value);
-  const focus = countLevel(value, "focus");
-  const wobbly = countLevel(value, "wobbly");
-  const seen = checkedCount(value);
-
-  if (marked.length === 0) {
-    return (
-      <div className={`ck-scope ck-summary is-empty${variant === "staff" ? " is-staff" : ""}`}>
-        <div className="ck-summary-head">
-          <b>
-            이번 달 집중 포인트 <span className="ck-summary-count">0</span>개
-          </b>
-          <span className="ck-summary-stamp">
-            {monthLabel(value.month)} · {seen}/4 영역 확인
-          </span>
-        </div>
-        <p className="ck-summary-empty">
-          {variant === "staff"
-            ? "아직 표시한 영역이 없습니다. 아래 검수표에서 흔들림·집중 교정을 누르면 여기에 모입니다."
-            : "이번 달은 표시된 곳이 없습니다. 지금 걸음 그대로 두어도 됩니다."}
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className={`ck-scope ck-summary${variant === "staff" ? " is-staff" : ""}`}>
-      <div className="ck-summary-head">
-        <b>
-          이번 달 집중 포인트 <span className="ck-summary-count">{marked.length}</span>개
-        </b>
-        <span className="ck-summary-stamp">
-          {monthLabel(value.month)} · 집중 교정 {focus} · 흔들림 {wobbly}
-        </span>
-      </div>
-      <ul className="ck-summary-list">
-        {marked.map(({ area, mark }) => (
-          <li key={area.id}>
-            <span className={`ck-dot is-${mark.level}`} aria-hidden="true" />
-            <b>
-              {area.mark} {area.name}
-            </b>
-            <span className={`ck-chip is-${mark.level}`}>{levelLabel(mark.level)}</span>
-            {mark.memo && <span className="ck-summary-memo">{mark.memo}</span>}
-          </li>
-        ))}
-      </ul>
-      <p className="ck-summary-foot">
-        {variant === "staff"
-          ? "수강생 화면 맨 위에도 같은 목록이 그대로 보입니다. 이 화면을 보여 주며 설명하면 됩니다."
-          : "수업이 끝나면 이 목록만 다시 보면 됩니다. 전부 고칠 필요는 없습니다."}
-      </p>
-    </div>
-  );
-}
-
-/* ───────────── 4영역 검수표 ───────────── */
-
-export function CheckupTable({ id, variant }: { id: string; variant: Variant }) {
+export function AreaChecks({ id, variant }: { id: string; variant: Variant }) {
   const { value, isSample, save } = useCheckup(id);
   const self = useSelfCheck(id);
 
-  const write = (patch: Partial<SavedCheckup>) =>
-    save({ ...value, ...patch, month: monthStamp() });
+  const write = (patch: Partial<SavedCheckup>) => save({ ...value, ...patch });
 
   const setItem = (areaId: string, patch: Partial<{ level: Level | null; memo: string }>) => {
     const current = value.items[areaId] ?? EMPTY_MARK;
     write({ items: { ...value.items, [areaId]: { ...current, ...patch } } });
   };
 
-  const seen = checkedCount(value);
+  const seen = AREAS.filter((a) => value.items[a.id]?.level).length;
 
   return (
-    <section className={`ck-scope ck-table${variant === "student" ? " is-student" : ""}`}>
-      <header className="ck-table-head">
+    <section className="ck-card">
+      <header className="ck-head">
         <div>
-          <h3>네 영역 검수표</h3>
+          <h3>4대 항목</h3>
           <p>
-            {monthLabel(value.month)} · 4영역 중 {seen} 확인
+            {monthLabel(value.month)} · {seen}/4 기록
             {isSample ? " · 샘플" : value.savedAt ? ` · ${value.savedAt} 저장` : ""}
           </p>
         </div>
@@ -143,26 +77,19 @@ export function CheckupTable({ id, variant }: { id: string; variant: Variant }) 
         </div>
       </header>
 
-      <div className="ck-areas">
+      <ul className="ck-areas">
         {AREAS.map((area) => {
           const mark = value.items[area.id] ?? EMPTY_MARK;
           const own = self.value[area.id] ?? null;
           return (
-            <article key={area.id} className="ck-area">
-              <div className="ck-area-head">
-                <span className="ck-area-mark" aria-hidden="true">
-                  {area.mark}
-                </span>
+            <li key={area.id} className={`ck-area${variant === "student" ? " is-student" : ""}`}>
+              <div className="ck-area-name">
                 <b>{area.name}</b>
-                {variant === "student" && (
-                  <span className={`ck-chip is-${mark.level ?? "none"}`}>{levelLabel(mark.level)}</span>
-                )}
+                <span>{area.base}</span>
               </div>
-              <p className="ck-area-base">{area.base}</p>
-              <p className="ck-area-hint">{area.hint}</p>
 
               {variant === "staff" ? (
-                <div className="ck-area-body">
+                <>
                   <div className="ck-seg" role="group" aria-label={`${area.name} 상태`}>
                     {LEVELS.map((l) => (
                       <button
@@ -181,22 +108,18 @@ export function CheckupTable({ id, variant }: { id: string; variant: Variant }) 
                     type="text"
                     value={mark.memo}
                     onChange={(e) => setItem(area.id, { memo: e.target.value })}
-                    placeholder="한 줄 메모 — 수강생 화면에 그대로 보입니다"
+                    placeholder="한 줄 메모 (수강생 화면에 그대로 보여요)"
                     aria-label={`${area.name} 메모`}
                   />
-                </div>
+                </>
               ) : (
-                <div className="ck-compare">
-                  <div className="ck-compare-col">
-                    <span className="ck-compare-label">원장님이 본 것</span>
-                    {mark.memo ? (
-                      <p className="ck-memo-text">{mark.memo}</p>
-                    ) : (
-                      <p className="ck-memo-empty">메모 없음</p>
-                    )}
+                <div className="ck-student-body">
+                  <div className="ck-student-row">
+                    <span className={`ck-chip is-${mark.level ?? "none"}`}>{levelLabel(mark.level)}</span>
+                    {mark.memo && <p className="ck-note">“{mark.memo}”</p>}
                   </div>
-                  <div className="ck-compare-col is-mine">
-                    <span className="ck-compare-label">내가 느끼기엔</span>
+                  <div className="ck-self-row">
+                    <span className="ck-self-label">내가 느끼기엔</span>
                     <div className="ck-seg is-small" role="group" aria-label={`${area.name} 셀프 체크`}>
                       {LEVELS.map((l) => (
                         <button
@@ -210,291 +133,78 @@ export function CheckupTable({ id, variant }: { id: string; variant: Variant }) 
                         </button>
                       ))}
                     </div>
-                    {own && mark.level && own !== mark.level && (
-                      <p className="ck-diff">원장님 기록과 다름</p>
-                    )}
                   </div>
                 </div>
               )}
-            </article>
+            </li>
           );
         })}
-      </div>
-
-      <p className="ck-table-foot">
-        {variant === "staff"
-          ? "같은 상태 버튼을 한 번 더 누르면 지워집니다. 메모는 입력하는 대로 저장됩니다."
-          : "셀프 체크는 내가 느낀 대로 눌러 두면 됩니다. 원장님 기록과 다르면 수업에서 같이 봅니다."}
-      </p>
+      </ul>
     </section>
   );
 }
 
-/* ───────────── 혼자 거울로는 안 보이는 3곳 ───────────── */
+/* ───────────── 3갈래 진단 ───────────── */
 
-export function MirrorCases({ id, variant }: { id: string; variant: Variant }) {
-  const { value, save } = useCheckup(id);
-
-  const setItem = (caseId: string, patch: Partial<{ level: Level | null; memo: string }>) => {
-    const current = value.mirror[caseId] ?? EMPTY_MARK;
-    save({ ...value, month: monthStamp(), mirror: { ...value.mirror, [caseId]: { ...current, ...patch } } });
-  };
-
-  return (
-    <section className={`ck-scope ck-mirror${variant === "student" ? " is-student" : ""}`}>
-      <header className="ck-mirror-head">
-        <div>
-          <h3>혼자 거울로는 안 보이는 세 곳</h3>
-          <p>
-            {variant === "staff"
-              ? "원장님 시선 전용입니다. 수강생 화면에는 ‘원장님이 본 것’으로 따로 보입니다."
-              : "거울로는 확인이 안 되는 곳이라 원장님이 직접 보고 남깁니다."}
-          </p>
-        </div>
-      </header>
-
-      <div className="ck-mirror-grid">
-        {MIRROR_CASES.map((c) => {
-          const mark = value.mirror[c.id] ?? EMPTY_MARK;
-          return (
-            <article key={c.id} className="ck-case">
-              <div className="ck-case-head">
-                <span className="ck-no">{c.no}</span>
-                <b>{c.title}</b>
-                {variant === "student" && (
-                  <span className={`ck-chip is-${mark.level ?? "none"}`}>{levelLabel(mark.level)}</span>
-                )}
-              </div>
-              <p className="ck-case-body">{c.body}</p>
-              <p className="ck-case-why">{c.why}</p>
-
-              {variant === "staff" ? (
-                <div className="ck-case-body-edit">
-                  <div className="ck-seg is-small" role="group" aria-label={`${c.title} 상태`}>
-                    {LEVELS.map((l) => (
-                      <button
-                        key={l.key}
-                        type="button"
-                        className={`ck-seg-btn is-${l.key}${mark.level === l.key ? " is-on" : ""}`}
-                        aria-pressed={mark.level === l.key}
-                        onClick={() => setItem(c.id, { level: mark.level === l.key ? null : l.key })}
-                      >
-                        {l.label}
-                      </button>
-                    ))}
-                  </div>
-                  <input
-                    className="ck-memo"
-                    type="text"
-                    value={mark.memo}
-                    onChange={(e) => setItem(c.id, { memo: e.target.value })}
-                    placeholder="무엇이 보였는지 한 줄"
-                    aria-label={`${c.title} 메모`}
-                  />
-                </div>
-              ) : (
-                mark.memo && <p className="ck-memo-text">{mark.memo}</p>
-              )}
-            </article>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-/* ───────────── 3갈래 진단 + Before/After ───────────── */
-
-export function DiagnosisBlock({ id, variant }: { id: string; variant: Variant }) {
+export function ThreeWay({ id, variant }: { id: string; variant: Variant }) {
   const { value, isSample, save } = useCheckup(id);
-  const [photos, setPhotos] = usePhotos(id);
-  const [busy, setBusy] = useState(false);
 
-  const write = (patch: Partial<SavedCheckup>) => save({ ...value, ...patch, month: monthStamp() });
-
-  const before = photos.filter((p) => p.tag === "before");
-  const after = photos.filter((p) => p.tag === "after");
-  /** 수강생 화면에서는 사진도 메모도 없으면 이 칸 자체를 그리지 않는다 */
-  const showBA = variant === "staff" || before.length > 0 || after.length > 0 || Boolean(value.fixNote);
-
-  const addPair = async (tag: PhotoTag, files: FileList | null) => {
-    if (!files || files.length === 0) return;
-    setBusy(true);
-    const added = await photosFromFiles(files, tag);
-    setPhotos([...photos, ...added]);
-    setBusy(false);
-  };
-
-  const rows: { key: "keep" | "fixed" | "focusNext"; no: string; title: string; sub: string }[] = [
-    { key: "keep", no: "①", title: "그대로 두어도 되는 강점", sub: "이미 잡힌 것은 손대지 않습니다." },
-    { key: "fixed", no: "②", title: "수업 중 바로 잡힌 점", sub: "같은 수업 안에서 달라진 것만 남깁니다." },
-    { key: "focusNext", no: "③", title: "이번 달 집중 교정", sub: "다음 네 주 동안 볼 것은 이것 하나입니다." },
-  ];
+  const write = (patch: Partial<SavedCheckup>) => save({ ...value, ...patch });
 
   return (
-    <section className={`ck-scope ck-diag${variant === "student" ? " is-student" : ""}`}>
-      <header className="ck-diag-head">
+    <section className="ck-card">
+      <header className="ck-head">
         <div>
-          <h3>세 갈래로 정리</h3>
+          <h3>3갈래 진단</h3>
           <p>
             {variant === "staff"
-              ? "네 영역을 다 숙제로 드리지 않습니다. 유지·즉시 교정·집중 교정 세 갈래로만 나눕니다."
-              : "무엇을 그대로 두고, 무엇을 이번 달에 고치는지 정리한 것입니다."}
+              ? "오늘 빛난 순간, 한 달 사이 달라진 몸, 다음에 같이 기대할 것 — 세 줄이면 충분합니다."
+              : "원장님이 이번 달 우리 수업에서 본 것을 세 갈래로 적어 두었어요."}
           </p>
         </div>
         {variant === "staff" && (
           <span className="ck-save-note">
-            {isSample ? "샘플 값" : value.savedAt ? `${value.savedAt} 자동 저장` : "자동 저장"}
+            {isSample ? "샘플" : value.savedAt ? `${value.savedAt} 자동 저장` : "자동 저장"}
           </span>
         )}
       </header>
 
-      <div className="ck-diag-grid">
-        {rows.map((r) => (
-          <article key={r.key} className={`ck-diag-card is-${r.key}`}>
-            <div className="ck-diag-card-head">
-              <span className="ck-diag-no" aria-hidden="true">
-                {r.no}
+      <div className="ck-three">
+        {THREE_WAY.map((t) => (
+          <article key={t.key} className={`ck-three-card is-${t.key}`}>
+            <div className="ck-three-head">
+              <span className="ck-three-emoji" aria-hidden="true">
+                {t.emoji}
               </span>
-              <b>{r.title}</b>
+              <div>
+                <b>{t.title}</b>
+                <small>{t.sub}</small>
+              </div>
             </div>
-            <p className="ck-diag-sub">{r.sub}</p>
             {variant === "staff" ? (
               <textarea
                 className="ck-textarea"
                 rows={3}
-                value={value[r.key]}
-                onChange={(e) => write({ [r.key]: e.target.value } as Partial<SavedCheckup>)}
-                placeholder="한두 문장이면 충분합니다."
-                aria-label={r.title}
+                value={value[t.key]}
+                onChange={(e) => write({ [t.key]: e.target.value } as Partial<SavedCheckup>)}
+                placeholder={t.placeholder}
+                aria-label={t.title}
               />
-            ) : value[r.key] ? (
-              <p className="ck-diag-text">{value[r.key]}</p>
+            ) : value[t.key] ? (
+              <p className="ck-three-text">{value[t.key]}</p>
             ) : (
-              <p className="ck-diag-text is-empty">아직 정리 전입니다.</p>
+              <p className="ck-three-text is-empty">원장님이 적어 주시면 여기에 남아요.</p>
             )}
           </article>
         ))}
       </div>
-
-      {showBA && (
-        <div className="ck-ba">
-          <div className="ck-ba-head">
-            <b>Before / After</b>
-            <span>같은 수업에서 달라진 순간을 사진 두 장으로 남깁니다.</span>
-          </div>
-
-          <div className="ck-ba-grid">
-            {([
-              { tag: "before" as PhotoTag, label: "Before · 고치기 전", list: before },
-              { tag: "after" as PhotoTag, label: "After · 잡은 뒤", list: after },
-            ]).map((slot) => (
-              <div key={slot.tag} className="ck-ba-slot">
-                <span className="ck-ba-label">{slot.label}</span>
-                {slot.list.length > 0 ? (
-                  <PhotoGrid
-                    photos={slot.list}
-                    onDelete={
-                      variant === "staff"
-                        ? (pid) => setPhotos(photos.filter((p) => p.id !== pid))
-                        : undefined
-                    }
-                  />
-                ) : (
-                  <div className="ck-ba-empty">
-                    {variant === "staff" ? "사진 없음" : "이번 달은 사진 없이 메모만 남겼습니다."}
-                  </div>
-                )}
-                {variant === "staff" && (
-                  <label className="ck-file is-small">
-                    <input type="file" accept="image/*" onChange={(e) => void addPair(slot.tag, e.target.files)} />
-                    <span>{busy ? "줄이는 중…" : "사진 넣기"}</span>
-                  </label>
-                )}
-              </div>
-            ))}
-          </div>
-
-          {variant === "staff" ? (
-            <input
-              className="ck-memo"
-              type="text"
-              value={value.fixNote}
-              onChange={(e) => write({ fixNote: e.target.value })}
-              placeholder="두 사진의 차이를 한 줄로 (예: 어깨가 올라간 상태 → 힘을 뺀 같은 걸음)"
-              aria-label="Before After 메모"
-            />
-          ) : (
-            value.fixNote && <p className="ck-memo-text">{value.fixNote}</p>
-          )}
-        </div>
-      )}
     </section>
   );
 }
 
-/* ───────────── 사진 격자 + 라이트박스 ───────────── */
+/* ───────────── Before / After 10초 영상 ───────────── */
 
-export function PhotoGrid({
-  photos,
-  onDelete,
-  label,
-}: {
-  photos: Photo[];
-  onDelete?: (id: string) => void;
-  label?: string;
-}) {
-  const [open, setOpen] = useState<Photo | null>(null);
-
-  return (
-    <>
-      <ul className="ck-photos" aria-label={label ?? "사진"}>
-        {photos.map((p) => (
-          <li key={p.id}>
-            <button type="button" className="ck-photo" onClick={() => setOpen(p)} aria-label={`${p.at} 사진 크게 보기`}>
-              <img src={p.src} alt={p.note ? `${p.at} ${p.note}` : `${p.at} 수업 사진`} loading="lazy" />
-              <span className="ck-photo-date">{p.at}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-
-      {open && (
-        <div className="ck-lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
-          <button type="button" className="ck-lightbox-back" onClick={() => setOpen(null)} aria-label="닫기" />
-          <figure>
-            <img src={open.src} alt={open.note ? `${open.at} ${open.note}` : `${open.at} 수업 사진`} />
-            <figcaption>
-              <span>{open.at}</span>
-              {open.note && <span>{open.note}</span>}
-            </figcaption>
-          </figure>
-          <div className="ck-lightbox-actions">
-            {onDelete && (
-              <button
-                type="button"
-                className="ck-lightbox-del"
-                onClick={() => {
-                  onDelete(open.id);
-                  setOpen(null);
-                }}
-              >
-                이 사진 지우기
-              </button>
-            )}
-            <button type="button" className="ck-lightbox-close" onClick={() => setOpen(null)}>
-              닫기
-            </button>
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
-
-/* ───────────── 클립 재생 (IndexedDB) ───────────── */
-
-function ClipVideo({ studentId, clip, onDelete }: { studentId: string; clip: ClipMeta; onDelete?: () => void }) {
+function StoredClip({ id, slot, onRemove }: { id: string; slot: BaSlot; onRemove?: () => void }) {
   const [url, setUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -503,7 +213,7 @@ function ClipVideo({ studentId, clip, onDelete }: { studentId: string; clip: Cli
     let made: string | null = null;
     void (async () => {
       try {
-        const blob = await getClip(studentId, clip.id);
+        const blob = await getBaClip(id, slot);
         if (!blob) {
           if (alive) setFailed(true);
           return;
@@ -518,42 +228,36 @@ function ClipVideo({ studentId, clip, onDelete }: { studentId: string; clip: Cli
       alive = false;
       if (made) URL.revokeObjectURL(made);
     };
-  }, [studentId, clip.id]);
+  }, [id, slot]);
 
   return (
-    <figure className="ck-clip">
+    <div className="ck-video-box">
       {url ? (
         <video src={url} controls playsInline preload="metadata" />
       ) : (
-        <div className="ck-clip-wait">{failed ? "이 기기에서 영상을 찾지 못했습니다." : "영상을 불러오는 중…"}</div>
+        <p className="ck-video-wait">
+          {failed ? "이 기기에서는 영상을 찾지 못했어요." : "영상을 불러오는 중…"}
+        </p>
       )}
-      <figcaption>
-        <span>{clip.name}</span>
-        <span className="ck-clip-meta">
-          {fileSize(clip.size)} · {clip.at}
-        </span>
-        {onDelete && (
-          <button type="button" className="ck-clip-del" onClick={onDelete}>
-            지우기
-          </button>
-        )}
-      </figcaption>
-    </figure>
+      {onRemove && (
+        <button type="button" className="ck-video-del" onClick={onRemove}>
+          지우기
+        </button>
+      )}
+    </div>
   );
 }
 
-/* ───────────── 영상 카드 (유튜브·링크) ───────────── */
-
-function LinkCard({ link, onDelete }: { link: VideoLink; onDelete?: () => void }) {
+function LinkVideo({ url }: { url: string }) {
   const [play, setPlay] = useState(false);
-  const yt = youtubeId(link.url);
+  const yt = youtubeId(url);
 
   if (yt && play) {
     return (
-      <div className="ck-video is-playing">
+      <div className="ck-video-box is-playing">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0`}
-          title={link.title || linkLabel(link.url)}
+          title="Before After 영상"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
         />
@@ -561,254 +265,482 @@ function LinkCard({ link, onDelete }: { link: VideoLink; onDelete?: () => void }
     );
   }
 
+  if (yt) {
+    return (
+      <button type="button" className="ck-video-box ck-video-thumb" onClick={() => setPlay(true)}>
+        <img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" loading="lazy" />
+        <span className="ck-video-play" aria-hidden="true">
+          ▶
+        </span>
+      </button>
+    );
+  }
+
   return (
-    <article className="ck-video">
-      {yt ? (
-        <button type="button" className="ck-video-thumb" onClick={() => setPlay(true)} aria-label="영상 재생">
-          <img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" loading="lazy" />
-          <span className="ck-video-play" aria-hidden="true">
-            ▶
-          </span>
-        </button>
-      ) : null}
-      <div className="ck-video-body">
-        <b>{link.title || linkLabel(link.url)}</b>
-        <a href={link.url} target="_blank" rel="noopener noreferrer">
-          원본 열기 ↗
-        </a>
-        {onDelete && (
-          <button type="button" className="ck-video-del" onClick={onDelete}>
-            지우기
-          </button>
-        )}
-      </div>
-    </article>
+    <div className="ck-video-box">
+      <video src={url} controls playsInline preload="metadata" />
+    </div>
   );
 }
 
-/* ───────────── 사진 · 영상 기록 ───────────── */
-
-export function MediaBoard({ id, variant }: { id: string; variant: Variant }) {
-  const [photos, setPhotos] = usePhotos(id);
-  const [links, setLinks] = useLinks(id);
-  const [clips, setClips] = useClips(id);
-  const [linkDraft, setLinkDraft] = useState("");
-  const [linkTitle, setLinkTitle] = useState("");
+function BaSlotView({
+  id,
+  slot,
+  label,
+  entry,
+  variant,
+  onChange,
+  onClear,
+}: {
+  id: string;
+  slot: BaSlot;
+  label: string;
+  entry: BaEntry;
+  variant: Variant;
+  onChange: (patch: Partial<BaEntry>) => void;
+  onClear: () => void;
+}) {
+  const [draft, setDraft] = useState(entry.url);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
 
-  const feedback = photos.filter((p) => p.tag === "feedback");
-  const staffUploadAllowed = variant === "staff";
-
-  const addPhotos = async (files: FileList | null) => {
-    if (!files || files.length === 0) return;
-    setBusy(true);
-    setNotice("");
-    const added = await photosFromFiles(files, "feedback", monthLabel(monthStamp()));
-    setPhotos([...photos, ...added]);
-    setNotice(added.length > 0 ? `사진 ${added.length}장을 담았습니다.` : "사진을 읽지 못했습니다. 다른 파일로 해보세요.");
-    setBusy(false);
-  };
-
-  const addLink = () => {
-    const url = normalizeLink(linkDraft);
-    if (!url) {
-      setNotice("주소를 다시 확인해 주세요. https:// 로 시작하는 링크만 담깁니다.");
-      return;
-    }
-    setLinks([{ id: newId(), url, title: linkTitle.trim() || linkLabel(url), at: stamp() }, ...links]);
-    setLinkDraft("");
-    setLinkTitle("");
-    setNotice("");
-  };
-
-  const addClip = async (file: File | undefined) => {
+  const upload = async (file: File | undefined) => {
     if (!file) return;
     setBusy(true);
     setNotice("");
     try {
-      const clipId = newId();
-      await putClip(id, clipId, file);
-      setClips([{ id: clipId, name: file.name || "현장 클립", size: file.size, at: stamp() }, ...clips]);
-      setNotice("클립을 담았습니다. 30MB가 넘으면 재생이 느릴 수 있습니다.");
+      await putBaClip(id, slot, file);
+      onChange({ url: "", name: file.name || "10초 영상", size: file.size, at: stamp() });
+      setDraft("");
     } catch {
-      setNotice("클립을 저장하지 못했습니다. 이 브라우저에서 저장이 막혀 있을 수 있습니다.");
+      setNotice("이 브라우저에서는 저장이 막혀 있어요. 링크로 넣어 주세요.");
     }
     setBusy(false);
   };
 
-  return (
-    <section className={`ck-scope ck-media${variant === "student" ? " is-student" : ""}`}>
-      <header className="ck-media-head">
-        <div>
-          <h3>사진 · 영상 기록</h3>
-          <p>
-            {variant === "staff"
-              ? "수업 중에 찍은 사진과 영상은 여기에 모읍니다. 사진은 1000px로 줄여 담고, 짧은 클립은 별도 저장소에 담습니다."
-              : "원장님이 남긴 사진과 영상입니다. 이상이 없어도 기록은 남깁니다."}
-          </p>
-        </div>
-      </header>
+  const addLink = () => {
+    const url = normalizeLink(draft);
+    if (!url) {
+      setNotice("주소를 다시 확인해 주세요.");
+      return;
+    }
+    onChange({ url, name: "", size: 0, at: stamp() });
+    setNotice("");
+  };
 
-      {staffUploadAllowed && (
-        <div className="ck-upload-row">
-          <label className="ck-file">
-            <input type="file" accept="image/*" multiple onChange={(e) => void addPhotos(e.target.files)} />
-            <span>📷 사진 올리기</span>
-          </label>
-          <label className="ck-file">
-            <input type="file" accept="video/*" onChange={(e) => void addClip(e.target.files?.[0])} />
-            <span>🎬 짧은 클립 올리기</span>
-          </label>
-          <span className="ck-upload-note">
-            {busy ? "담는 중…" : "사진은 여러 장 한 번에 · 클립은 30MB 이하 권장"}
-          </span>
+  const filled = Boolean(entry.url || entry.name);
+
+  return (
+    <div className="ck-ba-col">
+      <span className="ck-ba-label">{label}</span>
+
+      {entry.name && !entry.url ? (
+        <StoredClip
+          id={id}
+          slot={slot}
+          onRemove={
+            variant === "staff"
+              ? () => void removeBaClip(id, slot).then(onClear)
+              : undefined
+          }
+        />
+      ) : entry.url ? (
+        <div className="ck-ba-link">
+          <LinkVideo url={entry.url} />
+          {variant === "staff" && (
+            <button type="button" className="ck-video-del" onClick={onClear}>
+              지우기
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="ck-ba-empty">
+          <span aria-hidden="true">🎬</span>
+          <p>10초 영상이 아직 없어요</p>
         </div>
       )}
 
-      {notice && <p className="ck-notice">{notice}</p>}
+      {entry.at && (
+        <p className="ck-ba-meta">
+          {entry.at} · {entry.name ? fileSize(entry.size) || "영상" : "링크"}
+        </p>
+      )}
 
-      <div className="ck-media-block">
-        <div className="ck-media-title">
-          <b>검수 사진</b>
-          <span>{feedback.length}장</span>
-        </div>
-        {feedback.length > 0 ? (
-          <PhotoGrid
-            photos={feedback}
-            label="검수 사진"
-            onDelete={staffUploadAllowed ? (pid) => setPhotos(photos.filter((p) => p.id !== pid)) : undefined}
-          />
-        ) : (
-          <p className="ck-empty">
-            {variant === "staff"
-              ? "이번 달 검수 사진이 없습니다. 한 장이면 나중에 비교할 때 훨씬 정확합니다."
-              : "이번 달은 사진 없이 메모로만 남겼습니다."}
-          </p>
-        )}
-      </div>
-
-      <div className="ck-media-block">
-        <div className="ck-media-title">
-          <b>수업 영상</b>
-          <span>
-            링크 {links.length} · 클립 {clips.length}
-          </span>
-        </div>
-
-        {links.length === 0 && clips.length === 0 && (
-          <p className="ck-empty">
-            {variant === "staff"
-              ? "유튜브·쇼츠 링크를 붙여 넣거나, 현장에서 찍은 클립을 바로 올릴 수 있습니다."
-              : "이번 달 영상은 없습니다."}
-          </p>
-        )}
-
-        {links.length > 0 && (
-          <div className="ck-videos">
-            {links.map((l) => (
-              <LinkCard
-                key={l.id}
-                link={l}
-                onDelete={staffUploadAllowed ? () => setLinks(links.filter((x) => x.id !== l.id)) : undefined}
-              />
-            ))}
-          </div>
-        )}
-
-        {clips.length > 0 && (
-          <div className="ck-clips">
-            {clips.map((c) => (
-              <ClipVideo
-                key={c.id}
-                studentId={id}
-                clip={c}
-                onDelete={
-                  staffUploadAllowed
-                    ? () => {
-                        void removeClip(id, c.id);
-                        setClips(clips.filter((x) => x.id !== c.id));
-                      }
-                    : undefined
-                }
-              />
-            ))}
-          </div>
-        )}
-
-        {staffUploadAllowed && (
+      {variant === "staff" && (
+        <div className="ck-ba-tools">
+          <label className="ck-file">
+            <input type="file" accept="video/*" onChange={(e) => void upload(e.target.files?.[0])} />
+            <span>{busy ? "담는 중…" : filled ? "다른 영상으로 바꾸기" : "10초 영상 올리기"}</span>
+          </label>
           <div className="ck-link-row">
             <input
               className="ck-input"
               type="url"
               inputMode="url"
-              value={linkDraft}
-              onChange={(e) => setLinkDraft(e.target.value)}
-              placeholder="https://www.youtube.com/watch?v=..."
-              aria-label="영상 링크"
-            />
-            <input
-              className="ck-input is-short"
-              type="text"
-              value={linkTitle}
-              onChange={(e) => setLinkTitle(e.target.value)}
-              placeholder="제목 (선택)"
-              aria-label="영상 제목"
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              placeholder="유튜브·영상 링크 붙여넣기"
+              aria-label={`${label} 영상 링크`}
             />
             <button type="button" className="ck-add" onClick={addLink}>
-              링크 담기
+              링크
             </button>
           </div>
-        )}
+          {notice && <p className="ck-notice">{notice}</p>}
+        </div>
+      )}
+    </div>
+  );
+}
 
-        <p className="ck-storage-note">
-          {variant === "staff"
-            ? "시안 모드라 지금 쓰는 기기 브라우저에만 저장됩니다. 구글 시트·드라이브 연동 뒤에는 학원 계정에 쌓입니다."
-            : "지금은 이 기기 브라우저에 담긴 기록을 보고 있습니다."}
-        </p>
+export function BeforeAfter({ id, variant }: { id: string; variant: Variant }) {
+  const { value, save } = useBa(id);
+
+  const setSlot = (slot: BaSlot, patch: Partial<BaEntry>) =>
+    save({ ...value, [slot]: { ...value[slot], ...patch } } as BaState);
+
+  const clearSlot = (slot: BaSlot) => save({ ...value, [slot]: { url: "", name: "", size: 0, at: "" } });
+
+  return (
+    <section className="ck-card">
+      <header className="ck-head">
+        <div>
+          <h3>Before &amp; After</h3>
+          <p>한 달에 한 번, 10초 영상으로 남겨요. 두 편을 나란히 두고 보면 달라진 게 보입니다.</p>
+        </div>
+      </header>
+
+      <div className="ck-ba">
+        <BaSlotView
+          id={id}
+          slot="before"
+          label="Before · 지난 달"
+          entry={value.before}
+          variant={variant}
+          onChange={(patch) => setSlot("before", patch)}
+          onClear={() => clearSlot("before")}
+        />
+        <BaSlotView
+          id={id}
+          slot="after"
+          label="After · 이번 달"
+          entry={value.after}
+          variant={variant}
+          onChange={(patch) => setSlot("after", patch)}
+          onClear={() => clearSlot("after")}
+        />
       </div>
+
+      {variant === "staff" ? (
+        <input
+          className="ck-memo is-wide"
+          type="text"
+          value={value.note}
+          onChange={(e) => save({ ...value, note: e.target.value })}
+          placeholder="두 영상의 차이를 한 줄로 (예: 어깨가 올라간 걸음 → 힘을 뺀 같은 걸음)"
+          aria-label="Before After 메모"
+        />
+      ) : (
+        value.note && <p className="ck-note is-center">“{value.note}”</p>
+      )}
     </section>
   );
 }
 
-/* ───────────── 수강생 일기 사진 (강사 화면에서 보기) ───────────── */
+/* ───────────── 유튜브 시연영상 ───────────── */
 
-export function DiaryPhotoStrip({ photos, onDelete }: { photos: Photo[]; onDelete?: (id: string) => void }) {
-  if (photos.length === 0) return null;
+const CHANNEL_URL = "https://www.youtube.com/@seoultango";
+
+function DemoCard({ demo }: { demo: Demo }) {
+  const [play, setPlay] = useState(false);
+  const yt = youtubeId(demo.url);
+  const title = demo.title.trim() || "엘땅고 시연영상";
+  const caption =
+    demo.caption ||
+    (demo.url ? "" : "원장님이 시연영상을 올리면 이 자리에서 바로 재생됩니다.");
+
+  if (yt && play) {
+    return (
+      <div className="ck-demo-player">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0`}
+          title={title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        />
+      </div>
+    );
+  }
+
+  if (yt) {
+    return (
+      <button type="button" className="ck-demo-card" onClick={() => setPlay(true)}>
+        <span className="ck-demo-thumb">
+          <img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt={`${title} 썸네일`} loading="lazy" />
+          <span className="ck-demo-play" aria-hidden="true">
+            ▶
+          </span>
+        </span>
+        <span className="ck-demo-body">
+          <small>유튜브 시연영상</small>
+          <b>{title}</b>
+          {caption && <span className="ck-demo-caption">{caption}</span>}
+          <span className="ck-demo-link">눌러서 바로 재생 ↗</span>
+        </span>
+      </button>
+    );
+  }
+
+  if (demo.url) {
+    return (
+      <a className="ck-demo-card is-link" href={demo.url} target="_blank" rel="noopener noreferrer">
+        <span className="ck-demo-empty-icon" aria-hidden="true">
+          ▶
+        </span>
+        <span className="ck-demo-body">
+          <small>유튜브 시연영상</small>
+          <b>{title}</b>
+          {caption && <span className="ck-demo-caption">{caption}</span>}
+          <span className="ck-demo-link">유튜브에서 보기 ↗</span>
+        </span>
+      </a>
+    );
+  }
+
   return (
-    <div className="ck-diary-photos">
-      <span className="ck-compare-label">수강생이 올린 일기 사진 {photos.length}장</span>
-      <PhotoGrid photos={photos} label="수강생 일기 사진" onDelete={onDelete} />
-    </div>
+    <a className="ck-demo-card is-empty" href={CHANNEL_URL} target="_blank" rel="noopener noreferrer">
+      <span className="ck-demo-empty-icon" aria-hidden="true">
+        ▶
+      </span>
+      <span className="ck-demo-body">
+        <small>유튜브 시연영상</small>
+        <b>{demo.title.trim() || "엘땅고 유튜브 채널"}</b>
+        {caption && <span className="ck-demo-caption">{caption}</span>}
+        <span className="ck-demo-link">유튜브에서 보기 ↗</span>
+      </span>
+    </a>
   );
 }
 
-/* ───────────── 셀프 체크 요약 (강사 화면) ───────────── */
+export function DemoVideo({ variant }: { variant: Variant }) {
+  const { value, save } = useDemo();
+  const [draft, setDraft] = useState<Demo | null>(null);
+  const form = draft ?? value;
+  const [flash, setFlash] = useState(false);
 
-export function SelfCheckSummary({ id }: { id: string }) {
-  const self = useSelfCheck(id);
-  const rows = AREAS.map((area) => ({ area, level: self.value[area.id] ?? null })).filter((r) => r.level);
-  const hard = rows.filter((r) => r.level === "focus" || r.level === "wobbly");
+  const field = (patch: Partial<Demo>) => {
+    setDraft({ ...form, ...patch });
+    setFlash(false);
+  };
+
+  const submit = () => {
+    const url = normalizeLink(form.url);
+    save({
+      url: url || (form.title.trim() ? CHANNEL_URL : ""),
+      title: form.title.trim(),
+      caption: form.caption.trim(),
+    });
+    setDraft(null);
+    setFlash(true);
+  };
+
+  if (variant === "student") {
+    return (
+      <section className="ck-card">
+        <header className="ck-head">
+          <div>
+            <h3>유튜브 시연영상</h3>
+            <p>원장님이 직접 보여 주는 탱고 시연 — 글로는 안 잡히는 감각을 영상으로.</p>
+          </div>
+        </header>
+        <DemoCard demo={value} />
+      </section>
+    );
+  }
 
   return (
-    <div className="ck-self-summary">
-      <span className="ck-compare-label">
-        본인이 누른 값 <small>{self.isSample ? "샘플" : "수강생 화면에서"}</small>
-      </span>
-      {rows.length === 0 ? (
-        <p className="ck-empty">아직 스스로 체크한 영역이 없습니다.</p>
+    <section className="ck-card">
+      <header className="ck-head">
+        <div>
+          <h3>유튜브 시연영상</h3>
+          <p>링크를 넣으면 수강생 화면에 썸네일 카드로 바로 보입니다. 비워 두면 엘땅고 채널로 연결돼요.</p>
+        </div>
+        {flash && <span className="ck-save-note">수강생 화면에 반영됨 ✓</span>}
+      </header>
+
+      <div className="ck-demo-form">
+        <input
+          className="ck-input"
+          type="url"
+          inputMode="url"
+          value={form.url}
+          onChange={(e) => field({ url: e.target.value })}
+          placeholder="https://www.youtube.com/watch?v=..."
+          aria-label="유튜브 시연영상 링크"
+        />
+        <input
+          className="ck-input"
+          type="text"
+          value={form.title}
+          onChange={(e) => field({ title: e.target.value })}
+          placeholder="제목 (예: 처음 배우는 탱고, 걷기부터)"
+          aria-label="유튜브 시연영상 제목"
+        />
+        <input
+          className="ck-input"
+          type="text"
+          value={form.caption}
+          onChange={(e) => field({ caption: e.target.value })}
+          placeholder="짧은 설명 (선택)"
+          aria-label="유튜브 시연영상 설명"
+        />
+        <button type="button" className="ck-add is-wide" onClick={submit}>
+          수강생 화면에 연결
+        </button>
+      </div>
+
+      <DemoCard demo={form} />
+    </section>
+  );
+}
+
+/* ───────────── 감사카드 (정모 추첨) ───────────── */
+
+const TARGETS: ThankTarget[] = ["선배", "동기", "강사"];
+
+export function ThanksBox({ from }: { from: string }) {
+  const { value, add, remove } = useThanks();
+  const [target, setTarget] = useState<ThankTarget>("선배");
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
+  const [sent, setSent] = useState(false);
+
+  const mine = value.filter((c) => c.from === from);
+
+  const send = () => {
+    if (!name.trim() || !message.trim()) return;
+    add({ from, target, toName: name.trim(), message: message.trim() });
+    setName("");
+    setMessage("");
+    setSent(true);
+  };
+
+  return (
+    <section className="ck-card">
+      <header className="ck-head">
+        <div>
+          <h3>💌 이번 달 감사카드</h3>
+          <p>
+            이번 달 나의 성장을 도와준 선배, 동기, 강사님께 감사카드를 보내면 정모 때 추첨으로 선물을
+            드립니다.
+          </p>
+        </div>
+      </header>
+
+      <div className="ck-thanks-form">
+        <div className="ck-seg is-small" role="group" aria-label="감사카드 대상">
+          {TARGETS.map((t) => (
+            <button
+              key={t}
+              type="button"
+              className={`ck-seg-btn is-plain${target === t ? " is-on" : ""}`}
+              aria-pressed={target === t}
+              onClick={() => setTarget(t)}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+        <input
+          className="ck-input"
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="이름 (예: 태봉 쌤, 로니 님)"
+          aria-label="감사카드 받는 분 이름"
+        />
+        <textarea
+          className="ck-textarea"
+          rows={2}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          placeholder="고마웠던 한 마디 (예: 돌 때 중심 잡는 법, 덕분에 처음으로 됐어요!)"
+          aria-label="감사카드 내용"
+        />
+        <div className="ck-thanks-foot">
+          <button
+            type="button"
+            className="ck-add"
+            onClick={send}
+            disabled={!name.trim() || !message.trim()}
+          >
+            감사카드 보내기
+          </button>
+          {sent && <span className="ck-saved">정모 선물 추첨 응모 완료 🎁</span>}
+        </div>
+      </div>
+
+      {mine.length > 0 && (
+        <div className="ck-thanks-mine">
+          <p className="ck-sub-title">내가 보낸 카드 {mine.length}장</p>
+          <ul className="ck-thanks-list">
+            {mine.map((c) => (
+              <li key={c.id} className="ck-thanks-card">
+                <div className="ck-thanks-card-head">
+                  <span className="ck-thanks-target">{c.target}</span>
+                  <b>{c.toName}</b>
+                  <small>{c.at}</small>
+                  <button
+                    type="button"
+                    className="ck-thanks-del"
+                    onClick={() => remove(c.id)}
+                    aria-label={`${c.toName} 님에게 보낸 카드 지우기`}
+                  >
+                    지우기
+                  </button>
+                </div>
+                <p>{c.message}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export function ThanksBoard() {
+  const { value } = useThanks();
+
+  return (
+    <section className="ck-card">
+      <header className="ck-head">
+        <div>
+          <h3>💌 정모 추첨 감사카드</h3>
+          <p>
+            수강생이 보낸 감사카드 전체입니다. 정모에서 이 명단으로 추첨해 선물을 드리면 됩니다.
+          </p>
+        </div>
+        <span className="ck-count">{value.length}장</span>
+      </header>
+
+      {value.length === 0 ? (
+        <p className="ck-empty">아직 도착한 감사카드가 없습니다. 수강생 화면에서 보낸 카드가 여기에 모입니다.</p>
       ) : (
-        <ul>
-          {hard.map(({ area, level }) => (
-            <li key={area.id}>
-              <span className={`ck-dot is-${level}`} aria-hidden="true" />
-              {area.name}
-              <span className={`ck-chip is-${level}`}>{levelLabel(level)}</span>
+        <ul className="ck-thanks-list">
+          {value.map((c) => (
+            <li key={c.id} className="ck-thanks-card">
+              <div className="ck-thanks-card-head">
+                <span className="ck-from">{c.from}</span>
+                <span className="ck-thanks-target">{c.target}</span>
+                <b>{c.toName}</b>
+                <small>{c.at}</small>
+              </div>
+              <p>{c.message}</p>
             </li>
           ))}
-          {hard.length === 0 && <li className="ck-empty">스스로는 모두 안정적이라고 봤습니다.</li>}
         </ul>
       )}
-    </div>
+    </section>
   );
 }

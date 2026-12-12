@@ -1,19 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { CheckupSummary, CheckupTable, DiagnosisBlock, DiaryPhotoStrip, MediaBoard, MirrorCases, SelfCheckSummary } from "./checkup-sheet";
-import { stamp, usePhotos, useStored, writeKey } from "./checkup-core";
+import { AreaChecks, BeforeAfter, DemoVideo, ThanksBoard, ThreeWay } from "./checkup-sheet";
+import { stamp, useConcern, useDiary, useDream } from "./checkup-core";
 import "./checkup-sheet.css";
 
 /* ============================================================
-   /staff — 강사 통합 포털 (시안 · 샘플 데이터)
-   · 입력값은 브라우저 localStorage 에만 저장한다(서버·구글 시트 전송 없음).
-   · 수강생이 /student 화면에서 남긴 목표 선언·성장일기는 같은 브라우저의
-     localStorage 를 읽어 와서 여기에서도 보인다(연동 시연).
-   · 이번 달 성장 검수(4대 영역 · 3상태)와 거울로 안 보이는 3곳·3갈래 진단·
-     사진·영상 기록은 checkup-sheet.tsx 조각으로 넣는다. /student 와 같은 저장소를 쓴다.
-   · localStorage 읽기는 useSyncExternalStore 로 한다. 효과(effect) 안에서
-     setState 를 부르지 않아 첫 화면(서버 렌더)과 하이드레이션이 어긋나지 않는다.
+   /staff — 강사 통합 포털 (시안 · 심플 v3)
+
+   강사가 카톡으로 받은 링크 하나로 세 가지를 바로 오간다.
+     ① 모바일 출석부  ② 대관 일정표
+     ③ 수강생 관리 — 4대 항목 · 3갈래 진단 + Before/After 10초 영상 ·
+        수강생 고민 포인트 · 유튜브 시연영상 · 정모 추첨 감사카드
+
+   화면에 남기는 것은 위 네 가지(+감사카드)뿐이다.
+   입력값은 브라우저 localStorage 에만 저장한다(서버·시트 전송 없음).
    ============================================================ */
 
 const TEL = "tel:0507-1404-9899";
@@ -24,14 +25,14 @@ const RENTAL_URL = "/rental";
 
 /* ───────────── 7단계 로드맵 (원장님 확정 순서·기간) ───────────── */
 
-type Stage = { key: string; name: string; period: string; sub?: string };
+type Stage = { key: string; name: string; period: string };
 
 const STAGES: Stage[] = [
   { key: "oneday", name: "원데이 체험", period: "90분" },
   { key: "lv1", name: "초급 레벨1", period: "4주" },
   { key: "lv2", name: "초중급 레벨2", period: "4개월" },
   { key: "lv3", name: "중급 레벨3", period: "6개월" },
-  { key: "elf", name: "소그룹 엘프", period: "6개월", sub: "엘땅고 완소 프로젝트" },
+  { key: "elf", name: "소그룹 엘프", period: "6개월" },
   { key: "eldorado", name: "엘도라도 전문과정", period: "1년" },
   { key: "intensive", name: "엘도라도 인텐시브", period: "1년+" },
 ];
@@ -39,10 +40,6 @@ const STAGES: Stage[] = [
 const PREMIUM = { name: "프리미엄 개인레슨", period: "상시" };
 
 /* ───────────── 샘플 수강생 ───────────── */
-
-type Diary = { date: string; text: string };
-type Feedback = { good: string; next: string; video: string; savedAt: string };
-type SavedGoal = { text: string; savedAt: string };
 
 type Student = {
   id: string;
@@ -52,9 +49,6 @@ type Student = {
   stage: number;
   since: string;
   progress: { done: number; total: number; unit: string } | null;
-  goal: string;
-  diaries: Diary[];
-  sample: Feedback;
 };
 
 const STUDENTS: Student[] = [
@@ -65,23 +59,6 @@ const STUDENTS: Student[] = [
     stage: 1,
     since: "2026.11.12",
     progress: { done: 2, total: 4, unit: "주" },
-    goal: "12월 안에 3분 걷기에서 상체가 흔들리지 않게.",
-    diaries: [
-      {
-        date: "2026.12.04",
-        text: "뒤로 걸을 때 무게가 발끝으로 가는 걸 처음 느꼈다. 아직 어색하지만 재미있다.",
-      },
-      {
-        date: "2026.11.27",
-        text: "‘멈추는 것도 춤’이라는 말이 아직 잘 이해되지 않는다. 다음 주에 한 번 더 여쭤보기.",
-      },
-    ],
-    sample: {
-      good: "두 주 만에 걷는 속도가 눈에 띄게 안정됐습니다. 파트너와 마주 볼 때 시선을 피하지 않고 끝까지 걸어 주는 점이 좋았어요.",
-      next: "다음 달은 멈출 때 무게를 한 발에 확실히 싣는 것 하나만 잡습니다. 3분 걷기 끝까지 흔들리지 않는 게 목표입니다.",
-      video: "https://www.youtube.com/watch?v=KkIRyNhdwt0",
-      savedAt: "2026.12.02 · 샘플",
-    },
   },
   {
     id: "byeoldabang",
@@ -90,23 +67,6 @@ const STUDENTS: Student[] = [
     stage: 4,
     since: "2026.06.02",
     progress: { done: 6, total: 6, unit: "개월" },
-    goal: "엘프 6개월이 끝날 때 밀롱가에서 세 곡을 끊지 않고 이어 걷기.",
-    diaries: [
-      {
-        date: "2026.12.01",
-        text: "오늘 처음으로 파트너가 눈으로 신호를 보내기 전에 몸으로 먼저 알아챘다. 소름 돋았다.",
-      },
-      {
-        date: "2026.11.17",
-        text: "리드만 하려고 하면 어깨에 힘이 들어간다. 오늘은 힘을 빼고 걸어 보는 것까지.",
-      },
-    ],
-    sample: {
-      good: "6개월 동안 출석을 한 번도 놓치지 않았습니다. 요즘은 리드의 방향을 몸으로 먼저 읽어 내서, 같은 곡을 함께 걸어도 훨씬 편안합니다.",
-      next: "엘도라도 전문과정으로 넘어가기 전에, 낯선 파트너와도 첫 곡을 무리 없이 시작하는 것까지 확인하고 싶습니다.",
-      video: "https://www.youtube.com/watch?v=KkIRyNhdwt0",
-      savedAt: "2026.12.01 · 샘플",
-    },
   },
   {
     id: "ruth",
@@ -115,19 +75,6 @@ const STUDENTS: Student[] = [
     stage: 5,
     since: "2026.03.09",
     progress: { done: 8, total: 12, unit: "개월" },
-    goal: "1년 과정 안에 대회 한 번 나가 보고, 그 전에 밀롱가에서 열 곡을 혼자 판단해서 추기.",
-    diaries: [
-      {
-        date: "2026.12.06",
-        text: "악단별로 박자를 세는 게 아직 헷갈린다. 다리엔소만 따로 모아서 들어 봐야겠다.",
-      },
-    ],
-    sample: {
-      good: "전문과정 8개월 차, 음악을 듣고 첫 걸음을 고르는 시간이 확실히 짧아졌습니다. 스스로 판단해서 시작하는 횟수가 늘었어요.",
-      next: "다음 달은 악단별 리듬 차이를 몸으로 구분하는 것까지. 곡을 미리 알고 추는 것과 모르고 추는 것의 차이를 없애 봅니다.",
-      video: "https://www.youtube.com/watch?v=KkIRyNhdwt0",
-      savedAt: "2026.12.06 · 샘플",
-    },
   },
   {
     id: "gangjuhyeon",
@@ -136,30 +83,8 @@ const STUDENTS: Student[] = [
     stage: 0,
     since: "2026.12.08",
     progress: null,
-    goal: "12월 안에 초급 레벨1 등록해서 4주를 끝까지 채우기.",
-    diaries: [
-      {
-        date: "2026.12.08",
-        text: "생각보다 어렵지 않았다. 운동화만 있으면 된다는 말이 진짜였다.",
-      },
-    ],
-    sample: {
-      good: "첫 90분에 끝까지 집중해서 걸었습니다. 처음인데도 음악에 맞춰 멈추는 타이밍을 두 번이나 스스로 잡았어요.",
-      next: "초급 레벨1 4주를 시작하면, 첫 두 주는 걷기 속도를 일정하게 유지하는 것만 봅니다.",
-      video: "https://www.youtube.com/watch?v=KkIRyNhdwt0",
-      savedAt: "2026.12.09 · 샘플",
-    },
   },
 ];
-
-/* ───────────── 브라우저 저장소 (시안) ───────────── */
-
-const LS_FEEDBACK = "eltango-staff-feedback-v1";
-const STUDENT_KEY = (id: string, kind: "goal" | "diary") => `eltango-student-v1:${id}:${kind}`;
-
-type FeedbackMap = Record<string, Feedback>;
-
-const EMPTY_MAP: FeedbackMap = {};
 
 /* ───────────── 탭 ───────────── */
 
@@ -168,7 +93,7 @@ type TabKey = "attendance" | "rental" | "students";
 const TABS: { key: TabKey; icon: string; label: string; sub: string }[] = [
   { key: "attendance", icon: "📋", label: "모바일 출석부", sub: "새 창 없이 바로" },
   { key: "rental", icon: "📅", label: "대관 일정표", sub: "A·B홀 · 개인레슨" },
-  { key: "students", icon: "💃", label: "수강생 관리", sub: "7단계 성장 · 월간 피드백" },
+  { key: "students", icon: "💃", label: "수강생 관리", sub: "4대 항목 · 월 10초 영상" },
 ];
 
 /* ───────────── 화면 ───────────── */
@@ -176,55 +101,25 @@ const TABS: { key: TabKey; icon: string; label: string; sub: string }[] = [
 export function StaffView() {
   const [tab, setTab] = useState<TabKey>("attendance");
   const [activeId, setActiveId] = useState(STUDENTS[0].id);
-  const [editing, setEditing] = useState<{
-    id: string;
-    good: string;
-    next: string;
-    video: string;
-  } | null>(null);
-  const [copied, setCopied] = useState<{ id: string; state: "ok" | "fail" } | null>(null);
-
-  const saved = useStored<FeedbackMap>(LS_FEEDBACK, EMPTY_MAP);
-  const studentGoal = useStored<SavedGoal | null>(STUDENT_KEY(activeId, "goal"), null);
-  const studentDiaries = useStored<Diary[] | null>(STUDENT_KEY(activeId, "diary"), null);
-  const [photos] = usePhotos(activeId);
-  const diaryPhotos = photos.filter((p) => p.tag === "diary");
+  const [copied, setCopied] = useState<"ok" | "fail" | null>(null);
 
   const student = STUDENTS.find((s) => s.id === activeId) ?? STUDENTS[0];
   const stage = STAGES[student.stage];
 
-  const stored = saved[activeId];
-  const base = stored ?? student.sample;
-  const form =
-    editing && editing.id === activeId
-      ? editing
-      : { id: activeId, good: base.good, next: base.next, video: base.video };
-
-  const setField = (patch: Partial<Pick<Feedback, "good" | "next" | "video">>) =>
-    setEditing({ ...form, ...patch });
-
-  const saveFeedback = () => {
-    writeKey(LS_FEEDBACK, {
-      ...saved,
-      [activeId]: { good: form.good, next: form.next, video: form.video, savedAt: `${stamp()} 저장됨` },
-    });
-    setEditing(null);
-  };
+  const concern = useConcern(activeId);
+  const diary = useDiary(activeId);
+  const dream = useDream(activeId);
 
   const copyLink = async () => {
     const path = `/student?student=${activeId}`;
     const url = typeof window === "undefined" ? path : `${window.location.origin}${path}`;
     try {
       await navigator.clipboard.writeText(url);
-      setCopied({ id: activeId, state: "ok" });
+      setCopied("ok");
     } catch {
-      setCopied({ id: activeId, state: "fail" });
+      setCopied("fail");
     }
   };
-
-  const copyState = copied && copied.id === activeId ? copied.state : null;
-  const goalText = studentGoal?.text ?? null;
-  const diaryList = studentDiaries ?? student.diaries;
 
   return (
     <main className="st">
@@ -283,12 +178,7 @@ export function StaffView() {
                 <h2>📋 모바일 출석부</h2>
                 <p>수업 전후로 출석을 찍는 화면입니다. 아래에 그대로 열려 있어요.</p>
               </div>
-              <a
-                className="st-open"
-                href={ATTENDANCE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a className="st-open" href={ATTENDANCE_URL} target="_blank" rel="noopener noreferrer">
                 새 창으로 크게 열기 ↗
               </a>
             </div>
@@ -301,8 +191,8 @@ export function StaffView() {
               />
             </div>
             <p className="st-hint">
-              출석부는 별도 주소에서 열리는 페이지입니다. 폰에서는 아래 미리보기가 작게 보일 수
-              있으니, 수업 현장에서는 위의 <b>새 창으로 크게 열기</b>로 여는 편이 편합니다.
+              출석부는 별도 주소에서 열리는 페이지입니다. 폰에서는 위의{" "}
+              <b>새 창으로 크게 열기</b>로 여는 편이 편합니다.
             </p>
           </section>
         )}
@@ -318,10 +208,7 @@ export function StaffView() {
             <div className="st-frame-head">
               <div>
                 <h2>📅 대관 일정표</h2>
-                <p>
-                  A·B홀 대관과 개인레슨 일정, 강사별 월 정산표를 봅니다. 빈 시간을 눌러 바로
-                  등록할 수도 있습니다.
-                </p>
+                <p>A·B홀 대관과 개인레슨 일정, 강사별 월 정산표를 봅니다.</p>
               </div>
               <a className="st-open" href={RENTAL_URL} target="_blank" rel="noopener noreferrer">
                 새 창으로 크게 열기 ↗
@@ -349,20 +236,15 @@ export function StaffView() {
               <div>
                 <h2>💃 수강생 관리</h2>
                 <p>
-                  7단계에서 지금 어디에 있는지 보고, 이번 달 성장 검수를 네 영역으로 남깁니다.
-                  수강생이 직접 쓴 목표·성장일기와 셀프 체크도 여기에서 같이 봅니다.
+                  수강생의 지금을 네 항목으로 함께 보고, 이달에 빛난 순간과 10초 영상을 남깁니다.
+                  수강생이 직접 적은 고민·성장일기·꿈도 여기에서 같이 봅니다.
                 </p>
               </div>
             </div>
 
             <div className="st-admin">
               {/* 수강생 목록 */}
-              <div
-                className="st-list"
-                role="tablist"
-                aria-label="수강생 목록"
-                aria-orientation="vertical"
-              >
+              <div className="st-list" role="tablist" aria-label="수강생 목록" aria-orientation="vertical">
                 <p className="st-list-title">샘플 수강생 {STUDENTS.length}명</p>
                 {STUDENTS.map((s) => {
                   const on = s.id === activeId;
@@ -373,7 +255,10 @@ export function StaffView() {
                       role="tab"
                       aria-selected={on}
                       className={`st-person${on ? " is-on" : ""}`}
-                      onClick={() => setActiveId(s.id)}
+                      onClick={() => {
+                        setActiveId(s.id);
+                        setCopied(null);
+                      }}
                     >
                       <span className="st-avatar" aria-hidden="true">
                         {s.initial}
@@ -416,17 +301,15 @@ export function StaffView() {
                   <div className="st-linkbox">
                     <code>/student?student={student.id}</code>
                     <button type="button" className="st-copy" onClick={copyLink}>
-                      {copyState === "ok" ? "복사됨 ✓" : "수강생 링크 복사"}
+                      {copied === "ok" ? "복사됨 ✓" : "수강생 링크 복사"}
                     </button>
-                    {copyState === "fail" && (
-                      <small className="st-copy-note">
-                        복사가 막혔습니다. 주소를 길게 눌러 복사해 주세요.
-                      </small>
+                    {copied === "fail" && (
+                      <small className="st-copy-note">복사가 막혔습니다. 주소를 길게 눌러 복사해 주세요.</small>
                     )}
                   </div>
                 </div>
 
-                {/* 7단계 현재 위치 */}
+                {/* 7단계 현재 위치 (간단히) */}
                 <div className="st-rail-wrap">
                   <div className="st-rail-head">
                     <b>7단계 성장 위치</b>
@@ -436,8 +319,7 @@ export function StaffView() {
                   </div>
                   <ol className="st-rail">
                     {STAGES.map((s, i) => {
-                      const state =
-                        i < student.stage ? "done" : i === student.stage ? "now" : "next";
+                      const state = i < student.stage ? "done" : i === student.stage ? "now" : "next";
                       return (
                         <li key={s.key} className={`st-rail-item is-${state}`}>
                           <span className="st-rail-dot" aria-hidden="true">
@@ -453,108 +335,56 @@ export function StaffView() {
                     옆으로 밀면 7단계가 모두 보입니다 →
                   </p>
                   <p className="st-premium">
-                    <span aria-hidden="true">＋</span> 상시 · {PREMIUM.name} — 단계와 상관없이
-                    언제든 추가할 수 있습니다.
+                    <span aria-hidden="true">＋</span> {PREMIUM.name} — 단계와 상관없이 언제든
+                    추가할 수 있습니다.
                   </p>
                 </div>
 
-                {/* 이번 달 성장 검수 (카스페이스 검수결과지 구성) */}
-                <div className="st-form-head">
-                  <b>이번 달 성장 검수</b>
-                  <span>
-                    4개 영역을 세 상태로 표시하면, 흔들림·집중 교정만 모아 수강생 화면 맨 위에
-                    보입니다.
-                  </span>
-                </div>
-                <CheckupSummary id={student.id} variant="staff" />
+                {/* 1 · 4대 항목 */}
+                <AreaChecks id={student.id} variant="staff" />
 
-                <CheckupTable id={student.id} variant="staff" />
+                {/* 2 · 3갈래 진단 + Before/After 10초 영상 */}
+                <ThreeWay id={student.id} variant="staff" />
+                <BeforeAfter id={student.id} variant="staff" />
 
-                <MirrorCases id={student.id} variant="staff" />
-
-                <DiagnosisBlock id={student.id} variant="staff" />
-
-                <MediaBoard id={student.id} variant="staff" />
-
-                {/* 월간 피드백 */}
-                <div className="st-form">
-                  <div className="st-form-head">
-                    <b>이번 달 피드백</b>
-                    <span>수강생 화면의 ‘이달의 강사 피드백’에 그대로 보입니다.</span>
+                {/* 3 · 수강생 고민 포인트 & 성장일기 */}
+                <section className="st-side">
+                  <div className="st-side-block">
+                    <div className="st-side-head">
+                      <b>🌟 6개월 후 · 1년 후 꿈</b>
+                      <span>{dream.isSample ? "샘플" : dream.value.savedAt ? `${dream.value.savedAt} 저장` : ""}</span>
+                    </div>
+                    <dl className="st-dream">
+                      <div>
+                        <dt>6개월 후</dt>
+                        <dd>{dream.value.six}</dd>
+                      </div>
+                      <div>
+                        <dt>1년 후</dt>
+                        <dd>{dream.value.year}</dd>
+                      </div>
+                    </dl>
+                    <p className="st-side-note">수강생 화면에서 직접 적고 저장한 꿈입니다.</p>
                   </div>
 
-                  <label className="st-field">
-                    <span>이번 달 잘한 점</span>
-                    <textarea
-                      rows={3}
-                      value={form.good}
-                      onChange={(e) => setField({ good: e.target.value })}
-                      placeholder="예: 두 주 만에 걷는 속도가 안정됐습니다."
-                    />
-                  </label>
-
-                  <label className="st-field">
-                    <span>다음 달 포인트</span>
-                    <textarea
-                      rows={3}
-                      value={form.next}
-                      onChange={(e) => setField({ next: e.target.value })}
-                      placeholder="예: 멈출 때 무게를 한 발에 확실히 싣기."
-                    />
-                  </label>
-
-                  <label className="st-field">
-                    <span>수업 영상 링크</span>
-                    <input
-                      type="url"
-                      inputMode="url"
-                      value={form.video}
-                      onChange={(e) => setField({ video: e.target.value })}
-                      placeholder="https://www.youtube.com/watch?v=..."
-                    />
-                  </label>
-
-                  <div className="st-form-foot">
-                    <button type="button" className="st-save" onClick={saveFeedback}>
-                      이번 달 피드백 저장
-                    </button>
-                    <span className="st-save-note">
-                      {stored ? stored.savedAt : "아직 저장 전 · 샘플 값"}
-                    </span>
-                  </div>
-                  <p className="st-hint">
-                    시안이라 저장한 내용은 이 브라우저에만 남습니다. 구글 시트 연동 뒤에는 학원
-                    계정에 쌓입니다.
-                  </p>
-                </div>
-
-                {/* 수강생이 남긴 것 */}
-                <div className="st-student-side">
-                  <div className="st-student-block">
-                    <b>수강생이 남긴 목표 선언</b>
-                    {goalText ? (
-                      <p className="st-quote">
-                        {goalText}
-                        <small> · {studentGoal?.savedAt} 저장</small>
-                      </p>
-                    ) : (
-                      <p className="st-quote is-sample">
-                        {student.goal}
-                        <small> · 샘플</small>
-                      </p>
-                    )}
+                  <div className="st-side-block">
+                    <div className="st-side-head">
+                      <b>수강생 고민 포인트</b>
+                      <span>{concern.isSample ? "샘플" : concern.value.savedAt ? `${concern.value.savedAt} 저장` : ""}</span>
+                    </div>
+                    <p className={concern.isSample ? "st-quote is-sample" : "st-quote"}>{concern.value.text}</p>
+                    <p className="st-side-note">수강생 화면에서 직접 적고 저장한 내용입니다.</p>
                   </div>
 
-                  <div className="st-student-block">
-                    <b>
-                      성장일기{" "}
-                      <small>
-                        {diaryList.length}개
-                        {studentDiaries ? " · 수강생 화면에서 남긴 것" : " · 샘플"}
-                      </small>
-                    </b>
+                  <div className="st-side-block">
+                    <div className="st-side-head">
+                      <b>성장일기</b>
+                      <span>
+                        {diary.value.length}개 · {diary.isSample ? "샘플" : "수강생 화면에서 남긴 것"}
+                      </span>
+                    </div>
                     <ul className="st-diaries">
-                      {diaryList.map((d, i) => (
+                      {diary.value.map((d, i) => (
                         <li key={`${d.date}-${i}`}>
                           <span className="st-diary-date">{d.date}</span>
                           <span>{d.text}</span>
@@ -562,20 +392,15 @@ export function StaffView() {
                       ))}
                     </ul>
                   </div>
+                </section>
 
-                  <div className="st-student-block">
-                    <b>수강생 셀프 체크</b>
-                    <SelfCheckSummary id={student.id} />
-                  </div>
-
-                  {diaryPhotos.length > 0 && (
-                    <div className="st-student-block">
-                      <DiaryPhotoStrip photos={diaryPhotos} />
-                    </div>
-                  )}
-                </div>
+                {/* 4 · 유튜브 시연영상 */}
+                <DemoVideo variant="staff" />
               </div>
             </div>
+
+            {/* 감사카드 · 정모 추첨 명단 */}
+            <ThanksBoard />
           </section>
         )}
 
@@ -584,7 +409,7 @@ export function StaffView() {
             엘땅고 강남본점 · 서울 서초구 주흥길 12, 2층 · <a href={TEL}>{TEL_TEXT}</a>
           </p>
           <p className="st-foot-copy">
-            강사 전용 화면입니다. 검색에는 노출되지 않습니다. · 시안 v2 (2026-12-12)
+            강사 전용 화면입니다. 검색에는 노출되지 않습니다. · 심플 v3 ({stamp()})
           </p>
         </footer>
       </div>

@@ -1,14 +1,14 @@
 "use client";
 
 /* ============================================================
-   /staff · /student 공용 — 「이번 달 성장 검수」 데이터 · 저장 · 미디어
+   /staff · /student 공용 — 「성장 기록」 데이터 · 저장
 
-   카스페이스 성남판교점 검수결과지의 구성을 엘땅고 탱고 수업에 옮긴다.
-     · 4대 영역 4항목 + 3상태(안정적 / 흔들림 / 집중 교정) — 한눈에 보이게 단순하게
-     · 혼자 거울로는 안 보이는 3곳을 따로 모은 카드
-     · 3갈래 진단(그대로 유지 / 수업 중 바로 잡힘 / 이번 달 집중 교정)
-     · 사진은 브라우저에서 리사이즈해 localStorage 에, 영상 클립은 IndexedDB 에
-       (localStorage 5MB 제한을 피하려고 클립만 IndexedDB 로 나눠 담는다)
+   완전 심플 버전(v3). 화면에 남기는 것은 네 가지뿐이다.
+     1. 4대 항목 — 축 · 아브라소 · 피구라 · 뮤지컬리티 (편안해요 / 연습 중 / 함께 챙길 점)
+     2. 3갈래 진단 — ✨ 반짝였던 순간 · 🌿 몸에 스며든 변화 · 🌷 다음 달 함께 기대할 점
+        + Before / After 10초 영상 (파일은 IndexedDB, 링크는 localStorage)
+     3. 수강생 고민 포인트 & 성장일기 (수강생이 직접 적는다)
+     4. 유튜브 시연영상 링크 (원장님이 한 번 넣으면 모든 수강생 화면에 보인다)
 
    저장 위치는 지금 쓰는 브라우저뿐이다(시안). 구글 시트 연동 전까지는
    /staff 와 /student 를 같은 기기·같은 브라우저에서 열면 서로의 기록이 보인다.
@@ -20,10 +20,10 @@ import { useSyncExternalStore } from "react";
 
 export type Level = "steady" | "wobbly" | "focus";
 
-export const LEVELS: { key: Level; label: string; help: string }[] = [
-  { key: "steady", label: "안정적", help: "그대로 두어도 됩니다" },
-  { key: "wobbly", label: "흔들림", help: "가끔 흔들립니다" },
-  { key: "focus", label: "집중 교정", help: "이번 달에 잡습니다" },
+export const LEVELS: { key: Level; label: string }[] = [
+  { key: "steady", label: "편안해요" },
+  { key: "wobbly", label: "연습 중" },
+  { key: "focus", label: "함께 챙길 점" },
 ];
 
 export function levelLabel(level: Level | null): string {
@@ -31,80 +31,48 @@ export function levelLabel(level: Level | null): string {
   return LEVELS.find((l) => l.key === level)?.label ?? "미기록";
 }
 
-/* ───────────── 4대 영역 4항목 ───────────── */
+/* ───────────── 4대 항목 (딱 네 개) ───────────── */
 
-export type Area = {
-  id: string;
-  mark: string;
-  name: string;
-  /** 한 줄로 보는 기준 */
-  base: string;
-  /** 원장이 보는 요령 한 줄 */
-  hint: string;
-};
+export type Area = { id: string; name: string; base: string };
 
 export const AREAS: Area[] = [
-  {
-    id: "axis",
-    mark: "①",
-    name: "자세 · 축",
-    base: "골반 위에 갈비뼈, 시선은 파트너 쪽",
-    hint: "허리가 꺾이면 중심선이 뒤로 밀려 걸을 때 무거워집니다.",
-  },
-  {
-    id: "walk",
-    mark: "②",
-    name: "걷기 · 무게이동",
-    base: "뒤꿈치부터 닿고, 무게가 먼저 옮겨지기",
-    hint: "발이 먼저 나가면 소리가 나고, 파트너가 먼저 압니다.",
-  },
-  {
-    id: "abrazo",
-    mark: "③",
-    name: "아브라소 · 호흡",
-    base: "손으로 당기지 않고 등으로",
-    hint: "손가락에 힘이 들어가면 상대가 먼저 불편해집니다.",
-  },
-  {
-    id: "musicality",
-    mark: "④",
-    name: "뮤지컬리티",
-    base: "한 마디 네 걸음, 곡 끝까지 호흡으로",
-    hint: "박자를 소리로 세면 반 박 늦습니다. 멈춤도 음악입니다.",
-  },
+  { id: "axis", name: "축", base: "골반 위에 갈비뼈, 시선은 파트너에게" },
+  { id: "abrazo", name: "아브라소", base: "손으로 당기지 않고 등으로, 숨은 같이" },
+  { id: "figura", name: "피구라", base: "돌기 전 한 박자, 중심은 한 발에" },
+  { id: "musicality", name: "뮤지컬리티", base: "한 마디 네 걸음, 멈춤도 음악" },
 ];
 
-/* ───────────── 혼자 거울로는 안 보이는 3곳 ───────────── */
+/* ───────────── 3갈래 진단 (칭찬 · 변화 · 기대) ───────────── */
 
-export type MirrorCase = {
-  id: string;
-  no: string;
+export type ThreeKey = "shine" | "change" | "ahead";
+
+export const THREE_WAY: {
+  key: ThreeKey;
+  emoji: string;
   title: string;
-  body: string;
-  why: string;
-};
-
-export const MIRROR_CASES: MirrorCase[] = [
+  sub: string;
+  placeholder: string;
+}[] = [
   {
-    id: "heel",
-    no: "01",
-    title: "뒤꿈치 들림 · 축 쏠림",
-    body: "서 있을 때 발뒤꿈치가 들리는지, 무게가 한쪽으로 쏠리는지는 정면에서 봐야 보입니다. 거울은 발끝만 비춥니다.",
-    why: "혼자서는 체크 불가 · 정면 시선이 있어야 보입니다",
+    key: "shine",
+    emoji: "✨",
+    title: "반짝였던 순간",
+    sub: "칭찬 포인트 · 오늘 가장 빛난 순간",
+    placeholder: "예: 어깨에 들어간 힘을 스스로 알아채고 한 번 풀었어요. 그 뒤 걸음이 참 가벼웠습니다.",
   },
   {
-    id: "arm",
-    no: "02",
-    title: "왼팔 · 등 긴장",
-    body: "팔로우의 왼팔과 등이 굳는 순간은 본인이 제일 늦게 압니다. 파트너 쪽에서 만져지는 긴장이라 옆에서 본 사람만 알 수 있습니다.",
-    why: "혼자서는 체크 불가 · 파트너 쪽에서 느껴지는 곳",
+    key: "change",
+    emoji: "🌿",
+    title: "몸에 스며든 변화",
+    sub: "한 달 사이 달라진 모습 · Before & After와 함께",
+    placeholder: "예: 두 주 전엔 발이 먼저 나갔는데, 오늘은 뒤꿈치부터 조용히 닿고 무게가 먼저 실렸어요.",
   },
   {
-    id: "timing",
-    no: "03",
-    title: "첫 박자 무게 싣기 타이밍",
-    body: "첫 박에 발은 나가는데 무게가 늦게 따라오는지, 앞서는지는 소리 없이는 알기 어렵습니다. 한 박자 차이가 걸음을 무겁게 만듭니다.",
-    why: "혼자서는 체크 불가 · 소리와 무게를 같이 봐야 합니다",
+    key: "ahead",
+    emoji: "🌷",
+    title: "다음 달 함께 기대할 점",
+    sub: "부담 없이 같이 즐겨 볼 한 가지",
+    placeholder: "예: 멈출 때 한 발에 무게를 얹는 것만 같이 놀아 봐요. 그날은 한 곡 더 춥니다.",
   },
 ];
 
@@ -115,137 +83,162 @@ export type ItemMark = { level: Level | null; memo: string };
 export type SavedCheckup = {
   /** "2026-12" */
   month: string;
-  /** 영역 id → 상태 */
+  /** 항목 id → 상태 + 한 줄 메모 */
   items: Record<string, ItemMark>;
-  mirror: Record<string, ItemMark>;
-  /** ① 그대로 유지할 강점 */
-  keep: string;
-  /** ② 수업 중 바로 잡힌 점 */
-  fixed: string;
-  /** ② 의 Before/After 메모 */
-  fixNote: string;
-  /** ③ 이번 달 집중 교정할 점 */
-  focusNext: string;
-  /** 검수한 원장 */
-  by: string;
+  /** ✨ 반짝였던 순간 */
+  shine: string;
+  /** 🌿 몸에 스며든 변화 */
+  change: string;
+  /** 🌷 다음 달 함께 기대할 점 */
+  ahead: string;
   savedAt: string;
 };
 
-export type PhotoTag = "feedback" | "before" | "after" | "diary";
+export type Diary = { date: string; text: string };
+export type SavedConcern = { text: string; savedAt: string };
 
-export type Photo = {
-  id: string;
-  /** 리사이즈된 JPEG dataURL (약 60~120KB) */
-  src: string;
-  tag: PhotoTag;
-  note: string;
+export type BaSlot = "before" | "after";
+
+/** 업로드한 10초 영상 또는 붙여 넣은 링크 하나 */
+export type BaEntry = {
+  /** 링크로 넣은 경우의 주소 (파일 업로드면 빈 문자열) */
+  url: string;
+  /** 올린 파일 이름 (링크면 빈 문자열) */
+  name: string;
+  size: number;
   at: string;
 };
 
-export type VideoLink = { id: string; url: string; title: string; at: string };
+export type BaState = {
+  before: BaEntry;
+  after: BaEntry;
+  /** 두 영상의 차이를 한 줄로 */
+  note: string;
+};
 
-export type ClipMeta = { id: string; name: string; size: number; at: string };
+export type Demo = { url: string; title: string; caption: string };
 
-/* ───────────── 샘플 (시안) ───────────── */
+export type Dream = { six: string; year: string; savedAt: string };
+
+export type ThankTarget = "선배" | "동기" | "강사";
+
+export type ThankCard = {
+  id: string;
+  /** 보낸 수강생 이름 */
+  from: string;
+  target: ThankTarget;
+  toName: string;
+  message: string;
+  at: string;
+};
+
+/* ───────────── 샘플 (시안 · 따뜻한 기록 어조) ───────────── */
 
 const BASE_MEMO: Record<string, string> = {
-  axis: "허리가 서 있고 중심선이 흔들리지 않습니다.",
-  walk: "뒤꿈치부터 조용히 닿고 무게가 먼저 실립니다.",
-  abrazo: "손에 힘이 없고 등으로 이어집니다.",
-  musicality: "한 마디 네 걸음이 몸에 붙었습니다.",
+  axis: "허리가 서고 중심선이 반듯해요",
+  abrazo: "손에 힘이 없고 등으로 이어져요",
+  figura: "돌 때 중심이 한 발에 잘 얹혀요",
+  musicality: "한 마디 네 걸음이 몸에 붙었어요",
 };
 
 type Preset = {
   marks: Record<string, Level>;
   memos?: Record<string, string>;
-  mirror: Record<string, Level>;
-  mirrorMemos?: Record<string, string>;
-  keep: string;
-  fixed: string;
-  fixNote: string;
-  focusNext: string;
+  shine: string;
+  change: string;
+  ahead: string;
   self: Record<string, Level>;
 };
 
 const PRESETS: Record<string, Preset> = {
   roni: {
-    marks: { axis: "focus", walk: "focus", abrazo: "wobbly", musicality: "steady" },
+    marks: { axis: "focus", abrazo: "wobbly", figura: "steady", musicality: "steady" },
     memos: {
-      axis: "허리가 살짝 꺾여 중심선이 뒤로 밀립니다. 이번 달 첫 번째.",
-      walk: "발이 먼저 나가고 무게가 반 박 늦게 따라옵니다.",
-      abrazo: "음악이 나오면 손에 힘이 들어갑니다. 알아채고 풀면 바로 가벼워집니다.",
+      axis: "허리가 살짝 꺾여 중심이 뒤로 밀려요",
+      abrazo: "음악이 나오면 손끝에 힘이 들어가요",
+      figura: "돌 때 중심이 한 발에 잘 얹혀요",
+      musicality: "멈추는 자리에서 한 박자 기다려요",
     },
-    mirror: { heel: "focus", arm: "steady", timing: "wobbly" },
-    mirrorMemos: {
-      heel: "설 때 오른쪽 뒤꿈치가 계속 들려 있습니다. 30초 서기로 잡습니다.",
-      timing: "첫 박에 발과 무게가 같이 나갑니다. 한 박자만 늦추면 됩니다.",
-    },
-    keep:
-      "무게를 한 발에 싣는 감각이 벌써 잡혔습니다. 걸을 때 시선이 흔들리지 않는 것도 처음인데 놀라운 부분입니다.",
-    fixed:
-      "수업 중반에 어깨에 들어간 힘을 스스로 알아채고 한 번 풀었습니다. 그 뒤로는 같은 걸음이 훨씬 가벼웠습니다.",
-    fixNote: "Before는 어깨가 올라간 상태, After는 힘을 뺀 같은 걸음입니다.",
-    focusNext:
-      "이번 달은 두 영역만 봅니다. 자세·축, 그리고 걷기에서 무게 싣기. 나머지는 지금처럼 두면 됩니다.",
-    self: { axis: "wobbly", walk: "wobbly", abrazo: "steady", musicality: "steady" },
+    shine:
+      "수업 중반, 어깨에 들어간 힘을 스스로 알아채고 한 번 풀었어요. 그 뒤로는 같은 걸음이 훨씬 가벼웠고, 파트너와 눈이 마주칠 때 활짝 웃으셨죠. 그 웃음이 오늘 제일 반짝였습니다.",
+    change:
+      "두 주 전엔 발이 먼저 나갔는데, 오늘은 뒤꿈치부터 조용히 닿고 무게가 먼저 실렸어요. 거울 없이도 그 감각을 기억하고 계셨습니다.",
+    ahead:
+      "다음 달엔 멈출 때 한 발에 무게를 얹는 것만 같이 놀아 봐요. 3분 걷기가 끝까지 흔들리지 않는 날, 같이 한 곡 더 춥니다.",
+    self: { axis: "wobbly", abrazo: "steady", figura: "steady", musicality: "steady" },
   },
   byeoldabang: {
-    marks: { axis: "steady", walk: "focus", abrazo: "wobbly", musicality: "wobbly" },
+    marks: { axis: "steady", abrazo: "wobbly", figura: "focus", musicality: "wobbly" },
     memos: {
-      walk: "멈출 때 발이 살짝 미끄러집니다. 서 있는 힘이 붙으면 사라집니다.",
-      abrazo: "빠른 곡에서 거리가 조금씩 좁아집니다.",
-      musicality: "코너에서 상체가 먼저 기웁니다. 한 박자 쉬는 것만 붙이면 됩니다.",
+      axis: "6개월 내내 중심이 한 번도 안 무너졌어요",
+      abrazo: "빠른 곡에서 거리가 조금씩 좁아져요",
+      figura: "멈출 때 발이 살짝 미끄러져요",
+      musicality: "코너에서 상체가 먼저 기웁니다",
     },
-    mirror: { heel: "steady", arm: "focus", timing: "steady" },
-    mirrorMemos: {
-      arm: "왼팔이 굳어 파트너가 먼저 압니다. 본인은 잘 모르는 자리입니다.",
-    },
-    keep:
-      "6개월 동안 출석을 한 번도 놓치지 않았습니다. 같은 곡을 함께 걸어도 훨씬 편안해졌고, 리드의 방향을 몸으로 먼저 읽습니다.",
-    fixed:
-      "수업 끝에 낯선 파트너와 첫 곡을 시작했는데, 손을 잡은 뒤 한 박자 쉬고 나가는 것을 그 자리에서 잡았습니다.",
-    fixNote: "손을 잡자마자 나가던 Before, 한 박자 쉬고 나가는 After.",
-    focusNext:
-      "이번 달은 멈춤 하나입니다. 멈춘 뒤 한 박자 더 서 있기. 엘도라도로 넘어가기 전에 이거 하나만 확인합니다.",
-    self: { axis: "steady", walk: "wobbly", abrazo: "steady", musicality: "wobbly" },
+    shine:
+      "오늘 처음으로 파트너가 눈으로 신호를 보내기 전에 몸으로 먼저 알아챘어요. 그 순간 두 분 다 소름이 돋았다고 하셨죠. 6개월의 결실입니다.",
+    change:
+      "수업 끝에 낯선 파트너와 첫 곡을 시작했는데, 손을 잡은 뒤 한 박자 쉬고 나가는 걸 그 자리에서 잡았어요. 예전엔 손 잡자마자 나갔습니다.",
+    ahead:
+      "다음 달은 밀롱가에서 세 곡을 끊지 않고 이어 걷는 것까지. 엘도라도로 넘어가기 전에, 이 한 가지만 같이 확인해요.",
+    self: { axis: "steady", abrazo: "steady", figura: "wobbly", musicality: "wobbly" },
   },
   ruth: {
-    marks: { axis: "steady", walk: "steady", abrazo: "steady", musicality: "focus" },
+    marks: { axis: "steady", abrazo: "steady", figura: "wobbly", musicality: "focus" },
     memos: {
-      musicality: "코너에서 발이 먼저 돌아 상체가 늦게 따라옵니다. 악단이 바뀌면 한 박 늦게 들어갑니다.",
+      axis: "축이 확실히 잡혔어요. 설명이 필요 없어요",
+      abrazo: "어깨 힘은 빠졌고 왼팔이 조금 남았어요",
+      figura: "돌 때 상체가 반 박 늦게 따라와요",
+      musicality: "악단이 바뀌면 한 박 늦게 들어가요",
     },
-    mirror: { heel: "steady", arm: "wobbly", timing: "focus" },
-    mirrorMemos: {
-      arm: "전문과정 들어와서 어깨 힘은 빠졌는데, 왼팔이 아직 남아 있습니다.",
-      timing: "첫 박 무게가 반 박 빠릅니다. 곡을 모르고 출 때 특히 그렇습니다.",
-    },
-    keep:
-      "전문과정 8개월 차, 음악을 듣고 첫 걸음을 고르는 시간이 확실히 짧아졌습니다. 스스로 판단해서 시작하는 횟수가 늘었습니다.",
-    fixed:
-      "다리엔소 곡에서 박자를 세다가 몸으로 넘어간 순간이 있었습니다. 그 뒤로 세 곡 내리 끊기지 않았습니다.",
-    fixNote: "박자를 세던 Before, 몸으로 넘어간 After.",
-    focusNext:
-      "이번 달은 뮤지컬리티 하나입니다. 돌기 전에 한 박자 쉬기. 대회를 생각한다면 이게 먼저입니다.",
-    self: { axis: "steady", walk: "steady", abrazo: "steady", musicality: "focus" },
+    shine:
+      "다리엔소 곡에서 박자를 세다가 몸으로 넘어간 순간이 있었어요. 그 뒤로 세 곡 내리 끊기지 않았습니다. 그때 표정, 오늘 정말 좋았어요.",
+    change:
+      "첫 걸음을 고르는 시간이 확실히 짧아졌어요. 곡을 몰라도 음악이 먼저 들리는 사람이 됐습니다.",
+    ahead:
+      "다음 달은 악단별 리듬 차이를 몸으로 구분하는 것까지. 대회를 생각한다면, 지금은 한 곡을 끝까지 흔들림 없이 추는 걸 같이 즐겨 봐요.",
+    self: { axis: "steady", abrazo: "steady", figura: "wobbly", musicality: "focus" },
   },
   gangjuhyeon: {
-    marks: { axis: "steady", walk: "wobbly" },
+    marks: { axis: "steady", abrazo: "wobbly", figura: "steady", musicality: "wobbly" },
     memos: {
-      walk: "처음인데 뒤꿈치부터 닿으려고 하십니다. 운동화라 잘 보입니다.",
+      axis: "처음인데 허리를 잘 세웠어요",
+      abrazo: "팔에 힘이 잠깐 들어갔다 바로 빠졌어요",
+      figura: "중심을 잡으려는 느낌이 좋았어요",
+      musicality: "발이 무게보다 먼저 나갔어요",
     },
-    mirror: { heel: "steady", arm: "steady", timing: "wobbly" },
-    mirrorMemos: {
-      timing: "첫 곡에서 무게보다 발이 먼저 나갔습니다. 한 번만 짚으면 됩니다.",
-    },
-    keep:
-      "첫 90분에 끝까지 집중해서 걸었습니다. 처음인데도 음악에 맞춰 멈추는 타이밍을 두 번이나 스스로 잡았습니다.",
-    fixed:
-      "중간에 팔에 힘이 들어갔는데, 말 한마디에 바로 빼고 걸었습니다. 이 감각을 기억해 두면 4주가 편합니다.",
-    fixNote: "팔에 힘이 들어간 첫 곡, 힘을 뺀 마지막 곡.",
-    focusNext:
-      "초급 4주를 시작하면 첫 두 주는 걷기 속도 일정하게 유지하는 것만 봅니다. 나머지 영역은 그때 하나씩 봅니다.",
-    self: { axis: "wobbly", walk: "wobbly" },
+    shine:
+      "첫 90분에 끝까지 집중해서 걸었어요. 음악에 맞춰 멈추는 타이밍을 두 번이나 스스로 잡으셨습니다. 처음인데도 놀라운 집중력이었어요.",
+    change:
+      "중간에 팔에 힘이 들어갔는데, 말 한마디에 바로 빼고 걸으셨어요. 이 감각을 기억해 두면 4주가 훨씬 편해집니다.",
+    ahead:
+      "초급 4주를 시작하면, 첫 두 주는 걷기 속도를 일정하게 유지하는 것만 같이 봐요. 나머지는 그때 하나씩 꺼내요.",
+    self: { axis: "wobbly", abrazo: "wobbly", figura: "steady", musicality: "steady" },
   },
+};
+
+const SAMPLE_CONCERN: Record<string, string> = {
+  roni: "회전할 때 뒤꿈치가 자꾸 들려요.",
+  byeoldabang: "빠른 곡에서 파트너와 거리가 자꾸 좁아져요.",
+  ruth: "곡을 모르고 추면 첫 걸음이 늦어요.",
+  gangjuhyeon: "발이 자꾸 먼저 나가는 것 같아요.",
+};
+
+const SAMPLE_DIARY: Record<string, Diary[]> = {
+  roni: [
+    { date: "2026.12.04", text: "뒤로 걸을 때 무게가 발끝으로 가는 걸 처음 느꼈다. 아직 어색한데, 이상하게 기분이 좋다." },
+    { date: "2026.11.27", text: "‘멈추는 것도 춤’이라는 말이 아직 잘 이해되지 않는다. 다음 주에 한 번 더 여쭤보기." },
+  ],
+  byeoldabang: [
+    { date: "2026.12.01", text: "파트너가 눈으로 신호를 보내기 전에 몸으로 먼저 알아챘다. 소름 돋았다." },
+    { date: "2026.11.17", text: "리드만 하려고 하면 어깨에 힘이 들어간다. 오늘은 힘을 빼고 걸어 보는 것까지." },
+  ],
+  ruth: [
+    { date: "2026.12.06", text: "다리엔소만 모아서 들어 봐야겠다. 오늘은 박자보다 숨이 먼저 들렸다." },
+  ],
+  gangjuhyeon: [
+    { date: "2026.12.08", text: "생각보다 어렵지 않았다. 운동화만 있으면 된다는 말이 진짜였다." },
+  ],
 };
 
 export function sampleCheckup(id: string): SavedCheckup {
@@ -256,21 +249,12 @@ export function sampleCheckup(id: string): SavedCheckup {
     if (!level) continue;
     items[area.id] = { level, memo: preset.memos?.[area.id] ?? BASE_MEMO[area.id] ?? "" };
   }
-  const mirror: Record<string, ItemMark> = {};
-  for (const c of MIRROR_CASES) {
-    const level = preset.mirror[c.id];
-    if (!level) continue;
-    mirror[c.id] = { level, memo: preset.mirrorMemos?.[c.id] ?? "" };
-  }
   return {
     month: monthStamp(),
     items,
-    mirror,
-    keep: preset.keep,
-    fixed: preset.fixed,
-    fixNote: preset.fixNote,
-    focusNext: preset.focusNext,
-    by: "피쉬 · 태봉 부부 원장",
+    shine: preset.shine,
+    change: preset.change,
+    ahead: preset.ahead,
     savedAt: "",
   };
 }
@@ -280,26 +264,36 @@ export function sampleSelfCheck(id: string): Record<string, Level> {
   return { ...preset.self };
 }
 
-/* ───────────── 집계 ───────────── */
+const SAMPLE_DREAM: Record<string, { six: string; year: string }> = {
+  roni: {
+    six: "낯선 파트너와도 웃으면서 첫 곡을 자연스럽게 걷는 나",
+    year: "밀롱가 밤에 좋아하는 음악이 나오면 망설임 없이 플로어로 나가는 나",
+  },
+  byeoldabang: {
+    six: "밀롱가에서 세 곡을 끊지 않고 이어 걷는 나",
+    year: "엘도라도 무대에 한 번 서 보고, 그날의 나를 영상으로 남기는 나",
+  },
+  ruth: {
+    six: "악단이 바뀌어도 한 박 늦지 않고 첫 걸음을 떼는 나",
+    year: "대회 플로어에서 한 곡을 끝까지 흔들림 없이 추는 나",
+  },
+  gangjuhyeon: {
+    six: "4주를 끝까지 채우고, 수업 끝나고도 혼자 한 곡 더 걷는 나",
+    year: "운동화 대신 구두를 신고 밀롱가에 처음 나가는 나",
+  },
+};
 
-export type MarkedArea = { area: Area; mark: ItemMark };
-
-/** 집중 교정 → 흔들림 순서로 모은다 (카스페이스의 ‘내가 표시한 곳’) */
-export function markedAreas(checkup: SavedCheckup): MarkedArea[] {
-  const found: MarkedArea[] = [];
-  for (const area of AREAS) {
-    const mark = checkup.items[area.id];
-    if (mark && (mark.level === "focus" || mark.level === "wobbly")) found.push({ area, mark });
-  }
-  return found.sort((a, b) => (a.mark.level === b.mark.level ? 0 : a.mark.level === "focus" ? -1 : 1));
+export function sampleDream(id: string): Dream {
+  const preset = SAMPLE_DREAM[id] ?? SAMPLE_DREAM.roni;
+  return { six: preset.six, year: preset.year, savedAt: "" };
 }
 
-export function countLevel(checkup: SavedCheckup, level: Level): number {
-  return AREAS.filter((a) => checkup.items[a.id]?.level === level).length;
+export function sampleConcern(id: string): string {
+  return SAMPLE_CONCERN[id] ?? SAMPLE_CONCERN.roni;
 }
 
-export function checkedCount(checkup: SavedCheckup): number {
-  return AREAS.filter((a) => checkup.items[a.id]?.level).length;
+export function sampleDiary(id: string): Diary[] {
+  return SAMPLE_DIARY[id] ?? SAMPLE_DIARY.roni;
 }
 
 /* ───────────── 시각 ───────────── */
@@ -331,11 +325,14 @@ export function newId(): string {
 
 /* ───────────── 저장 키 ───────────── */
 
-export const checkupKey = (id: string) => `eltango-checkup-v2:${id}`;
-export const selfKey = (id: string) => `eltango-selfcheck-v2:${id}`;
-export const photoKey = (id: string) => `eltango-media-v2:${id}:photo`;
-export const linkKey = (id: string) => `eltango-media-v2:${id}:link`;
-export const clipKey = (id: string) => `eltango-media-v2:${id}:clip`;
+export const checkupKey = (id: string) => `eltango-simple-v3:${id}:checkup`;
+export const selfKey = (id: string) => `eltango-simple-v3:${id}:self`;
+export const baKey = (id: string) => `eltango-simple-v3:${id}:ba`;
+export const concernKey = (id: string) => `eltango-simple-v3:${id}:concern`;
+export const dreamKey = (id: string) => `eltango-simple-v3:${id}:dream`;
+export const diaryKey = (id: string) => `eltango-simple-v3:${id}:diary`;
+export const demoKey = "eltango-simple-v3:demo";
+export const thanksKey = "eltango-simple-v3:thanks";
 
 /* ───────────── localStorage 구독 ───────────── */
 
@@ -393,7 +390,7 @@ export function useStored<T>(key: string, fallback: T): T {
   );
 }
 
-/* ───────────── 검수 값 읽기·쓰기 ───────────── */
+/* ───────────── 기록 값 읽기·쓰기 ───────────── */
 
 export function useCheckup(id: string): {
   value: SavedCheckup;
@@ -402,9 +399,8 @@ export function useCheckup(id: string): {
 } {
   const stored = useStored<SavedCheckup | null>(checkupKey(id), null);
   const sample = sampleCheckup(id);
-  const value = stored ?? sample;
   return {
-    value,
+    value: stored ?? sample,
     isSample: !stored,
     save: (next) => writeKey(checkupKey(id), { ...next, savedAt: stampTime() }),
   };
@@ -429,87 +425,93 @@ export function useSelfCheck(id: string): {
   };
 }
 
-export function usePhotos(id: string): [Photo[], (next: Photo[]) => void] {
-  const list = useStored<Photo[]>(photoKey(id), []);
-  return [list, (next) => writeKey(photoKey(id), next)];
+const EMPTY_BA: BaState = {
+  before: { url: "", name: "", size: 0, at: "" },
+  after: { url: "", name: "", size: 0, at: "" },
+  note: "",
+};
+
+export function useBa(id: string): {
+  value: BaState;
+  save: (next: BaState) => void;
+} {
+  const stored = useStored<BaState | null>(baKey(id), null);
+  return { value: stored ?? EMPTY_BA, save: (next) => writeKey(baKey(id), next) };
 }
 
-export function useLinks(id: string): [VideoLink[], (next: VideoLink[]) => void] {
-  const list = useStored<VideoLink[]>(linkKey(id), []);
-  return [list, (next) => writeKey(linkKey(id), next)];
+export function useDemo(): { value: Demo; save: (next: Demo) => void } {
+  const stored = useStored<Demo | null>(demoKey, null);
+  return {
+    value: stored ?? { url: "", title: "", caption: "" },
+    save: (next) => writeKey(demoKey, next),
+  };
 }
 
-export function useClips(id: string): [ClipMeta[], (next: ClipMeta[]) => void] {
-  const list = useStored<ClipMeta[]>(clipKey(id), []);
-  return [list, (next) => writeKey(clipKey(id), next)];
+const EMPTY_THANKS: ThankCard[] = [];
+
+export function useThanks(): {
+  value: ThankCard[];
+  add: (card: Omit<ThankCard, "id" | "at">) => void;
+  remove: (id: string) => void;
+} {
+  const value = useStored<ThankCard[]>(thanksKey, EMPTY_THANKS);
+  return {
+    value,
+    add: (card) =>
+      writeKey(thanksKey, [{ ...card, id: newId(), at: stamp() }, ...value]),
+    remove: (id) => writeKey(thanksKey, value.filter((c) => c.id !== id)),
+  };
 }
 
-/* ───────────── 사진 리사이즈 ───────────── */
-
-const MAX_EDGE = 1000;
-const JPEG_QUALITY = 0.78;
-
-async function loadBitmap(file: File): Promise<ImageBitmap | HTMLImageElement> {
-  if (typeof createImageBitmap === "function") {
-    try {
-      return await createImageBitmap(file, { imageOrientation: "from-image" });
-    } catch {
-      /* 사파리 구버전 등 — 아래 img 경로로 넘어간다. */
-    }
-  }
-  const url = URL.createObjectURL(file);
-  try {
-    const img = new Image();
-    await new Promise<void>((resolve, reject) => {
-      img.onload = () => resolve();
-      img.onerror = () => reject(new Error("image"));
-      img.src = url;
-    });
-    return img;
-  } finally {
-    URL.revokeObjectURL(url);
-  }
+export function useDream(id: string): {
+  value: Dream;
+  isSample: boolean;
+  save: (next: { six: string; year: string }) => void;
+} {
+  const stored = useStored<Dream | null>(dreamKey(id), null);
+  return {
+    value: stored ?? sampleDream(id),
+    isSample: !stored,
+    save: ({ six, year }) => writeKey(dreamKey(id), { six, year, savedAt: stamp() }),
+  };
 }
 
-/** 폰 앨범 사진을 최대 변 1000px · JPEG 0.78 로 줄여 dataURL 로 돌려준다 */
-export async function shrinkImage(file: File): Promise<string> {
-  const bitmap = await loadBitmap(file);
-  const w0 = "width" in bitmap ? bitmap.width : 0;
-  const h0 = "height" in bitmap ? bitmap.height : 0;
-  const scale = Math.min(1, MAX_EDGE / Math.max(w0 || 1, h0 || 1));
-  const w = Math.max(1, Math.round((w0 || MAX_EDGE) * scale));
-  const h = Math.max(1, Math.round((h0 || MAX_EDGE) * scale));
-
-  const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("canvas");
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, w, h);
-  ctx.drawImage(bitmap as CanvasImageSource, 0, 0, w, h);
-  if ("close" in bitmap && typeof bitmap.close === "function") bitmap.close();
-  return canvas.toDataURL("image/jpeg", JPEG_QUALITY);
+export function useConcern(id: string): {
+  value: SavedConcern;
+  isSample: boolean;
+  save: (text: string) => void;
+} {
+  const stored = useStored<SavedConcern | null>(concernKey(id), null);
+  return {
+    value: stored ?? { text: sampleConcern(id), savedAt: "" },
+    isSample: !stored,
+    save: (text) => writeKey(concernKey(id), { text, savedAt: stamp() }),
+  };
 }
 
-/** 파일 여러 장 → Photo[] (실패한 장은 건너뛴다) */
-export async function photosFromFiles(files: FileList | File[], tag: PhotoTag, note = ""): Promise<Photo[]> {
-  const out: Photo[] = [];
-  for (const file of Array.from(files)) {
-    if (!file.type.startsWith("image/")) continue;
-    try {
-      const src = await shrinkImage(file);
-      out.push({ id: newId(), src, tag, note, at: stamp() });
-    } catch {
-      /* 열 수 없는 파일은 건너뛴다. */
-    }
-  }
-  return out;
+export function useDiary(id: string): {
+  value: Diary[];
+  isSample: boolean;
+  add: (text: string) => void;
+  remove: (index: number) => void;
+} {
+  const stored = useStored<Diary[] | null>(diaryKey(id), null);
+  const value = stored ?? sampleDiary(id);
+  return {
+    value,
+    isSample: !stored,
+    add: (text) => writeKey(diaryKey(id), [{ date: stamp(), text }, ...value]),
+    remove: (index) =>
+      writeKey(
+        diaryKey(id),
+        value.filter((_, i) => i !== index),
+      ),
+  };
 }
 
-/* ───────────── 영상 클립 (IndexedDB) ───────────── */
+/* ───────────── Before / After 10초 영상 (IndexedDB) ───────────── */
 
-const DB_NAME = "eltango_media_v1";
+const DB_NAME = "eltango_ba_v3";
 const DB_STORE = "clips";
 
 function openDb(): Promise<IDBDatabase> {
@@ -524,14 +526,14 @@ function openDb(): Promise<IDBDatabase> {
   });
 }
 
-const clipDbKey = (studentId: string, clipId: string) => `${studentId}:${clipId}`;
+const clipDbKey = (studentId: string, slot: BaSlot) => `${studentId}:${slot}`;
 
-export async function putClip(studentId: string, clipId: string, blob: Blob): Promise<void> {
+export async function putBaClip(studentId: string, slot: BaSlot, blob: Blob): Promise<void> {
   const db = await openDb();
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(DB_STORE, "readwrite");
-      tx.objectStore(DB_STORE).put(blob, clipDbKey(studentId, clipId));
+      tx.objectStore(DB_STORE).put(blob, clipDbKey(studentId, slot));
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error ?? new Error("put"));
     });
@@ -540,12 +542,12 @@ export async function putClip(studentId: string, clipId: string, blob: Blob): Pr
   }
 }
 
-export async function getClip(studentId: string, clipId: string): Promise<Blob | null> {
+export async function getBaClip(studentId: string, slot: BaSlot): Promise<Blob | null> {
   const db = await openDb();
   try {
     return await new Promise<Blob | null>((resolve, reject) => {
       const tx = db.transaction(DB_STORE, "readonly");
-      const req = tx.objectStore(DB_STORE).get(clipDbKey(studentId, clipId));
+      const req = tx.objectStore(DB_STORE).get(clipDbKey(studentId, slot));
       req.onsuccess = () => resolve((req.result as Blob | undefined) ?? null);
       req.onerror = () => reject(req.error ?? new Error("get"));
     });
@@ -554,12 +556,12 @@ export async function getClip(studentId: string, clipId: string): Promise<Blob |
   }
 }
 
-export async function removeClip(studentId: string, clipId: string): Promise<void> {
+export async function removeBaClip(studentId: string, slot: BaSlot): Promise<void> {
   const db = await openDb();
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(DB_STORE, "readwrite");
-      tx.objectStore(DB_STORE).delete(clipDbKey(studentId, clipId));
+      tx.objectStore(DB_STORE).delete(clipDbKey(studentId, slot));
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error ?? new Error("delete"));
     });
@@ -569,7 +571,7 @@ export async function removeClip(studentId: string, clipId: string): Promise<voi
 }
 
 export function fileSize(size: number): string {
-  if (size <= 0) return "0MB";
+  if (size <= 0) return "";
   const mb = size / (1024 * 1024);
   return mb < 1 ? `${Math.round(size / 1024)}KB` : `${mb.toFixed(1)}MB`;
 }
@@ -580,11 +582,11 @@ export function youtubeId(raw: string): string | null {
   const url = raw.trim();
   if (!url) return null;
   const patterns = [
-    /youtube\.com\/watch\?[^#\s]*[?&]v=([\w-]{6,20})/,
     /youtu\.be\/([\w-]{6,20})/,
-    /youtube\.com\/shorts\/([\w-]{6,20})/,
-    /youtube\.com\/embed\/([\w-]{6,20})/,
-    /youtube\.com\/live\/([\w-]{6,20})/,
+    /youtube(?:-nocookie)?\.com\/shorts\/([\w-]{6,20})/,
+    /youtube(?:-nocookie)?\.com\/embed\/([\w-]{6,20})/,
+    /youtube(?:-nocookie)?\.com\/live\/([\w-]{6,20})/,
+    /youtube\.com\/watch\?(?:[^#\s]*&)?v=([\w-]{6,20})/,
   ];
   for (const p of patterns) {
     const m = url.match(p);
@@ -597,16 +599,6 @@ export function normalizeLink(raw: string): string {
   const url = raw.trim();
   if (!url) return "";
   if (/^https?:\/\//i.test(url)) return url;
-  if (/^(www\.|youtu\.be\/|youtube\.com\/|instagram\.com\/|vimeo\.com\/)/i.test(url)) return `https://${url}`;
+  if (/^(www\.|youtu\.be\/|youtube\.com\/|vimeo\.com\/|instagram\.com\/)/i.test(url)) return `https://${url}`;
   return "";
-}
-
-export function linkLabel(raw: string): string {
-  const yt = youtubeId(raw);
-  if (yt) return "유튜브 영상";
-  try {
-    return new URL(raw).hostname.replace(/^www\./, "");
-  } catch {
-    return "영상 링크";
-  }
 }
