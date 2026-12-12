@@ -1,13 +1,18 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
+import { CheckupSummary, CheckupTable, DiagnosisBlock, DiaryPhotoStrip, MediaBoard, MirrorCases, SelfCheckSummary } from "./checkup-sheet";
+import { stamp, usePhotos, useStored, writeKey } from "./checkup-core";
+import "./checkup-sheet.css";
 
 /* ============================================================
    /staff — 강사 통합 포털 (시안 · 샘플 데이터)
    · 입력값은 브라우저 localStorage 에만 저장한다(서버·구글 시트 전송 없음).
    · 수강생이 /student 화면에서 남긴 목표 선언·성장일기는 같은 브라우저의
      localStorage 를 읽어 와서 여기에서도 보인다(연동 시연).
-   · localStorage·주소 파라미터는 useSyncExternalStore 로 읽는다. 효과(effect) 안에서
+   · 이번 달 성장 검수(4대 영역 · 3상태)와 거울로 안 보이는 3곳·3갈래 진단·
+     사진·영상 기록은 checkup-sheet.tsx 조각으로 넣는다. /student 와 같은 저장소를 쓴다.
+   · localStorage 읽기는 useSyncExternalStore 로 한다. 효과(effect) 안에서
      setState 를 부르지 않아 첫 화면(서버 렌더)과 하이드레이션이 어긋나지 않는다.
    ============================================================ */
 
@@ -156,65 +161,6 @@ type FeedbackMap = Record<string, Feedback>;
 
 const EMPTY_MAP: FeedbackMap = {};
 
-const listeners = new Set<() => void>();
-const keyCache = new Map<string, { raw: string | null; value: unknown }>();
-
-function subscribeStore(cb: () => void) {
-  listeners.add(cb);
-  if (typeof window !== "undefined") window.addEventListener("storage", cb);
-  return () => {
-    listeners.delete(cb);
-    if (typeof window !== "undefined") window.removeEventListener("storage", cb);
-  };
-}
-
-function readKey<T>(key: string, fallback: T): T {
-  if (typeof window === "undefined") return fallback;
-  let raw: string | null = null;
-  try {
-    raw = window.localStorage.getItem(key);
-  } catch {
-    return fallback;
-  }
-  const cached = keyCache.get(key);
-  if (cached && cached.raw === raw) return cached.value as T;
-
-  let value: T = fallback;
-  if (raw) {
-    try {
-      value = JSON.parse(raw) as T;
-    } catch {
-      value = fallback;
-    }
-  }
-  keyCache.set(key, { raw, value });
-  return value;
-}
-
-function writeKey(key: string, value: unknown) {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    /* 저장 공간이 막힌 브라우저(사파리 프라이빗 등)에서는 조용히 넘어간다. */
-  }
-  listeners.forEach((cb) => cb());
-}
-
-function useStored<T>(key: string, fallback: T): T {
-  return useSyncExternalStore(
-    subscribeStore,
-    () => readKey(key, fallback),
-    () => fallback,
-  );
-}
-
-function stamp(): string {
-  const d = new Date();
-  const p = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`;
-}
-
 /* ───────────── 탭 ───────────── */
 
 type TabKey = "attendance" | "rental" | "students";
@@ -241,6 +187,8 @@ export function StaffView() {
   const saved = useStored<FeedbackMap>(LS_FEEDBACK, EMPTY_MAP);
   const studentGoal = useStored<SavedGoal | null>(STUDENT_KEY(activeId, "goal"), null);
   const studentDiaries = useStored<Diary[] | null>(STUDENT_KEY(activeId, "diary"), null);
+  const [photos] = usePhotos(activeId);
+  const diaryPhotos = photos.filter((p) => p.tag === "diary");
 
   const student = STUDENTS.find((s) => s.id === activeId) ?? STUDENTS[0];
   const stage = STAGES[student.stage];
@@ -401,8 +349,8 @@ export function StaffView() {
               <div>
                 <h2>💃 수강생 관리</h2>
                 <p>
-                  7단계에서 지금 어디에 있는지 보고, 이번 달 피드백과 수업 영상을 남깁니다.
-                  수강생이 직접 쓴 목표와 성장일기도 여기에서 같이 봅니다.
+                  7단계에서 지금 어디에 있는지 보고, 이번 달 성장 검수를 네 영역으로 남깁니다.
+                  수강생이 직접 쓴 목표·성장일기와 셀프 체크도 여기에서 같이 봅니다.
                 </p>
               </div>
             </div>
@@ -510,6 +458,24 @@ export function StaffView() {
                   </p>
                 </div>
 
+                {/* 이번 달 성장 검수 (카스페이스 검수결과지 구성) */}
+                <div className="st-form-head">
+                  <b>이번 달 성장 검수</b>
+                  <span>
+                    4개 영역을 세 상태로 표시하면, 흔들림·집중 교정만 모아 수강생 화면 맨 위에
+                    보입니다.
+                  </span>
+                </div>
+                <CheckupSummary id={student.id} variant="staff" />
+
+                <CheckupTable id={student.id} variant="staff" />
+
+                <MirrorCases id={student.id} variant="staff" />
+
+                <DiagnosisBlock id={student.id} variant="staff" />
+
+                <MediaBoard id={student.id} variant="staff" />
+
                 {/* 월간 피드백 */}
                 <div className="st-form">
                   <div className="st-form-head">
@@ -596,6 +562,17 @@ export function StaffView() {
                       ))}
                     </ul>
                   </div>
+
+                  <div className="st-student-block">
+                    <b>수강생 셀프 체크</b>
+                    <SelfCheckSummary id={student.id} />
+                  </div>
+
+                  {diaryPhotos.length > 0 && (
+                    <div className="st-student-block">
+                      <DiaryPhotoStrip photos={diaryPhotos} />
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -607,7 +584,7 @@ export function StaffView() {
             엘땅고 강남본점 · 서울 서초구 주흥길 12, 2층 · <a href={TEL}>{TEL_TEXT}</a>
           </p>
           <p className="st-foot-copy">
-            강사 전용 화면입니다. 검색에는 노출되지 않습니다. · 시안 v1 (2026-12-11)
+            강사 전용 화면입니다. 검색에는 노출되지 않습니다. · 시안 v2 (2026-12-12)
           </p>
         </footer>
       </div>
