@@ -1,11 +1,24 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import {
+  CheckupSummary,
+  CheckupTable,
+  DiagnosisBlock,
+  MediaBoard,
+  MirrorCases,
+  PhotoGrid,
+} from "../staff/checkup-sheet";
+import { photosFromFiles, stamp, useClips, useLinks, usePhotos, useStored, writeKey } from "../staff/checkup-core";
+import "../staff/checkup-sheet.css";
 
 /* ============================================================
    /student — 수강생 성장 리포트 & 일기 (시안 · 샘플 데이터)
    · 강사가 /staff 에서 복사해 보낸 링크(`/student?student=아이디`)로 열린다.
-   · 목표·성장일기는 브라우저 localStorage 에만 저장되지만, 같은 브라우저에서
+   · 맨 위 ‘이번 달 집중 포인트’는 강사가 표시한 흔들림·집중 교정만 모은 요약이다
+     (카스페이스 검수결과지의 ‘내가 표시한 곳’과 같은 자리).
+   · 02번은 이번 달 성장 검수 결과지 — 원장 기록과 내 셀프 체크를 나란히 본다.
+   · 목표·성장일기·사진은 브라우저 localStorage 에만 저장되지만, 같은 브라우저에서
      /staff 를 열면 강사가 그 내용을 그대로 볼 수 있다(연동 시연).
    · localStorage·주소 파라미터는 useSyncExternalStore 로 읽는다. 효과(effect) 안에서
      setState 를 부르지 않아 첫 화면(서버 렌더)과 하이드레이션이 어긋나지 않는다.
@@ -194,69 +207,10 @@ const KEY_DIARY = (id: string) => `eltango-student-v1:${id}:diary`;
 
 const EMPTY_DIARIES: Diary[] = [];
 
-const listeners = new Set<() => void>();
-const keyCache = new Map<string, { raw: string | null; value: unknown }>();
-
-function subscribeStore(cb: () => void) {
-  listeners.add(cb);
-  if (typeof window !== "undefined") window.addEventListener("storage", cb);
-  return () => {
-    listeners.delete(cb);
-    if (typeof window !== "undefined") window.removeEventListener("storage", cb);
-  };
-}
-
-function readKey<T>(key: string, fallback: T): T {
-  if (typeof window === "undefined") return fallback;
-  let raw: string | null = null;
-  try {
-    raw = window.localStorage.getItem(key);
-  } catch {
-    return fallback;
-  }
-  const cached = keyCache.get(key);
-  if (cached && cached.raw === raw) return cached.value as T;
-
-  let value: T = fallback;
-  if (raw) {
-    try {
-      value = JSON.parse(raw) as T;
-    } catch {
-      value = fallback;
-    }
-  }
-  keyCache.set(key, { raw, value });
-  return value;
-}
-
-function writeKey(key: string, value: unknown) {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    /* 저장 공간이 막힌 브라우저에서는 조용히 넘어간다. */
-  }
-  listeners.forEach((cb) => cb());
-}
-
-function useStored<T>(key: string, fallback: T): T {
-  return useSyncExternalStore(
-    subscribeStore,
-    () => readKey(key, fallback),
-    () => fallback,
-  );
-}
-
 function subscribeUrl(cb: () => void) {
   if (typeof window === "undefined") return () => {};
   window.addEventListener("popstate", cb);
   return () => window.removeEventListener("popstate", cb);
-}
-
-function stamp(): string {
-  const d = new Date();
-  const p = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`;
 }
 
 /* ───────────── 화면 ───────────── */
@@ -266,6 +220,7 @@ export function StudentView() {
   const [goalDraft, setGoalDraft] = useState<{ id: string; text: string } | null>(null);
   const [diaryDraft, setDiaryDraft] = useState<{ id: string; text: string } | null>(null);
   const [flash, setFlash] = useState<{ id: string; kind: "goal" | "diary" } | null>(null);
+  const [busy, setBusy] = useState(false);
 
   /* 주소의 ?student= — 서버 렌더에서는 null, 하이드레이션 뒤 실제 값 */
   const urlId = useSyncExternalStore(
@@ -283,6 +238,12 @@ export function StudentView() {
 
   const storedGoal = useStored<SavedGoal | null>(KEY_GOAL(activeId), null);
   const mine = useStored<Diary[]>(KEY_DIARY(activeId), EMPTY_DIARIES);
+  const [photos, setPhotos] = usePhotos(activeId);
+  const [links] = useLinks(activeId);
+  const [clips] = useClips(activeId);
+
+  const diaryPhotos = photos.filter((p) => p.tag === "diary");
+  const hasStaffVideo = links.length > 0 || clips.length > 0;
 
   const goalText =
     goalDraft && goalDraft.id === activeId ? goalDraft.text : (storedGoal?.text ?? profile.goal);
@@ -318,6 +279,14 @@ export function StudentView() {
       KEY_DIARY(activeId),
       mine.filter((_, i) => i !== index),
     );
+  };
+
+  const addDiaryPhotos = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    setBusy(true);
+    const added = await photosFromFiles(files, "diary", stamp());
+    setPhotos([...photos, ...added]);
+    setBusy(false);
   };
 
   return (
@@ -367,6 +336,14 @@ export function StudentView() {
             </div>
           </div>
         </header>
+
+        {/* ───────── 이번 달 집중 포인트 (자동 집계) ───────── */}
+        <section className="sd-focus" aria-labelledby="sd-h-focus">
+          <h2 id="sd-h-focus" className="sd-focus-title">
+            {profile.name} 님, 이번 달에 볼 곳만 모았습니다
+          </h2>
+          <CheckupSummary id={activeId} />
+        </section>
 
         {/* ───────── 1 · 7단계 여정 ───────── */}
         <section className="sd-sec" id="journey" aria-labelledby="sd-h-journey">
@@ -454,10 +431,33 @@ export function StudentView() {
           </p>
         </section>
 
-        {/* ───────── 2 · 강사 피드백 & 영상 ───────── */}
-        <section className="sd-sec" id="report" aria-labelledby="sd-h-report">
+        {/* ───────── 2 · 성장 검수 결과지 ───────── */}
+        <section className="sd-sec" id="checkup" aria-labelledby="sd-h-checkup">
           <div className="sd-sec-head">
             <p className="sd-step-no">02</p>
+            <h2 id="sd-h-checkup">이번 달 성장 검수 결과지</h2>
+            <p className="sd-sec-sub">
+              자세·축, 걷기, 아브라소, 뮤지컬리티 — 네 영역을 원장님이 세 상태로 봤습니다. 내가
+              느낀 것과 나란히 두고, 다른 곳은 수업에서 같이 짚습니다.
+            </p>
+          </div>
+
+          <div className="sd-ck-stack">
+            <CheckupTable id={activeId} variant="student" />
+            <MirrorCases id={activeId} variant="student" />
+            <DiagnosisBlock id={activeId} variant="student" />
+          </div>
+
+          <p className="sd-note">
+            이상이 없어도 기록은 남깁니다. 지금 걸음이 어디쯤인지 알면, 다음 달에 무엇이 달라졌는지
+            비교할 수 있습니다.
+          </p>
+        </section>
+
+        {/* ───────── 3 · 강사 피드백 & 영상 ───────── */}
+        <section className="sd-sec" id="report" aria-labelledby="sd-h-report">
+          <div className="sd-sec-head">
+            <p className="sd-step-no">03</p>
             <h2 id="sd-h-report">이달의 강사 피드백 &amp; 영상 리포트</h2>
             <p className="sd-sec-sub">부부 원장이 한 달에 한 번 남깁니다.</p>
           </div>
@@ -488,30 +488,36 @@ export function StudentView() {
             ))}
           </div>
 
-          <a className="sd-video" href={VIDEO_URL} target="_blank" rel="noopener noreferrer">
-            <img
-              src={VIDEO_THUMB}
-              alt={`${profile.video.title} 영상 썸네일`}
-              width={480}
-              height={360}
-              loading="lazy"
-            />
-            <span className="sd-video-play" aria-hidden="true">
-              ▶
-            </span>
-            <div className="sd-video-body">
-              <p className="sd-video-label">이달의 수업 영상</p>
-              <b>{profile.video.title}</b>
-              <p className="sd-video-caption">{profile.video.caption}</p>
-              <span className="sd-video-link">유튜브에서 보기 ↗</span>
-            </div>
-          </a>
+          <div className="sd-ck-stack sd-ck-stack-media">
+            <MediaBoard id={activeId} variant="student" />
+          </div>
+
+          {!hasStaffVideo && (
+            <a className="sd-video" href={VIDEO_URL} target="_blank" rel="noopener noreferrer">
+              <img
+                src={VIDEO_THUMB}
+                alt={`${profile.video.title} 영상 썸네일`}
+                width={480}
+                height={360}
+                loading="lazy"
+              />
+              <span className="sd-video-play" aria-hidden="true">
+                ▶
+              </span>
+              <div className="sd-video-body">
+                <p className="sd-video-label">이달의 수업 영상</p>
+                <b>{profile.video.title}</b>
+                <p className="sd-video-caption">{profile.video.caption}</p>
+                <span className="sd-video-link">유튜브에서 보기 ↗</span>
+              </div>
+            </a>
+          )}
         </section>
 
-        {/* ───────── 3 · 목표 선언 & 성장일기 ───────── */}
+        {/* ───────── 4 · 목표 선언 & 성장일기 ───────── */}
         <section className="sd-sec" id="diary" aria-labelledby="sd-h-diary">
           <div className="sd-sec-head">
-            <p className="sd-step-no">03</p>
+            <p className="sd-step-no">04</p>
             <h2 id="sd-h-diary">나의 목표 선언 &amp; 성장일기</h2>
             <p className="sd-sec-sub">
               이번 단계에서 이루고 싶은 것을 직접 적어 두면, 강사가 다음 수업에서 같이 봅니다.
@@ -579,6 +585,21 @@ export function StudentView() {
               {flashKind === "diary" && <span className="sd-saved">남겼어요 ✓</span>}
             </div>
 
+            <div className="sd-attach-row">
+              <label className="sd-attach">
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={(e) => void addDiaryPhotos(e.target.files)}
+                />
+                <span>{busy ? "줄이는 중…" : "📷 사진 붙이기"}</span>
+              </label>
+              <span className="sd-attach-note">
+                오늘 수업 사진을 여러 장 붙일 수 있습니다 · 원장님 화면에도 함께 보입니다
+              </span>
+            </div>
+
             <ul className="sd-diary-list">
               {mine.map((d, i) => (
                 <li key={`mine-${d.date}-${i}`} className="sd-diary is-mine">
@@ -602,11 +623,22 @@ export function StudentView() {
                 </li>
               ))}
             </ul>
+
+            {diaryPhotos.length > 0 && (
+              <div className="sd-diary-gallery">
+                <span className="sd-diary-gallery-label">내가 붙인 사진 {diaryPhotos.length}장</span>
+                <PhotoGrid
+                  photos={diaryPhotos}
+                  label="내가 붙인 사진"
+                  onDelete={(pid) => setPhotos(photos.filter((p) => p.id !== pid))}
+                />
+              </div>
+            )}
           </div>
 
           <p className="sd-note">
-            시안이라 지금 쓴 글은 이 브라우저에만 저장됩니다. 구글 시트 연동 뒤에는 학원 계정에
-            쌓여서, 강사가 다음 수업 전에 미리 봅니다.
+            시안이라 지금 쓴 글과 사진은 이 브라우저에만 저장됩니다. 구글 시트 연동 뒤에는 학원
+            계정에 쌓여서, 강사가 다음 수업 전에 미리 봅니다.
           </p>
         </section>
 
@@ -617,7 +649,7 @@ export function StudentView() {
             <a href={TEL}>{TEL_TEXT}</a>
           </p>
           <p className="sd-foot-copy">
-            수강생 개인 링크입니다. 검색에는 노출되지 않습니다. · 시안 v1 (2026-12-11)
+            수강생 개인 링크입니다. 검색에는 노출되지 않습니다. · 시안 v2 (2026-12-12)
           </p>
         </footer>
       </div>

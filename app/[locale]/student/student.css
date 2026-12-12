@@ -756,6 +756,104 @@ body:has(.sd) {
   color: #a2412f;
 }
 
+/* ───────────── 이번 달 집중 포인트 ───────────── */
+
+.sd-focus {
+  padding: 20px 0 4px;
+}
+
+.sd-focus-title {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--sd-green);
+}
+
+/* 검수·미디어 카드 묶음 */
+
+.sd-ck-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sd-ck-stack-media {
+  margin-top: 12px;
+}
+
+/* 성장일기 사진 붙이기 */
+
+.sd-attach-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sd-attach {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--sd-green);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--sd-green);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sd-attach:hover {
+  background: var(--sd-green-soft);
+}
+
+.sd-attach:focus-within {
+  outline: 2px solid var(--sd-green);
+  outline-offset: 2px;
+}
+
+.sd-attach input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sd-attach-note {
+  flex: 1 1 180px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--sd-muted);
+}
+
+.sd-diary-gallery {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #f0ece2;
+}
+
+.sd-diary-gallery-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--sd-muted);
+}
+
 /* ───────────── 꼬리말 ───────────── */
 
 .sd-foot {
@@ -838,6 +936,14 @@ body:has(.sd) {
 
   .sd-card {
     padding: 20px;
+  }
+
+  .sd-focus {
+    padding-top: 28px;
+  }
+
+  .sd-focus-title {
+    font-size: 16.5px;
   }
 }
 
