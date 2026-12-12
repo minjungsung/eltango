@@ -3,37 +3,51 @@
 import { Fragment, useState, useSyncExternalStore } from "react";
 import { AreaChecks, BeforeAfter, DemoVideo, ThanksBox, ThreeWay } from "../staff/checkup-sheet";
 import { useConcern, useDiary, useDream } from "../staff/checkup-core";
+import {
+  DAYS,
+  LEVELS,
+  TIMETABLE_STAMP,
+  TRACKS,
+  classById,
+  classesOfDay,
+  todayDay,
+  useApps,
+  usePicks,
+  type DanceClass,
+} from "../staff/program";
 import "../staff/checkup-sheet.css";
 
 /* ============================================================
-   /student — 수강생 성장 리포트 (시안 · 심플 v3)
+   /student — 수강생 성장 리포트 (시안 · 심플 v4)
 
    강사가 /staff 에서 복사해 보낸 링크(`/student?student=아이디`)로 열린다.
      ① 이달의 탱고 성장 기록 — 4대 항목 + 3갈래 기록 + Before / After 10초 영상(한 카드)
-     ② 나의 고민 포인트 & 성장일기 (직접 적고 저장)
-     ③ 유튜브 시연영상
-     ④ 감사카드 (정모 추첨)
-     + 나의 7단계 탱고 여정 — 단계를 누르면 「6개월 후 · 1년 후 꿈」이 그 자리에서 열린다
+     ② 다음 달 수업 시간표 & 바로 신청 —
+        ✨ 다음 달 추천 수업(강사진 추천) → 요일별 시간표 → 수업을 톡 누르면 그 자리에서 신청
+     ③ 나의 고민 포인트 & 성장일기 (직접 적고 저장)
+     ④ 유튜브 시연영상
+     ⑤ 감사카드 (정모 추첨)
+     + 엘땅고 수업 플로우 — Level 1~6 정규 과정 + 트레이닝 클래스 · 특강 · 소그룹 클리닉
+       (단계를 누르면 「6개월 후 · 1년 후 꿈」이 그 자리에서 열린다)
 
    저장은 이 브라우저뿐(시안). 같은 브라우저에서 /staff 를 열면 원장님이 그대로 본다.
    ============================================================ */
 
 const TEL = "tel:0507-1404-9899";
 const TEL_TEXT = "0507-1404-9899";
+/** 현행 초급 수강신청 구글폼 (lib/site.ts BEGINNER_FORM_URL 과 같은 주소) */
+const APPLY_FORM_URL = "https://forms.gle/sCXBTGPkSn7WHQ229";
+const TALKTALK_URL = "https://talk.naver.com/wcbkhh";
 
-/* ───────────── 7단계 로드맵 ───────────── */
+/* ───────────── 수업 플로우 (정규 과정 Level 1~6) ───────────── */
 
 type Stage = { key: string; name: string; period: string };
 
-const STAGES: Stage[] = [
-  { key: "oneday", name: "원데이 체험", period: "90분" },
-  { key: "lv1", name: "초급 레벨1", period: "4주" },
-  { key: "lv2", name: "초중급 레벨2", period: "4개월" },
-  { key: "lv3", name: "중급 레벨3", period: "6개월" },
-  { key: "elf", name: "소그룹 엘프", period: "6개월" },
-  { key: "eldorado", name: "엘도라도 전문과정", period: "1년" },
-  { key: "intensive", name: "엘도라도 인텐시브", period: "1년+" },
-];
+const STAGES: Stage[] = LEVELS.map((l) => ({
+  key: `lv${l.no + 1}`,
+  name: `${l.tag} ${l.name}`,
+  period: l.period,
+}));
 
 const PREMIUM = { name: "프리미엄 개인레슨", period: "상시" };
 
@@ -43,33 +57,235 @@ type Profile = {
   id: string;
   name: string;
   since: string;
+  /** LEVELS 인덱스 · 0 = Level 1 */
   stage: number;
+  /** 아직 원데이 체험이고 정규반 시작 전 */
+  pre?: boolean;
   progress: { done: number; total: number; unit: string } | null;
 };
 
 const PROFILES: Profile[] = [
-  { id: "roni", name: "로니", since: "2026년 11월 12일", stage: 1, progress: { done: 2, total: 4, unit: "주" } },
+  { id: "roni", name: "로니", since: "2026년 11월 12일", stage: 0, progress: { done: 2, total: 4, unit: "주" } },
   {
     id: "byeoldabang",
     name: "별다방",
     since: "2026년 6월 2일",
-    stage: 4,
+    stage: 2,
     progress: { done: 6, total: 6, unit: "개월" },
   },
   {
     id: "ruth",
     name: "루쓰",
     since: "2026년 3월 9일",
-    stage: 5,
+    stage: 3,
     progress: { done: 8, total: 12, unit: "개월" },
   },
-  { id: "gangjuhyeon", name: "강주현", since: "2026년 12월 8일", stage: 0, progress: null },
+  { id: "gangjuhyeon", name: "강주현", since: "2026년 12월 8일", stage: 0, pre: true, progress: null },
 ];
 
 function subscribeUrl(cb: () => void) {
   if (typeof window === "undefined") return () => {};
   window.addEventListener("popstate", cb);
   return () => window.removeEventListener("popstate", cb);
+}
+
+/* ============================================================
+   ② 다음 달 수업 시간표 & 바로 신청
+   ============================================================ */
+
+function NextMonthSection({ studentId, studentName }: { studentId: string; studentName: string }) {
+  const picks = usePicks(studentId);
+  const apps = useApps(studentId);
+  const [day, setDay] = useState(() => todayDay());
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [name, setName] = useState(studentName);
+  const [phone, setPhone] = useState("");
+
+  const picked = picks.value
+    .map((id) => classById(id))
+    .filter((c): c is DanceClass => Boolean(c));
+  const rows = classesOfDay(day);
+  const chosenClass = chosen ? classById(chosen) : undefined;
+  const appliedIds = apps.value.map((a) => a.classId);
+  const opened = (id: string) => appliedIds.includes(id);
+
+  const apply = () => {
+    if (!chosenClass || !name.trim()) return;
+    apps.add({ classId: chosenClass.id, name: name.trim(), phone: phone.trim() });
+  };
+
+  return (
+    <section className="sd-sec" id="next" aria-labelledby="sd-h-next">
+      <div className="sd-sec-head">
+        <p className="sd-step-no">02</p>
+        <h2 id="sd-h-next">다음 달 수업 시간표 &amp; 바로 신청</h2>
+        <p className="sd-sec-sub">
+          강사진이 골라 준 수업은 맨 위에 떠요. 요일을 눌러 시간표를 보고, 수업을 톡 누르면 그
+          자리에서 신청됩니다.
+        </p>
+      </div>
+
+      {/* ✨ 다음 달 추천 수업 — 강사진 추천 */}
+      {picked.length > 0 ? (
+        <div className="sd-reco">
+          <div className="sd-reco-head">
+            <b>✨ 다음 달 추천 수업</b>
+            <span>강사진 추천</span>
+          </div>
+          <ul className="sd-reco-list">
+            {picked.map((c) => (
+              <li key={c.id}>
+                <button
+                  type="button"
+                  className={`sd-reco-btn${opened(c.id) ? " is-done" : ""}`}
+                  onClick={() => setChosen(c.id)}
+                  aria-expanded={chosen === c.id}
+                >
+                  <span className="sd-reco-day">{DAYS[c.day]}</span>
+                  <span className="sd-reco-text">
+                    <b>{c.name}</b>
+                    <small>
+                      {c.time} · {c.length}
+                      {c.teacher && ` · ${c.teacher}`}
+                    </small>
+                  </span>
+                  <span className="sd-reco-flag">{opened(c.id) ? "신청 완료" : "신청하기"}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p className="sd-note">
+          아직 강사진 추천이 없어요. 강사진이 매달 마지막 주에 다음 달 수업을 골라 둡니다. 아래
+          시간표에서 직접 골라도 됩니다.
+        </p>
+      )}
+
+      {/* 요일별 시간표 — 월~일 */}
+      <div className="sd-days" role="tablist" aria-label="요일별 시간표">
+        {DAYS.map((d, i) => {
+          const marked = classesOfDay(i).some((c) => picked.some((p) => p.id === c.id));
+          return (
+            <button
+              key={d}
+              type="button"
+              role="tab"
+              aria-selected={day === i}
+              className={`sd-day${day === i ? " is-on" : ""}`}
+              onClick={() => setDay(i)}
+            >
+              {d}
+              {marked && <i aria-hidden="true">✨</i>}
+            </button>
+          );
+        })}
+      </div>
+
+      <ul className="sd-cls">
+        {rows.map((c) => {
+          const isPick = picked.some((p) => p.id === c.id);
+          const done = opened(c.id);
+          return (
+            <li key={c.id}>
+              <button
+                type="button"
+                className={`sd-cls-btn${chosen === c.id ? " is-on" : ""}${done ? " is-done" : ""}`}
+                onClick={() => setChosen(chosen === c.id ? null : c.id)}
+                aria-expanded={chosen === c.id}
+              >
+                <span className="sd-cls-time">{c.time}</span>
+                <span className="sd-cls-name">
+                  {isPick && <i aria-label="강사진 추천">✨</i>}
+                  {c.name}
+                  <small>
+                    {c.length}
+                    {c.note && ` · ${c.note}`}
+                    {c.teacher && ` · ${c.teacher}`}
+                  </small>
+                </span>
+                <span className={`sd-cls-flag${done ? " is-done" : ""}`}>
+                  {done ? "신청 완료" : "신청"}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="sd-tt-stamp">{TIMETABLE_STAMP} 시간표 · 시간과 강사는 학원 사정에 따라 바뀔 수 있어요.</p>
+
+      {/* 수업을 누르면 그 자리에서 열리는 신청 카드 */}
+      {chosenClass && (
+        <div className="sd-apply" id="sd-apply">
+          <div className="sd-apply-head">
+            <div>
+              <p className="sd-apply-day">
+                {DAYS[chosenClass.day]}요일 {chosenClass.time}
+              </p>
+              <h3>{chosenClass.name}</h3>
+              <p className="sd-apply-when">
+                {chosenClass.length}
+                {chosenClass.note && ` · ${chosenClass.note}`}
+                {chosenClass.teacher && ` · ${chosenClass.teacher}`}
+              </p>
+            </div>
+            <button type="button" className="sd-apply-close" onClick={() => setChosen(null)}>
+              접기
+            </button>
+          </div>
+
+          {opened(chosenClass.id) ? (
+            <p className="sd-applied">
+              신청 접수 완료 ✓ 원장님 화면에 「다음 달 신청 완료」로 표시됩니다. 확정과 결제는
+              학원에서 따로 안내드려요.
+            </p>
+          ) : (
+            <>
+              <div className="sd-apply-row">
+                <label className="sd-apply-field">
+                  <span>이름</span>
+                  <input
+                    className="sd-apply-input"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="수강생 이름"
+                    aria-label="신청 이름"
+                  />
+                </label>
+                <label className="sd-apply-field">
+                  <span>연락처 (선택)</span>
+                  <input
+                    className="sd-apply-input"
+                    type="tel"
+                    inputMode="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="010-0000-0000"
+                    aria-label="신청 연락처"
+                  />
+                </label>
+              </div>
+              <div className="sd-apply-actions">
+                <button type="button" className="sd-apply-btn" onClick={apply} disabled={!name.trim()}>
+                  이 수업 수강신청
+                </button>
+                <a className="sd-apply-link" href={APPLY_FORM_URL} target="_blank" rel="noopener noreferrer">
+                  구글폼으로 신청서 보내기
+                </a>
+                <a className="sd-apply-link" href={TALKTALK_URL} target="_blank" rel="noopener noreferrer">
+                  톡톡으로 물어보기
+                </a>
+              </div>
+              <p className="sd-apply-note">
+                신청하면 원장님 화면에 바로 보입니다. 결제는 학원에서 안내드려요.
+              </p>
+            </>
+          )}
+        </div>
+      )}
+    </section>
+  );
 }
 
 /* ───────────── 화면 ───────────── */
@@ -148,7 +364,7 @@ export function StudentView() {
     setFlash(null);
   };
 
-  /* 6개월 · 1년 후 꿈 — 7단계 여정 안에서 그 자리에 열린다 */
+  /* 6개월 · 1년 후 꿈 — 수업 플로우 안에서 그 자리에 열린다 */
   const dreamPanel = (
     <div className="sd-dream-panel" id="sd-dream-panel" role="group" aria-labelledby="sd-dream-title">
       <h3 id="sd-dream-title">🌟 6개월 후, 1년 후 꿈꾸는 나의 모습은?</h3>
@@ -221,6 +437,7 @@ export function StudentView() {
             지금 이 시간의 빛나는 순간과 앞으로의 멋진 인생을 기록합니다.
           </p>
           <p className="sd-sub">
+            {profile.pre ? "원데이 체험 후 · " : ""}
             {stage.name} · {stage.period}
             {profile.progress && (
               <>
@@ -275,10 +492,13 @@ export function StudentView() {
           </div>
         </section>
 
-        {/* 02 고민 포인트 & 성장일기 */}
+        {/* 02 · 다음 달 수업 시간표 & 바로 신청 */}
+        <NextMonthSection key={activeId} studentId={activeId} studentName={profile.name} />
+
+        {/* 03 고민 포인트 & 성장일기 */}
         <section className="sd-sec" id="diary" aria-labelledby="sd-h-diary">
           <div className="sd-sec-head">
-            <p className="sd-step-no">02</p>
+            <p className="sd-step-no">03</p>
             <h2 id="sd-h-diary">나의 고민 포인트 &amp; 성장일기</h2>
             <p className="sd-sec-sub">
               요즘 걸리는 점을 적어 두면 원장님이 다음 수업에서 같이 봐요. 한 줄 일기도 남겨 보세요.
@@ -357,34 +577,35 @@ export function StudentView() {
           </div>
         </section>
 
-        {/* 03 유튜브 시연영상 */}
+        {/* 04 유튜브 시연영상 */}
         <section className="sd-sec" id="video" aria-labelledby="sd-h-video">
           <div className="sd-sec-head">
-            <p className="sd-step-no">03</p>
+            <p className="sd-step-no">04</p>
             <h2 id="sd-h-video">유튜브 시연영상</h2>
             <p className="sd-sec-sub">원장님의 시연을 영상으로 다시 봐요. 연습 전에 한 번이면 충분합니다.</p>
           </div>
           <DemoVideo variant="student" />
         </section>
 
-        {/* 04 감사카드 */}
+        {/* 05 감사카드 */}
         <section className="sd-sec" id="thanks" aria-labelledby="sd-h-thanks">
           <div className="sd-sec-head">
-            <p className="sd-step-no">04</p>
+            <p className="sd-step-no">05</p>
             <h2 id="sd-h-thanks">감사카드</h2>
             <p className="sd-sec-sub">고마운 사람에게 마음을 보내면, 정모 때 추첨으로 선물이 찾아갑니다.</p>
           </div>
           <ThanksBox from={profile.name} />
         </section>
 
-        {/* 나의 7단계 여정 — 단계를 누르면 「6개월 · 1년 후 꿈」이 그 자리에 열린다 */}
-        <section className="sd-sec" id="journey" aria-labelledby="sd-h-journey">
+        {/* + 엘땅고 수업 플로우 — 단계를 누르면 「6개월 · 1년 후 꿈」이 그 자리에 열린다 */}
+        <section className="sd-sec" id="flow" aria-labelledby="sd-h-flow">
           <div className="sd-sec-head">
             <p className="sd-step-no">+</p>
-            <h2 id="sd-h-journey">나의 7단계 탱고 여정</h2>
+            <h2 id="sd-h-flow">엘땅고 수업 플로우</h2>
             <p className="sd-sec-sub">
-              지금 {profile.stage + 1}단계에 있어요. 단계를 누르면 6개월·1년 후 나의 모습을 그 자리에
-              적어 둘 수 있습니다.
+              정규 과정은 매달 첫주 개강, Level 1부터 Level 6까지 이어집니다. 지금 Level{" "}
+              {profile.stage + 1}에 있어요. 단계를 누르면 6개월·1년 후 나의 모습을 그 자리에 적어 둘
+              수 있습니다.
             </p>
           </div>
 
@@ -414,13 +635,14 @@ export function StudentView() {
           </button>
           {dreamAnchor === "band" && <div className="sd-dream-slot">{dreamPanel}</div>}
 
-          <ol className="sd-journey">
-            {STAGES.map((s, i) => {
+          <p className="sd-flow-label">정규 과정 · 매달 첫주 개강</p>
+          <ol className="sd-flow">
+            {LEVELS.map((l, i) => {
               const state = i < profile.stage ? "done" : i === profile.stage ? "now" : "locked";
               const open = dreamAnchor === i;
               return (
-                <Fragment key={s.key}>
-                  <li className={`sd-step is-${state}${open ? " is-picked" : ""}`}>
+                <Fragment key={l.tag}>
+                  <li className={`sd-step sd-flow-step is-${state}${open ? " is-picked" : ""}`}>
                     <button
                       type="button"
                       className="sd-step-btn"
@@ -431,10 +653,18 @@ export function StudentView() {
                       <span className="sd-step-num" aria-hidden="true">
                         {state === "done" ? "✓" : i + 1}
                       </span>
-                      <span className="sd-step-name">{s.name}</span>
-                      <span className="sd-step-period">{s.period}</span>
+                      <span className="sd-step-name">
+                        {l.tag} · {l.name}
+                      </span>
+                      <span className="sd-step-period">{l.period}</span>
                       <span className="sd-step-state">
-                        {state === "done" ? "마쳤어요" : state === "now" ? "지금 여기" : "다음 목표"}
+                        {state === "done"
+                          ? "마쳤어요"
+                          : state === "now"
+                            ? profile.pre
+                              ? "곧 시작"
+                              : "지금 여기"
+                            : "다음 목표"}
                       </span>
                     </button>
                   </li>
@@ -443,6 +673,36 @@ export function StudentView() {
               );
             })}
           </ol>
+
+          {/* 옆 트랙 — 트레이닝 클래스 · 특강 · 소그룹 클리닉 */}
+          <p className="sd-flow-label">옆 트랙 · 정규 과정과 따로 열립니다</p>
+          <div className="sd-tracks">
+            {TRACKS.map((t) => (
+              <div className="sd-track" key={t.key}>
+                <div className="sd-track-head">
+                  <b>
+                    {t.icon} {t.title}
+                  </b>
+                  <span>{t.sub}</span>
+                </div>
+                <ul className="sd-track-items">
+                  {t.items.map((it, idx) => (
+                    <Fragment key={it.name}>
+                      {idx > 0 && (
+                        <li className="sd-track-sep" aria-hidden="true">
+                          {it.step && t.items[idx - 1].step ? "→" : "·"}
+                        </li>
+                      )}
+                      <li className="sd-track-item">
+                        {it.name}
+                        <small>{it.period}</small>
+                      </li>
+                    </Fragment>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
 
           <div className="sd-premium">
             <b>＋ {PREMIUM.name}</b>
@@ -455,7 +715,7 @@ export function StudentView() {
           <p>
             서울 서초구 주흥길 12, 2층 · 신논현역 1번 출구 도보 4분 · <a href={TEL}>{TEL_TEXT}</a>
           </p>
-          <p className="sd-foot-copy">수강생 개인 링크입니다. 검색에는 노출되지 않습니다. · 심플 v3</p>
+          <p className="sd-foot-copy">수강생 개인 링크입니다. 검색에는 노출되지 않습니다. · 심플 v4</p>
         </footer>
       </div>
     </main>
