@@ -14,6 +14,18 @@
   --sd-gold-soft: #f7ecd4;
   --sd-line: #e8e3d9;
   --sd-muted: #6e6c66;
+  /* 공용 조각(checkup-sheet)이 .ck-card 밖에서도 같은 색을 쓰도록 */
+  --ck-paper: #fbf9f5;
+  --ck-cream: #f3efe6;
+  --ck-ink: #1c1c1a;
+  --ck-green: #0f3d31;
+  --ck-green-soft: #e7efe9;
+  --ck-gold: #c8912f;
+  --ck-gold-soft: #f7ecd4;
+  --ck-rose: #9b2f3a;
+  --ck-rose-soft: #fbe7e9;
+  --ck-line: #e8e3d9;
+  --ck-muted: #6e6c66;
   --sd-pad: 20px;
   --sd-wrap: 860px;
   background: var(--sd-paper);
@@ -313,7 +325,7 @@ body:has(.sd) {
   color: #9b2f3a;
 }
 
-/* 꿈꾸는 나의 모습 */
+/* 꿈꾸는 나의 모습 (7단계 여정 안에서 열린다) */
 
 .sd-dream-grid {
   display: grid;
@@ -338,25 +350,177 @@ body:has(.sd) {
   margin-right: 4px;
 }
 
+.sd-dreamband {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 13px;
+  border: 1px solid #f0e2c4;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sd-dreamband:hover {
+  border-color: var(--sd-gold);
+}
+
+.sd-dreamband:focus-visible {
+  outline: 2px solid var(--sd-green);
+  outline-offset: 2px;
+}
+
+.sd-dreamband.is-open {
+  border-color: var(--sd-gold);
+  background: #fffdf7;
+}
+
+.sd-dreamband-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sd-dreamband-top b {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #7a5410;
+}
+
+.sd-dreamband-chip {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--sd-green-soft);
+  color: var(--sd-green);
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sd-dreamband-line {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4a4842;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sd-dreamband-line i {
+  font-style: normal;
+  margin-right: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #8a5a10;
+}
+
+.sd-dreamband-sample {
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: #a9a6a0;
+}
+
+.sd-dream-slot {
+  list-style: none;
+  min-width: 0;
+}
+
+.sd-dream-panel {
+  display: grid;
+  gap: 8px;
+  margin-top: 2px;
+  padding: 13px;
+  border: 1px solid var(--sd-gold);
+  border-radius: 12px;
+  background: #fffdf7;
+  min-width: 0;
+}
+
+.sd-dream-panel h3 {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--sd-green);
+}
+
+.sd-dream-sub {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--sd-muted);
+}
+
+.sd-dream-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.sd-dream-close {
+  margin-left: auto;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #a9a6a0;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sd-dream-close:hover {
+  color: var(--sd-green);
+}
+
 /* ───────────── 7단계 여정 ───────────── */
 
 .sd-journey {
   display: grid;
   gap: 6px;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .sd-step {
+  display: block;
+  min-width: 0;
+}
+
+.sd-step-btn {
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 9px;
+  width: 100%;
+  min-width: 0;
   padding: 10px 12px;
   border: 1px solid var(--sd-line);
   border-radius: 10px;
   background: #fff;
+  color: inherit;
+  font: inherit;
   font-size: 13px;
-  min-width: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sd-step-btn:hover {
+  border-color: #cfc9bd;
+}
+
+.sd-step-btn:focus-visible {
+  outline: 2px solid var(--sd-green);
+  outline-offset: 2px;
 }
 
 .sd-step-num {
@@ -397,7 +561,7 @@ body:has(.sd) {
   color: var(--sd-green);
 }
 
-.sd-step.is-now {
+.sd-step.is-now .sd-step-btn {
   border-color: var(--sd-green);
   background: var(--sd-green-soft);
 }
@@ -412,8 +576,16 @@ body:has(.sd) {
   font-weight: 800;
 }
 
-.sd-step.is-locked {
+.sd-step.is-locked .sd-step-btn {
   opacity: 0.62;
+}
+
+.sd-step.is-picked .sd-step-btn,
+.sd-step.is-locked.is-picked .sd-step-btn {
+  opacity: 1;
+  border-color: var(--sd-gold);
+  background: #fffaf0;
+  box-shadow: 0 0 0 2px var(--sd-gold-soft);
 }
 
 .sd-premium {
@@ -491,12 +663,12 @@ body:has(.sd) {
     grid-template-columns: 1fr;
   }
 
-  .sd-step {
+  .sd-step-btn {
     grid-template-columns: 24px minmax(0, 1fr) auto;
     gap: 7px 8px;
   }
 
-  .sd-step-state {
+  .sd-step-btn .sd-step-state {
     grid-column: 2 / -1;
     font-size: 10.5px;
   }
