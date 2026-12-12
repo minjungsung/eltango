@@ -459,6 +459,11 @@ body:has(.st) {
   overflow-x: auto;
   padding-bottom: 3px;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.st-rail::-webkit-scrollbar {
+  display: none;
 }
 
 .st-rail-item {
