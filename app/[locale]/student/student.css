@@ -673,3 +673,572 @@ body:has(.sd) {
     font-size: 10.5px;
   }
 }
+
+/* ============================================================
+   수업 플로우 · 다음 달 시간표 · 바로 신청 (심플 v4)
+   ============================================================ */
+
+.sd-note {
+  margin-top: 10px;
+  padding: 11px 13px;
+  border: 1px dashed #d9d4c9;
+  border-radius: 11px;
+  background: #fff;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--sd-muted);
+}
+
+/* ── 수업 플로우 ── */
+
+.sd-flow-label {
+  margin-top: 14px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--sd-green);
+}
+
+.sd-flow {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.sd-flow-step {
+  position: relative;
+  padding-left: 18px;
+}
+
+.sd-flow-step::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: -6px;
+  bottom: -6px;
+  width: 1px;
+  background: var(--sd-line);
+}
+
+.sd-flow-step:first-child::before {
+  top: 14px;
+}
+
+.sd-flow-step:last-child::before {
+  bottom: auto;
+  height: 14px;
+}
+
+.sd-tracks {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sd-track {
+  padding: 11px 13px;
+  border: 1px solid var(--sd-line);
+  border-radius: 11px;
+  background: #fff;
+  min-width: 0;
+}
+
+.sd-track-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.sd-track-head b {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sd-track-head span {
+  font-size: 11px;
+  color: var(--sd-muted);
+}
+
+.sd-track-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+  margin-top: 7px;
+}
+
+.sd-track-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--sd-cream);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sd-track-item small {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--sd-muted);
+}
+
+.sd-track-sep {
+  font-size: 11px;
+  color: #a9a6a0;
+}
+
+/* ── ✨ 다음 달 추천 수업 ── */
+
+.sd-reco {
+  margin-top: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--sd-gold);
+  border-radius: 13px;
+  background: #fffdf7;
+  box-shadow: 0 0 0 3px var(--sd-gold-soft);
+  min-width: 0;
+}
+
+.sd-reco-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.sd-reco-head b {
+  font-size: 14px;
+  font-weight: 800;
+  color: #7a5410;
+  letter-spacing: -0.01em;
+}
+
+.sd-reco-head span {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--sd-gold);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.sd-reco-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.sd-reco-btn {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #e3d6b6;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sd-reco-btn:hover {
+  border-color: var(--sd-gold);
+}
+
+.sd-reco-btn:focus-visible {
+  outline: 2px solid var(--sd-green);
+  outline-offset: 2px;
+}
+
+.sd-reco-day {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sd-gold-soft);
+  color: #7a5410;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.sd-reco-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sd-reco-text b {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.sd-reco-text small {
+  font-size: 11.5px;
+  color: var(--sd-muted);
+}
+
+.sd-reco-flag {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--sd-green);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sd-reco-btn.is-done .sd-reco-flag {
+  background: var(--sd-green-soft);
+  color: var(--sd-green);
+}
+
+/* ── 요일 칩 · 시간표 ── */
+
+.sd-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.sd-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 1px;
+  padding: 7px 0 6px;
+  border: 1px solid var(--sd-line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--sd-muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sd-day i {
+  font-size: 8px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.sd-day.is-on {
+  border-color: var(--sd-green);
+  background: var(--sd-green);
+  color: #fff;
+}
+
+.sd-cls {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.sd-cls-btn {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--sd-line);
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sd-cls-btn:hover {
+  border-color: #cfc9bd;
+}
+
+.sd-cls-btn:focus-visible {
+  outline: 2px solid var(--sd-green);
+  outline-offset: 2px;
+}
+
+.sd-cls-btn.is-on {
+  border-color: var(--sd-green);
+  background: var(--sd-green-soft);
+}
+
+.sd-cls-btn.is-done {
+  background: #f7fbf8;
+}
+
+.sd-cls-time {
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--sd-green);
+  font-variant-numeric: tabular-nums;
+}
+
+.sd-cls-name {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sd-cls-name i {
+  margin-right: 3px;
+  font-style: normal;
+  font-size: 10px;
+}
+
+.sd-cls-name small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sd-muted);
+}
+
+.sd-cls-flag {
+  padding: 4px 9px;
+  border: 1px solid var(--sd-line);
+  border-radius: 999px;
+  color: var(--sd-muted);
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sd-cls-flag.is-done {
+  border-color: var(--sd-green);
+  background: var(--sd-green-soft);
+  color: var(--sd-green);
+}
+
+.sd-tt-stamp {
+  margin-top: 7px;
+  font-size: 10.5px;
+  color: #a9a6a0;
+}
+
+/* ── 바로 신청 카드 ── */
+
+.sd-apply {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 14px;
+  border: 1px solid var(--sd-gold);
+  border-radius: 13px;
+  background: #fffdf7;
+  min-width: 0;
+}
+
+.sd-apply-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sd-apply-day {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #7a5410;
+}
+
+.sd-apply h3 {
+  margin-top: 3px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--sd-green);
+}
+
+.sd-apply-when {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--sd-muted);
+}
+
+.sd-apply-close {
+  flex: none;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #a9a6a0;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sd-apply-close:hover {
+  color: var(--sd-green);
+}
+
+.sd-apply-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sd-apply-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sd-apply-field span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sd-muted);
+}
+
+.sd-apply-input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--sd-line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--sd-ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.sd-apply-input:focus-visible {
+  outline: 2px solid var(--sd-green);
+  outline-offset: 1px;
+}
+
+.sd-apply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sd-apply-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 9px;
+  background: var(--sd-green);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.sd-apply-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sd-apply-link {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--sd-green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sd-apply-note {
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--sd-muted);
+}
+
+.sd-applied {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--sd-green-soft);
+  color: var(--sd-green);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .sd-cls-btn {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .sd-cls-btn .sd-cls-flag {
+    padding: 3px 7px;
+    font-size: 9.5px;
+  }
+
+  .sd-cls-name {
+    font-size: 12.5px;
+  }
+
+  .sd-reco-btn {
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .sd-reco-btn .sd-reco-flag {
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+
+  .sd-reco-text b {
+    font-size: 12.5px;
+  }
+
+  .sd-apply-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* 플로우 단계는 폰에서도 한 줄에 — 기간과 상태를 오른쪽에 세로로 */
+  .sd-step-btn {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 2px 8px;
+    padding: 9px 11px;
+  }
+
+  .sd-step-btn .sd-step-num,
+  .sd-step-btn .sd-step-name {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .sd-step-btn .sd-step-period {
+    grid-column: 3;
+    grid-row: 1;
+    font-size: 10.5px;
+    text-align: right;
+  }
+
+  .sd-flow-step.is-locked .sd-step-period {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  /* 아직 오지 않은 단계는 「다음 목표」를 빼고 한 줄로 */
+  .sd-flow-step.is-locked .sd-step-state {
+    display: none;
+  }
+
+  .sd-step-btn .sd-step-state {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+    font-size: 10px;
+  }
+}

@@ -3,6 +3,17 @@
 import { useState } from "react";
 import { AreaChecks, BeforeAfter, DemoVideo, ThanksBoard, ThreeWay } from "./checkup-sheet";
 import { stamp, useConcern, useDiary, useDream } from "./checkup-core";
+import {
+  DAYS,
+  LEVELS,
+  TIMETABLE_STAMP,
+  classById,
+  classesOfDay,
+  todayDay,
+  useApps,
+  usePicks,
+  type DanceClass,
+} from "./program";
 import "./checkup-sheet.css";
 
 /* ============================================================
@@ -23,19 +34,15 @@ const TEL_TEXT = "0507-1404-9899";
 const ATTENDANCE_URL = "https://eltango.deed.page/";
 const RENTAL_URL = "/rental";
 
-/* ───────────── 7단계 로드맵 (원장님 확정 순서·기간) ───────────── */
+/* ───────────── 수업 플로우 (정규 과정 Level 1~6) ───────────── */
 
 type Stage = { key: string; name: string; period: string };
 
-const STAGES: Stage[] = [
-  { key: "oneday", name: "원데이 체험", period: "90분" },
-  { key: "lv1", name: "초급 레벨1", period: "4주" },
-  { key: "lv2", name: "초중급 레벨2", period: "4개월" },
-  { key: "lv3", name: "중급 레벨3", period: "6개월" },
-  { key: "elf", name: "소그룹 엘프", period: "6개월" },
-  { key: "eldorado", name: "엘도라도 전문과정", period: "1년" },
-  { key: "intensive", name: "엘도라도 인텐시브", period: "1년+" },
-];
+const STAGES: Stage[] = LEVELS.map((l) => ({
+  key: `lv${l.no + 1}`,
+  name: `${l.tag} ${l.name}`,
+  period: l.period,
+}));
 
 const PREMIUM = { name: "프리미엄 개인레슨", period: "상시" };
 
@@ -56,7 +63,7 @@ const STUDENTS: Student[] = [
     id: "roni",
     name: "로니",
     initial: "로",
-    stage: 1,
+    stage: 0,
     since: "2026.11.12",
     progress: { done: 2, total: 4, unit: "주" },
   },
@@ -64,7 +71,7 @@ const STUDENTS: Student[] = [
     id: "byeoldabang",
     name: "별다방",
     initial: "별",
-    stage: 4,
+    stage: 2,
     since: "2026.06.02",
     progress: { done: 6, total: 6, unit: "개월" },
   },
@@ -72,7 +79,7 @@ const STUDENTS: Student[] = [
     id: "ruth",
     name: "루쓰",
     initial: "루",
-    stage: 5,
+    stage: 3,
     since: "2026.03.09",
     progress: { done: 8, total: 12, unit: "개월" },
   },
@@ -97,6 +104,135 @@ const TABS: { key: TabKey; icon: string; label: string; sub: string }[] = [
 ];
 
 /* ───────────── 화면 ───────────── */
+
+/* ───────────── 다음 달 추천 수업 (매달 마지막 주) ───────────── */
+
+function RecoSection({ studentId, studentName }: { studentId: string; studentName: string }) {
+  const picks = usePicks(studentId);
+  const apps = useApps(studentId);
+  const [day, setDay] = useState(() => todayDay());
+
+  const list = classesOfDay(day);
+  const picked = picks.value
+    .map((id) => classById(id))
+    .filter((c): c is DanceClass => Boolean(c));
+  const appliedIds = apps.value.map((a) => a.classId);
+  const appliedClasses = appliedIds
+    .map((id) => classById(id))
+    .filter((c): c is DanceClass => Boolean(c));
+
+  return (
+    <section className="st-reco" aria-labelledby="st-reco-h">
+      <div className="st-reco-head">
+        <div>
+          <h4 id="st-reco-h">🗓️ 다음 달 추천 수업</h4>
+          <p className="st-reco-sub">
+            매달 마지막 주 · 다음 달 수강 가능한 수업을 눌러 추천해 주세요. 한 번 더 누르면
+            해제됩니다.
+          </p>
+        </div>
+        <span className="st-reco-count">추천 {picked.length}개</span>
+      </div>
+
+      {/* 요일 칩 — 월~일 */}
+      <div className="st-days" role="tablist" aria-label="요일별 시간표">
+        {DAYS.map((d, i) => (
+          <button
+            key={d}
+            type="button"
+            role="tab"
+            aria-selected={day === i}
+            className={`st-day${day === i ? " is-on" : ""}`}
+            onClick={() => setDay(i)}
+          >
+            {d}
+            <small>{classesOfDay(i).length}</small>
+          </button>
+        ))}
+      </div>
+
+      {/* 그 요일 수업 — 누르면 추천 / 해제 */}
+      <ul className="st-cls">
+        {list.map((c) => {
+          const on = picks.value.includes(c.id);
+          const applied = appliedIds.includes(c.id);
+          return (
+            <li key={c.id}>
+              <button
+                type="button"
+                className={`st-cls-btn${on ? " is-on" : ""}`}
+                aria-pressed={on}
+                onClick={() => picks.toggle(c.id)}
+              >
+                <span className="st-cls-time">{c.time}</span>
+                <span className="st-cls-name">
+                  {c.name}
+                  <small>
+                    {c.length}
+                    {c.note && ` · ${c.note}`}
+                    {c.teacher && ` · ${c.teacher}`}
+                  </small>
+                </span>
+                <span className={`st-cls-flag${applied ? " is-applied" : ""}`}>
+                  {applied ? "신청 완료" : on ? "추천 ✓" : "＋ 추천"}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <p className="st-reco-base">{TIMETABLE_STAMP} 시간표 기준 · 강사가 없는 칸은 상담 후 확정합니다.</p>
+
+      {picked.length > 0 && (
+        <div className="st-reco-picked">
+          <b>추천한 수업</b>
+          <ul>
+            {picked.map((c) => (
+              <li key={c.id}>
+                <span>
+                  {DAYS[c.day]} {c.time} · {c.name}
+                </span>
+                <button type="button" onClick={() => picks.toggle(c.id)} aria-label={`${c.name} 추천 해제`}>
+                  해제
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="st-reco-note">
+            {studentName} 님 화면 맨 위에 <b>✨ 다음 달 추천 수업(강사진 추천)</b>으로 바로 뜹니다.
+          </p>
+        </div>
+      )}
+
+      {appliedClasses.length > 0 && (
+        <div className="st-apps">
+          <b>📥 다음 달 신청 완료 {appliedClasses.length}건</b>
+          <ul>
+            {apps.value.map((a) => {
+              const c = classById(a.classId);
+              if (!c) return null;
+              return (
+                <li key={a.classId}>
+                  <span className="st-apps-cls">
+                    {DAYS[c.day]} {c.time} · {c.name}
+                  </span>
+                  <small>
+                    {a.name}
+                    {a.phone ? ` · ${a.phone}` : ""} · {a.at} 접수
+                  </small>
+                  <button type="button" onClick={() => apps.remove(a.classId)}>
+                    지우기
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}
 
 export function StaffView() {
   const [tab, setTab] = useState<TabKey>("attendance");
@@ -270,7 +406,7 @@ export function StaffView() {
                         </small>
                       </span>
                       <span className="st-person-step" aria-hidden="true">
-                        {s.stage + 1}/7
+                        {s.stage + 1}/6
                       </span>
                     </button>
                   );
@@ -312,9 +448,9 @@ export function StaffView() {
                 {/* 7단계 현재 위치 (간단히) */}
                 <div className="st-rail-wrap">
                   <div className="st-rail-head">
-                    <b>7단계 성장 위치</b>
+                    <b>수업 플로우 위치</b>
                     <span>
-                      현재 {student.stage + 1}단계 · {stage.name}
+                      지금 Level {student.stage + 1} · {LEVELS[student.stage].name}
                     </span>
                   </div>
                   <ol className="st-rail">
@@ -332,13 +468,16 @@ export function StaffView() {
                     })}
                   </ol>
                   <p className="st-rail-scroll" aria-hidden="true">
-                    옆으로 밀면 7단계가 모두 보입니다 →
+                    옆으로 밀면 Level 1~6이 모두 보입니다 →
                   </p>
                   <p className="st-premium">
                     <span aria-hidden="true">＋</span> {PREMIUM.name} — 단계와 상관없이 언제든
                     추가할 수 있습니다.
                   </p>
                 </div>
+
+                {/* 2 · 다음 달 추천 수업 — 매달 마지막 주에 강사가 눌러 둔다 */}
+                <RecoSection studentId={student.id} studentName={student.name} />
 
                 {/* 1 · 이달의 기록 — 4대 항목 · 3갈래 기록 · Before/After 를 한 카드로 */}
                 <div className="ck-card ck-merged">
