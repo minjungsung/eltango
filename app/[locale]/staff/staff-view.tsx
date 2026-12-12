@@ -10,7 +10,7 @@ import "./checkup-sheet.css";
 
    강사가 카톡으로 받은 링크 하나로 세 가지를 바로 오간다.
      ① 모바일 출석부  ② 대관 일정표
-     ③ 수강생 관리 — 4대 항목 · 3갈래 진단 + Before/After 10초 영상 ·
+     ③ 수강생 관리 — 4대 항목 · 3갈래 기록 + Before/After 10초 영상(한 카드) ·
         수강생 고민 포인트 · 유튜브 시연영상 · 정모 추첨 감사카드
 
    화면에 남기는 것은 위 네 가지(+감사카드)뿐이다.
@@ -236,8 +236,8 @@ export function StaffView() {
               <div>
                 <h2>💃 수강생 관리</h2>
                 <p>
-                  수강생의 지금을 네 항목으로 함께 보고, 이달에 빛난 순간과 10초 영상을 남깁니다.
-                  수강생이 직접 적은 고민·성장일기·꿈도 여기에서 같이 봅니다.
+                  수강생의 지금을 네 항목으로 함께 보고, 이달에 빛난 순간과 10초 영상을 한 카드에
+                  남깁니다. 수강생이 직접 적은 고민·성장일기·꿈도 여기에서 같이 봅니다.
                 </p>
               </div>
             </div>
@@ -340,12 +340,12 @@ export function StaffView() {
                   </p>
                 </div>
 
-                {/* 1 · 4대 항목 */}
-                <AreaChecks id={student.id} variant="staff" />
-
-                {/* 2 · 3갈래 진단 + Before/After 10초 영상 */}
-                <ThreeWay id={student.id} variant="staff" />
-                <BeforeAfter id={student.id} variant="staff" />
+                {/* 1 · 이달의 기록 — 4대 항목 · 3갈래 기록 · Before/After 를 한 카드로 */}
+                <div className="ck-card ck-merged">
+                  <AreaChecks id={student.id} variant="staff" />
+                  <ThreeWay id={student.id} variant="staff" />
+                  <BeforeAfter id={student.id} variant="staff" />
+                </div>
 
                 {/* 3 · 수강생 고민 포인트 & 성장일기 */}
                 <section className="st-side">

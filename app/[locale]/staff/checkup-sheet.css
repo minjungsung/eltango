@@ -54,6 +54,56 @@
   text-decoration: none;
 }
 
+/* ───────────── 한 카드로 합친 부분들 (4대 항목 · 3갈래 기록 · Before & After) ───────────── */
+
+.ck-merged {
+  padding: 16px;
+}
+
+.ck-merged > .ck-part {
+  margin-top: 0;
+  padding: 0 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ck-merged > .ck-part + .ck-part {
+  padding-top: 14px;
+  border-top: 1px dashed var(--ck-line);
+}
+
+.ck-merged > .ck-part:last-child {
+  padding-bottom: 0;
+}
+
+.ck-part > .ck-head {
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.ck-part > .ck-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  letter-spacing: -0.015em;
+}
+
+.ck-part > .ck-head p {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ck-part-note {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ck-muted);
+  white-space: nowrap;
+}
+
 /* ───────────── 카드 머리 ───────────── */
 
 .ck-head {
@@ -79,12 +129,6 @@
   color: var(--ck-muted);
 }
 
-.ck-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
 .ck-save-note,
 .ck-count {
   flex: none;
@@ -104,92 +148,113 @@
   margin: 16px 0 8px;
 }
 
-/* ───────────── 상태 칩 ───────────── */
+/* ───────────── 4대 항목 — 한 줄 칩 바 ───────────── */
 
-.ck-chip {
-  display: inline-flex;
-  align-items: center;
-  height: 24px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
+.ck-areabar {
+  padding-bottom: 12px;
 }
 
-.ck-chip.is-steady {
+.ck-areabar-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ck-areachip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 5px 4px;
+  border: 1px solid var(--ck-line);
+  border-radius: 10px;
+  background: var(--ck-paper);
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ck-areachip b {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ck-areachip small {
+  display: block;
+  max-width: 100%;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--ck-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ck-areachip.is-steady {
   background: var(--ck-green-soft);
+  border-color: #cfe0d5;
   color: var(--ck-green);
 }
 
-.ck-chip.is-wobbly {
+.ck-areachip.is-wobbly {
   background: var(--ck-gold-soft);
+  border-color: #eddbb4;
   color: #8a5a10;
 }
 
-.ck-chip.is-focus {
+.ck-areachip.is-focus {
   background: var(--ck-rose-soft);
+  border-color: #eed0d4;
   color: var(--ck-rose);
 }
 
-.ck-chip.is-none {
-  background: var(--ck-cream);
+.ck-areachip.is-steady small,
+.ck-areachip.is-wobbly small,
+.ck-areachip.is-focus small {
+  color: currentColor;
+  opacity: 0.8;
+}
+
+button.ck-areachip:hover {
+  border-color: #bfb8aa;
+}
+
+button.ck-areachip:active {
+  transform: translateY(1px);
+}
+
+.ck-areachip:focus-visible {
+  outline: 2px solid var(--ck-green);
+  outline-offset: 1px;
+}
+
+.ck-areabar-meta {
+  margin-top: 7px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #a9a6a0;
+}
+
+.ck-areabar-meta b {
   color: var(--ck-muted);
+  font-weight: 700;
 }
 
-/* ───────────── 4대 항목 ───────────── */
+/* ───────────── 3갈래 진단 (메인) ───────────── */
 
-.ck-areas {
-  display: grid;
-  gap: 8px;
-}
-
-.ck-area {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) auto minmax(0, 1.25fr);
-  align-items: center;
-  gap: 10px 14px;
-  padding: 12px 14px;
-  border: 1px solid var(--ck-line);
-  border-radius: 12px;
-  background: var(--ck-paper);
-  min-width: 0;
-}
-
-.ck-area-name {
-  min-width: 0;
-}
-
-.ck-area-name b {
-  display: block;
-  font-size: 15.5px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.ck-area-name span {
-  display: block;
-  margin-top: 2px;
-  font-size: 12px;
-  line-height: 1.45;
-  color: var(--ck-muted);
-}
-
-.ck-area.is-student {
-  grid-template-columns: 1fr;
-  gap: 8px;
-}
-
-.ck-student-body {
-  min-width: 0;
-}
-
-.ck-student-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+.ck-main > .ck-head h3 {
+  font-size: 16px;
 }
 
 .ck-note {
@@ -201,20 +266,6 @@
 .ck-note.is-center {
   margin-top: 10px;
   text-align: center;
-  color: var(--ck-muted);
-}
-
-.ck-self-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.ck-self-label {
-  font-size: 11.5px;
-  font-weight: 700;
   color: var(--ck-muted);
 }
 
@@ -843,17 +894,12 @@
     border-radius: 12px;
   }
 
+  .ck-merged {
+    padding: 14px;
+  }
+
   .ck-head h3 {
     font-size: 16px;
-  }
-
-  .ck-area {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .ck-area .ck-seg {
-    justify-self: start;
   }
 
   .ck-three {
@@ -894,6 +940,12 @@
 
   .ck-demo-empty-icon {
     width: 54px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ck-areabar-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

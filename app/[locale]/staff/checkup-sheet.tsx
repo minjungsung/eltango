@@ -14,7 +14,6 @@
 import { useEffect, useState } from "react";
 import {
   AREAS,
-  LEVELS,
   THREE_WAY,
   fileSize,
   getBaClip,
@@ -27,7 +26,6 @@ import {
   useBa,
   useCheckup,
   useDemo,
-  useSelfCheck,
   useThanks,
   youtubeId,
   type BaEntry,
@@ -43,108 +41,72 @@ type Variant = "staff" | "student";
 
 const EMPTY_MARK = { level: null as Level | null, memo: "" };
 
-/* ───────────── 4대 항목 ───────────── */
+/* ───────────── 4대 항목 — 한 줄 칩 바 (강사는 누를 때마다 상태가 바뀐다) ───────────── */
+
+/** 누를 때마다 편안해요 → 연습 중 → 함께 챙길 점 → 미기록 */
+const LEVEL_CYCLE: (Level | null)[] = ["steady", "wobbly", "focus", null];
 
 export function AreaChecks({ id, variant }: { id: string; variant: Variant }) {
   const { value, isSample, save } = useCheckup(id);
-  const self = useSelfCheck(id);
 
-  const write = (patch: Partial<SavedCheckup>) => save({ ...value, ...patch });
-
-  const setItem = (areaId: string, patch: Partial<{ level: Level | null; memo: string }>) => {
+  const cycle = (areaId: string) => {
     const current = value.items[areaId] ?? EMPTY_MARK;
-    write({ items: { ...value.items, [areaId]: { ...current, ...patch } } });
+    const at = LEVEL_CYCLE.indexOf(current.level ?? null);
+    const next = LEVEL_CYCLE[(at + 1) % LEVEL_CYCLE.length];
+    save({
+      ...value,
+      items: { ...value.items, [areaId]: { ...current, level: next } },
+    });
   };
 
   const seen = AREAS.filter((a) => value.items[a.id]?.level).length;
 
   return (
-    <section className="ck-card">
-      <header className="ck-head">
-        <div>
-          <h3>4대 항목</h3>
-          <p>
-            {monthLabel(value.month)} · {seen}/4 기록
-            {isSample ? " · 샘플" : value.savedAt ? ` · ${value.savedAt} 저장` : ""}
-          </p>
-        </div>
-        <div className="ck-legend">
-          {LEVELS.map((l) => (
-            <span key={l.key} className={`ck-chip is-${l.key}`}>
-              {l.label}
-            </span>
-          ))}
-        </div>
-      </header>
-
-      <ul className="ck-areas">
+    <section className="ck-card ck-part ck-areabar">
+      <ul className="ck-areabar-row">
         {AREAS.map((area) => {
-          const mark = value.items[area.id] ?? EMPTY_MARK;
-          const own = self.value[area.id] ?? null;
+          const level = value.items[area.id]?.level ?? null;
+          const label = levelLabel(level);
           return (
-            <li key={area.id} className={`ck-area${variant === "student" ? " is-student" : ""}`}>
-              <div className="ck-area-name">
-                <b>{area.name}</b>
-                <span>{area.base}</span>
-              </div>
-
+            <li key={area.id}>
               {variant === "staff" ? (
-                <>
-                  <div className="ck-seg" role="group" aria-label={`${area.name} 상태`}>
-                    {LEVELS.map((l) => (
-                      <button
-                        key={l.key}
-                        type="button"
-                        className={`ck-seg-btn is-${l.key}${mark.level === l.key ? " is-on" : ""}`}
-                        aria-pressed={mark.level === l.key}
-                        onClick={() => setItem(area.id, { level: mark.level === l.key ? null : l.key })}
-                      >
-                        {l.label}
-                      </button>
-                    ))}
-                  </div>
-                  <input
-                    className="ck-memo"
-                    type="text"
-                    value={mark.memo}
-                    onChange={(e) => setItem(area.id, { memo: e.target.value })}
-                    placeholder="한 줄 메모 (수강생 화면에 그대로 보여요)"
-                    aria-label={`${area.name} 메모`}
-                  />
-                </>
+                <button
+                  type="button"
+                  className={`ck-areachip is-${level ?? "none"}`}
+                  aria-label={`${area.name} — 지금 ${label}. 눌러서 바꾸기`}
+                  onClick={() => cycle(area.id)}
+                >
+                  <b>{area.name}</b>
+                  <small>{label}</small>
+                </button>
               ) : (
-                <div className="ck-student-body">
-                  <div className="ck-student-row">
-                    <span className={`ck-chip is-${mark.level ?? "none"}`}>{levelLabel(mark.level)}</span>
-                    {mark.memo && <p className="ck-note">“{mark.memo}”</p>}
-                  </div>
-                  <div className="ck-self-row">
-                    <span className="ck-self-label">내가 느끼기엔</span>
-                    <div className="ck-seg is-small" role="group" aria-label={`${area.name} 셀프 체크`}>
-                      {LEVELS.map((l) => (
-                        <button
-                          key={l.key}
-                          type="button"
-                          className={`ck-seg-btn is-${l.key}${own === l.key ? " is-on" : ""}`}
-                          aria-pressed={own === l.key}
-                          onClick={() => self.toggle(area.id, l.key)}
-                        >
-                          {l.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                <span className={`ck-areachip is-${level ?? "none"}`}>
+                  <b>{area.name}</b>
+                  <small>{label}</small>
+                </span>
               )}
             </li>
           );
         })}
       </ul>
+      <p className="ck-areabar-meta">
+        {variant === "staff" ? (
+          <>
+            칩을 누를 때마다 편안해요 → 연습 중 → 함께 챙길 점 → 미기록 순서로 바뀝니다.
+            {isSample ? " · 샘플" : value.savedAt ? ` · ${value.savedAt} 저장` : ""}
+          </>
+        ) : (
+          <>
+            {monthLabel(value.month)} · {seen}/4 기록
+            {isSample ? " · 샘플" : value.savedAt ? ` · ${value.savedAt} 저장` : ""}
+          </>
+        )}
+      </p>
     </section>
   );
 }
 
-/* ───────────── 3갈래 진단 ───────────── */
+/* ───────────── 3갈래 진단 (이 카드의 메인) ───────────── */
 
 export function ThreeWay({ id, variant }: { id: string; variant: Variant }) {
   const { value, isSample, save } = useCheckup(id);
@@ -152,15 +114,10 @@ export function ThreeWay({ id, variant }: { id: string; variant: Variant }) {
   const write = (patch: Partial<SavedCheckup>) => save({ ...value, ...patch });
 
   return (
-    <section className="ck-card">
+    <section className="ck-card ck-part ck-main">
       <header className="ck-head">
         <div>
           <h3>3갈래 진단</h3>
-          <p>
-            {variant === "staff"
-              ? "오늘 빛난 순간, 한 달 사이 달라진 몸, 다음에 같이 기대할 것 — 세 줄이면 충분합니다."
-              : "원장님이 이번 달 우리 수업에서 본 것을 세 갈래로 적어 두었어요."}
-          </p>
         </div>
         {variant === "staff" && (
           <span className="ck-save-note">
@@ -402,12 +359,12 @@ export function BeforeAfter({ id, variant }: { id: string; variant: Variant }) {
   const clearSlot = (slot: BaSlot) => save({ ...value, [slot]: { url: "", name: "", size: 0, at: "" } });
 
   return (
-    <section className="ck-card">
+    <section className="ck-card ck-part">
       <header className="ck-head">
         <div>
           <h3>Before &amp; After</h3>
-          <p>한 달에 한 번, 10초 영상으로 남겨요. 두 편을 나란히 두고 보면 달라진 게 보입니다.</p>
         </div>
+        <span className="ck-part-note">한 달에 한 번 · 10초</span>
       </header>
 
       <div className="ck-ba">
