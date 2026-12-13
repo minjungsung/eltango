@@ -35,6 +35,29 @@ const PLANS: Plan[] = [
 
 const GENDERS = ["남", "여"] as const;
 
+/** 입금 계좌 — 완료 화면에서 복사 버튼이 이 값을 그대로 클립보드에 넣는다. */
+const ACCOUNT = { bank: "국민은행", number: "460240298930", holder: "이인경" } as const;
+const ACCOUNT_TEXT = `${ACCOUNT.bank} ${ACCOUNT.number} ${ACCOUNT.holder}`;
+
+/** https 가 아니거나 클립보드 권한이 막힌 브라우저를 위한 예비 복사. */
+function copyFallback(text: string): boolean {
+  try {
+    const el = document.createElement("textarea");
+    el.value = text;
+    el.setAttribute("readonly", "");
+    el.style.position = "fixed";
+    el.style.top = "-1000px";
+    el.style.opacity = "0";
+    document.body.appendChild(el);
+    el.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(el);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 const FIRST_VISITS = [
   { id: "first", label: "처음이에요", formValue: "처음입니다" },
   { id: "again", label: "전에 와봤어요", formValue: "전에 와본 적 있어요" },
@@ -75,8 +98,33 @@ export function XmasForm() {
   const [sending, setSending] = useState(false);
   const [fail, setFail] = useState("");
   const [done, setDone] = useState<Done | null>(null);
+  const [copyState, setCopyState] = useState<"idle" | "done" | "fail">("idle");
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
+  const copyTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimer.current) window.clearTimeout(copyTimer.current);
+    };
+  }, []);
+
+  async function copyAccount() {
+    let ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(ACCOUNT_TEXT);
+        ok = true;
+      }
+    } catch {
+      ok = false;
+    }
+    if (!ok) ok = copyFallback(ACCOUNT_TEXT);
+
+    setCopyState(ok ? "done" : "fail");
+    if (copyTimer.current) window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopyState("idle"), 2200);
+  }
 
   const plan = PLANS.find((p) => p.id === planId) ?? PLANS[0];
   const isDuo = plan.id === "duo";
@@ -178,7 +226,7 @@ export function XmasForm() {
         <p className="xmas-done-sub">
           {done.name} 님, 크리스마스 원데이 자리를 잡아두었어요.
           <br />
-          확인 후 안내 문자로 알려드릴게요.
+          아래 계좌로 참가비를 입금해 주세요.
         </p>
 
         <dl className="xmas-done-list">
@@ -192,11 +240,36 @@ export function XmasForm() {
             <dt>연락처</dt>
             <dd>{done.phone}</dd>
           </div>
-          <div className="is-amount">
-            <dt>참가비</dt>
-            <dd>{won(done.plan.price)}</dd>
-          </div>
         </dl>
+
+        <button
+          type="button"
+          className={`xmas-pay ${copyState !== "idle" ? "is-copied" : ""}`}
+          onClick={copyAccount}
+          aria-label={`${ACCOUNT_TEXT} 계좌번호 복사`}
+        >
+          <span className="xmas-pay-top">
+            <span className="xmas-pay-label">입금 계좌</span>
+            <span className="xmas-pay-copy" aria-hidden>
+              {copyState === "done" ? "복사됐어요" : copyState === "fail" ? "길게 눌러 복사" : "계좌 복사"}
+            </span>
+          </span>
+          <span className="xmas-pay-amount">
+            <b>{won(done.plan.price)}</b>
+            <span>{done.plan.id === "duo" ? "2인 동반" : "1인 신청"}</span>
+          </span>
+          <span className="xmas-pay-acct">
+            <span className="xmas-pay-bank">{ACCOUNT.bank}</span>
+            <strong className="xmas-pay-number">{ACCOUNT.number}</strong>
+            <span className="xmas-pay-holder">{ACCOUNT.holder}</span>
+          </span>
+        </button>
+        <p className="xmas-pay-note">
+          입금 확인 후 안내 문자를 보내드립니다. 입금자명을 신청자 성함과 같게 적어주세요.
+          <span className="xmas-sr" role="status" aria-live="polite">
+            {copyState === "done" ? "계좌번호를 복사했어요" : ""}
+          </span>
+        </p>
 
         <p className="xmas-done-note">
           2026년 12월 25일(금) 오후 5:00 – 6:30
