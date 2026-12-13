@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     type: "website",
     url: PAGE_URL,
     locale: "ko_KR",
-    images: [{ url: POSTER, width: 720, height: 987, alt: "2026 엘땅고 크리스마스 탱고 원데이 클래스 포스터" }],
+    images: [{ url: POSTER, width: 1000, height: 1319, alt: "2026 엘땅고 크리스마스 탱고 원데이 클래스 포스터" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -188,8 +188,8 @@ export default async function XmasPage({
               <img
                 src="/images/xmas-2026.jpg"
                 alt="2026 엘땅고 크리스마스 탱고 원데이 클래스 포스터"
-                width={720}
-                height={987}
+                width={1000}
+                height={1319}
               />
             </figure>
           </div>
