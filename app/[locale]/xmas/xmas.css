@@ -408,6 +408,91 @@ html:has(.xmas) {
   height: auto;
 }
 
+/* ───────────── 상단 반박 제거 3종 ───────────── */
+.xmas-fears {
+  position: relative;
+  padding: clamp(30px, 4.6vw, 54px) 0 clamp(6px, 1.4vw, 12px);
+  border-top: 1px solid var(--x-line);
+  background: linear-gradient(180deg, rgba(7, 21, 16, 0.82) 0%, rgba(10, 31, 25, 0) 100%);
+}
+
+.xmas-fears-title {
+  margin-top: 12px;
+  font-size: clamp(1.18rem, 4.4vw, 1.62rem);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+}
+
+.xmas-fears-list {
+  display: grid;
+  gap: 9px;
+  margin-top: clamp(16px, 2.6vw, 24px);
+}
+
+.xmas-fears-list > li {
+  position: relative;
+  padding: 15px 16px 15px 42px;
+  border: 1px solid var(--x-line-soft);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.xmas-fears-num {
+  position: absolute;
+  left: 16px;
+  top: 17px;
+  font-family: var(--x-serif);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--x-gold);
+}
+
+.xmas-fears-q {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--x-cream);
+}
+
+.xmas-fears-a {
+  margin-top: 5px;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: rgba(247, 241, 230, 0.7);
+}
+
+.xmas-fears-tip {
+  margin-top: 8px;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--x-gold-deep);
+}
+
+.xmas-fears-nums {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 13px;
+  font-size: 0.76rem;
+  line-height: 1.9;
+  color: var(--x-muted);
+}
+
+.xmas-fears-nums span {
+  white-space: nowrap;
+}
+
+.xmas-fears-nums span + span::before {
+  content: "·";
+  margin: 0 8px;
+  color: rgba(247, 241, 230, 0.32);
+}
+
+.xmas-fears-nums b {
+  font-weight: 700;
+  color: var(--x-gold);
+}
+
 /* ───────────── 신청 구역 ───────────── */
 .xmas-apply {
   position: relative;
@@ -1212,6 +1297,21 @@ html:has(.xmas) {
 
   .xmas-br {
     display: none;
+  }
+
+  .xmas-fears-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .xmas-fears-list > li {
+    padding: 17px 18px 17px 18px;
+  }
+
+  .xmas-fears-num {
+    position: static;
+    display: block;
+    margin-bottom: 8px;
   }
 
   .xmas-foot-in {
