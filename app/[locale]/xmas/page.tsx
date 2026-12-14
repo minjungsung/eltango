@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { NAVER_PLACE_URL, SITE_URL } from "@/lib/site";
 import { XmasForm, XmasSticky } from "./xmas-client";
+import { XmasFit, XmasProof } from "./xmas-fit";
 import "./xmas.css";
 
 /**
@@ -254,6 +255,12 @@ export default async function XmasPage({
             </p>
           </div>
         </section>
+
+        {/* 내 상황을 직접 눌러 보는 미리 보기 — 반박 제거 다음, 신청 전. */}
+        <XmasFit />
+
+        {/* 실제 방문자 리뷰 — 신청 버튼 앞에서 마지막으로 등을 밀어 주는 자리. */}
+        <XmasProof />
 
         <section className="xmas-apply" id="apply">
           <div className="xmas-wrap xmas-apply-grid">
