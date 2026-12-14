@@ -232,8 +232,8 @@ export default async function XmasPage({
                 </span>
                 <p className="xmas-fears-q">추가 결제는 없나요?</p>
                 <p className="xmas-fears-a">
-                  1인 30,000원, 2인 동반 50,000원이 전부입니다. 탱고화·의상·교재비 따로 없고,
-                  현장에서 더 낼 것도 없어요.
+                  1인 30,000원, 2인 동반 50,000원이 전부입니다. 탱고화나 의상, 교재비를 따로 살
+                  필요 없고 현장에서 더 낼 것도 없어요.
                 </p>
                 <p className="xmas-fears-tip">
                   마음에 드시면 당일 초급반 등록 시 참가비 전액 차감
@@ -242,8 +242,15 @@ export default async function XmasPage({
             </ul>
 
             <p className="xmas-fears-nums">
-              <b>2002년</b> 시작 <b>24년차</b> 부부원장 · 누적 <b>1만 명</b> 지도 ·{" "}
-              <b>2023 로마</b> 부부 챔피언
+              <span>
+                <b>2002년</b> 시작 <b>24년차</b>
+              </span>
+              <span>
+                누적 <b>1만 명</b>
+              </span>
+              <span>
+                <b>2023 로마</b> 부부 챔피언
+              </span>
             </p>
           </div>
         </section>

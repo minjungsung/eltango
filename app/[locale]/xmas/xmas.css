@@ -469,10 +469,23 @@ html:has(.xmas) {
 }
 
 .xmas-fears-nums {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   margin-top: 13px;
   font-size: 0.76rem;
   line-height: 1.9;
   color: var(--x-muted);
+}
+
+.xmas-fears-nums span {
+  white-space: nowrap;
+}
+
+.xmas-fears-nums span + span::before {
+  content: "·";
+  margin: 0 8px;
+  color: rgba(247, 241, 230, 0.32);
 }
 
 .xmas-fears-nums b {
