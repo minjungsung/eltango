@@ -25,7 +25,7 @@ const TEL_HREF = `tel:${TEL.replace(/-/g, "")}`;
 export const metadata: Metadata = {
   title: "크리스마스에, 낯선 설렘 한 곡 어때요? · 2026 엘땅고 크리스마스 원데이",
   description:
-    "2026년 12월 25일(금) 오후 5:00–6:30, 엘땅고 강남본점 90분 크리스마스 탱고 원데이 클래스. 혼자 와도 설레고, 둘이 오면 더 로맨틱한 하루. 남 10명·여 10명 선착순 20명, 1인 30,000원 / 2인 동반 50,000원. 첫 방문이어도 괜찮고 편한 옷과 운동화면 충분합니다.",
+    "2026년 12월 25일(금) 오후 5:00–6:30, 엘땅고 강남본점 크리스마스 탱고 원데이 클래스. 탱고 수업 60분 + 와인파티 30분, 총 90분. 혼자 와도 설레고, 둘이 오면 더 로맨틱한 하루. 남 10명·여 10명 선착순 20명, 1인 30,000원 / 2인 동반 50,000원. 드레스·수트부터 편한 파티룩까지 그대로 오시면 됩니다.",
   keywords: [
     "크리스마스 원데이 클래스",
     "크리스마스 탱고",
@@ -61,7 +61,7 @@ const eventJsonLd = {
   name: "2026 엘땅고 크리스마스 원데이 클래스",
   alternateName: "크리스마스에, 낯선 설렘 한 곡 어때요?",
   description:
-    "2026년 12월 25일(금) 오후 5시부터 6시 30분까지 서울탱고아카데미 엘땅고 강남본점에서 열리는 90분 크리스마스 탱고 원데이 클래스. 탱고가 처음이어도, 혼자 와도 참여할 수 있습니다. 남 10명·여 10명 선착순 20명, 1인 30,000원 / 2인 동반 50,000원.",
+    "2026년 12월 25일(금) 오후 5시부터 6시 30분까지 서울탱고아카데미 엘땅고 강남본점에서 열리는 크리스마스 탱고 원데이 클래스. 탱고 수업 60분에 와인파티 30분, 총 90분. 탱고가 처음이어도, 혼자 와도 참여할 수 있습니다. 남 10명·여 10명 선착순 20명, 1인 30,000원 / 2인 동반 50,000원.",
   startDate: "2026-12-25T17:00:00+09:00",
   endDate: "2026-12-25T18:30:00+09:00",
   eventStatus: "https://schema.org/EventScheduled",
@@ -145,7 +145,7 @@ export default async function XmasPage({
               </h1>
 
               <p className="xmas-hero-sub">
-                혼자 와도 설레고, 둘이 오면 더 로맨틱한 90분
+                혼자 와도 설레고, 둘이 오면 더 로맨틱한 90분 — 탱고 60분, 와인파티 30분
               </p>
 
               <p className="xmas-hero-date">
@@ -200,9 +200,6 @@ export default async function XmasPage({
             탭을 누르면 답·사진·90분 흐름·준비물이 그 자리에서 바뀐다. */}
         <XmasFit />
 
-        {/* 실제 방문자 리뷰 1개 — 신청 버튼 앞에서 마지막으로 등을 밀어 주는 자리. */}
-        <XmasProof />
-
         <section className="xmas-apply" id="apply">
           <div className="xmas-wrap xmas-apply-grid">
             <div className="xmas-apply-copy">
@@ -252,8 +249,8 @@ export default async function XmasPage({
                 <div>
                   <dt>복장</dt>
                   <dd>
-                    편한 옷 + 운동화·단화 OK
-                    <span className="xmas-dd-sub">첫날은 꾸밀 필요 없어요</span>
+                    드레스·수트부터 편한 파티룩까지
+                    <span className="xmas-dd-sub">굽 높은 구두보다는 실내용 신발이 편해요</span>
                   </dd>
                 </div>
                 <div>
@@ -270,39 +267,52 @@ export default async function XmasPage({
           </div>
         </section>
 
+        {/* 실제 방문자 리뷰 2개 — 신청서를 다 쓴 뒤 마지막으로 등을 밀어 주는 자리. */}
+        <XmasProof />
+
         <section className="xmas-info" id="info">
-          <div className="xmas-wrap xmas-info-grid">
-            <article className="xmas-info-card">
-              <p className="xmas-serif xmas-info-en">PLACE</p>
-              <h3>찾아오시는 길</h3>
-              <p className="xmas-info-strong">서울탱고아카데미 엘땅고 강남본점</p>
-              <p>서울 서초구 주흥길 12, 2층 · 신논현역 1번 출구 도보 4분</p>
+          <div className="xmas-wrap">
+            {/* 찾아오시는 길 + 문의 전화 — 지도·주소·전화를 한 카드에 모은다. */}
+            <article className="xmas-place">
               <a
-                className="xmas-link"
+                className="xmas-place-map"
                 href={NAVER_PLACE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                네이버 지도에서 보기 <span aria-hidden>↗</span>
+                <img
+                  src="/images/map.png"
+                  alt="신논현역에서 엘땅고 강남본점까지의 위치를 표시한 지도"
+                  width={1908}
+                  height={1624}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="xmas-place-mapcta">
+                  네이버 지도에서 보기 <span aria-hidden>↗</span>
+                </span>
               </a>
-            </article>
 
-            <article className="xmas-info-card">
-              <p className="xmas-serif xmas-info-en">DRESS CODE</p>
-              <h3>복장 안내</h3>
-              <p className="xmas-info-strong">편한 옷 + 운동화·단화</p>
-              <p>
-                첫날은 꾸밀 필요 없습니다. 맨발 대신 벗기 편한 운동화나 단화만 챙겨 주세요.
-              </p>
-            </article>
+              <div className="xmas-place-body">
+                <p className="xmas-serif xmas-info-en">PLACE · CONTACT</p>
+                <h3>찾아오시는 길</h3>
+                <p className="xmas-info-strong">서울탱고아카데미 엘땅고 강남본점</p>
+                <p className="xmas-place-addr">
+                  서울 서초구 주흥길 12, 2층
+                  <br />
+                  신논현역 1번 출구 도보 4분
+                </p>
 
-            <article className="xmas-info-card">
-              <p className="xmas-serif xmas-info-en">CONTACT</p>
-              <h3>문의</h3>
-              <a className="xmas-info-tel" href={TEL_HREF}>
-                {TEL}
-              </a>
-              <p>안심번호로 연락 주세요. 신청 후 확인 문자의 회신도 이 번호로 드립니다.</p>
+                <div className="xmas-place-tel">
+                  <span className="xmas-place-tel-label">문의</span>
+                  <a className="xmas-info-tel" href={TEL_HREF}>
+                    {TEL}
+                  </a>
+                </div>
+                <p className="xmas-place-note">
+                  안심번호로 연결됩니다. 신청 후 확인 문자도 이 번호로 드립니다.
+                </p>
+              </div>
             </article>
           </div>
         </section>
