@@ -408,92 +408,7 @@ html:has(.xmas) {
   height: auto;
 }
 
-/* ───────────── 상단 반박 제거 3종 ───────────── */
-.xmas-fears {
-  position: relative;
-  padding: clamp(30px, 4.6vw, 54px) 0 clamp(6px, 1.4vw, 12px);
-  border-top: 1px solid var(--x-line);
-  background: linear-gradient(180deg, rgba(7, 21, 16, 0.82) 0%, rgba(10, 31, 25, 0) 100%);
-}
-
-.xmas-fears-title {
-  margin-top: 12px;
-  font-size: clamp(1.18rem, 4.4vw, 1.62rem);
-  font-weight: 700;
-  line-height: 1.42;
-  letter-spacing: -0.01em;
-}
-
-.xmas-fears-list {
-  display: grid;
-  gap: 9px;
-  margin-top: clamp(16px, 2.6vw, 24px);
-}
-
-.xmas-fears-list > li {
-  position: relative;
-  padding: 15px 16px 15px 42px;
-  border: 1px solid var(--x-line-soft);
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.02);
-}
-
-.xmas-fears-num {
-  position: absolute;
-  left: 16px;
-  top: 17px;
-  font-family: var(--x-serif);
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
-  color: var(--x-gold);
-}
-
-.xmas-fears-q {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--x-cream);
-}
-
-.xmas-fears-a {
-  margin-top: 5px;
-  font-size: 0.82rem;
-  line-height: 1.7;
-  color: rgba(247, 241, 230, 0.7);
-}
-
-.xmas-fears-tip {
-  margin-top: 8px;
-  font-size: 0.76rem;
-  line-height: 1.6;
-  color: var(--x-gold-deep);
-}
-
-.xmas-fears-nums {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-top: 13px;
-  font-size: 0.76rem;
-  line-height: 1.9;
-  color: var(--x-muted);
-}
-
-.xmas-fears-nums span {
-  white-space: nowrap;
-}
-
-.xmas-fears-nums span + span::before {
-  content: "·";
-  margin: 0 8px;
-  color: rgba(247, 241, 230, 0.32);
-}
-
-.xmas-fears-nums b {
-  font-weight: 700;
-  color: var(--x-gold);
-}
-
-/* ───────────── ① 나에게 맞는 90분 미리 보기 (탭) ───────────── */
+/* ───────────── ① 신청 전 확인 3가지 + 나에게 맞는 90분 (탭) ───────────── */
 .xmas-fit {
   position: relative;
   padding: clamp(34px, 5.2vw, 62px) 0 clamp(34px, 5.2vw, 58px);
@@ -517,18 +432,19 @@ html:has(.xmas) {
 }
 
 .xmas-fit-tabs {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 7px;
   margin-top: clamp(16px, 2.6vw, 22px);
 }
 
 .xmas-fit-tab {
-  flex: 1 1 auto;
+  min-width: 0;
   min-height: 48px;
-  padding: 0 14px;
+  padding: 0 8px;
   font-family: var(--x-face);
-  font-size: clamp(0.79rem, 3.2vw, 0.9rem);
+  font-size: clamp(0.76rem, 3vw, 0.9rem);
+  white-space: nowrap;
   font-weight: 600;
   color: rgba(247, 241, 230, 0.72);
   background: rgba(255, 255, 255, 0.02);
@@ -573,9 +489,10 @@ html:has(.xmas) {
 
 .xmas-fit-photo img {
   width: 100%;
-  height: clamp(180px, 50vw, 250px);
+  height: auto;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: 50% 58%;
+  object-position: 50% 42%;
 }
 
 .xmas-fit-photo figcaption {
@@ -684,10 +601,115 @@ html:has(.xmas) {
   border-color: var(--x-gold);
 }
 
-/* ───────────── ② 실제 방문자 리뷰 ───────────── */
+.xmas-fit-nums {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 0.76rem;
+  line-height: 1.9;
+  color: var(--x-muted);
+}
+
+.xmas-fit-nums span {
+  white-space: nowrap;
+}
+
+.xmas-fit-nums span + span::before {
+  content: "·";
+  margin: 0 8px;
+  color: rgba(247, 241, 230, 0.32);
+}
+
+.xmas-fit-nums b {
+  font-weight: 700;
+  color: var(--x-gold);
+}
+
+.xmas-fit-note {
+  margin-top: 4px;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--x-gold-deep);
+}
+
+@media (min-width: 900px) {
+  .xmas-fit-title {
+    font-size: 2.05rem;
+  }
+
+  .xmas-fit-lead {
+    max-width: 38em;
+    font-size: 0.94rem;
+  }
+
+  .xmas-fit-tabs {
+    max-width: 620px;
+  }
+
+  .xmas-fit-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    align-items: stretch;
+  }
+
+  .xmas-fit-photo {
+    height: 100%;
+  }
+
+  .xmas-fit-photo img {
+    height: 100%;
+    min-height: 400px;
+    aspect-ratio: auto;
+    object-position: 50% 40%;
+  }
+
+  .xmas-fit-body {
+    padding: 30px clamp(24px, 3vw, 34px) 30px;
+  }
+
+  .xmas-fit-head {
+    font-size: 1.42rem;
+  }
+
+  .xmas-fit-sub {
+    font-size: 0.92rem;
+  }
+
+  .xmas-fit-step b {
+    font-size: 0.95rem;
+  }
+
+  .xmas-fit-step > span {
+    font-size: 0.88rem;
+  }
+
+  .xmas-fit-point {
+    font-size: 0.88rem;
+  }
+
+  .xmas-fit-prep li {
+    font-size: 0.8rem;
+  }
+
+  .xmas a.xmas-fit-cta {
+    font-size: 0.92rem;
+  }
+
+  .xmas-fit-nums {
+    margin-top: 26px;
+    font-size: 0.82rem;
+  }
+
+  .xmas-fit-note {
+    font-size: 0.8rem;
+  }
+}
+
+/* ───────────── ② 실제 방문자 리뷰 1개 ───────────── */
 .xmas-proof {
   position: relative;
-  padding: clamp(34px, 5.2vw, 62px) 0 clamp(30px, 4.6vw, 52px);
+  padding: clamp(32px, 4.8vw, 56px) 0 clamp(30px, 4.6vw, 52px);
   border-top: 1px solid var(--x-line);
   background: linear-gradient(180deg, rgba(7, 21, 16, 0.5) 0%, rgba(10, 31, 25, 0) 100%);
 }
@@ -700,70 +722,30 @@ html:has(.xmas) {
   letter-spacing: -0.01em;
 }
 
-.xmas-proof-lead {
-  margin-top: 10px;
-  max-width: 36em;
-  font-size: 0.86rem;
-  line-height: 1.75;
-  color: var(--x-muted);
-}
-
-.xmas-proof-kw {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 14px;
-}
-
-.xmas-proof-kw li {
-  padding: 6px 11px;
-  font-size: 0.74rem;
-  color: rgba(247, 241, 230, 0.78);
-  border: 1px solid var(--x-line-soft);
-  border-radius: 999px;
-}
-
-.xmas-proof-kw b {
-  margin-right: 3px;
-  font-weight: 700;
-  color: var(--x-gold);
-}
-
-.xmas-proof-list {
-  display: grid;
-  gap: 10px;
-  margin-top: 16px;
-}
-
 .xmas-proof-item {
   display: flex;
   flex-direction: column;
-  padding: 16px 15px;
+  max-width: 46em;
+  margin-top: clamp(16px, 2.6vw, 22px);
+  padding: 18px 18px 18px 20px;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--x-line-soft);
+  border-left: 2px solid var(--x-gold);
   border-radius: 2px;
-}
-
-.xmas-proof-item.is-extra {
-  display: none;
-}
-
-.xmas-proof-list.is-open .xmas-proof-item.is-extra {
-  display: flex;
 }
 
 .xmas-proof-item blockquote {
   margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.78;
-  color: rgba(247, 241, 230, 0.86);
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: rgba(247, 241, 230, 0.88);
 }
 
 .xmas-proof-who {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-top: 12px;
+  margin-top: 13px;
   font-size: 0.72rem;
   color: var(--x-muted);
 }
@@ -794,122 +776,33 @@ html:has(.xmas) {
   color: rgba(247, 241, 230, 0.5);
 }
 
-.xmas-proof-foot {
-  display: flex;
-  flex-wrap: wrap;
+.xmas a.xmas-proof-link {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px 16px;
-  margin-top: 18px;
-}
-
-.xmas-proof-more {
+  gap: 6px;
   min-height: 44px;
-  padding: 0 20px;
-  font-family: var(--x-face);
+  margin-top: 6px;
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--x-cream);
-  background: transparent;
-  border: 1px solid var(--x-line);
-  border-radius: 2px;
-  cursor: pointer;
-}
-
-.xmas-proof-more:hover {
-  color: var(--x-gold);
-  border-color: var(--x-gold);
-}
-
-.xmas a.xmas-proof-link {
-  font-size: 0.82rem;
   color: var(--x-gold);
   border-bottom: 1px solid rgba(227, 193, 136, 0.4);
 }
 
-.xmas-proof-note {
-  margin-top: 10px;
-  text-align: center;
-  font-size: 0.7rem;
-  color: rgba(247, 241, 230, 0.42);
-}
-
-@media (min-width: 640px) {
-  .xmas-proof-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
+.xmas a.xmas-proof-link:hover {
+  border-color: var(--x-gold);
 }
 
 @media (min-width: 900px) {
-  .xmas-fit-title,
-  .xmas-proof-title {
-    font-size: 2.05rem;
-  }
-
-  .xmas-fit-lead,
-  .xmas-proof-lead {
-    font-size: 0.94rem;
-  }
-
-  .xmas-fit-tabs {
-    max-width: 620px;
-  }
-
-  .xmas-fit-head {
-    font-size: 1.42rem;
-  }
-
-  .xmas-fit-sub {
-    font-size: 0.92rem;
-  }
-
-  .xmas-fit-step b {
-    font-size: 0.95rem;
-  }
-
-  .xmas-fit-step > span {
-    font-size: 0.88rem;
-  }
-
-  .xmas-fit-point {
-    font-size: 0.88rem;
-  }
-
-  .xmas-fit-prep li {
-    font-size: 0.8rem;
-  }
-
-  .xmas-fit-cta {
-    font-size: 0.92rem;
+  .xmas-proof-item {
+    padding: 22px 24px 22px 26px;
   }
 
   .xmas-proof-item blockquote {
+    font-size: 0.94rem;
+  }
+
+  .xmas a.xmas-proof-link {
     font-size: 0.9rem;
-  }
-
-  .xmas-fit-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-    align-items: stretch;
-  }
-
-  .xmas-fit-photo {
-    height: 100%;
-    min-height: 380px;
-  }
-
-  .xmas-fit-photo img {
-    height: 100%;
-    min-height: 380px;
-  }
-
-  .xmas-fit-body {
-    padding: 30px clamp(24px, 3vw, 34px) 30px;
-  }
-
-  .xmas-proof-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1717,21 +1610,6 @@ html:has(.xmas) {
 
   .xmas-br {
     display: none;
-  }
-
-  .xmas-fears-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .xmas-fears-list > li {
-    padding: 17px 18px 17px 18px;
-  }
-
-  .xmas-fears-num {
-    position: static;
-    display: block;
-    margin-bottom: 8px;
   }
 
   .xmas-foot-in {
