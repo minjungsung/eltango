@@ -643,10 +643,6 @@ html:has(.xmas) {
     font-size: 0.94rem;
   }
 
-  .xmas-fit-tabs {
-    max-width: 620px;
-  }
-
   .xmas-fit-panel {
     display: grid;
     grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
