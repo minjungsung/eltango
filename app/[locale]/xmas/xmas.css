@@ -1,12 +1,13 @@
 /* ============================================================
    2026 크리스마스 원데이 클래스 — 신청 페이지 (/xmas)
-   세이지 그린 바탕 #EEF5F0 · 아이보리 카드 #FBFDFC · 딥 포레스트 #163026
+   매트 세이지 바탕 #E0EBE3 · 화이트 카드 #FFFFFF · 딥 포레스트 #163026
    딥 골드 #8C6726 · 보조 글자 #4B6357
+   박스 안팎 구분: 카드 #FFFFFF + 윤곽선 #B5CBBF, 입력·비선택 칩 #F3F8F4 + #AFC4B7
    모든 선택자는 .xmas 아래로 스코프한다(기존 페이지에 영향 없음).
    ============================================================ */
 
 body:has(.xmas) {
-  background: #eef5f0;
+  background: #e0ebe3;
 }
 
 body:has(.xmas) .ww-head,
@@ -19,18 +20,23 @@ html:has(.xmas) {
 }
 
 .xmas {
-  --x-bg: #eef5f0;
-  --x-bg-deep: #e7f0ea;
-  --x-green: #dcebe1;
+  --x-bg: #e0ebe3;
+  --x-bg-deep: #d3e3d8;
+  --x-green: #cfe2d6;
   --x-burgundy: #8c6726;
-  --x-surface: #fbfdfc;
-  --x-surface-2: #f6faf7;
+  --x-surface: #ffffff;
+  --x-surface-2: #f3f8f4;
   --x-gold: #8c6726;
+  --x-gold-ink: #7c5719;
   --x-gold-deep: #6f4f1a;
+  --x-gold-tint: #faf6ee;
   --x-cream: #163026;
   --x-muted: #4b6357;
-  --x-line: #cfdfd4;
-  --x-line-soft: #dde8e1;
+  /* 윤곽선 3단: 카드 테두리 → 카드 안쪽 구분선 → 입력·비선택 칸 테두리 */
+  --x-line: #b5cbbf;
+  --x-line-soft: #d3e2d8;
+  --x-line-field: #afc4b7;
+  --x-shadow-card: 0 4px 18px rgba(22, 48, 38, 0.06);
   --x-serif: var(--font-serif), "Playfair Display", Georgia, serif;
   --x-face: var(--font-sans), "Pretendard Variable", Pretendard, -apple-system,
     BlinkMacSystemFont, system-ui, sans-serif;
@@ -38,8 +44,8 @@ html:has(.xmas) {
   position: relative;
   overflow-x: clip;
   background:
-    radial-gradient(85% 52% at 88% 0%, rgba(140, 103, 38, 0.09) 0%, rgba(238, 245, 240, 0) 62%),
-    radial-gradient(80% 46% at 0% 26%, rgba(196, 219, 203, 0.6) 0%, rgba(238, 245, 240, 0) 62%),
+    radial-gradient(85% 52% at 88% 0%, rgba(140, 103, 38, 0.07) 0%, rgba(224, 235, 227, 0) 62%),
+    radial-gradient(80% 46% at 0% 26%, rgba(196, 219, 203, 0.3) 0%, rgba(224, 235, 227, 0) 62%),
     var(--x-bg);
   color: var(--x-cream);
   font-family: var(--x-face);
@@ -136,9 +142,9 @@ html:has(.xmas) {
   z-index: -1;
   background: linear-gradient(
     180deg,
-    rgba(251, 253, 252, 0.92) 0%,
-    rgba(251, 253, 252, 0.7) 55%,
-    rgba(251, 253, 252, 0) 100%
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.7) 55%,
+    rgba(255, 255, 255, 0) 100%
   );
 }
 
@@ -177,7 +183,7 @@ html:has(.xmas) {
 .xmas-top-nav .is-cta {
   padding: 8px 16px;
   border: 1px solid rgba(140, 103, 38, 0.75);
-  background: rgba(251, 253, 252, 0.9);
+  background: rgba(255, 255, 255, 0.9);
   color: var(--x-gold);
   letter-spacing: 0.04em;
 }
@@ -195,7 +201,8 @@ html:has(.xmas) {
   gap: 9px;
   font-size: 0.68rem;
   letter-spacing: 0.24em;
-  color: var(--x-gold);
+  /* 바탕(연녹색) 위 작은 골드 글자는 한 단계 깊게 — AA 4.5:1 확보 */
+  color: var(--x-gold-ink);
 }
 
 .xmas-eyebrow span {
@@ -289,12 +296,12 @@ html:has(.xmas) {
   background:
     linear-gradient(
       180deg,
-      rgba(238, 245, 240, 0.5) 0%,
-      rgba(238, 245, 240, 0.12) 28%,
-      rgba(238, 245, 240, 0.45) 80%,
+      rgba(224, 235, 227, 0.5) 0%,
+      rgba(224, 235, 227, 0.12) 28%,
+      rgba(224, 235, 227, 0.45) 80%,
       var(--x-bg-deep) 100%
     ),
-    linear-gradient(90deg, #eef5f0 0%, rgba(238, 245, 240, 0.97) 34%, rgba(238, 245, 240, 0.6) 64%, rgba(238, 245, 240, 0.24) 100%);
+    linear-gradient(90deg, #e0ebe3 0%, rgba(224, 235, 227, 0.97) 34%, rgba(224, 235, 227, 0.6) 64%, rgba(224, 235, 227, 0.24) 100%);
 }
 
 .xmas-hero-in {
@@ -396,7 +403,7 @@ html:has(.xmas) {
 .xmas-hero-facts span {
   font-size: 0.7rem;
   letter-spacing: 0.12em;
-  color: var(--x-gold);
+  color: var(--x-gold-ink);
 }
 
 .xmas-hero-facts b {
@@ -418,7 +425,7 @@ html:has(.xmas) {
   padding: 10px;
   border: 1px solid var(--x-line);
   background: var(--x-surface);
-  box-shadow: 0 26px 60px -34px rgba(22, 48, 38, 0.45);
+  box-shadow: 0 10px 26px -14px rgba(22, 48, 38, 0.3), var(--x-shadow-card);
 }
 
 .xmas-hero-poster img {
@@ -464,9 +471,9 @@ html:has(.xmas) {
   font-size: clamp(0.76rem, 3vw, 0.9rem);
   white-space: nowrap;
   font-weight: 600;
-  color: rgba(22, 48, 38, 0.76);
-  background: var(--x-surface);
-  border: 1px solid var(--x-line-soft);
+  color: rgba(22, 48, 38, 0.78);
+  background: var(--x-surface-2);
+  border: 1.5px solid var(--x-line-field);
   border-radius: 2px;
   cursor: pointer;
   transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
@@ -475,12 +482,17 @@ html:has(.xmas) {
 .xmas-fit-tab:hover {
   border-color: rgba(140, 103, 38, 0.7);
   color: var(--x-cream);
+  background: var(--x-gold-tint);
 }
 
-.xmas-fit-tab.is-on {
+/* 선택된 탭만 화이트 + 딥 골드 1.5px + 골드 틴트로 한눈에 띄게 */
+.xmas-fit-tab.is-on,
+.xmas-fit-tab.is-on:hover {
   color: var(--x-gold);
   border-color: var(--x-gold);
-  background: rgba(140, 103, 38, 0.12);
+  background: var(--x-gold-tint);
+  /* 1.5px 테두리가 정수로 반올림되는 화면에서도 두께가 보이도록 안쪽 링 */
+  box-shadow: inset 0 0 0 1px rgba(140, 103, 38, 0.45);
 }
 
 .xmas-fit-tab:focus-visible {
@@ -492,6 +504,8 @@ html:has(.xmas) {
   margin-top: 11px;
   border: 1px solid var(--x-line);
   background: var(--x-surface);
+  border-radius: 3px;
+  box-shadow: var(--x-shadow-card);
 }
 
 .xmas-fit-panel:focus-visible {
@@ -518,11 +532,19 @@ html:has(.xmas) {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 26px 14px 10px;
-  font-size: 0.72rem;
+  padding: 40px 14px 12px;
+  font-size: 0.74rem;
+  font-weight: 600;
   line-height: 1.5;
-  color: rgba(22, 48, 38, 0.92);
-  background: linear-gradient(180deg, rgba(238, 245, 240, 0.0) 0%, rgba(238, 245, 240, 0.92) 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(8, 22, 16, 0.55);
+  /* 밝은 사진 위에서도 캡션이 또렷하게 — 아래로 갈수록 짙어지는 어두운 스크림 */
+  background: linear-gradient(
+    to top,
+    rgba(16, 36, 28, 0.68) 0%,
+    rgba(16, 36, 28, 0.34) 42%,
+    rgba(16, 36, 28, 0) 100%
+  );
 }
 
 .xmas-fit-body {
@@ -598,8 +620,8 @@ html:has(.xmas) {
   padding: 6px 10px;
   font-size: 0.74rem;
   color: rgba(22, 48, 38, 0.84);
-  background: var(--x-surface);
-  border: 1px solid var(--x-line-soft);
+  background: var(--x-surface-2);
+  border: 1px solid var(--x-line-field);
   border-radius: 999px;
 }
 
@@ -641,7 +663,7 @@ html:has(.xmas) {
 
 .xmas-fit-nums b {
   font-weight: 700;
-  color: var(--x-gold);
+  color: var(--x-gold-ink);
 }
 
 .xmas-fit-note {
@@ -725,7 +747,7 @@ html:has(.xmas) {
   position: relative;
   padding: clamp(32px, 4.8vw, 56px) 0 clamp(30px, 4.6vw, 52px);
   border-top: 1px solid var(--x-line);
-  background: linear-gradient(180deg, rgba(238, 245, 240, 0.56) 0%, rgba(238, 245, 240, 0) 100%);
+  background: linear-gradient(180deg, rgba(198, 218, 205, 0.55) 0%, rgba(224, 235, 227, 0) 100%);
 }
 
 .xmas-proof-title {
@@ -748,9 +770,10 @@ html:has(.xmas) {
   flex-direction: column;
   padding: 18px 18px 18px 20px;
   background: var(--x-surface);
-  border: 1px solid var(--x-line-soft);
+  border: 1px solid var(--x-line);
   border-left: 2px solid var(--x-gold);
   border-radius: 2px;
+  box-shadow: var(--x-shadow-card);
 }
 
 .xmas-proof-item blockquote {
@@ -804,7 +827,7 @@ html:has(.xmas) {
   margin-top: 6px;
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--x-gold);
+  color: var(--x-gold-ink);
   border-bottom: 1px solid rgba(140, 103, 38, 0.6);
 }
 
@@ -861,7 +884,7 @@ html:has(.xmas) {
   display: block;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--x-gold);
+  color: var(--x-gold-ink);
 }
 
 .xmas-notes li p {
@@ -889,7 +912,7 @@ html:has(.xmas) {
 .xmas-rows dt {
   font-size: 0.7rem;
   letter-spacing: 0.12em;
-  color: var(--x-gold);
+  color: var(--x-gold-ink);
   padding-top: 3px;
 }
 
@@ -915,8 +938,7 @@ html:has(.xmas) {
   border: 1px solid var(--x-line);
   border-radius: 3px;
   background: var(--x-surface);
-  box-shadow: 0 28px 64px -44px rgba(22, 48, 38, 0.5);
-  backdrop-filter: blur(2px);
+  box-shadow: 0 6px 22px rgba(22, 48, 38, 0.08), var(--x-shadow-card);
 }
 
 .xmas-form {
@@ -981,20 +1003,21 @@ html:has(.xmas) {
   font-family: var(--x-face);
   font-size: 0.95rem;
   color: var(--x-cream);
-  background: var(--x-surface);
-  border: 1px solid var(--x-line-soft);
+  background: var(--x-surface-2);
+  border: 1px solid var(--x-line-field);
   border-radius: 2px;
   outline: none;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
 .xmas-input::placeholder {
-  color: rgba(22, 48, 38, 0.52);
+  color: rgba(22, 48, 38, 0.5);
 }
 
 .xmas-input:focus {
-  border-color: rgba(140, 103, 38, 0.85);
+  border-color: var(--x-gold);
   background: var(--x-surface);
+  box-shadow: 0 0 0 3px rgba(140, 103, 38, 0.12);
 }
 
 .xmas-pills {
@@ -1012,9 +1035,9 @@ html:has(.xmas) {
   justify-content: center;
   min-height: 50px;
   font-size: 0.94rem;
-  color: rgba(22, 48, 38, 0.82);
-  background: var(--x-surface);
-  border: 1px solid var(--x-line-soft);
+  color: rgba(22, 48, 38, 0.84);
+  background: var(--x-surface-2);
+  border: 1.5px solid var(--x-line-field);
   border-radius: 2px;
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
@@ -1026,7 +1049,7 @@ html:has(.xmas) {
 
 .xmas-pill.is-on {
   border-color: var(--x-gold);
-  background: rgba(140, 103, 38, 0.14);
+  background: var(--x-gold-tint);
   color: var(--x-gold);
   font-weight: 600;
 }
@@ -1042,8 +1065,8 @@ html:has(.xmas) {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 15px;
-  background: var(--x-surface);
-  border: 1px solid var(--x-line-soft);
+  background: var(--x-surface-2);
+  border: 1.5px solid var(--x-line-field);
   border-radius: 2px;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -1055,7 +1078,7 @@ html:has(.xmas) {
 
 .xmas-plan.is-on {
   border-color: var(--x-gold);
-  background: rgba(140, 103, 38, 0.12);
+  background: var(--x-gold-tint);
 }
 
 .xmas-plan-main {
@@ -1085,9 +1108,9 @@ html:has(.xmas) {
   display: grid;
   gap: 18px;
   padding: 16px 15px 18px;
-  border: 1px dashed rgba(140, 103, 38, 0.42);
+  border: 1px dashed rgba(140, 103, 38, 0.5);
   border-radius: 2px;
-  background: rgba(219, 234, 224, 0.55);
+  background: var(--x-surface-2);
 }
 
 .xmas-chips {
@@ -1102,9 +1125,9 @@ html:has(.xmas) {
   min-height: 38px;
   padding: 0 13px;
   font-size: 0.82rem;
-  color: rgba(22, 48, 38, 0.8);
-  background: var(--x-surface);
-  border: 1px solid var(--x-line-soft);
+  color: rgba(22, 48, 38, 0.84);
+  background: var(--x-surface-2);
+  border: 1px solid var(--x-line-field);
   border-radius: 999px;
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
@@ -1116,8 +1139,9 @@ html:has(.xmas) {
 
 .xmas-chip.is-on {
   border-color: var(--x-gold);
-  background: rgba(140, 103, 38, 0.18);
+  background: var(--x-gold-tint);
   color: var(--x-gold);
+  font-weight: 600;
 }
 
 .xmas-consent {
@@ -1469,7 +1493,7 @@ html:has(.xmas) {
   border: 1px solid var(--x-line);
   border-radius: 3px;
   background: var(--x-surface);
-  box-shadow: 0 22px 50px -40px rgba(22, 48, 38, 0.5);
+  box-shadow: 0 6px 22px rgba(22, 48, 38, 0.08), var(--x-shadow-card);
 }
 
 .xmas-place-map {
@@ -1608,8 +1632,8 @@ html:has(.xmas) {
   justify-content: space-between;
   gap: 14px;
   padding: 11px 18px calc(11px + env(safe-area-inset-bottom, 0px));
-  background: rgba(251, 253, 252, 0.97);
-  border-top: 1px solid var(--x-line);
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1px solid var(--x-line-field);
   box-shadow: 0 -14px 30px -22px rgba(22, 48, 38, 0.45);
   backdrop-filter: blur(10px);
   transform: translateY(110%);
@@ -1688,7 +1712,11 @@ html:has(.xmas) {
   .xmas-hero {
     min-height: max(620px, 80svh);
     padding-top: 120px;
-    background: linear-gradient(158deg, #f6fbf7 0%, #eaf2ec 60%, var(--x-bg) 100%);
+    /* 데스크톱 히어로는 바탕과 같은 매트 세이지 + 오른쪽 위 은은한 골드 기운만 */
+    background:
+      radial-gradient(64% 70% at 96% 0%, rgba(140, 103, 38, 0.07) 0%, rgba(224, 235, 227, 0) 60%),
+      radial-gradient(58% 60% at 6% 100%, rgba(196, 219, 203, 0.28) 0%, rgba(224, 235, 227, 0) 62%),
+      var(--x-bg);
   }
 
   .xmas-hero-media {
@@ -1781,11 +1809,11 @@ html:has(.xmas) {
   .xmas-hero::after {
     background: linear-gradient(
       180deg,
-      rgba(238, 245, 240, 0.55) 0%,
-      rgba(238, 245, 240, 0.04) 16%,
-      rgba(238, 245, 240, 0.12) 58%,
-      rgba(238, 245, 240, 0.82) 86%,
-      rgba(238, 245, 240, 0) 100%
+      rgba(224, 235, 227, 0.55) 0%,
+      rgba(224, 235, 227, 0.04) 16%,
+      rgba(224, 235, 227, 0.12) 58%,
+      rgba(224, 235, 227, 0.82) 86%,
+      rgba(224, 235, 227, 0) 100%
     );
   }
 
