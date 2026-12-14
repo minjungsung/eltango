@@ -196,70 +196,11 @@ export default async function XmasPage({
           </div>
         </section>
 
-        {/* 광고 유입 직후 1초 안에 결심하게 만드는 반박 제거 3종 — 검증된 숫자만 적는다. */}
-        <section className="xmas-fears" aria-labelledby="xmas-fears-title">
-          <div className="xmas-wrap">
-            <p className="xmas-eyebrow">
-              <span aria-hidden>✦</span> BEFORE YOU DECIDE
-            </p>
-            <h2 className="xmas-fears-title" id="xmas-fears-title">
-              세 가지만 확인하고 오세요
-            </h2>
-
-            <ul className="xmas-fears-list">
-              <li>
-                <span className="xmas-fears-num" aria-hidden>
-                  01
-                </span>
-                <p className="xmas-fears-q">혼자 와도 되나요?</p>
-                <p className="xmas-fears-a">
-                  네, 파트너 없이 신청하시면 됩니다. 남 10 · 여 10으로 자리를 나눠 두고 그
-                  자리에서 짝을 맞춰 드려요.
-                </p>
-              </li>
-              <li>
-                <span className="xmas-fears-num" aria-hidden>
-                  02
-                </span>
-                <p className="xmas-fears-q">몸치·복장이 걱정돼요</p>
-                <p className="xmas-fears-a">
-                  인사와 기본 동작부터 시작합니다. 전용 댄스화도 필요 없어요. 실내용 운동화만
-                  있으면 충분합니다.
-                </p>
-              </li>
-              <li>
-                <span className="xmas-fears-num" aria-hidden>
-                  03
-                </span>
-                <p className="xmas-fears-q">추가 결제는 없나요?</p>
-                <p className="xmas-fears-a">
-                  1인 30,000원, 2인 동반 50,000원이 전부입니다. 탱고화나 의상, 교재비를 따로 살
-                  필요 없고 현장에서 더 낼 것도 없어요.
-                </p>
-                <p className="xmas-fears-tip">
-                  마음에 드시면 당일 초급반 등록 시 참가비 전액 차감
-                </p>
-              </li>
-            </ul>
-
-            <p className="xmas-fears-nums">
-              <span>
-                <b>2002년</b> 시작 <b>24년차</b>
-              </span>
-              <span>
-                누적 <b>1만 명</b>
-              </span>
-              <span>
-                <b>2023 로마</b> 부부 챔피언
-              </span>
-            </p>
-          </div>
-        </section>
-
-        {/* 내 상황을 직접 눌러 보는 미리 보기 — 반박 제거 다음, 신청 전. */}
+        {/* 신청 전 확인 3가지 + 나에게 맞는 90분 미리 보기 — 원데이라 한 섹션·한 카드로 합쳤다.
+            탭을 누르면 답·사진·90분 흐름·준비물이 그 자리에서 바뀐다. */}
         <XmasFit />
 
-        {/* 실제 방문자 리뷰 — 신청 버튼 앞에서 마지막으로 등을 밀어 주는 자리. */}
+        {/* 실제 방문자 리뷰 1개 — 신청 버튼 앞에서 마지막으로 등을 밀어 주는 자리. */}
         <XmasProof />
 
         <section className="xmas-apply" id="apply">
