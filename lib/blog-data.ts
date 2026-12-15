@@ -19,6 +19,36 @@ export interface BlogPost {
 /** 슬러그·발행일·CTA·관련 글. 본문은 messages/{locale}.json 의 blog.posts[slug] 에 있습니다. */
 const blogPostSeeds = [
   {
+    slug: "tango-first-class-4050-three-checks",
+    date: "2026-12-15",
+    cta: "form",
+    related: [
+      "office-worker-hobby-after-work-alone",
+      "tango-beginner-5things-before-start",
+      "sinnonhyeon-4min-parking-1min-guide",
+    ],
+  },
+  {
+    slug: "office-worker-hobby-after-work-alone",
+    date: "2026-12-15",
+    cta: "form",
+    related: [
+      "50s-cardio-joint-friendly-tango-walking",
+      "tango-alone-partner-not-needed",
+      "gangnam-tango-oneday-30000-90-minutes",
+    ],
+  },
+  {
+    slug: "50s-cardio-joint-friendly-tango-walking",
+    date: "2026-12-15",
+    cta: "form",
+    related: [
+      "tango-first-class-4050-three-checks",
+      "senior-tango-knee-back-wellness",
+      "text-neck-rounded-shoulder-tango-walking",
+    ],
+  },
+  {
     slug: "tango-four-great-orchestras-beginner-guide",
     date: "2026-12-11",
     cta: "form",
