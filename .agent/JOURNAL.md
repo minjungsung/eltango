@@ -6,6 +6,20 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-15 — /blog 대형 키워드 AEO 칼럼 3편 (탱고 배우기 · 직장인 취미 · 50대 유산소)
+
+**Shipped (PR 대기):** 신규 수강생 유입 1단계로 대형 키워드 타깃 칼럼 3편을 ko/en 동시 작성했다. `blogPosts` 36 → 39편.
+
+- **슬러그·타깃** — ① `tango-first-class-4050-three-checks` 「탱고 배우기, 4050 직장인이 첫 수업 전 꼭 확인해야 할 3가지」 ② `office-worker-hobby-after-work-alone` 「퇴근 후 직장인 취미 추천, 혼자 가도 어색하지 않은 이유」 ③ `50s-cardio-joint-friendly-tango-walking` 「관절에 무리 없는 50대 유산소 운동, 왜 걷기 기반 탱고일까」.
+- **구조** — 세 편 모두 4단 8:2(문제 찌르기 → 오해 깨기 + 원리 1개 → 맛보기(첫 90분·첫 4주) → 수업 연결)에 질문형 H2 7개(질문 5~6개), 비교표 1개, FAQ 5문항(FAQPage 스키마 자동), 관련 글 3개(신규 3편이 서로를 잇는 링), 마무리 인용구 + `/guide?source=blog`.
+- **분량(ko, 공백 제외)** — 2,144 / 2,155 / 2,121자. en 은 직역이 아니라 같은 구성으로 다시 써 4,174 / 4,041 / 4,043자.
+- **중복 회피** — 준비물·위치는 `tango-beginner-5things-before-start`·`seoul-tango-beginner-where-to-start`, 혼자 등록은 `tango-alone-partner-not-needed`·`tango-beginner-alone-guide`, 관절은 `senior-tango-knee-back-wellness`·`50s-hobby-dance-comparison-joint-friendly-tango` 가 이미 맡고 있어 각도를 갈랐다 — 편1은 '몸·시간·가르치는 순서' 3항목, 편2는 '퇴근 후 취미 5종 비교 + 첫 10분 루틴', 편3은 '유산소(심폐)·중강도' 축.
+- **고정값** — 2002 시작·2026 24년차·2009 개원·2023 로마 파바부테 부부 챔피언 원장 부부 직접 수업·누적 1만 명·원데이 90분 30,000원(당일 등록 전액 차감, 첫 4주 70,000원)·정규 4주 100,000원·수 19:00·일 17:00·월 11:30·주흥길 12 2층·신논현역 1번 출구 도보 4분·안심번호 `0507-1404-9899`. 땅게라 35,000원·개인번호·`저희`·임박/마감 표현 0건.
+- **부속** — OG 카드 3장(1200×630, 기존 카드와 같은 팔레트·규격) + `lib/og-images.ts` 등록, sitemap·rss·llms 는 `blogPosts` 에서 자동.
+- **검증** — 발행 전 자동 검사 15항 통과, lint 신규 0건(사전 존재 2 errors: `checkup`·`salon` 의 `<a href="/guide/">`), build 111/111·ko·en 블로그 39편씩, 프리렌더 HTML 에서 표·FAQPage·OG 경로·`/guide?source=blog` 확인. 390px 실측은 로컬 Chromium 실행 불가(`libnspr4.so` 없음)로 못 했다 — 표는 기존 36편과 같은 `overflow-x-auto`·`min-w-[520px]` 래퍼 그대로다.
+
+---
+
 ## 2026-12-11 — /blog 4대 악단 글 (칼럼 36편, ko/en)
 
 **Shipped (PR 대기):** 예비 목록에서 고른 「탱고 초보가 귀에 익혀두면 춤이 확 편해지는 4대 악단」을 `/blog` 글로 발행했다. 슬러그 `tango-four-great-orchestras-beginner-guide`.
