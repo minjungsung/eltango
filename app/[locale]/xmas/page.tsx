@@ -25,7 +25,7 @@ const TEL_HREF = `tel:${TEL.replace(/-/g, "")}`;
 export const metadata: Metadata = {
   title: "크리스마스에, 낯선 설렘 한 곡 어때요? · 2026 엘땅고 크리스마스 원데이",
   description:
-    "2026년 12월 25일(금) 오후 5:00–6:30, 엘땅고 강남본점 크리스마스 탱고 원데이 클래스. 탱고 수업 60분 + 와인파티 30분, 총 90분. 혼자 와도 설레고, 둘이 오면 더 로맨틱한 하루. 남 10명·여 10명 선착순 20명, 1인 30,000원 / 2인 동반 50,000원. 드레스·수트부터 편한 파티룩까지 그대로 오시면 됩니다.",
+    "2026년 12월 25일(금) 오후 5:00–6:30, 엘땅고 강남본점 크리스마스 탱고 원데이 클래스. 탱고 수업 60분 + 와인 소셜 타임 30분, 총 90분. 혼자 와도 커플이 와도 특별한 하루, 영화 속 주인공이 되는 90분. 남 10명·여 10명 선착순 20명, 1인 30,000원 / 2인 동반 50,000원. 드레스 코드는 레드, 편한 파티룩도 좋아요.",
   keywords: [
     "크리스마스 원데이 클래스",
     "크리스마스 탱고",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "크리스마스에, 낯선 설렘 한 곡 어때요?",
     description:
-      "12월 25일(금) 오후 5시, 강남 엘땅고. 혼자 와도 설레고 둘이 오면 더 로맨틱한 90분. 남 10·여 10 선착순 20명.",
+      "12월 25일(금) 오후 5시, 강남 엘땅고. 혼자 와도 커플이 와도 특별한 하루, 영화 속 주인공이 되는 90분. 남 10·여 10 선착순 20명.",
     type: "website",
     url: PAGE_URL,
     locale: "ko_KR",
@@ -61,7 +61,7 @@ const eventJsonLd = {
   name: "2026 엘땅고 크리스마스 원데이 클래스",
   alternateName: "크리스마스에, 낯선 설렘 한 곡 어때요?",
   description:
-    "2026년 12월 25일(금) 오후 5시부터 6시 30분까지 서울탱고아카데미 엘땅고 강남본점에서 열리는 크리스마스 탱고 원데이 클래스. 탱고 수업 60분에 와인파티 30분, 총 90분. 탱고가 처음이어도, 혼자 와도 참여할 수 있습니다. 남 10명·여 10명 선착순 20명, 1인 30,000원 / 2인 동반 50,000원.",
+    "2026년 12월 25일(금) 오후 5시부터 6시 30분까지 서울탱고아카데미 엘땅고 강남본점에서 열리는 크리스마스 탱고 원데이 클래스. 탱고 수업 60분에 와인 소셜 타임 30분, 총 90분. 탱고가 처음이어도, 혼자 와도 참여할 수 있습니다. 남 10명·여 10명 선착순 20명, 1인 30,000원 / 2인 동반 50,000원. 드레스 코드는 레드.",
   startDate: "2026-12-25T17:00:00+09:00",
   endDate: "2026-12-25T18:30:00+09:00",
   eventStatus: "https://schema.org/EventScheduled",
@@ -145,7 +145,7 @@ export default async function XmasPage({
               </h1>
 
               <p className="xmas-hero-sub">
-                혼자 와도 설레고, 둘이 오면 더 로맨틱한 90분 — 탱고 60분, 와인파티 30분
+                혼자 와도 커플이 와도 특별한 하루 — 탱고 60분, 와인 소셜 타임 30분
               </p>
 
               <p className="xmas-hero-date">
@@ -207,9 +207,9 @@ export default async function XmasPage({
                 <span aria-hidden>✦</span> BEFORE YOU COME
               </p>
               <h2 className="xmas-h2">
-                처음이어도,
+                혼자 와도 커플이 와도,
                 <br />
-                혼자여도 괜찮아요.
+                특별한 하루.
               </h2>
 
               <ul className="xmas-notes">
@@ -219,7 +219,7 @@ export default async function XmasPage({
                 </li>
                 <li>
                   <b>혼자 오신다면</b>
-                  <p>혼자 와도 설레는 건 똑같아요. 파트너 없이 그냥 신청하시면 됩니다.</p>
+                  <p>파트너 없이 그냥 신청하시면 됩니다. 그 자리에서 짝을 맞춰 드려요.</p>
                 </li>
                 <li>
                   <b>둘이 오신다면</b>
@@ -249,8 +249,13 @@ export default async function XmasPage({
                 <div>
                   <dt>복장</dt>
                   <dd>
-                    드레스·수트부터 편한 파티룩까지
-                    <span className="xmas-dd-sub">굽 높은 구두보다는 실내용 신발이 편해요</span>
+                    드레스 코드는 레드
+                    <span className="xmas-dd-sub">
+                      빨간 드레스·수트 환영 · 편한 파티룩도 좋아요
+                    </span>
+                    <span className="xmas-dd-sub">
+                      굽 높은 구두보다는 실내용 신발이 편해요
+                    </span>
                   </dd>
                 </div>
                 <div>
@@ -317,7 +322,7 @@ export default async function XmasPage({
           </div>
         </section>
 
-        <footer className="xmas-foot" id="footer">
+        <footer className="xmas-foot xmas-sec--dark" id="footer">
           <div className="xmas-wrap xmas-foot-in">
             <div>
               <p className="xmas-brand xmas-brand--foot">EL TANGO</p>
