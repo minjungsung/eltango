@@ -322,7 +322,7 @@ export default async function XmasPage({
           </div>
         </section>
 
-        <footer className="xmas-foot" id="footer">
+        <footer className="xmas-foot xmas-sec--dark" id="footer">
           <div className="xmas-wrap xmas-foot-in">
             <div>
               <p className="xmas-brand xmas-brand--foot">EL TANGO</p>

@@ -110,7 +110,7 @@ export function XmasFit() {
   }
 
   return (
-    <section className="xmas-fit" aria-labelledby="xmas-fit-title">
+    <section className="xmas-fit xmas-sec--dark" aria-labelledby="xmas-fit-title">
       <div className="xmas-wrap">
         <p className="xmas-eyebrow">
           <span aria-hidden>✦</span> CHRISTMAS SPECIAL EVENT
@@ -268,7 +268,7 @@ const REVIEWS: Review[] = [
 
 export function XmasProof() {
   return (
-    <section className="xmas-proof" aria-labelledby="xmas-proof-title">
+    <section className="xmas-proof xmas-sec--dark" aria-labelledby="xmas-proof-title">
       <div className="xmas-wrap">
         <p className="xmas-eyebrow">
           <span aria-hidden>✦</span> REAL REVIEWS · NAVER

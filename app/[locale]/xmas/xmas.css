@@ -1976,3 +1976,178 @@ html:has(.xmas) {
     transition: none;
   }
 }
+
+/* ============================================================
+   페이지 구분 — /championship 처럼 섹션을 색으로 끊어 준다.
+   히어로(종이) → 세 가지 확인(딥그린) → 신청(종이) →
+   리뷰(딥그린) → 오시는 길(종이) → 푸터(딥그린)
+   딥그린 밴드 위에서는 크림 #FBF9F5 · 연한 골드 #E9CF9C ·
+   반투명 크림만 쓰고, 흰 카드(탭 패널)는 그대로 띄워 대비를 만든다.
+   ============================================================ */
+.xmas .xmas-sec--dark {
+  --d-ink: #fbf9f5;
+  --d-soft: rgba(251, 249, 245, 0.84);
+  --d-muted: rgba(251, 249, 245, 0.7);
+  --d-gold: #e9cf9c;
+  --d-line: rgba(251, 249, 245, 0.2);
+  --d-line-soft: rgba(251, 249, 245, 0.12);
+
+  background: var(--x-green);
+  color: var(--d-ink);
+}
+
+/* ── 세 가지만 확인하고 오세요 ── */
+.xmas .xmas-sec--dark.xmas-fit {
+  border-top: 1px solid var(--d-line-soft);
+}
+
+.xmas .xmas-sec--dark .xmas-eyebrow {
+  color: var(--d-gold);
+}
+
+/* 배지는 딥그린 바탕에서 반전 — 크림 바탕 + 딥그린 글자 */
+.xmas .xmas-sec--dark .xmas-fit-badge {
+  background: var(--d-ink);
+  color: var(--x-green);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-hook {
+  color: var(--d-ink);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-intro p {
+  color: var(--d-soft);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-soul {
+  border-left-color: var(--x-gold-bright);
+  background: rgba(251, 249, 245, 0.07);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-soul p {
+  color: var(--d-soft);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-soul-lead {
+  color: #f6e6c4;
+}
+
+.xmas .xmas-sec--dark .xmas-fit-soul-film {
+  color: var(--d-gold);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-tabtitle {
+  color: var(--d-ink);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-tabhint {
+  color: var(--d-muted);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-tabs {
+  border-color: var(--d-line);
+  background: rgba(251, 249, 245, 0.06);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-tab {
+  color: var(--d-soft);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-tab:hover {
+  border-color: rgba(251, 249, 245, 0.5);
+  background: rgba(251, 249, 245, 0.12);
+  color: var(--d-ink);
+}
+
+/* 선택된 탭은 크림 바탕 + 딥그린 글자 — 딥그린 위 딥그린을 피한다 */
+.xmas .xmas-sec--dark .xmas-fit-tab.is-on,
+.xmas .xmas-sec--dark .xmas-fit-tab.is-on:hover {
+  background: var(--d-ink);
+  border-color: var(--d-ink);
+  color: var(--x-green);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-tab:focus-visible {
+  outline-color: var(--d-gold);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-nums {
+  color: var(--d-muted);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-nums b {
+  color: var(--d-gold);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-nums span + span::before {
+  color: rgba(251, 249, 245, 0.38);
+}
+
+.xmas .xmas-sec--dark .xmas-fit-note {
+  color: var(--d-gold);
+}
+
+/* ── 실제 방문자 리뷰 ── */
+.xmas .xmas-sec--dark.xmas-proof {
+  border-top: 1px solid var(--d-line-soft);
+  background: var(--x-green);
+}
+
+.xmas .xmas-sec--dark .xmas-proof-title {
+  color: var(--d-ink);
+}
+
+.xmas .xmas-sec--dark .xmas-proof-item {
+  border-color: var(--d-line);
+  border-left-color: var(--x-gold-bright);
+  background: rgba(251, 249, 245, 0.06);
+  box-shadow: none;
+}
+
+.xmas .xmas-sec--dark .xmas-proof-item blockquote {
+  color: rgba(251, 249, 245, 0.94);
+}
+
+.xmas .xmas-sec--dark .xmas-proof-who {
+  color: var(--d-muted);
+}
+
+.xmas .xmas-sec--dark .xmas-proof-name {
+  color: var(--d-ink);
+}
+
+.xmas .xmas-sec--dark .xmas-proof-dot {
+  color: rgba(251, 249, 245, 0.4);
+}
+
+.xmas .xmas-sec--dark .xmas-proof-date {
+  color: var(--d-muted);
+}
+
+.xmas .xmas-sec--dark a.xmas-proof-link {
+  color: var(--d-gold);
+}
+
+/* ── 푸터 ── */
+.xmas .xmas-sec--dark.xmas-foot {
+  border-top: 1px solid var(--d-line-soft);
+}
+
+.xmas .xmas-sec--dark .xmas-brand {
+  color: var(--d-ink);
+}
+
+.xmas .xmas-sec--dark .xmas-brand span {
+  color: var(--d-muted);
+}
+
+.xmas .xmas-sec--dark .xmas-foot-line,
+.xmas .xmas-sec--dark .xmas-foot-line a,
+.xmas .xmas-sec--dark .xmas-foot-links {
+  color: var(--d-muted);
+}
+
+.xmas .xmas-sec--dark .xmas-foot-links a:hover,
+.xmas .xmas-sec--dark .xmas-foot-line a:hover {
+  color: var(--d-ink);
+}
