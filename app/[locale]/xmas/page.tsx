@@ -18,7 +18,7 @@ import "./xmas.css";
 
 const PAGE_URL = `${SITE_URL}/xmas`;
 const POSTER = `${SITE_URL}/images/xmas-2026.jpg`;
-const PHOTO = "/images/xmas-2026-pair.jpg";
+const PHOTO = "/images/xmas/hero-red-couple.jpg";
 const TEL = "0507-1404-9899";
 const TEL_HREF = `tel:${TEL.replace(/-/g, "")}`;
 
