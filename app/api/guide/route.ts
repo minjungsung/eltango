@@ -30,17 +30,16 @@ const CLASS_OPTIONS = [
 
 const DAY_OPTIONS = ["", "평일 저녁", "주말 오후", "평일 낮"];
 
-/** 유입 경로 허용 목록 — 시트 `출처` 열은 guide로 두고, 메모에만 남깁니다. */
-const SOURCE_OPTIONS = [
-  "threads",
-  "ig",
-  "reel",
-  "yt",
-  "blog",
-  "naver",
-  "daangn",
-  "link",
-];
+/**
+ * 유입 경로 태그 — 채널이 늘어도 신청이 막히지 않도록 허용 목록 대신 형식만 검사한다.
+ * 소문자 영숫자·하이픈·언더스코어 1~30자만 통과시키고, 비었거나 형식 밖이면 "직접"으로 폴백.
+ */
+const SOURCE_PATTERN = /^[a-z0-9_-]{1,30}$/;
+
+function normalizeSource(raw: string): string {
+  const value = raw.trim().toLowerCase();
+  return SOURCE_PATTERN.test(value) ? value : "";
+}
 
 function sanitizePhone(raw: string): string {
   return raw.replace(/[^\d+]/g, "");
@@ -66,7 +65,7 @@ export async function POST(request: Request) {
   const phone = sanitizePhone(body.phone ?? "");
   const classInterest = (body.classInterest ?? "").trim();
   const preferredDay = (body.preferredDay ?? "").trim();
-  const src = (body.source ?? "").trim().toLowerCase();
+  const src = normalizeSource(body.source ?? "");
   const consent = body.consent === true;
 
   if (!name || name.length > 50) {
@@ -99,12 +98,6 @@ export async function POST(request: Request) {
       { status: 400 }
     );
   }
-  if (src && !SOURCE_OPTIONS.includes(src)) {
-    return NextResponse.json(
-      { ok: false, error: "INVALID_SOURCE" },
-      { status: 400 }
-    );
-  }
 
   const memo = [
     "요청: 첫 수업 안내서 PDF",
@@ -126,7 +119,12 @@ export async function POST(request: Request) {
     const res = await fetch(scriptUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, phone, memo, source: "guide" }),
+      body: JSON.stringify({
+        name,
+        phone,
+        memo,
+        source: src ? `guide (${src})` : "guide (직접)",
+      }),
       redirect: "follow",
     });
 
