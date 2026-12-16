@@ -1612,6 +1612,48 @@ html:has(.xmas) {
   color: rgba(27, 26, 23, 0.74);
 }
 
+/* 금액까지 한 줄로 복사 — 문자·카톡으로 학원에 확인할 때 쓰는 값. */
+.xmas-pay-line {
+  justify-self: start;
+  min-height: 40px;
+  padding: 0 2px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--x-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.xmas-pay-line.is-copied {
+  color: var(--x-gold-ink);
+  text-decoration-thickness: 1px;
+}
+
+.xmas-pay-line:focus-visible {
+  outline: 2px solid var(--x-gold);
+  outline-offset: 2px;
+}
+
+/* 신청 버튼 아래 입금 방식 안내 — 제출 전에 결제 수단을 미리 알려 준다. */
+.xmas-form-pay {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: rgba(27, 26, 23, 0.7);
+  text-align: center;
+}
+
+.xmas-form-pay b {
+  font-weight: 700;
+  color: var(--x-green);
+}
+
 /* ───────────── 찾아오시는 길 · 문의 (한 카드) ───────────── */
 .xmas-info {
   padding: clamp(10px, 2vw, 22px) 0 clamp(56px, 8vw, 96px);

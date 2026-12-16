@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { readSourceParam, trackGaEvent } from "@/lib/ga4";
 import { trackMetaEvent } from "@/lib/meta-pixel";
+import { PAY_ACCOUNT, PAY_ACCOUNT_LINE } from "@/lib/payment";
 
 const TEL = "0507-1404-9899";
 
@@ -35,9 +36,9 @@ const PLANS: Plan[] = [
 
 const GENDERS = ["남", "여"] as const;
 
-/** 입금 계좌 — 완료 화면에서 복사 버튼이 이 값을 그대로 클립보드에 넣는다. */
-const ACCOUNT = { bank: "국민은행", number: "460240298930", holder: "이인경" } as const;
-const ACCOUNT_TEXT = `${ACCOUNT.bank} ${ACCOUNT.number} ${ACCOUNT.holder}`;
+/** 입금 계좌 — 값은 lib/payment.ts 한 곳에 있다(/beginner 입금 안내와 같은 값). */
+const ACCOUNT = PAY_ACCOUNT;
+const ACCOUNT_TEXT = PAY_ACCOUNT_LINE;
 
 /** https 가 아니거나 클립보드 권한이 막힌 브라우저를 위한 예비 복사. */
 function copyFallback(text: string): boolean {
@@ -98,7 +99,7 @@ export function XmasForm() {
   const [sending, setSending] = useState(false);
   const [fail, setFail] = useState("");
   const [done, setDone] = useState<Done | null>(null);
-  const [copyState, setCopyState] = useState<"idle" | "done" | "fail">("idle");
+  const [copyState, setCopyState] = useState<"idle" | "number" | "line" | "fail">("idle");
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
   const copyTimer = useRef<number | null>(null);
@@ -109,19 +110,20 @@ export function XmasForm() {
     };
   }, []);
 
-  async function copyAccount() {
+  async function copyText(text: string, kind: "number" | "line") {
     let ok = false;
     try {
       if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(ACCOUNT_TEXT);
+        await navigator.clipboard.writeText(text);
         ok = true;
       }
     } catch {
       ok = false;
     }
-    if (!ok) ok = copyFallback(ACCOUNT_TEXT);
+    if (!ok) ok = copyFallback(text);
 
-    setCopyState(ok ? "done" : "fail");
+    // 계좌번호는 숫자만, '금액까지' 는 은행·예금주·금액을 한 줄로 넣는다.
+    setCopyState(ok ? kind : "fail");
     if (copyTimer.current) window.clearTimeout(copyTimer.current);
     copyTimer.current = window.setTimeout(() => setCopyState("idle"), 2200);
   }
@@ -244,14 +246,18 @@ export function XmasForm() {
 
         <button
           type="button"
-          className={`xmas-pay ${copyState !== "idle" ? "is-copied" : ""}`}
-          onClick={copyAccount}
+          className={`xmas-pay ${copyState === "number" ? "is-copied" : ""}`}
+          onClick={() => copyText(ACCOUNT.number, "number")}
           aria-label={`${ACCOUNT_TEXT} 계좌번호 복사`}
         >
           <span className="xmas-pay-top">
             <span className="xmas-pay-label">입금 계좌</span>
             <span className="xmas-pay-copy" aria-hidden>
-              {copyState === "done" ? "복사됐어요" : copyState === "fail" ? "길게 눌러 복사" : "계좌 복사"}
+              {copyState === "number"
+                ? "복사됐어요"
+                : copyState === "fail"
+                  ? "길게 눌러 복사"
+                  : "계좌번호 복사"}
             </span>
           </span>
           <span className="xmas-pay-amount">
@@ -264,10 +270,27 @@ export function XmasForm() {
             <span className="xmas-pay-holder">{ACCOUNT.holder}</span>
           </span>
         </button>
+        <button
+          type="button"
+          className={`xmas-pay-line ${copyState === "line" ? "is-copied" : ""}`}
+          onClick={() =>
+            copyText(`${ACCOUNT_TEXT} ${won(done.plan.price)} (${done.plan.label})`, "line")
+          }
+        >
+          {copyState === "line"
+            ? "금액까지 복사했어요"
+            : copyState === "fail"
+              ? "길게 눌러 복사"
+              : "금액까지 함께 복사"}
+        </button>
         <p className="xmas-pay-note">
           입금 확인 후 안내 문자를 보내드립니다. 입금자명을 신청자 성함과 같게 적어주세요.
           <span className="xmas-sr" role="status" aria-live="polite">
-            {copyState === "done" ? "계좌번호를 복사했어요" : ""}
+            {copyState === "number"
+              ? "계좌번호를 복사했어요"
+              : copyState === "line"
+                ? "금액까지 함께 복사했어요"
+                : ""}
           </span>
         </p>
 
@@ -505,6 +528,10 @@ export function XmasForm() {
           </svg>
         )}
       </button>
+
+      <p className="xmas-form-pay">
+        참가비는 신청 직후 화면에 나오는 <b>국민은행</b> 계좌로 입금하시면 됩니다.
+      </p>
 
       <p className="xmas-form-foot">
         정원 남 10 / 여 10 (선착순 20명) · 문의{" "}

@@ -1,0 +1,253 @@
+/* ============================================================
+   PayBlock — 원터치 입금 안내 (계좌번호 복사 + 금액별 확인)
+   ------------------------------------------------------------
+   /beginner 의 진한 초록 섹션(dark)과 밝은 바탕(light) 두 톤만 쓴다.
+   선택자는 CSS 모듈이라 페이지 스타일과 섞이지 않는다.
+   ============================================================ */
+
+.wrap {
+  --pb-line: #e6dfd2;
+  --pb-ink: #1b1a17;
+  --pb-muted: #6c675d;
+  --pb-acre: #0f3d31;
+  --pb-gold: #c8963f;
+
+  display: block;
+  padding: 22px 20px 20px;
+  border: 1px solid var(--pb-line);
+  border-radius: 16px;
+  background: #fbf9f5;
+  color: var(--pb-ink);
+  word-break: keep-all;
+}
+
+.dark {
+  --pb-line: rgba(243, 239, 230, 0.22);
+  --pb-ink: #f3efe6;
+  --pb-muted: rgba(243, 239, 230, 0.7);
+  --pb-acre: #f3efe6;
+  --pb-gold: #ffe9bd;
+
+  border-color: var(--pb-line);
+  background: rgba(6, 32, 26, 0.35);
+  color: var(--pb-ink);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: var(--pb-gold);
+}
+
+.title {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--pb-ink);
+}
+
+.lead {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--pb-muted);
+}
+
+/* ── 금액 칩 ───────────────────────────────── */
+.amounts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.amount {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 10px 11px;
+  border: 1px solid var(--pb-line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--pb-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.amount:hover {
+  border-color: var(--pb-gold);
+}
+
+.amountLabel {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--pb-muted);
+}
+
+.amountValue {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.amountNote {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--pb-muted);
+}
+
+.on {
+  border-color: var(--pb-gold);
+  background: rgba(200, 150, 63, 0.12);
+}
+
+.on .amountLabel,
+.on .amountNote {
+  color: var(--pb-ink);
+}
+
+/* ── 금액별 확인 문장 ───────────────────────── */
+.check {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--pb-ink);
+}
+
+.check b {
+  font-weight: 700;
+}
+
+/* ── 계좌 한 줄 ────────────────────────────── */
+.acct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(15, 61, 49, 0.06);
+}
+
+.dark .acct {
+  background: rgba(251, 249, 245, 0.09);
+}
+
+.bank {
+  font-size: 13px;
+  color: var(--pb-muted);
+}
+
+.number {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--pb-acre);
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.holder {
+  font-size: 13px;
+  color: var(--pb-muted);
+}
+
+/* ── 복사 버튼 ─────────────────────────────── */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.copy,
+.copyLine {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.copy {
+  border: 1px solid var(--pb-gold);
+  background: var(--pb-gold);
+  color: #241b0c;
+}
+
+.dark .copy {
+  color: #0f3d31;
+}
+
+.copy:hover {
+  background: #b8873a;
+  border-color: #b8873a;
+}
+
+.dark .copy:hover {
+  background: #f5dcae;
+  border-color: #f5dcae;
+}
+
+.copyLine {
+  border: 1px solid var(--pb-line);
+  background: transparent;
+  color: var(--pb-ink);
+}
+
+.copyLine:hover {
+  border-color: var(--pb-gold);
+}
+
+.foot {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--pb-muted);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 520px) {
+  .amounts {
+    gap: 6px;
+  }
+
+  .amount {
+    padding: 9px 8px 10px;
+  }
+
+  .amountValue {
+    font-size: 15px;
+  }
+
+  .amountNote {
+    font-size: 10.5px;
+  }
+
+  .number {
+    font-size: 17px;
+  }
+
+  .copy,
+  .copyLine {
+    flex: 1 1 auto;
+  }
+}
