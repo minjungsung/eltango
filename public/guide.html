@@ -2624,14 +2624,18 @@
   var dayEl = document.getElementById("g-day");
   var consentEl = document.getElementById("g-consent");
   var sourceEl = document.getElementById("g-source");
-  var SOURCE_OK = ["threads", "ig", "reel", "yt", "blog", "naver", "daangn", "link"];
+  /* 유입 경로 — source → utm_source 순으로 읽고, 소문자 영숫자·하이픈·언더스코어 1~30자만 통과시킨다. */
+  var SOURCE_RE = /^[a-z0-9_-]{1,30}$/;
   (function readSource() {
-    var raw = "";
+    var params;
     try {
-      raw = new URLSearchParams(window.location.search).get("source") || "";
-    } catch (e) {}
-    raw = raw.toLowerCase();
-    if (SOURCE_OK.indexOf(raw) >= 0) sourceEl.value = raw;
+      params = new URLSearchParams(window.location.search);
+    } catch (e) {
+      return;
+    }
+    var raw = (params.get("source") || "").trim().toLowerCase();
+    if (!SOURCE_RE.test(raw)) raw = (params.get("utm_source") || "").trim().toLowerCase();
+    if (SOURCE_RE.test(raw)) sourceEl.value = raw;
   })();
   var errEl = document.getElementById("g-error");
   var doneCard = document.getElementById("done-card");
