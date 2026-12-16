@@ -726,6 +726,11 @@ body:has(.bn) {
   width: 100%;
 }
 
+/* 입금 안내(PayBlock) — 신청 버튼과 준비물 사이에 놓는다. */
+.bn-pay {
+  margin-top: 22px;
+}
+
 .bn-prep {
   margin-top: 18px;
   font-size: 12.5px;

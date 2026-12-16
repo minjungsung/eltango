@@ -5,6 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { NAVER_PLACE_URL, BEGINNER_FORM_URL } from "@/lib/site";
+import { PayBlock } from "@/components/pay-block";
 import { BeginnerTabs } from "./beginner-tabs";
 import "./beginner.css";
 
@@ -325,6 +326,40 @@ export default async function BeginnerPage({
               원데이 먼저 해보기
             </a>
           </div>
+
+          {/* 계좌이체로 등록하실 때 — 금액을 고르면 그 금액의 안내가 바로 붙고,
+              계좌번호는 숫자만 한 번에 복사된다(은행 앱 계좌번호 칸에 그대로 붙여넣기). */}
+          <PayBlock
+            className="bn-pay"
+            tone="dark"
+            title="입금으로 등록하실 때"
+            lead="신청서를 보내 주시고, 아래 계좌로 수강료를 입금하시면 등록이 끝납니다."
+            defaultId="first4"
+            amounts={[
+              {
+                id: "oneday",
+                label: "원데이 90분",
+                amount: 30000,
+                note: "먼저 체험만",
+                confirm: "그날 초급반에 등록하시면 이 금액을 그대로 빼 드립니다.",
+              },
+              {
+                id: "first4",
+                label: "첫 4주",
+                amount: 70000,
+                note: "그날 바로 등록",
+                confirm: "원데이 30,000원을 빼 드린 금액입니다.",
+              },
+              {
+                id: "regular",
+                label: "정규 4주",
+                amount: 100000,
+                note: "첫 등록이 아닐 때",
+                confirm: "첫 등록이 아닐 때의 정규 수강료입니다.",
+              },
+            ]}
+            footnote="입금자명은 신청서에 적으신 성함과 같게 적어 주세요. 카드·네이버페이로 먼저 해보시려면 원데이 예약(30,000원)을 쓰시면 됩니다."
+          />
 
           <p className="bn-prep">
             준비물은 <b>운동화와 편한 바지</b>면 충분합니다. 2층에 드레스룸과 사물함이 있어 갈아입고
