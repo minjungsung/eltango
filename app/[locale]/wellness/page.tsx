@@ -9,8 +9,52 @@ import { CLASSES } from "@/lib/wellness";
 import { WellnessForm } from "./wellness-form";
 import "./wellness.css";
 
+/** 시니어 장점 4칸 — 근력 · 이동력 · 기억력 · 따뜻한 낮(2026-12-18 원장님 지시 순서). */
+const SENIOR_GAINS = [
+  {
+    no: "01",
+    title: "근력",
+    text: "뛰거나 과격한 동작 없이 걷고 돌기만 해도 다리와 코어에 힘이 붙습니다.",
+  },
+  {
+    no: "02",
+    title: "이동력 · 균형",
+    text: "무릎·허리 부담 없이 중심을 잡는 연습. 계단 오르내리기가 달라집니다.",
+  },
+  {
+    no: "03",
+    title: "기억력",
+    text: "리듬과 스텝을 기억하고 파트너와 호흡을 맞추며 머리를 계속 씁니다.",
+  },
+  {
+    no: "04",
+    title: "따뜻한 낮",
+    text: "붐비지 않는 평일 낮, 혼자 와도 부부원장이 챙깁니다. 목요 가이드·낮 밀롱가에서 편하게.",
+  },
+];
+
+/** 당근 동네업체(엘땅고 El TANGO)에 실제로 올라온 후기 — 2026-12-18 확인분 그대로. */
+const DAANGN_PROFILE_URL =
+  "https://www.daangn.com/kr/local-profile/%EC%97%98%EB%95%85%EA%B3%A0-el-tango-2kwkj1mha5ya/";
+const DAANGN_REVIEWS = [
+  {
+    name: "미아",
+    date: "2026. 12. 17",
+    text: "60대후반 연골수술후 계속된골반과무릎통증으로 재활차 시작한 탱고! 70을 넘긴지금. 균형잡힌(^^)뒷태와함께 보행의자유로움으로 춤까지 출수있게 되였네요.^^ 강추하고싶습니다.",
+  },
+];
+
 /**
  * /wellness — 월·수·목 낮수업 전체 다중 체크 신청 페이지 (2026-12-17 신설).
+ *
+ * 2026-12-18 원장님 지시로 첫 화면을 ‘시니어 낮 탱고’로 다시 썼다:
+ *  · 제목 「나이? 탱고는 원래 시니어를 위한 춤!」 + 감성 부제(오후의 햇살·품격 있는 취미생활)
+ *  · 그 아래 시니어 장점 4칸(근력·이동력·기억력·따뜻한 낮)을 2×2 컴팩트 카드로 —
+ *    3열 클릭 시간표가 아래로 밀리지 않게 한다.
+ *  · 히어로 사진은 글씨 없는 실사(public/images/wellness-hero.jpg),
+ *    공유 썸네일은 원장님이 승인한 에디토리얼 이미지(public/images/wellness-og.png).
+ *  · 신청서 아래에 당근 동네업체 실제 후기 1건(2026-12-18 확인, 원문 그대로)만 둔다.
+ *    지어낸 후기는 넣지 않는다 — 당근 프로필 후기가 늘면 이 배열만 고치면 된다.
  *
  * 시간표 이미지(`2026-12-17_월수목_낮수업_시간표_수정.png`)에 있는 열 과목을 요일별로 놓고,
  * 여러 개를 동시에 체크해 한 번에 신청하게 만든 화면이다.
@@ -33,23 +77,23 @@ const KAKAO_URL = "https://pf.kakao.com/_xkQEIxj";
 const TEL_TEXT = "0507-1404-9899";
 
 export const metadata: Metadata = {
-  title: "월·수·목 낮수업 열 과목 — 한 번에 체크해서 신청 · 엘땅고 강남",
+  title: "나이? 탱고는 원래 시니어를 위한 춤! — 시니어 낮 탱고 · 엘땅고 강남",
   description:
-    "월요일 웰니스 Lv.1부터 목요일 웰니스 가이드 쁘락띠까까지, 평일 낮에 열리는 열 과목을 한 화면에서 체크해 신청합니다. 1과목 월 10만 원, 웰니스 프리패스 월 25만 원. 서초구 주흥길 12 2층, 신논현역 1번 출구 도보 4분.",
+    "월·수·목 주 3회 탱고레슨과 낮 밀롱가. 오후 햇살이 비치는 2층 스튜디오에서 은퇴 후 품격 있는 취미생활을 시작하세요. 걷기가 기본이라 무릎·허리 부담 없이 근력·이동력·기억력을 기릅니다. 서초구 주흥길 12 2층, 신논현역 1번 출구 도보 4분.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "월·수·목 낮수업 열 과목 — 한 번에 체크해서 신청",
+    title: "나이? 탱고는 원래 시니어를 위한 춤!",
     description:
-      "평일 낮에 열리는 열 과목을 한 화면에서 골라 담으세요. 1과목 월 10만 원 · 웰니스 프리패스 월 25만 원.",
+      "오후의 햇살 아래, 은퇴 후 가장 우아하게 걷는 시간. 월·수·목 주 3회 탱고레슨과 낮 밀롱가 — 엘땅고 강남본점.",
     type: "website",
     url: PAGE_URL,
     locale: "ko_KR",
     images: [
       {
-        url: `${SITE_URL}/images/warmwhite/og-cover.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "엘땅고 강남본점 댄스홀",
+        url: `${SITE_URL}/images/wellness-og.png`,
+        width: 1024,
+        height: 1024,
+        alt: "80세까지 혼자 여행하는 힘 — 엘땅고 시니어 낮 탱고",
       },
     ],
   },
@@ -85,23 +129,35 @@ export default async function WellnessPage({
         <section className="wl-hero">
           <div className="wl-wrap">
             <p className="wl-eyebrow">
-              <span aria-hidden>✦</span> WEEKDAY DAY · 월·수·목 낮 수업
+              <span aria-hidden>✦</span> SENIOR DAY TANGO · 월·수·목 낮 탱고
             </p>
 
             <h1 className="wl-title">
-              낮에,
+              나이? 탱고는 원래
               <br />
-              <em>듣고 싶은 만큼</em>
-              <br />
-              고르시면 됩니다.
+              <em>시니어를 위한 춤!</em>
             </h1>
 
+            <p className="wl-promise">오후의 햇살 아래, 은퇴 후 가장 우아하게 걷는 시간</p>
+
             <p className="wl-sub">
-              월요일 웰니스부터 목요일 가이드 쁘락띠까까지, 평일 낮에 열리는 {CLASSES.length}
-              과목입니다.
+              월·수·목 주 3회 탱고레슨과 낮 밀롱가!
               <br />
-              한 과목만 골라도 되고, 여러 개를 한 번에 담아도 됩니다.
+              여유있는 오후 햇살이 비추는 2층 스튜디오
+              <br />
+              엘땅고에서, 은퇴 후 품격 있는 취미생활
             </p>
+
+            <figure className="wl-hero-photo">
+              <img
+                src="/images/wellness-hero.jpg"
+                alt="오후 햇살이 드는 엘땅고 강남본점 2층 스튜디오 — 초록 벽과 나무 바닥의 댄스홀"
+                width={1600}
+                height={1066}
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
 
             <p className="wl-price-tag">
               1과목 <b>월 10만 원</b>부터
@@ -130,6 +186,29 @@ export default async function WellnessPage({
                 네이버 지도
               </a>
             </div>
+          </div>
+        </section>
+
+        {/* ─────────── 시니어에게 탱고가 좋은 이유 ─────────── */}
+        <section className="wl-senior" aria-labelledby="wl-senior-title">
+          <div className="wl-wrap">
+            <p className="wl-label">SENIOR TANGO · 탱고로 얻는 것</p>
+            <h2 className="wl-h2" id="wl-senior-title">
+              80세까지 혼자 여행하는 힘
+            </h2>
+            <p className="wl-senior-sub">근력 · 이동력 · 기억력 — 걷기에서 시작합니다.</p>
+
+            <ul className="wl-benefits">
+              {SENIOR_GAINS.map((g) => (
+                <li className="wl-benefit" key={g.title}>
+                  <span className="wl-benefit-k" aria-hidden>
+                    {g.no}
+                  </span>
+                  <b>{g.title}</b>
+                  <p>{g.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -189,6 +268,39 @@ export default async function WellnessPage({
 
         {/* ─────────── 수업 고르기 · 수강권 · 신청서 ─────────── */}
         <WellnessForm />
+
+        {/* ─────────── 당근 실제 후기 — 신청서를 다 쓴 뒤 마지막으로 등을 밀어 주는 자리 ─────────── */}
+        <section className="wl-proof" aria-labelledby="wl-proof-title">
+          <div className="wl-wrap">
+            <p className="wl-label">REAL REVIEW · 당근</p>
+            <h2 className="wl-h2" id="wl-proof-title">
+              먼저 시작한 분의 후기
+            </h2>
+
+            <ul className="wl-proof-list">
+              {DAANGN_REVIEWS.map((r) => (
+                <li className="wl-proof-item" key={`${r.name}-${r.date}`}>
+                  <blockquote>&ldquo;{r.text}&rdquo;</blockquote>
+                  <p className="wl-proof-who">
+                    <span className="wl-proof-badge">당근</span>
+                    <span>{r.name}</span>
+                    <span aria-hidden>·</span>
+                    <span>{r.date}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              className="wl-proof-link"
+              href={DAANGN_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              당근에서 후기 보기 <span aria-hidden>↗</span>
+            </a>
+          </div>
+        </section>
 
         {/* ─────────── 오실 때 챙기실 것 ─────────── */}
         <section className="wl-prep" aria-labelledby="wl-prep-title">
