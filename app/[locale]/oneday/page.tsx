@@ -121,13 +121,13 @@ export default async function OnedayPage({
             </p>
 
             <div className="od-hero-actions">
-              <a href="#apply" className="od-btn od-btn--green">
+              <a href="#apply" className="od-btn od-btn--gold">
                 신청서 쓰기
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
                   <path d="M4 12h15M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>
-              <a href={TEL_HREF} className="od-btn od-btn--line">
+              <a href={TEL_HREF} className="od-btn od-btn--ghost">
                 전화 문의
               </a>
             </div>
@@ -178,38 +178,40 @@ export default async function OnedayPage({
             </div>
 
             <div className="od-split-right">
-              <ul className="od-price-list">
-                <li>
-                  <span>원데이 체험 90분</span>
-                  <b>30,000원</b>
-                </li>
-                <li>
-                  <span>땅게라 클래스 원데이</span>
-                  <b>35,000원</b>
-                </li>
-                <li>
-                  <span>정규 초급반 4주</span>
-                  <b>100,000원</b>
-                </li>
-              </ul>
-              <p className="od-price-note">
-                원데이 체험 당일 리뷰를 등록하고 정규반에 등록하시면 참가비 30,000원을 전액 빼
-                드립니다 — 첫 4주 70,000원.
-              </p>
-
-              <div className="od-account">
-                <div className="od-account-row">
-                  <div>
-                    <p className="od-account-label">입금 계좌 · {PAY_ACCOUNT.bank}</p>
-                    <p className="od-account-number">{PAY_ACCOUNT.number}</p>
-                    <p className="od-account-holder">예금주 {PAY_ACCOUNT.holder}</p>
-                  </div>
-                  <OnedayAccount />
-                </div>
-                <p className="od-account-help">
-                  네이버 예약에서 카드·네이버페이로 바로 결제하셔도 됩니다. 계좌이체로 하실 때는
-                  입금자명을 신청하신 성함과 같게 적어 주세요.
+              <div className="od-card od-pay-card">
+                <ul className="od-price-list">
+                  <li>
+                    <span>원데이 체험 90분</span>
+                    <b>30,000원</b>
+                  </li>
+                  <li>
+                    <span>땅게라 클래스 원데이</span>
+                    <b>35,000원</b>
+                  </li>
+                  <li>
+                    <span>정규 초급반 4주</span>
+                    <b>100,000원</b>
+                  </li>
+                </ul>
+                <p className="od-price-note">
+                  원데이 체험 당일 리뷰를 등록하고 정규반에 등록하시면 참가비 30,000원을 전액 빼
+                  드립니다 — 첫 4주 70,000원.
                 </p>
+
+                <div className="od-account">
+                  <div className="od-account-row">
+                    <div>
+                      <p className="od-account-label">입금 계좌 · {PAY_ACCOUNT.bank}</p>
+                      <p className="od-account-number">{PAY_ACCOUNT.number}</p>
+                      <p className="od-account-holder">예금주 {PAY_ACCOUNT.holder}</p>
+                    </div>
+                    <OnedayAccount />
+                  </div>
+                  <p className="od-account-help">
+                    네이버 예약에서 카드·네이버페이로 바로 결제하셔도 됩니다. 계좌이체로 하실 때는
+                    입금자명을 신청하신 성함과 같게 적어 주세요.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -222,41 +224,44 @@ export default async function OnedayPage({
             <h2 className="od-h2" id="od-visit-title">
               오시는 길
             </h2>
-            <p className="od-visit-name">서울탱고아카데미 엘땅고 강남본점</p>
-            <p className="od-visit-addr">
-              서울 서초구 주흥길 12, 2층
-              <br />
-              신논현역 1번 출구 도보 4분 · GS25 건물 2층
-            </p>
 
-            <dl className="od-visit-facts">
-              <div>
-                <dt>복장·신발</dt>
-                <dd>
-                  움직임이 편한 복장이면 충분합니다. 바닥이 매끄러운 운동화나 재즈화를 신고
-                  오세요. 플로어에 들어갈 때는 외부 구두를 벗으니, 바닥이 깨끗한 슈즈를
-                  챙겨 주시면 됩니다.
-                </dd>
-              </div>
-              <div>
-                <dt>주차</dt>
-                <dd>
-                  건물 옆 <b>서초 언구비 공영주차장</b>(5분당 150원)을 쓰시면 됩니다. 학원 건물
-                  안 주차장은 평일 낮에는 어렵고, 주말에 자리가 있으면 가능합니다.
-                </dd>
-              </div>
-            </dl>
+            <div className="od-card od-visit-card">
+              <p className="od-visit-name">서울탱고아카데미 엘땅고 강남본점</p>
+              <p className="od-visit-addr">
+                서울 서초구 주흥길 12, 2층
+                <br />
+                신논현역 1번 출구 도보 4분 · GS25 건물 2층
+              </p>
+
+              <dl className="od-visit-facts">
+                <div>
+                  <dt>복장·신발</dt>
+                  <dd>
+                    움직임이 편한 복장이면 충분합니다. 바닥이 매끄러운 운동화나 재즈화를 신고
+                    오세요. 플로어에 들어갈 때는 외부 구두를 벗으니, 바닥이 깨끗한 슈즈를
+                    챙겨 주시면 됩니다.
+                  </dd>
+                </div>
+                <div>
+                  <dt>주차</dt>
+                  <dd>
+                    건물 옆 <b>서초 언구비 공영주차장</b>(5분당 150원)을 쓰시면 됩니다. 학원 건물
+                    안 주차장은 평일 낮에는 어렵고, 주말에 자리가 있으면 가능합니다.
+                  </dd>
+                </div>
+              </dl>
+            </div>
 
             <div className="od-visit-actions">
               <a
-                className="od-btn od-btn--green"
+                className="od-btn od-btn--gold"
                 href={NAVER_PLACE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 네이버 지도로 보기
               </a>
-              <a className="od-btn od-btn--line" href={KAKAO_URL} target="_blank" rel="noopener noreferrer">
+              <a className="od-btn od-btn--ghost" href={KAKAO_URL} target="_blank" rel="noopener noreferrer">
                 카톡 1:1 문의
               </a>
             </div>
