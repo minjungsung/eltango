@@ -292,14 +292,14 @@ export function WellnessForm() {
   /* ─────────── 신청서 ─────────── */
   return (
     <form className="wl-form" onSubmit={onSubmit} ref={formRef} noValidate>
-      {/* 1. 수업 고르기 — 한 장 3열 시간표 보드 */}
+      {/* 1. 수업 고르기 — 원하는 수업 바로 신청하기 (3열 시간표 보드) */}
       <section className="wl-pick" id="pick" aria-labelledby="wl-pick-title">
         <div className="wl-wrap wl-wrap--board">
           <p className="wl-label">SCHEDULE</p>
           <h2 className="wl-h2" id="wl-pick-title">
-            이 한 장에서
+            원하는 수업
             <br />
-            누르면 담깁니다.
+            바로 신청하기
           </h2>
           <p className="wl-pick-sub">
             듣고 싶은 칸을 그대로 누르세요. 여러 개를 한 번에 고르셔도 되고, 하나만 고르셔도
@@ -359,7 +359,7 @@ export function WellnessForm() {
                         <ul className="wl-col-info-list">
                           <li>편한 운동화 · 굽 낮은 신발로 시작</li>
                           <li>17년 전통 엘땅고 직영 스튜디오</li>
-                          <li>원데이 3만 원 (당일 리뷰 후 차감)</li>
+                          <li>원데이 3만 원</li>
                           <li>50·60대 눈높이 맞춤 지도</li>
                         </ul>
                       </div>
