@@ -512,8 +512,8 @@ export function OnedayForm() {
         문의는{" "}
         <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer">
           카톡 1:1
-        </a>{" "}
-        로 남겨 주세요.
+        </a>
+        {"로 남겨 주세요."}
       </p>
     </form>
   );
