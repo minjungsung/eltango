@@ -17,7 +17,7 @@ import "./oneday.css";
  * 는 그대로 두고, 시간표를 2026-12-17 기준으로 고쳤다:
  *  · 20~50대  수 19:00 평일반 90분 · 일 17:00 주말반 90분 · 월 11:30 낮반 60분 · 수 11:30 낮반 60분
  *  · 60대+    월 11:30~12:30 · 수 11:30~12:30 낮반만 (옛 `월 오전 10:30` 표기는 모두 11:30)
- * 수강료: 원데이 90분 30,000원(땅게라 클래스 원데이 35,000원) · 정규 초급 4주 100,000원
+ * 수강료: 원데이 90분 30,000원 · 정규 초급 4주 100,000원
  *        · 원데이 당일 초급 등록 시 첫 4주 70,000원. 계좌·안심번호는 lib/payment·이 파일.
  * 신청 저장은 app/api/oneday → 기존 Apps Script 파이프라인(수강신청 시트).
  *
@@ -29,14 +29,15 @@ import "./oneday.css";
 const PAGE_URL = `${SITE_URL}/oneday`;
 const TEL = "0507-1404-9899";
 const KAKAO_URL = "https://open.kakao.com/o/sVeY3gPi";
-/** 첫 수업 안내서 — public/guide.html rewrite 주소. 유입 경로는 리드 폼이 source 로 받는다. */
-const GUIDE_HREF = "/guide?source=oneday";
 
 /**
- * 2026-12-17 원장님 지시 두 가지.
- *  1) 히어로 보조 버튼: 전화 문의 → 첫 수업 안내서(/guide)
- *  2) "최대한 전화는 받지 말자" — 이 페이지의 문의 유도는 카톡 1:1 · 첫 수업 안내서 · 신청서로
- *     돌리고, 전화번호는 오시는 길·푸터에 정보로만 적는다(tel: 링크를 걸지 않는다).
+ * 2026-12-17 원장님 지시.
+ *  1) 히어로 보조 버튼: 첫 수업 안내서 → 네이버 지도 (엘땅고 강남본점 플레이스 20526245).
+ *     "첫 수업 안내서 말고 네이버 지도 버튼으로" — 원데이보다 정규수업 신청 쪽 가능성이 크니,
+ *     읽을거리 대신 지도로 위치·영업시간을 바로 보게 한다.
+ *  2) 땅게라 클래스 문구는 이 페이지에서 전부 뺀다(요약 카드·희망 수업 도움말·수강료 카드).
+ *  3) "최대한 전화는 받지 말자" — 문의 유도는 카톡 1:1 · 신청서로 돌리고, 전화번호는
+ *     오시는 길·푸터에 정보로만 적는다(tel: 링크를 걸지 않는다).
  */
 
 export const metadata: Metadata = {
@@ -140,11 +141,15 @@ export default async function OnedayPage({
                   <path d="M4 12h15M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>
-              {/* 2026-12-17 원장님 지시: 히어로 보조 버튼을 전화 문의 → 첫 수업 안내서(/guide).
-                  /guide 는 app 라우트가 아니라 public/guide.html rewrite 주소라 next-intl Link 로
-                  감싸면 /ko/guide(404) 로 붙는다. */}
-              <a href={GUIDE_HREF} className="od-btn od-btn--ghost">
-                첫 수업 안내서
+              {/* 2026-12-17 원장님 지시: 히어로 보조 버튼을 첫 수업 안내서 → 네이버 지도.
+                  오시는 길 카드와 같은 NAVER_PLACE_URL(플레이스 20526245)을 새 탭으로 연다. */}
+              <a
+                href={NAVER_PLACE_URL}
+                className="od-btn od-btn--ghost"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                네이버 지도
               </a>
             </div>
 
@@ -152,7 +157,6 @@ export default async function OnedayPage({
               <li>
                 <span>원데이 90분</span>
                 <b>30,000원</b>
-                <small>땅게라 클래스 35,000원</small>
               </li>
               <li>
                 <span>정규 초급반 4주</span>
@@ -199,10 +203,6 @@ export default async function OnedayPage({
                   <li>
                     <span>원데이 체험 90분</span>
                     <b>30,000원</b>
-                  </li>
-                  <li>
-                    <span>땅게라 클래스 원데이</span>
-                    <b>35,000원</b>
                   </li>
                   <li>
                     <span>정규 초급반 4주</span>

@@ -340,7 +340,6 @@ export function OnedayForm() {
         ) : (
           <p className="od-help">
             &lsquo;체험&rsquo;을 고르면 네이버 예약에서 원데이 30,000원을 바로 결제하실 수 있어요.
-            땅게라 클래스 원데이는 35,000원입니다.
           </p>
         )}
       </fieldset>
