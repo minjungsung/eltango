@@ -152,41 +152,16 @@ export default async function OnedayPage({
           </div>
         </section>
 
-        {/* ─────────── 신청서 ─────────── */}
+        {/* ─────────── 신청서 ───────────
+            2026-12-17: 상단 사실 카드에서 바로 1번(연령대)으로 이어지도록
+            사이에 있던 APPLICATION 제목·장문 설명·01/02/03 단계를 걷어냈다.
+            안내 문구는 아래 수강료·오시는 길 절에 이미 다 들어 있다. */}
         <section className="od-apply" id="apply" aria-labelledby="od-apply-title">
-          <div className="od-wrap od-split">
-            <div className="od-apply-head od-split-left">
-              <p className="od-label">APPLICATION</p>
-              <h2 id="od-apply-title">6가지만 고르면 끝납니다.</h2>
-              <p className="od-lead">
-                보내주시면 원장이 직접 확인하고 안내 문자를 드립니다.
-                <br />
-                원데이 체험 당일, 리뷰를 남기고 정규반에 등록하시면 참가비 30,000원을 전액
-                빼 드립니다 — 첫 4주 70,000원.
-              </p>
-
-              <ol className="od-steps">
-                <li>
-                  <span>01</span>
-                  <b>신청서 보내기</b>
-                  <small>30초, 여섯 가지만 고르면 끝</small>
-                </li>
-                <li>
-                  <span>02</span>
-                  <b>원장이 확인</b>
-                  <small>보통 하루 안에 안내 문자</small>
-                </li>
-                <li>
-                  <span>03</span>
-                  <b>날짜 확정</b>
-                  <small>네이버 예약에서 결제까지</small>
-                </li>
-              </ol>
-            </div>
-
-            <div className="od-split-right">
-              <OnedayForm />
-            </div>
+          <div className="od-wrap">
+            <h2 className="od-sr" id="od-apply-title">
+              원데이·초급 신청서
+            </h2>
+            <OnedayForm />
           </div>
         </section>
 
