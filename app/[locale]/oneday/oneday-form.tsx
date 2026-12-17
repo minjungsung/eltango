@@ -16,8 +16,6 @@ import {
   type Lesson,
 } from "@/lib/oneday";
 
-const TEL = "0507-1404-9899";
-const TEL_HREF = `tel:${TEL.replace(/-/g, "")}`;
 const KAKAO_URL = "https://open.kakao.com/o/sVeY3gPi";
 
 const CONSENT_HELP =
@@ -167,7 +165,7 @@ export function OnedayForm() {
         doneRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       }, 80);
     } catch {
-      setFail(`신청을 저장하지 못했어요. 잠시 후 다시 시도하시거나 ${TEL}로 연락 주세요.`);
+      setFail("신청을 저장하지 못했어요. 잠시 후 다시 시도하시거나 카톡 1:1 문의로 알려 주세요.");
     } finally {
       setSending(false);
     }
@@ -245,7 +243,6 @@ export function OnedayForm() {
         </p>
         <p className="od-done-note">
           확인 후 안내 문자를 드립니다. 급하시면{" "}
-          <a href={TEL_HREF}>{TEL}</a> ·{" "}
           <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer">
             카톡 1:1 문의
           </a>
@@ -335,7 +332,10 @@ export function OnedayForm() {
 
         {isSenior ? (
           <p className="od-help">
-            시간이 맞지 않으시면 1:1 개인레슨도 가능합니다 — <a href={TEL_HREF}>{TEL}</a>
+            시간이 맞지 않으시면 1:1 개인레슨도 가능합니다 —{" "}
+            <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer">
+              카톡 1:1로 문의
+            </a>
           </p>
         ) : (
           <p className="od-help">
@@ -509,7 +509,11 @@ export function OnedayForm() {
       <p className="od-form-foot">
         보내주시면 다음 화면에서 네이버 예약과 입금 안내를 드립니다.
         <br />
-        문의 <a href={TEL_HREF}>{TEL}</a> (안심번호)
+        문의는{" "}
+        <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer">
+          카톡 1:1
+        </a>{" "}
+        로 남겨 주세요.
       </p>
     </form>
   );

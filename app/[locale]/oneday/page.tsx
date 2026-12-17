@@ -28,8 +28,16 @@ import "./oneday.css";
 
 const PAGE_URL = `${SITE_URL}/oneday`;
 const TEL = "0507-1404-9899";
-const TEL_HREF = `tel:${TEL.replace(/-/g, "")}`;
 const KAKAO_URL = "https://open.kakao.com/o/sVeY3gPi";
+/** 첫 수업 안내서 — public/guide.html rewrite 주소. 유입 경로는 리드 폼이 source 로 받는다. */
+const GUIDE_HREF = "/guide?source=oneday";
+
+/**
+ * 2026-12-17 원장님 지시 두 가지.
+ *  1) 히어로 보조 버튼: 전화 문의 → 첫 수업 안내서(/guide)
+ *  2) "최대한 전화는 받지 말자" — 이 페이지의 문의 유도는 카톡 1:1 · 첫 수업 안내서 · 신청서로
+ *     돌리고, 전화번호는 오시는 길·푸터에 정보로만 적는다(tel: 링크를 걸지 않는다).
+ */
 
 export const metadata: Metadata = {
   title: "원데이 & 초급 클래스 신청 — 강남 엘땅고",
@@ -92,8 +100,13 @@ export default async function OnedayPage({
           <a href="#apply" className="is-cta">
             신청서 쓰기
           </a>
-          <a href={TEL_HREF} className="od-top-tel">
-            {TEL}
+          <a
+            href={KAKAO_URL}
+            className="od-top-kakao"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            카톡 1:1 문의
           </a>
         </nav>
       </header>
@@ -127,8 +140,11 @@ export default async function OnedayPage({
                   <path d="M4 12h15M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>
-              <a href={TEL_HREF} className="od-btn od-btn--ghost">
-                전화 문의
+              {/* 2026-12-17 원장님 지시: 히어로 보조 버튼을 전화 문의 → 첫 수업 안내서(/guide).
+                  /guide 는 app 라우트가 아니라 public/guide.html rewrite 주소라 next-intl Link 로
+                  감싸면 /ko/guide(404) 로 붙는다. */}
+              <a href={GUIDE_HREF} className="od-btn od-btn--ghost">
+                첫 수업 안내서
               </a>
             </div>
 
@@ -267,7 +283,7 @@ export default async function OnedayPage({
             </div>
 
             <p className="od-visit-tel">
-              문의 <a href={TEL_HREF}>{TEL}</a> · 안심번호로 연결됩니다.
+              문의 {TEL} · 안심번호 · 카톡 1:1이 더 빨라요.
             </p>
 
             <nav className="od-more" aria-label="더 보기">
@@ -282,7 +298,7 @@ export default async function OnedayPage({
       <footer className="od-foot">
         <p>서울탱고아카데미 엘땅고 강남본점 · 서초구 주흥길 12 2층</p>
         <p>
-          <a href={TEL_HREF}>{TEL}</a> · 2002년 시작 24년차 · 2023 로마 부부 챔피언
+          {TEL} · 2002년 시작 24년차 · 2023 로마 부부 챔피언
         </p>
         <p className="od-foot-links">
           <Link href="/">엘땅고 홈</Link>

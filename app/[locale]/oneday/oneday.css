@@ -185,10 +185,17 @@ html:has(.od) {
   color: #1e1406;
 }
 
-.od-top-tel {
+.od-top-kakao {
   display: none;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   color: var(--od-cream-soft);
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.od-top-kakao:hover {
+  color: var(--od-cream);
+  border-bottom-color: var(--od-cream-line-strong);
 }
 
 /* ───────── 공통 글자 ───────── */
@@ -1288,7 +1295,7 @@ html:has(.od) {
 /* ───────── 태블릿 / 데스크톱 ───────── */
 
 @media (min-width: 720px) {
-  .od-top-tel {
+  .od-top-kakao {
     display: inline;
   }
 
