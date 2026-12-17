@@ -33,8 +33,11 @@ export type WellnessClass = {
   /** 시간 배지 자리에 대신 들어갈 문구(예: 매달 마지막 주). */
   timeBadge?: string;
   name: string;
-  hint: string;
-  /** 이름 아래 한 줄 강조(별도 반·수강료 등). */
+  /** 설명 — 배열 한 칸이 화면 한 줄(시간표 이미지의 줄바꿈을 그대로 살린다). */
+  hint: string[];
+  /** 이름 아래 굵게 강조하는 줄(★수강료·수업 구성). */
+  highlight?: string[];
+  /** 맨 아래 흐린 한 줄(별도 반 등). */
   note?: string;
 };
 
@@ -46,86 +49,87 @@ export const CLASSES: WellnessClass[] = [
   {
     id: "mon-well1",
     day: "MON",
-    time: "AM 11:30 – 12:20",
+    time: "AM 11:30–12:20",
     minutes: 50,
     name: "웰니스 Lv.1",
-    hint: "왕초보 입문 · 바른 자세·걷기",
+    hint: ["왕초보 입문", "바른 자세·걷기"],
   },
   {
     id: "mon-training",
     day: "MON",
-    time: "AM 11:30 – 12:20",
+    time: "AM 11:30–12:20",
     minutes: 50,
     name: "탱고 트레이닝",
-    hint: "코어·밸런스 집중",
+    hint: ["코어·밸런스 집중"],
     note: "별도 반",
   },
   {
     id: "mon-well2",
     day: "MON",
-    time: "PM 12:30 – 13:20",
+    time: "PM 12:30–13:20",
     minutes: 50,
     name: "웰니스 Lv.2",
-    hint: "기초 호흡 맞추기 · 자연스러운 연결",
+    hint: ["기초 호흡 맞추기", "자연스러운 연결"],
   },
   {
     id: "mon-well3",
     day: "MON",
-    time: "PM 13:30 – 14:20",
+    time: "PM 13:30–14:20",
     minutes: 50,
     name: "웰니스 Lv.3",
-    hint: "리듬과 회전 · 여유로운 응용 스텝",
+    hint: ["리듬과 회전", "여유로운 응용 스텝"],
   },
   {
     id: "mon-prac",
     day: "MON",
-    time: "PM 12:30 – 14:30",
+    time: "PM 12:30–14:30",
     minutes: 120,
     name: "웰니스 자율쁘락",
-    hint: "배운 동작을 자유롭게 연습하는 오픈 플로어",
+    hint: ["배운 동작을", "자유롭게 연습하는", "오픈 플로어 시간"],
   },
   {
     id: "wed-choreo",
     day: "WED",
-    time: "AM 10:30 – 11:20",
+    time: "AM 10:30–11:20",
     minutes: 50,
     name: "크루즈 안무반",
-    hint: "선상 파티·여행을 위한 한 곡 완성",
+    hint: ["선상 파티·여행을 위한 한 곡 완성"],
   },
   {
     id: "wed-cruise1",
     day: "WED",
-    time: "AM 11:30 – 12:20",
+    time: "AM 11:30–12:20",
     minutes: 50,
     name: "크루즈 Lv.1",
-    hint: "크루즈 초급 반 · 기초 걷기·리듬",
+    hint: ["크루즈 초급 반", "기초 걷기·리듬"],
     note: "별도 반",
   },
   {
     id: "wed-senior",
     day: "WED",
-    time: "AM 11:30 – 12:45",
+    time: "AM 11:30–12:45",
     minutes: 75,
     name: "시니어 소그룹 클리닉 과정",
-    hint: "걷기·안기·파티 에티켓 · 6개월 집중",
-    note: "6개월 150만 원 · 낮 프리패스 적용",
+    hint: ["걷기·안기·파티 에티켓", "6개월 집중 과정"],
+    highlight: ["★ 6개월 150만 원", "★ 낮 프리패스 적용"],
   },
   {
     id: "wed-milonga",
     day: "WED",
-    time: "PM 13:00 – 16:00",
+    time: "PM 13:00–16:00",
     minutes: 180,
     timeBadge: "매달 마지막 주",
     name: "낮밀롱가 따르데",
-    hint: "오후 햇살 아래 자유롭게 춤추는 살롱",
+    hint: ["오후 햇살 아래 자유롭게 춤추는 살롱"],
   },
   {
     id: "thu-guide",
     day: "THU",
-    time: "AM 11:00 – 14:00",
+    time: "AM 11:00–14:00",
     minutes: 180,
     name: "웰니스 가이드 쁘락띠까",
-    hint: "50분 수업 + 130분 가이드 쁘락 (월·수 복습)",
+    highlight: ["50분 수업 + 130분 가이드 쁘락"],
+    hint: ["월·수 배운 동작을 천천히 복습"],
   },
 ];
 

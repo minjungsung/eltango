@@ -1314,154 +1314,312 @@ html:has(.wl) {
   color: #f4cbc6;
 }
 
-/* 요일 */
+/* ───────── 한 장 3열 시간표 보드 ─────────
+   시간표 이미지(2026-12-17_월수목_낮수업_시간표_수정.png)를 그대로 화면으로 옮겼다.
+   요일 패널 세 개가 한 판에 나란히 서고, 수업 칸 전체가 누르는 면이다.
+   · 좁은 폰(<600px): 요일 패널을 위아래로 쌓되, 패널 안 2열 정렬은 이미지와 같게 유지
+   · 600px 이상: 월 | 수 | 목 3열 한 판
+   · 900px 이상: 보드만 폭을 넓혀(1120px) 글씨를 키운다 */
 
-.wl-day {
-  margin-top: clamp(24px, 4vw, 34px);
+.wl-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 16px;
 }
 
-.wl-day-head {
+.wl-col {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(227, 167, 65, 0.4);
+  border-radius: 18px;
+  background: var(--wl-card);
+  box-shadow: 0 22px 46px -26px rgba(0, 0, 0, 0.85);
+}
+
+/* 요일 헤더 — 월·목은 딥그린, 수요일만 버건디(시간표 이미지와 같은 구분). */
+.wl-col-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--wl-cream-line);
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--wl-green);
+  color: #f8f3e6;
 }
 
-.wl-day-name {
-  font-size: 19px;
+.wl-col--wed .wl-col-head {
+  background: #7a1f2b;
+}
+
+.wl-col-name {
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--wl-cream);
+  letter-spacing: -0.01em;
 }
 
-.wl-day-en {
-  font-size: 12px;
+.wl-col-en {
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  color: var(--wl-gold-on-dark);
+  letter-spacing: 0.16em;
+  color: rgba(248, 243, 230, 0.8);
 }
 
-/* 수업 체크 카드 */
-
-.wl-pick-cards {
+.wl-col-body {
   display: grid;
-  gap: 10px;
-  margin-top: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  align-content: start;
 }
 
-.wl-pick-card {
+/* 수요일은 마지막 칸(밀롱가)이 남는 높이를 채워 세 패널 높이를 맞춘다. */
+.wl-col--wed .wl-col-body {
+  flex: 1;
+  grid-template-rows: auto auto 1fr;
+}
+
+/* 수업 칸 — 카드 전체가 버튼이다. */
+.wl-slot {
+  position: relative;
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  height: 100%;
-  padding: 16px;
-  border: 1px solid var(--wl-line-strong);
-  border-radius: 16px;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 11px 11px;
+  border: 1.5px solid var(--wl-line-strong);
+  border-radius: 12px;
   background: var(--wl-surface);
   color: var(--wl-ink);
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease,
+    transform 0.1s ease;
 }
 
-.wl-pick-card.is-on {
-  background: var(--wl-green);
-  border-color: var(--wl-green);
-  color: #fdfaf4;
+.wl-slot:hover {
+  border-color: rgba(227, 167, 65, 0.8);
 }
 
-.wl-pick-card:has(input:focus-visible) {
-  outline: 2px solid rgba(229, 185, 92, 0.8);
+.wl-slot:active {
+  transform: scale(0.995);
+}
+
+/* 고른 칸 — 골드 테두리 + 밝은 하이라이트 */
+.wl-slot.is-on {
+  border-color: var(--wl-gold-cta);
+  background: #fff4d9;
+  box-shadow: 0 0 0 2px rgba(227, 167, 65, 0.4), 0 14px 24px -16px rgba(227, 167, 65, 0.9);
+}
+
+.wl-slot:has(input:focus-visible) {
+  outline: 2px solid rgba(227, 167, 65, 0.95);
   outline-offset: 2px;
 }
 
-.wl-pick-mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
-  margin-top: 1px;
-  border: 1px solid var(--wl-line-strong);
-  border-radius: 8px;
-  background: #fff;
-  color: transparent;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.wl-pick-mark svg {
-  width: 17px;
-  height: 17px;
-}
-
-.wl-pick-card.is-on .wl-pick-mark {
-  background: var(--wl-gold-cta);
-  border-color: var(--wl-gold-cta);
-  color: #23180a;
-}
-
-.wl-pick-body {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
-
-.wl-pick-time {
+.wl-slot-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 2px;
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--wl-muted);
+  gap: 3px 6px;
 }
 
-.wl-pick-card.is-on .wl-pick-time {
-  color: rgba(253, 250, 244, 0.8);
-}
-
-.wl-pick-min {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(200, 150, 63, 0.18);
-  color: var(--wl-gold-deep);
-  font-size: 12.5px;
+.wl-slot-clock {
+  font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  color: var(--wl-green-deep);
 }
 
-.wl-pick-card.is-on .wl-pick-min {
-  background: rgba(227, 167, 65, 0.22);
-  color: #f0d8a4;
+.wl-col--wed .wl-slot-clock {
+  color: #7a1f2b;
 }
 
-.wl-pick-name {
-  font-size: 18.5px;
+.wl-slot.is-on .wl-slot-clock {
+  color: #6b4a11;
+}
+
+/* 체크 배지 — 고른 칸에만 나타난다. */
+.wl-slot-check {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--wl-gold-cta);
+  color: #23180a;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wl-slot.is-on .wl-slot-check {
+  display: inline-flex;
+}
+
+.wl-slot-min {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--wl-green);
+  color: #f6f1e4;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.wl-col--wed .wl-slot-min {
+  background: #7a1f2b;
+}
+
+.wl-slot-name {
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
-.wl-pick-note {
-  font-size: 13.5px;
+.wl-slot-strong {
+  display: grid;
+  gap: 1px;
+  font-size: 11.5px;
   font-weight: 700;
-  color: var(--wl-gold-deep);
+  line-height: 1.45;
+  color: #9c2b22;
 }
 
-.wl-pick-card.is-on .wl-pick-note {
-  color: #e6c98e;
-}
-
-.wl-pick-hint {
-  font-size: 15px;
-  line-height: 1.65;
+.wl-slot-hint {
+  display: grid;
+  gap: 1px;
+  font-size: 12.5px;
+  line-height: 1.55;
   color: var(--wl-muted);
 }
 
-.wl-pick-card.is-on .wl-pick-hint {
-  color: rgba(253, 250, 244, 0.82);
+.wl-slot.is-on .wl-slot-hint {
+  color: #5f4f2c;
+}
+
+.wl-slot-note {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #8b8477;
+}
+
+/* 월요일 칸 아래 한 줄 — 세 패널이 이미지처럼 같은 높이로 끝나게 */
+.wl-col-foot {
+  margin-top: auto;
+  padding: 2px 12px 13px;
+  font-size: 12px;
+  line-height: 1.65;
+  text-align: center;
+  color: var(--wl-muted);
+}
+
+.wl-col-foot b {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--wl-green-deep);
+}
+
+/* 목요일 아래 안내 카드 (누를 수 없는 칸) — 세 번째 열의 여백을 채운다. */
+.wl-col-notes {
+  display: grid;
+  gap: 8px;
+  padding: 0 10px 10px;
+}
+
+.wl-col-info {
+  padding: 10px 11px;
+  border: 1px solid var(--wl-line);
+  border-radius: 12px;
+  background: var(--wl-surface-2);
+}
+
+.wl-col-info--price {
+  border-color: rgba(227, 167, 65, 0.5);
+  background: #fff8e8;
+}
+
+.wl-col-info-title {
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(27, 26, 23, 0.1);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--wl-green-deep);
+}
+
+.wl-col-info--price .wl-col-info-title {
+  color: #7a1f2b;
+}
+
+.wl-col-info-list {
+  display: grid;
+  gap: 3px;
+}
+
+.wl-col-info-list li {
+  position: relative;
+  padding-left: 9px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #4c473e;
+}
+
+.wl-col-info-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--wl-gold);
+}
+
+.wl-col-price {
+  display: grid;
+  gap: 4px;
+}
+
+.wl-col-price > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wl-col-price dt {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #5a5449;
+}
+
+.wl-col-price dd {
+  font-weight: 700;
+  font-size: 11.5px;
+  color: var(--wl-green-deep);
+  white-space: nowrap;
+}
+
+.wl-col-price-foot {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(27, 26, 23, 0.16);
+  font-size: 10.8px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #7a1f2b;
 }
 
 /* 수강권 */
@@ -1707,13 +1865,236 @@ html:has(.wl) {
 /* ───────── 넓은 화면 ───────── */
 
 @media (min-width: 760px) {
-  .wl-pick-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
   .wl-plan-top {
     justify-content: space-between;
+  }
+}
+
+/* ───────── 시간표 보드 — 태블릿(갤럭시 Z 폴드 펼친 화면 등) 3열 ───────── */
+
+@media (min-width: 600px) {
+  .wl-board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .wl-col-head {
+    gap: 5px;
+    padding: 8px 6px;
+  }
+
+  .wl-col-name {
+    font-size: 13.5px;
+  }
+
+  .wl-col-en {
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .wl-col-body {
+    gap: 6px;
+    padding: 7px;
+  }
+
+  .wl-slot {
+    gap: 3px;
+    padding: 8px 7px 9px;
+    border-radius: 10px;
+  }
+
+  .wl-slot-top {
+    gap: 2px 4px;
+  }
+
+  .wl-slot-clock {
+    font-size: 10.5px;
+  }
+
+  .wl-slot-check {
+    width: 15px;
+    height: 15px;
+    font-size: 10px;
+  }
+
+  .wl-slot-min {
+    padding: 0 5px;
+    font-size: 9.5px;
+  }
+
+  .wl-slot-name {
+    font-size: 12.5px;
+  }
+
+  .wl-slot-strong {
+    font-size: 10px;
+  }
+
+  .wl-slot-hint {
+    font-size: 11px;
+  }
+
+  .wl-slot-note {
+    font-size: 10px;
+  }
+
+  .wl-col-foot {
+    padding: 0 8px 10px;
+    font-size: 10.5px;
+  }
+
+  .wl-col-foot b {
+    font-size: 11px;
+  }
+
+  .wl-col-notes {
+    gap: 6px;
+    padding: 0 7px 7px;
+  }
+
+  .wl-col-info {
+    padding: 8px;
+  }
+
+  .wl-col-info-title {
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+    font-size: 10.5px;
+  }
+
+  .wl-col-info-list li {
+    padding-left: 8px;
+    font-size: 10px;
+  }
+
+  .wl-col-price {
+    gap: 3px;
+  }
+
+  .wl-col-price dt {
+    font-size: 9.8px;
+  }
+
+  .wl-col-price dd {
+    font-size: 10px;
+  }
+
+  .wl-col-price-foot {
+    font-size: 9.5px;
+  }
+}
+
+/* ───────── 시간표 보드 — 데스크톱은 보드만 넓혀 글씨를 키운다 ───────── */
+
+@media (min-width: 900px) {
+  .wl-wrap--board {
+    max-width: 1120px;
+  }
+
+  .wl-board {
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .wl-col-head {
+    gap: 8px;
+    padding: 11px 10px;
+  }
+
+  .wl-col-name {
+    font-size: 16px;
+  }
+
+  .wl-col-en {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+  }
+
+  .wl-col-body {
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .wl-slot {
+    gap: 4px;
+    padding: 11px 12px 12px;
+    border-radius: 12px;
+  }
+
+  .wl-slot-top {
+    gap: 3px 4px;
+  }
+
+  .wl-slot-clock {
+    font-size: 12px;
+  }
+
+  .wl-slot-check {
+    width: 18px;
+    height: 18px;
+    font-size: 11.5px;
+  }
+
+  .wl-slot-min {
+    padding: 1px 6px;
+    font-size: 11px;
+  }
+
+  .wl-slot-name {
+    font-size: 15.5px;
+  }
+
+  .wl-slot-strong {
+    font-size: 11.5px;
+  }
+
+  .wl-slot-hint {
+    font-size: 12.8px;
+  }
+
+  .wl-slot-note {
+    font-size: 11.5px;
+  }
+
+  .wl-col-foot {
+    padding: 0 12px 14px;
+    font-size: 12px;
+  }
+
+  .wl-col-foot b {
+    font-size: 12.5px;
+  }
+
+  .wl-col-notes {
+    gap: 9px;
+    padding: 0 11px 11px;
+  }
+
+  .wl-col-info {
+    padding: 11px;
+  }
+
+  .wl-col-info-title {
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+    font-size: 12px;
+  }
+
+  .wl-col-info-list li {
+    font-size: 11.5px;
+  }
+
+  .wl-col-price dt {
+    font-size: 11px;
+  }
+
+  .wl-col-price dd {
+    font-size: 11.5px;
+  }
+
+  .wl-col-price-foot {
+    font-size: 11px;
   }
 }
 
