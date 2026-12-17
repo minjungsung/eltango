@@ -301,6 +301,7 @@ html:has(.wl) {
   font-size: 17px;
   line-height: 1.9;
   color: var(--wl-cream-soft);
+  text-wrap: pretty;
 }
 
 .wl-price-tag {
@@ -339,6 +340,152 @@ html:has(.wl) {
   margin-top: 24px;
   width: 100%;
   max-width: 420px;
+}
+
+/* 감성 한 줄 — 제목과 소개 사이 */
+.wl-promise {
+  margin-top: 16px;
+  max-width: 26em;
+  font-size: clamp(1.06rem, 4.4vw, 1.34rem);
+  font-weight: 600;
+  line-height: 1.62;
+  letter-spacing: -0.02em;
+  color: var(--wl-cream);
+}
+
+/* 히어로 실사 — 글씨 없는 스튜디오 사진, 가로형으로 잘라 높이를 묶어 둔다 */
+.wl-hero-photo {
+  margin-top: 22px;
+  border: 1px solid var(--wl-cream-line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0a1f18;
+  box-shadow: 0 26px 60px -32px rgba(0, 0, 0, 0.95);
+}
+
+.wl-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 56%;
+}
+
+/* ───────── 시니어 장점 4칸 ───────── */
+
+.wl-senior {
+  padding: clamp(24px, 4.6vw, 40px) 0 clamp(8px, 2vw, 14px);
+}
+
+.wl-senior-sub {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--wl-cream-soft);
+}
+
+.wl-benefits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.wl-benefit {
+  padding: 14px 14px 16px;
+  border: 1px solid rgba(227, 167, 65, 0.28);
+  border-radius: 16px;
+  background: rgba(248, 243, 230, 0.045);
+}
+
+.wl-benefit-k {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--wl-gold-on-dark);
+}
+
+.wl-benefit b {
+  display: block;
+  margin-top: 5px;
+  font-size: clamp(1.02rem, 4.1vw, 1.18rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: var(--wl-cream);
+}
+
+.wl-benefit p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--wl-cream-soft);
+}
+
+/* ───────── 당근 실제 후기 ───────── */
+
+.wl-proof {
+  padding: clamp(24px, 4.6vw, 40px) 0 clamp(4px, 1.6vw, 10px);
+}
+
+.wl-proof-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.wl-proof-item {
+  padding: 20px 18px;
+  border-radius: 18px;
+  background: var(--wl-card);
+  color: var(--wl-ink);
+  box-shadow: 0 22px 46px -24px rgba(0, 0, 0, 0.85);
+}
+
+.wl-proof-item blockquote {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.9;
+  color: var(--wl-ink);
+}
+
+.wl-proof-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--wl-muted);
+}
+
+.wl-proof-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #ff6f0f;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.wl-proof-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--wl-cream-line-strong);
+  color: var(--wl-cream) !important;
+  font-size: 14.5px;
+  font-weight: 700;
 }
 
 /* ───────── 한눈에 보기 ───────── */
@@ -1177,6 +1324,38 @@ html:has(.wl) {
   .wl-hero-actions .wl-btn,
   .wl-visit-actions .wl-btn {
     padding: 0 14px;
+  }
+}
+
+@media (min-width: 720px) {
+  .wl-hero-photo img {
+    max-height: 340px;
+  }
+
+  .wl-promise {
+    max-width: 24em;
+  }
+
+  .wl-benefits {
+    gap: 12px;
+  }
+
+  .wl-benefit {
+    padding: 16px 16px 18px;
+  }
+}
+
+@media (min-width: 900px) {
+  .wl-benefits {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .wl-benefit p {
+    font-size: 14.5px;
+  }
+
+  .wl-proof-item {
+    padding: 24px 24px;
   }
 }
 
