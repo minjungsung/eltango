@@ -1,0 +1,1354 @@
+/* ============================================================
+   /oneday — 연령대별 원데이·초급 신청 페이지
+   ------------------------------------------------------------
+   /beginner · /xmas 와 같은 톤: 웜 페이퍼 #FBF9F5 · 크림 #F4EEE3 ·
+   웜화이트 카드 #FFFDF9 · 딥그린 #0F3D31 · 골드 #C8963F · 잉크 #1B1A17.
+   선택 상태·주요 버튼은 딥그린 한 색으로만 채우고, 강조는 가격 한 곳에만 쓴다.
+   기존 페이지에 영향이 없도록 모든 선택자를 .od 아래로만 스코프한다.
+   ============================================================ */
+
+body:has(.od) {
+  background: #fbf9f5;
+}
+
+/* 이 화면은 자체 헤더·바닥 안내를 쓰므로 사이트 공통 헤더·하단 고정바를 감춘다. */
+body:has(.od) .ww-head,
+body:has(.od) .ww-bar {
+  display: none !important;
+}
+
+html:has(.od) {
+  scroll-behavior: smooth;
+}
+
+.od {
+  --od-paper: #fbf9f5;
+  --od-cream: #f4eee3;
+  --od-surface: #fffdf9;
+  --od-surface-2: #f7f1e6;
+  --od-green: #0f3d31;
+  --od-green-deep: #0a2a22;
+  --od-gold: #8a6522;
+  --od-gold-bright: #c8963f;
+  --od-gold-deep: #7c5719;
+  --od-ink: #1b1a17;
+  --od-muted: #6c675d;
+  --od-line: #e6dfd2;
+  --od-line-strong: #ddd4c4;
+  --od-error: #b4453c;
+  --od-wrap: 1080px;
+  --od-pad: 20px;
+
+  position: relative;
+  background: var(--od-paper);
+  color: var(--od-ink);
+  font-family: var(--font-sans), "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.od *,
+.od *::before,
+.od *::after {
+  box-sizing: border-box;
+}
+
+/* 여백 초기화는 :where() 로 특이도를 0 으로 낮춘다 — .od-notice 같은 클래스 규칙의
+   padding·margin 이 요소 선택자(.od p)에 덮이지 않게(안내 박스 여백이 사라지던 문제). */
+.od :where(h1, h2, h3, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+.od ul,
+.od ol {
+  list-style: none;
+}
+
+/* :where() 로 특이도를 낮춰 둔다 — 버튼 클래스가 링크 색을 덮어쓰지 않도록. */
+.od :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.od-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.od-wrap {
+  width: 100%;
+  max-width: var(--od-wrap);
+  margin: 0 auto;
+  padding: 0 var(--od-pad);
+}
+
+/* ───────── 헤더 ───────── */
+
+.od-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  height: 56px;
+  padding: 0 clamp(20px, 5vw, 56px);
+  background: rgba(251, 249, 245, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--od-line);
+}
+
+.od-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--od-green) !important;
+}
+
+.od-brand span {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--od-muted);
+}
+
+.od-top-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+}
+
+.od-top-nav .is-cta {
+  padding: 8px 14px;
+  border: 1px solid rgba(15, 61, 49, 0.35);
+  color: var(--od-green);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.od-top-nav .is-cta:hover {
+  background: var(--od-green);
+  color: #fdfaf4;
+}
+
+.od-top-tel {
+  display: none;
+  letter-spacing: 0.04em;
+  color: var(--od-muted);
+}
+
+/* ───────── 공통 글자 ───────── */
+
+.od-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--od-gold);
+}
+
+.od-label--light {
+  color: var(--od-gold-bright);
+}
+
+.od-h2 {
+  margin-top: 12px;
+  font-size: clamp(1.5rem, 5.6vw, 2.1rem);
+  line-height: 1.36;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--od-green-deep);
+}
+
+/* ───────── 버튼 ───────── */
+
+.od-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 52px;
+  padding: 0 22px;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.od-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.od-btn--green {
+  background: var(--od-green);
+  color: #fdfaf4 !important;
+}
+
+.od-btn--green:hover {
+  background: var(--od-green-deep);
+}
+
+.od-btn--line {
+  border: 1px solid rgba(15, 61, 49, 0.32);
+  color: var(--od-green) !important;
+  background: transparent;
+}
+
+.od-btn--line:hover {
+  border-color: var(--od-green);
+  background: rgba(15, 61, 49, 0.05);
+}
+
+.od-btn--gold {
+  background: var(--od-gold-bright);
+  color: #23180a !important;
+  font-weight: 700;
+}
+
+.od-btn--gold:hover {
+  background: #d8a94f;
+}
+
+/* ───────── 첫 화면 ───────── */
+
+.od-hero {
+  padding: clamp(38px, 7vw, 84px) 0 clamp(34px, 6vw, 68px);
+  background: linear-gradient(180deg, var(--od-paper) 0%, #f6f0e4 100%);
+  border-bottom: 1px solid var(--od-line);
+}
+
+.od-hero-in {
+  display: grid;
+  justify-items: start;
+  max-width: var(--od-wrap);
+}
+
+.od-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--od-gold);
+}
+
+.od-eyebrow span {
+  font-size: 12px;
+}
+
+.od-title {
+  margin-top: 18px;
+  max-width: 17em;
+  font-size: clamp(2rem, 8.4vw, 3.35rem);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--od-green-deep);
+}
+
+.od-title em {
+  font-style: normal;
+  color: var(--od-gold-deep);
+  text-decoration: underline;
+  text-decoration-color: rgba(200, 150, 63, 0.5);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+
+.od-sub {
+  margin-top: 20px;
+  max-width: 34em;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--od-muted);
+}
+
+.od-hero-actions {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.od-hero-actions .od-btn {
+  padding: 0 12px;
+}
+
+.od-facts {
+  width: 100%;
+  margin-top: clamp(30px, 5vw, 48px);
+  border-top: 1px solid var(--od-line);
+  display: grid;
+  gap: 0;
+}
+
+.od-facts li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--od-line);
+}
+
+.od-facts span {
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--od-muted);
+}
+
+.od-facts b {
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--od-green-deep);
+}
+
+.od-facts small {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--od-muted);
+}
+
+/* ───────── 신청서 ───────── */
+
+.od-apply {
+  padding: clamp(44px, 8vw, 88px) 0;
+  background: var(--od-cream);
+  border-bottom: 1px solid var(--od-line);
+}
+
+#apply {
+  scroll-margin-top: 68px;
+}
+
+.od-apply-head {
+  max-width: 640px;
+}
+
+.od-apply-head h2 {
+  margin-top: 12px;
+  font-size: clamp(1.5rem, 5.6vw, 2.1rem);
+  line-height: 1.36;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--od-green-deep);
+}
+
+.od-lead {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--od-muted);
+}
+
+/* 신청 후 흐름 — 3단 */
+.od-steps {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--od-line);
+}
+
+.od-steps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: baseline;
+}
+
+.od-steps span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--od-gold);
+}
+
+.od-steps b {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--od-ink);
+}
+
+.od-steps small {
+  grid-column: 2;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--od-muted);
+}
+
+.od-form {
+  margin-top: 26px;
+  max-width: 720px;
+  display: grid;
+  gap: 14px;
+}
+
+/* 데스크톱에서는 제목을 왼쪽에 붙여 두고 신청서를 오른쪽에 놓는 2단.
+   (한 칸짜리로 두면 오른쪽 절반이 비어 보인다) */
+.od-split {
+  display: grid;
+  gap: 26px;
+}
+
+@media (min-width: 1024px) {
+  .od-split {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    column-gap: clamp(40px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .od-split-left {
+    position: sticky;
+    top: 80px;
+  }
+
+  .od-form {
+    margin-top: 0;
+    max-width: none;
+  }
+
+  .od-price-list {
+    margin-top: 4px;
+  }
+}
+
+.od-step {
+  margin: 0;
+  padding: 20px 18px;
+  background: var(--od-surface);
+  border: 1px solid var(--od-line);
+  border-radius: 14px;
+}
+
+.od-step-legend {
+  /* legend 을 fieldset 테두리 위가 아니라 카드 안쪽 첫 줄에 놓는다(float 트릭).
+     그대로 두면 크롬이 테두리 선 위에 겁처 그려 번호 원이 카드 밖으로 나온다. */
+  float: left;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--od-ink);
+}
+
+/* float 된 legend 아래로 본문이 내려오게 한다. */
+.od-step > :not(.od-step-legend) {
+  clear: both;
+}
+
+.od-step-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--od-green);
+  color: #f6f1e4;
+  font-size: 11.5px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.od-step-title em {
+  margin-left: 2px;
+  font-style: normal;
+  color: var(--od-gold);
+}
+
+.od-step-help {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--od-muted);
+}
+
+/* 칩(연령대·성별·경험·유입) */
+
+.od-chips {
+  display: grid;
+  gap: 8px;
+}
+
+.od-chips--age {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.od-chips--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.od-chips--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.od-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 4px;
+  border: 1px solid var(--od-line-strong);
+  border-radius: 8px;
+  background: var(--od-surface-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #3d3830;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.od-chip:hover {
+  border-color: #b9ae99;
+}
+
+.od-chip.is-on {
+  background: var(--od-green);
+  border-color: var(--od-green);
+  color: #fdfaf4;
+  font-weight: 700;
+}
+
+.od-chip--big {
+  height: 50px;
+  font-size: 14.5px;
+}
+
+.od-chip--small {
+  height: auto;
+  min-height: 42px;
+  padding: 8px 6px;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.od-chip:has(input:focus-visible) {
+  outline: 2px solid rgba(15, 61, 49, 0.55);
+  outline-offset: 2px;
+}
+
+/* 수업 목록 */
+
+.od-lessons {
+  display: grid;
+  gap: 8px;
+}
+
+.od-lesson {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--od-line-strong);
+  border-radius: 10px;
+  background: var(--od-surface-2);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.od-lesson:hover {
+  border-color: #b9ae99;
+}
+
+.od-lesson.is-on {
+  background: var(--od-green);
+  border-color: var(--od-green);
+  color: #fdfaf4;
+}
+
+.od-lesson:has(input:focus-visible) {
+  outline: 2px solid rgba(15, 61, 49, 0.55);
+  outline-offset: 2px;
+}
+
+.od-lesson-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--od-line-strong);
+  background: #fffdf9;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--od-green);
+  flex: 0 0 auto;
+}
+
+.od-lesson.is-on .od-lesson-day {
+  background: var(--od-gold-bright);
+  border-color: var(--od-gold-bright);
+  color: #23180a;
+}
+
+.od-lesson-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.od-lesson-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.od-lesson-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(200, 150, 63, 0.18);
+  color: var(--od-gold-deep);
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.od-lesson.is-on .od-lesson-badge {
+  background: var(--od-gold-bright);
+  color: #23180a;
+}
+
+.od-lesson-meta {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--od-muted);
+}
+
+.od-lesson.is-on .od-lesson-meta {
+  color: rgba(253, 250, 244, 0.72);
+}
+
+.od-lesson-side {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.od-lesson-side b {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--od-gold-deep);
+  white-space: nowrap;
+}
+
+.od-lesson.is-on .od-lesson-side b {
+  color: #f3d79a;
+}
+
+.od-lesson-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--od-gold-bright);
+  color: #23180a;
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.od-lesson.is-on .od-lesson-check {
+  opacity: 1;
+}
+
+/* 안내·도움말 */
+
+.od-notice {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #cfdccf;
+  border-radius: 10px;
+  background: #eef2ec;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #20463a;
+}
+
+.od-notice b {
+  color: var(--od-green);
+}
+
+.od-help {
+  margin-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--od-muted);
+}
+
+.od-help a {
+  color: var(--od-green);
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(15, 61, 49, 0.3);
+}
+
+.od-error {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--od-error);
+}
+
+/* 입력 */
+
+.od-field {
+  display: grid;
+  gap: 7px;
+}
+
+.od-field + .od-field {
+  margin-top: 14px;
+}
+
+.od-field-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #5a554b;
+}
+
+.od-input {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--od-line-strong);
+  border-radius: 8px;
+  background: var(--od-surface-2);
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--od-ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.od-input::placeholder {
+  color: #a9a294;
+}
+
+.od-input:focus {
+  outline: none;
+  background: #fffdf9;
+  border-color: var(--od-green);
+  box-shadow: 0 0 0 3px rgba(15, 61, 49, 0.1);
+}
+
+.od-field.has-error .od-input,
+.od-step.has-error .od-input {
+  border-color: var(--od-error);
+}
+
+/* 동의 */
+
+.od-consent {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--od-line);
+}
+
+.od-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--od-ink);
+  cursor: pointer;
+}
+
+.od-check em {
+  margin-left: 2px;
+  font-style: normal;
+  color: var(--od-gold);
+}
+
+.od-check input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.od-check-box {
+  position: relative;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1px solid var(--od-line-strong);
+  border-radius: 4px;
+  background: #fffdf9;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.od-check input:checked + .od-check-box {
+  background: var(--od-green);
+  border-color: var(--od-green);
+}
+
+.od-check input:checked + .od-check-box::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid #fdfaf4;
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+
+.od-check input:focus-visible + .od-check-box {
+  outline: 2px solid rgba(15, 61, 49, 0.55);
+  outline-offset: 2px;
+}
+
+.od-consent.has-error .od-check-box {
+  border-color: var(--od-error);
+}
+
+.od-consent .od-help {
+  margin-top: 8px;
+  padding-left: 29px;
+}
+
+/* 보내기 */
+
+.od-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 56px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--od-green);
+  color: #fdfaf4;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(15, 61, 49, 0.18);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.od-submit:hover {
+  background: var(--od-green-deep);
+}
+
+.od-submit:active {
+  transform: scale(0.995);
+}
+
+.od-submit:disabled {
+  opacity: 0.72;
+  cursor: default;
+}
+
+.od-submit svg {
+  width: 18px;
+  height: 18px;
+}
+
+.od-form-foot {
+  margin-top: 2px;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.85;
+  color: var(--od-muted);
+}
+
+.od-form-foot a {
+  color: var(--od-green);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(15, 61, 49, 0.3);
+}
+
+.od-fail {
+  padding: 13px 14px;
+  border: 1px solid rgba(180, 69, 60, 0.35);
+  border-radius: 10px;
+  background: #fbf0ee;
+  font-size: 12.5px;
+  line-height: 1.7;
+  font-weight: 600;
+  color: var(--od-error);
+}
+
+/* ───────── 접수 완료 ───────── */
+
+.od-done {
+  margin-top: 26px;
+  max-width: 720px;
+  padding: clamp(24px, 5vw, 40px);
+  border-radius: 16px;
+  background:
+    radial-gradient(110% 90% at 100% 0%, rgba(200, 150, 63, 0.18) 0%, transparent 55%),
+    var(--od-green);
+  color: #fdfaf4;
+}
+
+.od-done-mark svg {
+  width: 42px;
+  height: 42px;
+  color: var(--od-gold-bright);
+}
+
+.od-done .od-label {
+  display: block;
+  margin-top: 14px;
+}
+
+.od-done-title {
+  margin-top: 8px;
+  font-size: clamp(1.35rem, 5vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+
+.od-done-sub {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: rgba(253, 250, 244, 0.82);
+}
+
+.od-done-list {
+  margin-top: 22px;
+  border-top: 1px solid rgba(253, 250, 244, 0.18);
+}
+
+.od-done-list > div {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(253, 250, 244, 0.18);
+  font-size: 13.5px;
+}
+
+.od-done-list dt {
+  flex: 0 0 72px;
+  font-size: 12px;
+  color: rgba(253, 250, 244, 0.6);
+  line-height: 1.7;
+}
+
+.od-done-list dd {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.od-done-book {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.od-pay-copy {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid rgba(253, 250, 244, 0.22);
+  border-radius: 10px;
+  background: rgba(253, 250, 244, 0.08);
+  color: #fdfaf4;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.od-pay-copy:hover {
+  background: rgba(253, 250, 244, 0.13);
+}
+
+.od-pay-copy.is-copied {
+  border-color: rgba(200, 150, 63, 0.7);
+  background: rgba(200, 150, 63, 0.18);
+}
+
+.od-pay-copy-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: rgba(253, 250, 244, 0.66);
+}
+
+.od-pay-copy-top span:last-child {
+  color: var(--od-gold-bright);
+  font-weight: 600;
+}
+
+.od-pay-copy-acct {
+  display: block;
+  margin-top: 7px;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.od-pay-copy-acct b {
+  margin-right: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #e6c98e;
+}
+
+.od-pay-copy-acct em {
+  margin-left: 8px;
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 500;
+  color: rgba(253, 250, 244, 0.66);
+}
+
+.od-done-note {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.85;
+  color: rgba(253, 250, 244, 0.72);
+}
+
+.od-done-note a {
+  color: #e6c98e;
+  border-bottom: 1px solid rgba(230, 201, 142, 0.45);
+}
+
+/* ───────── 수강료 · 입금 ───────── */
+
+.od-pay {
+  padding: clamp(44px, 8vw, 88px) 0;
+  background: var(--od-paper);
+  border-bottom: 1px solid var(--od-line);
+}
+
+.od-price-list {
+  margin-top: 24px;
+  max-width: 640px;
+  border-top: 1px solid var(--od-line);
+}
+
+.od-price-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--od-line);
+  font-size: 14px;
+}
+
+.od-price-list span {
+  color: var(--od-muted);
+}
+
+.od-price-list b {
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--od-green-deep);
+  white-space: nowrap;
+}
+
+.od-price-note {
+  max-width: 640px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.75;
+  color: var(--od-gold-deep);
+}
+
+.od-account {
+  max-width: 640px;
+  margin-top: 26px;
+  padding: 18px;
+  border: 1px solid var(--od-line);
+  border-radius: 14px;
+  background: var(--od-cream);
+}
+
+.od-account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.od-account-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--od-gold-deep);
+}
+
+.od-account-number {
+  margin-top: 6px;
+  font-size: clamp(1.2rem, 5vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--od-green-deep);
+}
+
+.od-account-holder {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--od-muted);
+}
+
+.od-account-copy {
+  flex: 0 0 auto;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(15, 61, 49, 0.28);
+  border-radius: 8px;
+  background: var(--od-surface);
+  color: var(--od-green);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.od-account-copy:hover {
+  border-color: var(--od-green);
+}
+
+.od-account-copy.is-copied {
+  background: var(--od-green);
+  border-color: var(--od-green);
+  color: #fdfaf4;
+}
+
+.od-account-help {
+  margin-top: 14px;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--od-muted);
+}
+
+/* ───────── 오시는 길 ───────── */
+
+.od-visit {
+  padding: clamp(44px, 8vw, 88px) 0;
+  background: var(--od-cream);
+}
+
+.od-visit-name {
+  margin-top: 18px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--od-ink);
+}
+
+.od-visit-addr {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--od-muted);
+}
+
+.od-visit-facts {
+  max-width: 640px;
+  margin-top: 22px;
+  border-top: 1px solid var(--od-line);
+}
+
+.od-visit-facts > div {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--od-line);
+}
+
+.od-visit-facts dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--od-green);
+  line-height: 1.8;
+}
+
+.od-visit-facts dd {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--od-muted);
+}
+
+.od-visit-facts b {
+  font-weight: 700;
+  color: var(--od-ink);
+}
+
+.od-visit-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.od-visit-tel {
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--od-muted);
+}
+
+.od-visit-tel a {
+  color: var(--od-green);
+  font-weight: 600;
+}
+
+.od-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 26px;
+  font-size: 12.5px;
+  color: var(--od-muted);
+}
+
+.od-more a {
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--od-line-strong);
+}
+
+.od-more a:hover {
+  color: var(--od-green);
+  border-color: var(--od-green);
+}
+
+/* ───────── 푸터 ───────── */
+
+.od-foot {
+  padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
+  background: var(--od-green-deep);
+  color: rgba(253, 250, 244, 0.64);
+  font-size: 11.5px;
+  line-height: 1.95;
+  text-align: center;
+}
+
+.od-foot a {
+  color: #e6c98e;
+}
+
+.od-foot-links {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+/* ───────── 태블릿 / 데스크톱 ───────── */
+
+@media (min-width: 720px) {
+  .od-top-tel {
+    display: inline;
+  }
+
+  .od-brand {
+    font-size: 14px;
+  }
+
+  .od-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid var(--od-line);
+  }
+
+  .od-facts li {
+    padding: 20px 22px;
+    border-bottom: 0;
+    border-right: 1px solid var(--od-line);
+  }
+
+  .od-facts li:first-child {
+    padding-left: 0;
+  }
+
+  .od-facts li:last-child {
+    border-right: 0;
+  }
+
+  .od-step {
+    padding: 24px 24px;
+  }
+
+  .od-step-legend {
+    font-size: 16px;
+  }
+
+  .od-chip {
+    height: 48px;
+    font-size: 14.5px;
+  }
+
+  .od-lesson {
+    padding: 15px 18px;
+  }
+
+  .od-lesson-name {
+    font-size: 15.5px;
+  }
+
+  .od-done {
+    padding: 40px;
+  }
+}
+
+/* 모션 최소화 설정을 쓰는 분에게는 전환을 끈다. */
+@media (prefers-reduced-motion: reduce) {
+  html:has(.od) {
+    scroll-behavior: auto;
+  }
+
+  .od * {
+    transition: none !important;
+  }
+}
