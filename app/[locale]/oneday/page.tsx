@@ -283,7 +283,7 @@ export default async function OnedayPage({
             </div>
 
             <p className="od-visit-tel">
-              문의 {TEL} · 안심번호 · 카톡 1:1이 더 빨라요.
+              문의 {TEL} (안심번호) · 카톡 1:1이 더 빨라요.
             </p>
 
             <nav className="od-more" aria-label="더 보기">
