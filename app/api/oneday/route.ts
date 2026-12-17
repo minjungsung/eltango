@@ -48,7 +48,12 @@ function isValidPhone(phone: string): boolean {
 export async function POST(request: Request) {
   let body: OnedayPayload;
   try {
-    body = (await request.json()) as OnedayPayload;
+    const parsed: unknown = await request.json();
+    // `null`·배열·문자열처럼 객체가 아닌 JSON 은 필드 이름을 읽을 수 없다.
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return NextResponse.json({ ok: false, error: "INVALID_JSON" }, { status: 400 });
+    }
+    body = parsed as OnedayPayload;
   } catch {
     return NextResponse.json({ ok: false, error: "INVALID_JSON" }, { status: 400 });
   }
