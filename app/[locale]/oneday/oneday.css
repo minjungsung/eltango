@@ -341,47 +341,8 @@ html:has(.od) {
   padding: 0 12px;
 }
 
-/* 첫 화면 아래 사실 세 줄 — 바탕에 살짝 얹은 유리판(카드보다 한 단계 낮게). */
-.od-facts {
-  width: 100%;
-  margin-top: clamp(28px, 4.6vw, 44px);
-  padding: 2px clamp(16px, 4vw, 22px);
-  border: 1px solid var(--od-cream-line);
-  border-radius: 18px;
-  background: rgba(248, 243, 230, 0.05);
-  display: grid;
-  gap: 0;
-}
-
-.od-facts li {
-  display: grid;
-  gap: 4px;
-  padding: 15px 0;
-  border-bottom: 1px solid rgba(248, 243, 230, 0.1);
-}
-
-.od-facts li:last-child {
-  border-bottom: 0;
-}
-
-.od-facts span {
-  font-size: 11.5px;
-  letter-spacing: 0.02em;
-  color: var(--od-cream-faint);
-}
-
-.od-facts b {
-  font-size: 16.5px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--od-cream);
-}
-
-.od-facts small {
-  font-size: 11.5px;
-  line-height: 1.6;
-  color: var(--od-cream-faint);
-}
+/* 첫 화면 아래 사실 세 줄(od-facts)은 2026-12-17 원장님 지시로 삭제 —
+   수강료·오시는 길 절과 내용이 반복돼서. 버튼 아래는 신청서 1번으로 바로 이어진다. */
 
 /* ───────── 신청서 ───────── */
 
@@ -1301,26 +1262,6 @@ html:has(.od) {
 
   .od-brand {
     font-size: 14px;
-  }
-
-  .od-facts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding: 0 clamp(20px, 3vw, 26px);
-  }
-
-  .od-facts li {
-    padding: 20px 22px 20px 0;
-    border-bottom: 0;
-    border-right: 1px solid rgba(248, 243, 230, 0.1);
-  }
-
-  .od-facts li:first-child {
-    padding-left: 0;
-  }
-
-  .od-facts li:last-child {
-    padding-right: 0;
-    border-right: 0;
   }
 
   .od-card,
