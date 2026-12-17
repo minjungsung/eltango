@@ -1,0 +1,1735 @@
+/* ============================================================
+   /wellness — 월·수·목 낮수업 전체 체크 신청 페이지
+   ------------------------------------------------------------
+   /clinic · /oneday 의 팔레트를 그대로 이어받는다(같은 톤으로 보이게):
+     바탕 딥그린 #06130f · 아이보리 카드 #FBF5E8 · 골드 포인트 #E3A741
+     카드 안 흰 면 #FFFDF9 · 크림 안내면 #F4EEE3 · 잉크 #1B1A17 · 딥그린 채움 #0F3D31
+
+   이 화면만 다른 점:
+     · 수업 열 과목을 요일별 체크 카드로 늘어놓고, 여러 개를 동시에 고른다
+       (카드 전체가 누르는 면 — 체크박스 자체를 정확히 겨냥하지 않아도 된다)
+     · 고른 수업 수를 화면 위에 붙박이 막대로 계속 보여 준다
+
+   기존 페이지에 영향이 없도록 모든 선택자를 .wl 아래로만 스코프한다.
+   ============================================================ */
+
+body:has(.wl) {
+  background: #06130f;
+}
+
+/* 이 화면은 자체 헤더·바닥 안내를 쓰므로 사이트 공통 헤더·하단 고정바를 감춘다. */
+body:has(.wl) .ww-head,
+body:has(.wl) .ww-bar {
+  display: none !important;
+}
+
+html:has(.wl) {
+  scroll-behavior: smooth;
+}
+
+.wl {
+  /* 바탕 */
+  --wl-bg: #06130f;
+  --wl-bg-deep: #040d0a;
+
+  /* 바탕 위 글자·선 */
+  --wl-cream: #f8f3e6;
+  --wl-cream-soft: rgba(248, 243, 230, 0.82);
+  --wl-cream-faint: rgba(248, 243, 230, 0.6);
+  --wl-cream-line: rgba(248, 243, 230, 0.16);
+  --wl-cream-line-strong: rgba(248, 243, 230, 0.3);
+  --wl-gold-on-dark: #e5b95c;
+
+  /* 카드 안 */
+  --wl-card: #fbf5e8;
+  --wl-surface: #fffdf9;
+  --wl-surface-2: #f4eee3;
+  --wl-ink: #1b1a17;
+  --wl-muted: #5f5a50;
+  --wl-line: #e0d8c9;
+  --wl-line-strong: #d3c9b6;
+
+  /* 공통 */
+  --wl-green: #0f3d31;
+  --wl-green-deep: #0a2a22;
+  --wl-gold: #8a6522;
+  --wl-gold-deep: #7c5719;
+  --wl-gold-cta: #e3a741;
+  --wl-gold-cta-hover: #d0922c;
+  --wl-error: #b4453c;
+  --wl-wrap: 980px;
+  --wl-pad: 18px;
+
+  position: relative;
+  min-height: 100vh;
+  color: var(--wl-cream);
+  font-family: var(--font-sans), "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  font-size: 17px;
+  line-height: 1.75;
+
+  background-color: var(--wl-bg);
+  background-image: radial-gradient(
+      120% 70% at 50% -6%,
+      rgba(26, 78, 60, 0.55) 0%,
+      rgba(8, 26, 19, 0) 64%
+    ),
+    radial-gradient(64% 42% at 6% 26%, rgba(229, 163, 60, 0.07) 0%, transparent 62%),
+    radial-gradient(78% 52% at 96% 74%, rgba(22, 74, 57, 0.42) 0%, transparent 64%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.wl *,
+.wl *::before,
+.wl *::after {
+  box-sizing: border-box;
+}
+
+/* 여백 초기화는 :where() 로 특이도를 0 으로 낮춘다 — 클래스 규칙의 여백이 덮이지 않게. */
+.wl :where(h1, h2, h3, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+.wl ul,
+.wl ol {
+  list-style: none;
+}
+
+.wl :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wl-wrap {
+  width: 100%;
+  max-width: var(--wl-wrap);
+  margin: 0 auto;
+  padding: 0 var(--wl-pad);
+}
+
+/* ───────── 헤더 ───────── */
+
+.wl-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 60px;
+  padding: 0 clamp(18px, 5vw, 48px);
+  background: rgba(6, 19, 15, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--wl-cream-line);
+}
+
+.wl-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--wl-cream) !important;
+}
+
+.wl-brand span {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--wl-cream-faint);
+}
+
+.wl-top-nav {
+  display: flex;
+  align-items: center;
+}
+
+.wl-top-nav .is-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--wl-cream-line-strong);
+  border-radius: 10px;
+  color: var(--wl-cream) !important;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.wl-top-nav .is-cta:hover {
+  background: var(--wl-gold-on-dark);
+  border-color: var(--wl-gold-on-dark);
+  color: #1e1406 !important;
+}
+
+/* ───────── 공통 글자 ───────── */
+
+.wl-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--wl-gold-on-dark);
+}
+
+.wl-h2 {
+  margin-top: 10px;
+  font-size: clamp(1.5rem, 6vw, 2.05rem);
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--wl-cream);
+}
+
+/* ───────── 카드 ───────── */
+
+.wl-card,
+.wl-step {
+  padding: 22px 20px;
+  background: var(--wl-card);
+  border: 0;
+  border-radius: 20px;
+  color: var(--wl-ink);
+  box-shadow: 0 22px 46px -24px rgba(0, 0, 0, 0.85), 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+/* ───────── 버튼 ───────── */
+
+.wl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 58px;
+  padding: 0 22px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.wl-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.wl-btn--gold {
+  background: var(--wl-gold-cta);
+  color: #1e1406 !important;
+}
+
+.wl-btn--gold:hover {
+  background: var(--wl-gold-cta-hover);
+}
+
+.wl-btn--ghost {
+  border: 1px solid var(--wl-cream-line-strong);
+  color: var(--wl-cream) !important;
+  background: transparent;
+}
+
+.wl-btn--ghost:hover {
+  border-color: rgba(248, 243, 230, 0.56);
+  background: rgba(248, 243, 230, 0.08);
+}
+
+/* ───────── 첫 화면 ───────── */
+
+.wl-hero {
+  padding: clamp(32px, 7vw, 72px) 0 clamp(24px, 4vw, 40px);
+}
+
+.wl-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--wl-gold-on-dark);
+}
+
+.wl-eyebrow span {
+  font-size: 14px;
+}
+
+.wl-title {
+  margin-top: 18px;
+  max-width: 16em;
+  font-size: clamp(2.1rem, 9vw, 3.2rem);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--wl-cream);
+}
+
+.wl-title em {
+  font-style: normal;
+  color: var(--wl-gold-on-dark);
+  text-decoration: underline;
+  text-decoration-color: rgba(229, 185, 92, 0.45);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+
+.wl-sub {
+  margin-top: 20px;
+  max-width: 30em;
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--wl-cream-soft);
+}
+
+.wl-price-tag {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 22px;
+  padding: 12px 16px;
+  border: 1px solid rgba(227, 167, 65, 0.42);
+  border-radius: 14px;
+  background: rgba(227, 167, 65, 0.1);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--wl-cream);
+}
+
+.wl-price-tag b {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--wl-gold-on-dark);
+}
+
+.wl-price-tag span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(227, 167, 65, 0.18);
+  color: #f0d8a4;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.wl-hero-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ───────── 한눈에 보기 ───────── */
+
+.wl-facts {
+  padding: clamp(26px, 5vw, 48px) 0 clamp(20px, 4vw, 32px);
+}
+
+.wl-facts-card {
+  margin-top: 18px;
+}
+
+.wl-facts-list > div {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--wl-line);
+}
+
+.wl-facts-list > div:first-child {
+  padding-top: 0;
+}
+
+.wl-facts-list > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.wl-facts-list dt {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--wl-green);
+  line-height: 1.7;
+}
+
+.wl-facts-list dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--wl-ink);
+}
+
+.wl-facts-list dd b {
+  font-weight: 700;
+  color: var(--wl-green-deep);
+}
+
+.wl-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(200, 150, 63, 0.2);
+  color: var(--wl-gold-deep);
+  font-size: 13.5px;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+
+.wl-facts-note {
+  margin-top: 18px;
+  max-width: 34em;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--wl-cream-soft);
+}
+
+/* ───────── 신청서 ───────── */
+
+.wl-apply {
+  padding: clamp(22px, 4vw, 40px) 0 clamp(30px, 6vw, 56px);
+}
+
+#apply {
+  scroll-margin-top: 72px;
+}
+
+.wl-apply-sub {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--wl-cream-soft);
+}
+
+.wl-form {
+  width: 100%;
+  max-width: 720px;
+  margin: 20px auto 0;
+  display: grid;
+  gap: 14px;
+}
+
+.wl-step-legend {
+  /* legend 을 fieldset 테두리 위가 아니라 카드 안쪽 첫 줄에 놓는다(float 트릭). */
+  float: left;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--wl-ink);
+}
+
+.wl-step > :not(.wl-step-legend) {
+  clear: both;
+}
+
+.wl-step-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--wl-green);
+  color: #f6f1e4;
+  font-size: 13.5px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.wl-step-title em {
+  margin-left: 2px;
+  font-style: normal;
+  color: var(--wl-gold);
+}
+
+.wl-step-help {
+  margin-left: auto;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--wl-muted);
+}
+
+/* 입력 */
+
+.wl-field {
+  display: grid;
+  gap: 8px;
+}
+
+.wl-field + .wl-field {
+  margin-top: 16px;
+}
+
+.wl-field-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #514c43;
+}
+
+.wl-input {
+  width: 100%;
+  height: 58px;
+  padding: 0 16px;
+  border: 1px solid var(--wl-line-strong);
+  border-radius: 12px;
+  background: var(--wl-surface);
+  font-family: inherit;
+  font-size: 17px;
+  color: var(--wl-ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.wl-input::placeholder {
+  color: #9d968a;
+}
+
+.wl-input:focus {
+  outline: none;
+  background: #fffdf9;
+  border-color: var(--wl-green);
+  box-shadow: 0 0 0 3px rgba(15, 61, 49, 0.14);
+}
+
+.wl-textarea {
+  height: auto;
+  min-height: 116px;
+  padding: 14px 16px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.wl-field.has-error .wl-input,
+.wl-step.has-error .wl-input {
+  border-color: var(--wl-error);
+}
+
+/* 칩(성별) */
+
+.wl-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wl-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 62px;
+  padding: 0 8px;
+  border: 1px solid var(--wl-line-strong);
+  border-radius: 12px;
+  background: var(--wl-surface);
+  font-size: 18px;
+  font-weight: 600;
+  color: #3d3830;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.wl-chip.is-on {
+  background: var(--wl-green);
+  border-color: var(--wl-green);
+  color: #fdfaf4;
+  font-weight: 700;
+}
+
+.wl-chip:has(input:focus-visible) {
+  outline: 2px solid rgba(15, 61, 49, 0.55);
+  outline-offset: 2px;
+}
+
+/* 희망 시작 — 세로로 쌓는 큰 선택 카드 */
+
+.wl-options {
+  display: grid;
+  gap: 10px;
+}
+
+.wl-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 16px;
+  border: 1px solid var(--wl-line-strong);
+  border-radius: 14px;
+  background: var(--wl-surface);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wl-option.is-on {
+  background: var(--wl-green);
+  border-color: var(--wl-green);
+  color: #fdfaf4;
+}
+
+.wl-option:has(input:focus-visible) {
+  outline: 2px solid rgba(15, 61, 49, 0.55);
+  outline-offset: 2px;
+}
+
+.wl-option-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  border: 1px solid var(--wl-line-strong);
+  border-radius: 50%;
+  background: var(--wl-surface);
+  color: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wl-option.is-on .wl-option-mark {
+  background: var(--wl-gold-cta);
+  border-color: var(--wl-gold-cta);
+  color: #23180a;
+}
+
+.wl-option-body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wl-option-name {
+  font-size: 17.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+}
+
+.wl-option-hint {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--wl-muted);
+}
+
+.wl-option.is-on .wl-option-hint {
+  color: rgba(253, 250, 244, 0.78);
+}
+
+/* 오류·도움말 */
+
+.wl-error {
+  margin-top: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--wl-error);
+}
+
+.wl-help {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--wl-muted);
+}
+
+/* 동의 */
+
+.wl-consent {
+  margin-top: 6px;
+  padding: 20px 18px;
+  border: 1px solid var(--wl-cream-line);
+  border-radius: 16px;
+  background: rgba(248, 243, 230, 0.06);
+}
+
+.wl-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--wl-cream);
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.wl-check em {
+  margin-left: 2px;
+  font-style: normal;
+  color: var(--wl-gold-on-dark);
+}
+
+.wl-check input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.wl-check-box {
+  position: relative;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border: 1px solid var(--wl-cream-line-strong);
+  border-radius: 6px;
+  background: rgba(248, 243, 230, 0.1);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.wl-check input:checked + .wl-check-box {
+  background: var(--wl-gold-cta);
+  border-color: var(--wl-gold-cta);
+}
+
+.wl-check input:checked + .wl-check-box::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 3px;
+  width: 7px;
+  height: 13px;
+  border: solid #23180a;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(42deg);
+}
+
+.wl-check input:focus-visible + .wl-check-box {
+  outline: 2px solid rgba(229, 185, 92, 0.75);
+  outline-offset: 2px;
+}
+
+.wl-consent.has-error .wl-check-box {
+  border-color: #e2807a;
+}
+
+.wl-consent .wl-help {
+  padding-left: 37px;
+  color: var(--wl-cream-faint);
+}
+
+.wl-consent .wl-error {
+  padding-left: 37px;
+  color: #f4cbc6;
+}
+
+/* 보내기 */
+
+.wl-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 64px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--wl-gold-cta);
+  color: #1e1406;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.9);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.wl-submit:hover {
+  background: var(--wl-gold-cta-hover);
+}
+
+.wl-submit:active {
+  transform: scale(0.995);
+}
+
+.wl-submit:disabled {
+  opacity: 0.72;
+  cursor: default;
+}
+
+.wl-submit svg {
+  width: 20px;
+  height: 20px;
+}
+
+.wl-form-foot {
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--wl-cream-soft);
+}
+
+.wl-form-foot a {
+  color: var(--wl-cream);
+  font-weight: 700;
+  border-bottom: 1px solid var(--wl-cream-line-strong);
+}
+
+.wl-fail {
+  padding: 14px 16px;
+  border: 1px solid rgba(226, 128, 118, 0.42);
+  border-radius: 12px;
+  background: rgba(180, 69, 60, 0.16);
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 600;
+  color: #f4cbc6;
+}
+
+/* ───────── 접수 완료 ───────── */
+
+.wl-done {
+  margin-top: 20px;
+  max-width: 720px;
+  padding: clamp(24px, 5vw, 40px);
+  border-radius: 20px;
+  background: var(--wl-card);
+  color: var(--wl-ink);
+  box-shadow: 0 22px 46px -24px rgba(0, 0, 0, 0.85);
+}
+
+.wl-done-mark svg {
+  width: 44px;
+  height: 44px;
+  color: var(--wl-gold);
+}
+
+.wl-done .wl-label {
+  display: block;
+  margin-top: 14px;
+  color: var(--wl-gold-deep);
+}
+
+.wl-done-title {
+  margin-top: 8px;
+  font-size: clamp(1.4rem, 5.4vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+  color: var(--wl-green-deep);
+}
+
+.wl-done-sub {
+  margin-top: 12px;
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: var(--wl-muted);
+}
+
+.wl-done-list {
+  margin-top: 22px;
+  border-top: 1px solid rgba(27, 26, 23, 0.12);
+}
+
+.wl-done-list > div {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(27, 26, 23, 0.12);
+  font-size: 16px;
+}
+
+.wl-done-list dt {
+  font-size: 14.5px;
+  color: var(--wl-muted);
+  line-height: 1.8;
+}
+
+.wl-done-list dd {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.wl-done-note {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--wl-muted);
+}
+
+.wl-done-note a {
+  color: var(--wl-green);
+  font-weight: 700;
+  border-bottom: 1px solid rgba(15, 61, 49, 0.32);
+}
+
+/* 계좌 복사 — 누르면 숫자만 복사된다 */
+
+.wl-copy {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--wl-green);
+  border-radius: 14px;
+  background: var(--wl-green);
+  color: #fdfaf4;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.wl-copy:hover {
+  background: var(--wl-green-deep);
+}
+
+.wl-copy.is-copied {
+  border-color: var(--wl-gold-cta);
+  background: #15503f;
+}
+
+.wl-copy-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  color: rgba(253, 250, 244, 0.72);
+}
+
+.wl-copy-top span:last-child {
+  color: var(--wl-gold-on-dark);
+  font-weight: 700;
+}
+
+.wl-copy-acct {
+  display: block;
+  margin-top: 8px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.wl-copy-acct b {
+  margin-right: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #e6c98e;
+}
+
+.wl-copy-acct em {
+  margin-left: 8px;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  color: rgba(253, 250, 244, 0.72);
+}
+
+/* ───────── 수강료 · 입금 ───────── */
+
+.wl-pay {
+  padding: clamp(24px, 5vw, 48px) 0;
+}
+
+.wl-split {
+  display: grid;
+  gap: 22px;
+}
+
+.wl-pay-card,
+.wl-prep-card,
+.wl-visit-card {
+  margin-top: 18px;
+}
+
+.wl-price-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--wl-line);
+  font-size: 16.5px;
+}
+
+.wl-price-list li:first-child {
+  padding-top: 0;
+}
+
+.wl-price-list li:last-child {
+  border-bottom: 0;
+}
+
+.wl-price-list span {
+  color: var(--wl-muted);
+}
+
+.wl-price-list b {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--wl-green-deep);
+  white-space: nowrap;
+}
+
+.wl-price-note {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--wl-gold-deep);
+}
+
+/* 계좌 블록 — 눌러서 복사하는 한 덩어리(카드 안 크림 면 위에 딥그린 채움). */
+.wl-account {
+  margin-top: 20px;
+  padding: 6px;
+  border: 1px solid var(--wl-line);
+  border-radius: 18px;
+  background: var(--wl-surface);
+}
+
+.wl-account .wl-copy {
+  margin-top: 0;
+  padding: 18px 16px;
+}
+
+.wl-account-help {
+  margin-top: 14px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--wl-muted);
+}
+
+/* ───────── 오실 때 챙기실 것 ───────── */
+
+.wl-prep {
+  padding: clamp(16px, 3vw, 28px) 0 clamp(20px, 4vw, 32px);
+}
+
+.wl-prep-list > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--wl-line);
+}
+
+.wl-prep-list > div:first-child {
+  padding-top: 0;
+}
+
+.wl-prep-list > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.wl-prep-list dt {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--wl-green);
+  line-height: 1.7;
+}
+
+.wl-prep-list dd {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: var(--wl-ink);
+}
+
+.wl-prep-list dd b {
+  font-weight: 700;
+  color: var(--wl-green-deep);
+}
+
+/* ───────── 오시는 길 ───────── */
+
+.wl-visit {
+  padding: clamp(16px, 3vw, 28px) 0 clamp(42px, 7vw, 72px);
+}
+
+.wl-visit-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--wl-green-deep);
+}
+
+.wl-visit-addr {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--wl-muted);
+}
+
+.wl-visit-facts {
+  margin-top: 16px;
+  border-top: 1px solid var(--wl-line);
+}
+
+.wl-visit-facts > div {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0 0;
+}
+
+.wl-visit-facts dt {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--wl-green);
+  line-height: 1.7;
+}
+
+.wl-visit-facts dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--wl-muted);
+}
+
+.wl-visit-facts b {
+  font-weight: 700;
+  color: var(--wl-ink);
+}
+
+.wl-visit-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.wl-visit-note {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--wl-cream-faint);
+}
+
+/* ───────── 푸터 ───────── */
+
+.wl-foot {
+  padding: 28px 18px calc(28px + env(safe-area-inset-bottom));
+  background: var(--wl-bg-deep);
+  border-top: 1px solid rgba(248, 243, 230, 0.08);
+  color: var(--wl-cream-faint);
+  font-size: 13.5px;
+  line-height: 1.95;
+  text-align: center;
+}
+
+.wl-foot a {
+  color: #e2bc7c;
+}
+
+.wl-foot-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+/* 좁은 폰에서는 라벨을 값 위에 둔다 — 값이 두 줄로 끊겨 읽히는 걸 막는다. */
+@media (max-width: 559px) {
+  .wl-facts-list > div,
+  .wl-prep-list > div,
+  .wl-visit-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+
+/* ───────── 태블릿 / 데스크톱 ───────── */
+
+@media (min-width: 560px) {
+  .wl-hero-actions,
+  .wl-visit-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wl-hero-actions .wl-btn,
+  .wl-visit-actions .wl-btn {
+    padding: 0 14px;
+  }
+}
+
+@media (min-width: 720px) {
+  .wl-card,
+  .wl-step {
+    padding: 26px;
+  }
+
+  .wl-facts-list > div,
+  .wl-prep-list > div {
+    grid-template-columns: 104px minmax(0, 1fr);
+    padding: 18px 0;
+  }
+
+  .wl-done {
+    padding: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wl-split {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: clamp(36px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .wl-split-left {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+/* ============================================================
+   /wellness 전용 — 수업 고르기 · 수강권 · 고른 것 요약
+   ============================================================ */
+
+/* 이 화면의 form 은 섹션 묶음이라 폭을 페이지에 맡긴다(/clinic 은 720px 폼 하나였다). */
+.wl-form {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.wl-pick {
+  padding: clamp(26px, 5vw, 48px) 0 clamp(6px, 1.5vw, 12px);
+}
+
+.wl-plan-sec {
+  padding: clamp(26px, 5vw, 48px) 0 clamp(8px, 2vw, 14px);
+}
+
+#pick,
+#plan {
+  scroll-margin-top: 72px;
+}
+
+.wl-pick-sub {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--wl-cream-soft);
+}
+
+/* 고른 수업 수 — 스크롤해도 화면 위에 붙어 있다. */
+.wl-pick-bar {
+  position: sticky;
+  top: 60px;
+  z-index: 25;
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--wl-cream-line-strong);
+  border-radius: 14px;
+  background: rgba(10, 42, 34, 0.96);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.9);
+}
+
+.wl-pick-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wl-pick-bar.has-error {
+  border-color: #e2807a;
+}
+
+.wl-pick-count {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--wl-cream);
+}
+
+.wl-pick-count b {
+  margin: 0 2px;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--wl-gold-on-dark);
+}
+
+.wl-pick-count em {
+  margin-left: 6px;
+  font-size: 13.5px;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--wl-cream-faint);
+}
+
+.wl-pick-all {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--wl-gold-cta);
+  color: #1e1406;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.wl-pick-all:hover {
+  background: var(--wl-gold-cta-hover);
+}
+
+.wl-pick .wl-error {
+  margin-top: 0;
+  color: #f4cbc6;
+}
+
+/* 요일 */
+
+.wl-day {
+  margin-top: clamp(24px, 4vw, 34px);
+}
+
+.wl-day-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--wl-cream-line);
+}
+
+.wl-day-name {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--wl-cream);
+}
+
+.wl-day-en {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--wl-gold-on-dark);
+}
+
+/* 수업 체크 카드 */
+
+.wl-pick-cards {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.wl-pick-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid var(--wl-line-strong);
+  border-radius: 16px;
+  background: var(--wl-surface);
+  color: var(--wl-ink);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wl-pick-card.is-on {
+  background: var(--wl-green);
+  border-color: var(--wl-green);
+  color: #fdfaf4;
+}
+
+.wl-pick-card:has(input:focus-visible) {
+  outline: 2px solid rgba(229, 185, 92, 0.8);
+  outline-offset: 2px;
+}
+
+.wl-pick-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border: 1px solid var(--wl-line-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wl-pick-mark svg {
+  width: 17px;
+  height: 17px;
+}
+
+.wl-pick-card.is-on .wl-pick-mark {
+  background: var(--wl-gold-cta);
+  border-color: var(--wl-gold-cta);
+  color: #23180a;
+}
+
+.wl-pick-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.wl-pick-time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--wl-muted);
+}
+
+.wl-pick-card.is-on .wl-pick-time {
+  color: rgba(253, 250, 244, 0.8);
+}
+
+.wl-pick-min {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(200, 150, 63, 0.18);
+  color: var(--wl-gold-deep);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.wl-pick-card.is-on .wl-pick-min {
+  background: rgba(227, 167, 65, 0.22);
+  color: #f0d8a4;
+}
+
+.wl-pick-name {
+  font-size: 18.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+
+.wl-pick-note {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--wl-gold-deep);
+}
+
+.wl-pick-card.is-on .wl-pick-note {
+  color: #e6c98e;
+}
+
+.wl-pick-hint {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--wl-muted);
+}
+
+.wl-pick-card.is-on .wl-pick-hint {
+  color: rgba(253, 250, 244, 0.82);
+}
+
+/* 수강권 */
+
+.wl-plans {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.wl-plan {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 16px;
+  border: 1px solid var(--wl-line-strong);
+  border-radius: 16px;
+  background: var(--wl-surface);
+  color: var(--wl-ink);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wl-plan.is-on {
+  background: var(--wl-green);
+  border-color: var(--wl-green);
+  color: #fdfaf4;
+}
+
+.wl-plan:has(input:focus-visible) {
+  outline: 2px solid rgba(15, 61, 49, 0.55);
+  outline-offset: 2px;
+}
+
+.wl-plan-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  margin-top: 2px;
+  border: 1px solid var(--wl-line-strong);
+  border-radius: 50%;
+  background: #fff;
+  color: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wl-plan.is-on .wl-plan-mark {
+  background: var(--wl-gold-cta);
+  border-color: var(--wl-gold-cta);
+  color: #23180a;
+}
+
+.wl-plan-body {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.wl-plan-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+
+.wl-plan-name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.wl-plan-price {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--wl-gold-deep);
+}
+
+.wl-plan.is-on .wl-plan-price {
+  color: var(--wl-gold-on-dark);
+}
+
+.wl-plan-hint {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--wl-muted);
+}
+
+.wl-plan.is-on .wl-plan-hint {
+  color: rgba(253, 250, 244, 0.8);
+}
+
+.wl-plan-sec .wl-error {
+  margin-top: 10px;
+  color: #f4cbc6;
+}
+
+/* 신청서 안 — 폼 요소는 720px 로 모아 읽기 좋게 */
+
+.wl-apply .wl-summary,
+.wl-apply .wl-step,
+.wl-apply .wl-consent,
+.wl-apply .wl-submit,
+.wl-apply .wl-fail,
+.wl-apply .wl-form-foot {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wl-apply .wl-step {
+  margin-top: 14px;
+}
+
+.wl-apply .wl-consent {
+  margin-top: 16px;
+}
+
+.wl-apply .wl-submit {
+  margin-top: 16px;
+}
+
+.wl-apply .wl-fail {
+  margin-top: 14px;
+}
+
+.wl-apply .wl-form-foot {
+  margin-top: 14px;
+}
+
+/* 고른 것 요약 — 신청서 첫머리에서 한 번 더 확인 */
+
+.wl-summary {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--wl-card);
+  color: var(--wl-ink);
+  box-shadow: 0 22px 46px -26px rgba(0, 0, 0, 0.8);
+}
+
+.wl-summary-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--wl-gold-deep);
+}
+
+.wl-summary-list {
+  margin-top: 10px;
+}
+
+.wl-summary-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--wl-line);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.wl-summary-list li:last-child {
+  border-bottom: 0;
+}
+
+.wl-summary-list b {
+  flex: 0 0 auto;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wl-green);
+}
+
+.wl-summary-empty {
+  margin-top: 10px;
+  font-size: 15.5px;
+  color: var(--wl-muted);
+}
+
+.wl-summary-plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--wl-line-strong);
+  font-size: 15.5px;
+}
+
+.wl-summary-plan span {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--wl-muted);
+}
+
+.wl-summary-plan b {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--wl-green-deep);
+}
+
+.wl-summary-plan em {
+  font-style: normal;
+  color: var(--wl-muted);
+}
+
+/* 완료 화면 — 고른 수업 한 줄씩 */
+
+.wl-done-class {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+  padding: 3px 0;
+  font-size: 15.5px;
+}
+
+.wl-done-class b {
+  flex: 0 0 auto;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wl-green);
+}
+
+.wl-done-class em {
+  font-style: normal;
+  font-weight: 600;
+}
+
+.wl-done-price {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--wl-muted);
+}
+
+/* ───────── 넓은 화면 ───────── */
+
+@media (min-width: 760px) {
+  .wl-pick-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .wl-plan-top {
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wl-pick-bar {
+    padding: 14px 18px;
+  }
+}
+
+/* 모션 최소화 설정을 쓰는 분에게는 전환을 끈다. */
+@media (prefers-reduced-motion: reduce) {
+  html:has(.wl) {
+    scroll-behavior: auto;
+  }
+
+  .wl * {
+    transition: none !important;
+  }
+}
