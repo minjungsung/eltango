@@ -56,6 +56,62 @@ const CLASSES_BY_DAY: Record<string, WellnessClass[]> = Object.fromEntries(
 );
 
 const dayShort = (day: string) => DAYS.find((d) => d.key === day)?.short ?? "";
+const dayLabel = (day: string) => DAYS.find((d) => d.key === day)?.label ?? "";
+
+/**
+ * 시간표 보드에서 칸이 놓이는 자리(grid-area) — 시간표 이미지의 정렬을 그대로 옮겼다.
+ *  · 월: 위 2칸 나란히 → 아래는 Lv.2·Lv.3을 왼쪽에 쌓고 자율쁘락이 오른쪽 두 줄을 덮는다
+ *  · 수: 안무반이 맨 위 한 줄, 가운데 Lv.1·시니어가 나란히, 밀롱가가 맨 아래 한 줄
+ *  · 목: 가이드 쁘락띠까 한 칸
+ */
+const SLOT_AREA: Record<string, string> = {
+  "mon-well1": "1 / 1 / 2 / 2",
+  "mon-training": "1 / 2 / 2 / 3",
+  "mon-well2": "2 / 1 / 3 / 2",
+  "mon-prac": "2 / 2 / 4 / 3",
+  "mon-well3": "3 / 1 / 4 / 2",
+  "wed-choreo": "1 / 1 / 2 / 3",
+  "wed-cruise1": "2 / 1 / 3 / 2",
+  "wed-senior": "2 / 2 / 3 / 3",
+  "wed-milonga": "3 / 1 / 4 / 3",
+  "thu-guide": "1 / 1 / 2 / 3",
+};
+
+/** 시간표 한 칸 — 카드 전체가 누르는 면이라 체크박스를 정확히 겨냥하지 않아도 된다. */
+function Slot({ c, on, onToggle }: { c: WellnessClass; on: boolean; onToggle: () => void }) {
+  return (
+    <label className={`wl-slot ${on ? "is-on" : ""}`} style={{ gridArea: SLOT_AREA[c.id] }}>
+      <input
+        type="checkbox"
+        className="wl-sr"
+        checked={on}
+        onChange={onToggle}
+        aria-label={`${dayLabel(c.day)} ${c.time} ${c.name} 선택`}
+      />
+      <span className="wl-slot-top">
+        <span className="wl-slot-clock">{c.time}</span>
+        <span className="wl-slot-check" aria-hidden>
+          ✓
+        </span>
+        <span className="wl-slot-min">{c.timeBadge ?? `${c.minutes}분`}</span>
+      </span>
+      <span className="wl-slot-name">{c.name}</span>
+      {c.highlight && (
+        <span className="wl-slot-strong">
+          {c.highlight.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </span>
+      )}
+      <span className="wl-slot-hint">
+        {c.hint.map((line) => (
+          <span key={line}>{line}</span>
+        ))}
+      </span>
+      {c.note && <span className="wl-slot-note">({c.note})</span>}
+    </label>
+  );
+}
 
 export function WellnessForm() {
   const [picked, setPicked] = useState<string[]>([]);
@@ -236,22 +292,23 @@ export function WellnessForm() {
   /* ─────────── 신청서 ─────────── */
   return (
     <form className="wl-form" onSubmit={onSubmit} ref={formRef} noValidate>
-      {/* 1. 수업 고르기 */}
+      {/* 1. 수업 고르기 — 한 장 3열 시간표 보드 */}
       <section className="wl-pick" id="pick" aria-labelledby="wl-pick-title">
-        <div className="wl-wrap">
+        <div className="wl-wrap wl-wrap--board">
           <p className="wl-label">SCHEDULE</p>
           <h2 className="wl-h2" id="wl-pick-title">
-            듣고 싶은 수업을
+            이 한 장에서
             <br />
-            모두 체크해 주세요.
+            누르면 담깁니다.
           </h2>
           <p className="wl-pick-sub">
-            여러 개를 한 번에 고르셔도 됩니다. 하나만 고르셔도 괜찮습니다.
+            듣고 싶은 칸을 그대로 누르세요. 여러 개를 한 번에 고르셔도 되고, 하나만 고르셔도
+            됩니다.
           </p>
 
           <div className={`wl-pick-bar ${errors.classes ? "has-error" : ""}`} data-field="classes">
             <div className="wl-pick-row">
-              <span className="wl-pick-count">
+              <span className="wl-pick-count" aria-live="polite">
                 선택한 수업 <b>{picked.length}</b>개
                 <em>/ 전체 {CLASSES.length}개</em>
               </span>
@@ -262,44 +319,79 @@ export function WellnessForm() {
             {errors.classes && <p className="wl-error">{errors.classes}</p>}
           </div>
 
-          {DAYS.map((day) => (
-            <section className="wl-day" key={day.key} aria-labelledby={`wl-day-${day.key}`}>
-              <h3 className="wl-day-head" id={`wl-day-${day.key}`}>
-                <span className="wl-day-name">{day.label}</span>
-                <span className="wl-day-en">{day.en}</span>
-              </h3>
+          <div className="wl-board">
+            {DAYS.map((day) => {
+              const list = CLASSES_BY_DAY[day.key] ?? [];
+              return (
+                <section
+                  className={`wl-col wl-col--${day.key.toLowerCase()}`}
+                  key={day.key}
+                  aria-labelledby={`wl-col-${day.key}`}
+                >
+                  <h3 className="wl-col-head" id={`wl-col-${day.key}`}>
+                    <span className="wl-col-name">{day.label}</span>
+                    <span className="wl-col-en">{day.en}</span>
+                  </h3>
 
-              <div className="wl-pick-cards">
-                {CLASSES_BY_DAY[day.key].map((c) => {
-                  const on = picked.includes(c.id);
-                  return (
-                    <label className={`wl-pick-card ${on ? "is-on" : ""}`} key={c.id}>
-                      <input
-                        type="checkbox"
-                        className="wl-sr"
-                        checked={on}
-                        onChange={() => toggleClass(c.id)}
+                  <div className="wl-col-body">
+                    {list.map((c) => (
+                      <Slot
+                        key={c.id}
+                        c={c}
+                        on={picked.includes(c.id)}
+                        onToggle={() => toggleClass(c.id)}
                       />
-                      <span className="wl-pick-mark" aria-hidden>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
-                          <path d="m5 12.5 4.5 4.5L19 7" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </span>
-                      <span className="wl-pick-body">
-                        <span className="wl-pick-time">
-                          <span className="wl-pick-clock">{c.time}</span>
-                          <span className="wl-pick-min">{c.timeBadge ?? `${c.minutes}분`}</span>
-                        </span>
-                        <span className="wl-pick-name">{c.name}</span>
-                        {c.note && <span className="wl-pick-note">{c.note}</span>}
-                        <span className="wl-pick-hint">{c.hint}</span>
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-            </section>
-          ))}
+                    ))}
+                  </div>
+
+                  {day.key === "MON" && (
+                    <p className="wl-col-foot">
+                      1개월 10만 · 1회 3만
+                      <br />
+                      <b>웰니스 프리패스 월 25만 원</b>
+                    </p>
+                  )}
+
+                  {day.key === "THU" && (
+                    <div className="wl-col-notes">
+                      <div className="wl-col-info">
+                        <p className="wl-col-info-title">처음 오셔도 괜찮습니다</p>
+                        <ul className="wl-col-info-list">
+                          <li>편한 운동화 · 굽 낮은 신발로 시작</li>
+                          <li>17년 전통 엘땅고 직영 스튜디오</li>
+                          <li>원데이 3만 원 (당일 리뷰 후 차감)</li>
+                          <li>50·60대 눈높이 맞춤 지도</li>
+                        </ul>
+                      </div>
+
+                      <div className="wl-col-info wl-col-info--price">
+                        <p className="wl-col-info-title">웰니스 수강료 · 프리패스 (1안)</p>
+                        <dl className="wl-col-price">
+                          <div>
+                            <dt>1회 / 1개월 / 10회권</dt>
+                            <dd>3만 / 10만 / 27만 원</dd>
+                          </div>
+                          <div>
+                            <dt>Lv.1+2 / 2과목 / 3과목</dt>
+                            <dd>15만 / 18만 / 24만 원</dd>
+                          </div>
+                          <div>
+                            <dt>웰니스 프리패스 (월)</dt>
+                            <dd>25만 원</dd>
+                          </div>
+                        </dl>
+                        <p className="wl-col-price-foot">
+                          프리패스 장기권 (1안)
+                          <br />
+                          3개월 65만 · 6개월 120만 · 12개월 210만 원
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </section>
+              );
+            })}
+          </div>
         </div>
       </section>
 
