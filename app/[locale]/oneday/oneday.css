@@ -1,18 +1,22 @@
 /* ============================================================
    /oneday — 연령대별 원데이·초급 신청 페이지
    ------------------------------------------------------------
-   /beginner · /xmas 와 같은 톤: 웜 페이퍼 #FBF9F5 · 크림 #F4EEE3 ·
-   웜화이트 카드 #FFFDF9 · 딥그린 #0F3D31 · 골드 #C8963F · 잉크 #1B1A17.
-   선택 상태·주요 버튼은 딥그린 한 색으로만 채우고, 강조는 가격 한 곳에만 쓴다.
-   기존 페이지에 영향이 없도록 모든 선택자를 .od 아래로만 스코프한다.
+   옛 Netlify `eltango.netlify.app/oneday` 화면(2026-12-17 원장님 캡처)의 색을 그대로 옮긴다:
+   화면 전체는 **딥그린 밤 바탕**(#06130f + 옅은 초록·골드 빛무리), 그 위에
+   **아이보리 카드**(#FBF5E8)가 한 장씩 올라간다. 바탕 위 글자는 크림·골드,
+   카드 안 글자는 잉크빛.
+     바탕 bg #06130f · 카드 card #FBF5E8 · 카드 안 흰 면 #FFFDF9 · 카드 안 크림 면 #F4EEE3
+     골드(바탕 위) #E5B95C · 골드(카드 안) #8A6522 · 선택·주요 채움 딥그린 #0F3D31 · 잉크 #1B1A17
+   선택 상태는 딥그린 한 색으로만 채우고, 바탕 위 포인트(눈썹글·라벨·버튼)만 골드로 쓴다.
 
-   박스 컬러는 한 계단으로만 쓴다(2026-12-17 통일) —
-   바탕 paper #FBF9F5 · 카드 surface #FFFDF9 · 카드 안쪽 면 surface-2 #F7F1E6,
-   선은 line #E6DFD2 한 가지. 섹션마다 바탕색을 바꾸지 않는다.
+   카드 컬러는 한 계단으로만 쓴다(2026-12-17 통일 유지) —
+   카드 card · 카드 안쪽 면 surface(#FFFDF9) · 크림 안내면 surface-2(#F4EEE3),
+   선은 line(#E6DFD2) 한 가지. 카드마다 색을 바꾸지 않는다.
+   기존 페이지에 영향이 없도록 모든 선택자를 .od 아래로만 스코프한다.
    ============================================================ */
 
 body:has(.od) {
-  background: #fbf9f5;
+  background: #06130f;
 }
 
 /* 이 화면은 자체 헤더·바닥 안내를 쓰므로 사이트 공통 헤더·하단 고정바를 감춘다. */
@@ -26,32 +30,60 @@ html:has(.od) {
 }
 
 .od {
-  --od-paper: #fbf9f5;
-  --od-cream: #f4eee3;
+  /* 바탕 */
+  --od-bg: #06130f;
+  --od-bg-deep: #040d0a;
+
+  /* 바탕 위에서 쓰는 글자·선 */
+  --od-cream: #f8f3e6;
+  --od-cream-soft: rgba(248, 243, 230, 0.76);
+  --od-cream-faint: rgba(248, 243, 230, 0.56);
+  --od-cream-line: rgba(248, 243, 230, 0.14);
+  --od-cream-line-strong: rgba(248, 243, 230, 0.26);
+  --od-gold-on-dark: #e5b95c;
+
+  /* 카드 안에서 쓰는 색 */
+  --od-card: #fbf5e8;
   --od-surface: #fffdf9;
-  --od-surface-2: #f7f1e6;
+  --od-surface-2: #f4eee3;
+  --od-ink: #1b1a17;
+  --od-muted: #6c675d;
+  --od-line: #e6dfd2;
+  --od-line-strong: #ddd4c4;
+
+  /* 공통 */
   --od-green: #0f3d31;
   --od-green-deep: #0a2a22;
   --od-gold: #8a6522;
   --od-gold-bright: #c8963f;
   --od-gold-deep: #7c5719;
-  --od-ink: #1b1a17;
-  --od-muted: #6c675d;
-  --od-line: #e6dfd2;
-  --od-line-strong: #ddd4c4;
+  --od-gold-cta: #e3a741;
+  --od-gold-cta-hover: #d0922c;
   --od-error: #b4453c;
   --od-wrap: 1080px;
   --od-pad: 20px;
 
   position: relative;
-  background: var(--od-paper);
-  color: var(--od-ink);
+  min-height: 100vh;
+  color: var(--od-cream);
   font-family: var(--font-sans), "Pretendard Variable", Pretendard, -apple-system,
     BlinkMacSystemFont, system-ui, sans-serif;
   word-break: keep-all;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
+
+  /* 옛 화면과 같은 밤 바탕 — 위쪽 초록 빛무리 + 좌우 옅은 골드·초록.
+     fixed 로 두어 스크롤해도 화면마다 같은 조명이 깔린다. */
+  background-color: var(--od-bg);
+  background-image: radial-gradient(
+      120% 70% at 50% -6%,
+      rgba(26, 78, 60, 0.55) 0%,
+      rgba(8, 26, 19, 0) 64%
+    ),
+    radial-gradient(64% 42% at 6% 26%, rgba(229, 163, 60, 0.07) 0%, transparent 62%),
+    radial-gradient(78% 52% at 96% 74%, rgba(22, 74, 57, 0.42) 0%, transparent 64%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }
 
 .od *,
@@ -109,9 +141,9 @@ html:has(.od) {
   gap: 14px;
   height: 56px;
   padding: 0 clamp(20px, 5vw, 56px);
-  background: rgba(251, 249, 245, 0.95);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--od-line);
+  background: rgba(6, 19, 15, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--od-cream-line);
 }
 
 .od-brand {
@@ -121,14 +153,14 @@ html:has(.od) {
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.2em;
-  color: var(--od-green) !important;
+  color: var(--od-cream) !important;
 }
 
 .od-brand span {
   font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: var(--od-muted);
+  color: var(--od-cream-faint);
 }
 
 .od-top-nav {
@@ -140,22 +172,23 @@ html:has(.od) {
 
 .od-top-nav .is-cta {
   padding: 8px 14px;
-  border: 1px solid rgba(15, 61, 49, 0.35);
-  color: var(--od-green);
+  border: 1px solid var(--od-cream-line-strong);
+  color: var(--od-cream);
   font-weight: 600;
   letter-spacing: 0.02em;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .od-top-nav .is-cta:hover {
-  background: var(--od-green);
-  color: #fdfaf4;
+  background: var(--od-gold-on-dark);
+  border-color: var(--od-gold-on-dark);
+  color: #1e1406;
 }
 
 .od-top-tel {
   display: none;
   letter-spacing: 0.04em;
-  color: var(--od-muted);
+  color: var(--od-cream-soft);
 }
 
 /* ───────── 공통 글자 ───────── */
@@ -164,11 +197,7 @@ html:has(.od) {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.2em;
-  color: var(--od-gold);
-}
-
-.od-label--light {
-  color: var(--od-gold-bright);
+  color: var(--od-gold-on-dark);
 }
 
 .od-h2 {
@@ -177,8 +206,23 @@ html:has(.od) {
   line-height: 1.36;
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--od-green-deep);
+  color: var(--od-cream);
 }
+
+/* ───────── 카드 ─────────
+   아이보리 카드 한 장 — 신청서 각 단계(.od-step)·수강료·오시는 길이 같은 값을 쓴다. */
+
+.od-card,
+.od-step {
+  padding: 20px 18px;
+  background: var(--od-card);
+  border: 0;
+  border-radius: 20px;
+  color: var(--od-ink);
+  box-shadow: 0 22px 46px -24px rgba(0, 0, 0, 0.85), 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+/* 카드 안에서 한 번 더 들어가는 흰 면(입금 계좌)은 수강료 절에서 정의한다. */
 
 /* ───────── 버튼 ───────── */
 
@@ -189,6 +233,7 @@ html:has(.od) {
   gap: 9px;
   height: 52px;
   padding: 0 22px;
+  border-radius: 12px;
   font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -200,42 +245,33 @@ html:has(.od) {
   height: 17px;
 }
 
-.od-btn--green {
-  background: var(--od-green);
-  color: #fdfaf4 !important;
-}
-
-.od-btn--green:hover {
-  background: var(--od-green-deep);
-}
-
-.od-btn--line {
-  border: 1px solid rgba(15, 61, 49, 0.32);
-  color: var(--od-green) !important;
-  background: transparent;
-}
-
-.od-btn--line:hover {
-  border-color: var(--od-green);
-  background: rgba(15, 61, 49, 0.05);
-}
-
+/* 바탕 위 주 버튼 — 골드 */
 .od-btn--gold {
-  background: var(--od-gold-bright);
-  color: #23180a !important;
+  background: var(--od-gold-cta);
+  color: #1e1406 !important;
   font-weight: 700;
 }
 
 .od-btn--gold:hover {
-  background: #d8a94f;
+  background: var(--od-gold-cta-hover);
+}
+
+/* 바탕 위 보조 버튼 — 크림 테두리 */
+.od-btn--ghost {
+  border: 1px solid var(--od-cream-line-strong);
+  color: var(--od-cream) !important;
+  background: transparent;
+}
+
+.od-btn--ghost:hover {
+  border-color: rgba(248, 243, 230, 0.52);
+  background: rgba(248, 243, 230, 0.08);
 }
 
 /* ───────── 첫 화면 ───────── */
 
 .od-hero {
-  padding: clamp(38px, 7vw, 84px) 0 clamp(30px, 5vw, 56px);
-  background: var(--od-paper);
-  border-bottom: 1px solid var(--od-line);
+  padding: clamp(34px, 7vw, 78px) 0 clamp(26px, 4.6vw, 48px);
 }
 
 .od-hero-in {
@@ -251,7 +287,7 @@ html:has(.od) {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.18em;
-  color: var(--od-gold);
+  color: var(--od-gold-on-dark);
 }
 
 .od-eyebrow span {
@@ -265,14 +301,14 @@ html:has(.od) {
   line-height: 1.3;
   font-weight: 700;
   letter-spacing: -0.035em;
-  color: var(--od-green-deep);
+  color: var(--od-cream);
 }
 
 .od-title em {
   font-style: normal;
-  color: var(--od-gold-deep);
+  color: var(--od-gold-on-dark);
   text-decoration: underline;
-  text-decoration-color: rgba(200, 150, 63, 0.5);
+  text-decoration-color: rgba(229, 185, 92, 0.45);
   text-decoration-thickness: 3px;
   text-underline-offset: 8px;
 }
@@ -282,7 +318,7 @@ html:has(.od) {
   max-width: 34em;
   font-size: 14.5px;
   line-height: 1.85;
-  color: var(--od-muted);
+  color: var(--od-cream-soft);
 }
 
 .od-hero-actions {
@@ -298,10 +334,14 @@ html:has(.od) {
   padding: 0 12px;
 }
 
+/* 첫 화면 아래 사실 세 줄 — 바탕에 살짝 얹은 유리판(카드보다 한 단계 낮게). */
 .od-facts {
   width: 100%;
-  margin-top: clamp(30px, 5vw, 48px);
-  border-top: 1px solid var(--od-line);
+  margin-top: clamp(28px, 4.6vw, 44px);
+  padding: 2px clamp(16px, 4vw, 22px);
+  border: 1px solid var(--od-cream-line);
+  border-radius: 18px;
+  background: rgba(248, 243, 230, 0.05);
   display: grid;
   gap: 0;
 }
@@ -309,35 +349,37 @@ html:has(.od) {
 .od-facts li {
   display: grid;
   gap: 4px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--od-line);
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(248, 243, 230, 0.1);
+}
+
+.od-facts li:last-child {
+  border-bottom: 0;
 }
 
 .od-facts span {
   font-size: 11.5px;
   letter-spacing: 0.02em;
-  color: var(--od-muted);
+  color: var(--od-cream-faint);
 }
 
 .od-facts b {
   font-size: 16.5px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--od-green-deep);
+  color: var(--od-cream);
 }
 
 .od-facts small {
   font-size: 11.5px;
   line-height: 1.6;
-  color: var(--od-muted);
+  color: var(--od-cream-faint);
 }
 
 /* ───────── 신청서 ───────── */
 
 .od-apply {
-  padding: clamp(24px, 4vw, 44px) 0 clamp(44px, 8vw, 88px);
-  background: var(--od-paper);
-  border-bottom: 1px solid var(--od-line);
+  padding: 0 0 clamp(34px, 6vw, 64px);
 }
 
 #apply {
@@ -349,7 +391,7 @@ html:has(.od) {
   max-width: 720px;
   margin: 0 auto;
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 /* 데스크톱에서는 제목을 왼쪽에 붙여 두고 신청서를 오른쪽에 놓는 2단.
@@ -370,23 +412,11 @@ html:has(.od) {
     position: sticky;
     top: 80px;
   }
-
-  .od-price-list {
-    margin-top: 4px;
-  }
-}
-
-.od-step {
-  margin: 0;
-  padding: 20px 18px;
-  background: var(--od-surface);
-  border: 1px solid var(--od-line);
-  border-radius: 14px;
 }
 
 .od-step-legend {
   /* legend 을 fieldset 테두리 위가 아니라 카드 안쪽 첫 줄에 놓는다(float 트릭).
-     그대로 두면 크롬이 테두리 선 위에 겁처 그려 번호 원이 카드 밖으로 나온다. */
+     그대로 두면 크롬이 테두리 선 위에 겹쳐 그려 번호 원이 카드 밖으로 나온다. */
   float: left;
   width: 100%;
   display: flex;
@@ -460,8 +490,8 @@ html:has(.od) {
   height: 44px;
   padding: 0 4px;
   border: 1px solid var(--od-line-strong);
-  border-radius: 8px;
-  background: var(--od-surface-2);
+  border-radius: 10px;
+  background: var(--od-surface);
   font-size: 13.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -514,8 +544,8 @@ html:has(.od) {
   gap: 0 12px;
   padding: 13px 14px;
   border: 1px solid var(--od-line-strong);
-  border-radius: 10px;
-  background: var(--od-surface-2);
+  border-radius: 12px;
+  background: var(--od-surface);
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
@@ -543,7 +573,7 @@ html:has(.od) {
   height: 36px;
   border-radius: 50%;
   border: 1px solid var(--od-line-strong);
-  background: #fffdf9;
+  background: var(--od-surface);
   font-size: 12.5px;
   font-weight: 700;
   color: var(--od-green);
@@ -697,8 +727,8 @@ html:has(.od) {
   height: 50px;
   padding: 0 14px;
   border: 1px solid var(--od-line-strong);
-  border-radius: 8px;
-  background: var(--od-surface-2);
+  border-radius: 10px;
+  background: var(--od-surface);
   font-family: inherit;
   font-size: 15px;
   color: var(--od-ink);
@@ -713,7 +743,7 @@ html:has(.od) {
   outline: none;
   background: #fffdf9;
   border-color: var(--od-green);
-  box-shadow: 0 0 0 3px rgba(15, 61, 49, 0.1);
+  box-shadow: 0 0 0 3px rgba(15, 61, 49, 0.12);
 }
 
 .od-field.has-error .od-input,
@@ -760,7 +790,7 @@ html:has(.od) {
   margin-top: 1px;
   border: 1px solid var(--od-line-strong);
   border-radius: 4px;
-  background: #fffdf9;
+  background: var(--od-surface);
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
@@ -795,7 +825,7 @@ html:has(.od) {
   padding-left: 29px;
 }
 
-/* 보내기 */
+/* 보내기 — 카드 밖 바탕 위에 놓이는 주 버튼이라 골드로 채운다. */
 
 .od-submit {
   display: flex;
@@ -806,20 +836,20 @@ html:has(.od) {
   height: 56px;
   margin-top: 4px;
   border: 0;
-  border-radius: 10px;
-  background: var(--od-green);
-  color: #fdfaf4;
+  border-radius: 12px;
+  background: var(--od-gold-cta);
+  color: #1e1406;
   font-family: inherit;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.01em;
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(15, 61, 49, 0.18);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.9);
   transition: background 0.15s ease, transform 0.1s ease;
 }
 
 .od-submit:hover {
-  background: var(--od-green-deep);
+  background: var(--od-gold-cta-hover);
 }
 
 .od-submit:active {
@@ -841,48 +871,49 @@ html:has(.od) {
   text-align: center;
   font-size: 11.5px;
   line-height: 1.85;
-  color: var(--od-muted);
+  color: var(--od-cream-soft);
 }
 
 .od-form-foot a {
-  color: var(--od-green);
+  color: var(--od-cream);
   font-weight: 600;
-  border-bottom: 1px solid rgba(15, 61, 49, 0.3);
+  border-bottom: 1px solid var(--od-cream-line-strong);
 }
 
 .od-fail {
   padding: 13px 14px;
-  border: 1px solid rgba(180, 69, 60, 0.35);
-  border-radius: 10px;
-  background: #fbf0ee;
+  border: 1px solid rgba(226, 128, 118, 0.42);
+  border-radius: 12px;
+  background: rgba(180, 69, 60, 0.16);
   font-size: 12.5px;
   line-height: 1.7;
   font-weight: 600;
-  color: var(--od-error);
+  color: #f4cbc6;
 }
 
-/* ───────── 접수 완료 ───────── */
+/* ───────── 접수 완료 ─────────
+   바탕 위에 올라가는 마지막 아이보리 카드. 안쪽 입금 블록만 딥그린으로 도드라지게 둔다. */
 
 .od-done {
   margin-top: 26px;
   max-width: 720px;
   padding: clamp(24px, 5vw, 40px);
-  border-radius: 16px;
-  background:
-    radial-gradient(110% 90% at 100% 0%, rgba(200, 150, 63, 0.18) 0%, transparent 55%),
-    var(--od-green);
-  color: #fdfaf4;
+  border-radius: 20px;
+  background: var(--od-card);
+  color: var(--od-ink);
+  box-shadow: 0 22px 46px -24px rgba(0, 0, 0, 0.85);
 }
 
 .od-done-mark svg {
   width: 42px;
   height: 42px;
-  color: var(--od-gold-bright);
+  color: var(--od-gold);
 }
 
 .od-done .od-label {
   display: block;
   margin-top: 14px;
+  color: var(--od-gold-deep);
 }
 
 .od-done-title {
@@ -891,32 +922,33 @@ html:has(.od) {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.35;
+  color: var(--od-green-deep);
 }
 
 .od-done-sub {
   margin-top: 12px;
   font-size: 13.5px;
   line-height: 1.85;
-  color: rgba(253, 250, 244, 0.82);
+  color: var(--od-muted);
 }
 
 .od-done-list {
   margin-top: 22px;
-  border-top: 1px solid rgba(253, 250, 244, 0.18);
+  border-top: 1px solid rgba(27, 26, 23, 0.12);
 }
 
 .od-done-list > div {
   display: flex;
   gap: 14px;
   padding: 12px 0;
-  border-bottom: 1px solid rgba(253, 250, 244, 0.18);
+  border-bottom: 1px solid rgba(27, 26, 23, 0.12);
   font-size: 13.5px;
 }
 
 .od-done-list dt {
   flex: 0 0 72px;
   font-size: 12px;
-  color: rgba(253, 250, 244, 0.6);
+  color: var(--od-muted);
   line-height: 1.7;
 }
 
@@ -936,9 +968,9 @@ html:has(.od) {
   width: 100%;
   margin-top: 12px;
   padding: 14px;
-  border: 1px solid rgba(253, 250, 244, 0.22);
-  border-radius: 10px;
-  background: rgba(253, 250, 244, 0.08);
+  border: 1px solid var(--od-green);
+  border-radius: 12px;
+  background: var(--od-green);
   color: #fdfaf4;
   font-family: inherit;
   text-align: left;
@@ -947,12 +979,12 @@ html:has(.od) {
 }
 
 .od-pay-copy:hover {
-  background: rgba(253, 250, 244, 0.13);
+  background: var(--od-green-deep);
 }
 
 .od-pay-copy.is-copied {
-  border-color: rgba(200, 150, 63, 0.7);
-  background: rgba(200, 150, 63, 0.18);
+  border-color: var(--od-gold-bright);
+  background: #15503f;
 }
 
 .od-pay-copy-top {
@@ -995,26 +1027,24 @@ html:has(.od) {
   margin-top: 16px;
   font-size: 12px;
   line-height: 1.85;
-  color: rgba(253, 250, 244, 0.72);
+  color: var(--od-muted);
 }
 
 .od-done-note a {
-  color: #e6c98e;
-  border-bottom: 1px solid rgba(230, 201, 142, 0.45);
+  color: var(--od-green);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(15, 61, 49, 0.32);
 }
 
 /* ───────── 수강료 · 입금 ───────── */
 
 .od-pay {
-  padding: clamp(44px, 8vw, 88px) 0;
-  background: var(--od-paper);
-  border-bottom: 1px solid var(--od-line);
+  padding: clamp(30px, 6vw, 56px) 0;
 }
 
 .od-price-list {
-  margin-top: 24px;
-  max-width: 640px;
-  border-top: 1px solid var(--od-line);
+  max-width: none;
+  border-top: 0;
 }
 
 .od-price-list li {
@@ -1022,9 +1052,17 @@ html:has(.od) {
   align-items: baseline;
   justify-content: space-between;
   gap: 14px;
-  padding: 14px 0;
+  padding: 13px 0;
   border-bottom: 1px solid var(--od-line);
   font-size: 14px;
+}
+
+.od-price-list li:first-child {
+  padding-top: 2px;
+}
+
+.od-price-list li:last-child {
+  border-bottom: 0;
 }
 
 .od-price-list span {
@@ -1040,7 +1078,7 @@ html:has(.od) {
 }
 
 .od-price-note {
-  max-width: 640px;
+  max-width: none;
   margin-top: 14px;
   font-size: 12.5px;
   font-weight: 600;
@@ -1049,8 +1087,8 @@ html:has(.od) {
 }
 
 .od-account {
-  max-width: 640px;
-  margin-top: 26px;
+  max-width: none;
+  margin-top: 20px;
   padding: 18px;
   border: 1px solid var(--od-line);
   border-radius: 14px;
@@ -1120,15 +1158,19 @@ html:has(.od) {
 /* ───────── 오시는 길 ───────── */
 
 .od-visit {
-  padding: clamp(44px, 8vw, 88px) 0;
-  background: var(--od-paper);
+  padding: clamp(6px, 2vw, 20px) 0 clamp(44px, 7vw, 80px);
+}
+
+.od-visit-card {
+  max-width: 820px;
+  margin-top: 20px;
 }
 
 .od-visit-name {
-  margin-top: 18px;
+  margin-top: 0;
   font-size: 15.5px;
   font-weight: 700;
-  color: var(--od-ink);
+  color: var(--od-green-deep);
 }
 
 .od-visit-addr {
@@ -1139,8 +1181,8 @@ html:has(.od) {
 }
 
 .od-visit-facts {
-  max-width: 640px;
-  margin-top: 22px;
+  max-width: none;
+  margin-top: 18px;
   border-top: 1px solid var(--od-line);
 }
 
@@ -1150,6 +1192,11 @@ html:has(.od) {
   gap: 12px;
   padding: 14px 0;
   border-bottom: 1px solid var(--od-line);
+}
+
+.od-visit-facts > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
 }
 
 .od-visit-facts dt {
@@ -1188,11 +1235,11 @@ html:has(.od) {
 .od-visit-tel {
   margin-top: 18px;
   font-size: 12.5px;
-  color: var(--od-muted);
+  color: var(--od-cream-faint);
 }
 
 .od-visit-tel a {
-  color: var(--od-green);
+  color: var(--od-cream);
   font-weight: 600;
 }
 
@@ -1200,34 +1247,35 @@ html:has(.od) {
   display: flex;
   flex-wrap: wrap;
   gap: 18px;
-  margin-top: 26px;
+  margin-top: 24px;
   font-size: 12.5px;
-  color: var(--od-muted);
+  color: var(--od-cream-soft);
 }
 
 .od-more a {
   padding-bottom: 2px;
-  border-bottom: 1px solid var(--od-line-strong);
+  border-bottom: 1px solid var(--od-cream-line-strong);
 }
 
 .od-more a:hover {
-  color: var(--od-green);
-  border-color: var(--od-green);
+  color: var(--od-gold-on-dark);
+  border-color: var(--od-gold-on-dark);
 }
 
 /* ───────── 푸터 ───────── */
 
 .od-foot {
   padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
-  background: var(--od-green-deep);
-  color: rgba(253, 250, 244, 0.64);
+  background: var(--od-bg-deep);
+  border-top: 1px solid rgba(248, 243, 230, 0.08);
+  color: var(--od-cream-faint);
   font-size: 11.5px;
   line-height: 1.95;
   text-align: center;
 }
 
 .od-foot a {
-  color: #e6c98e;
+  color: #e2bc7c;
 }
 
 .od-foot-links {
@@ -1250,13 +1298,13 @@ html:has(.od) {
 
   .od-facts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-bottom: 1px solid var(--od-line);
+    padding: 0 clamp(20px, 3vw, 26px);
   }
 
   .od-facts li {
-    padding: 20px 22px;
+    padding: 20px 22px 20px 0;
     border-bottom: 0;
-    border-right: 1px solid var(--od-line);
+    border-right: 1px solid rgba(248, 243, 230, 0.1);
   }
 
   .od-facts li:first-child {
@@ -1264,11 +1312,13 @@ html:has(.od) {
   }
 
   .od-facts li:last-child {
+    padding-right: 0;
     border-right: 0;
   }
 
+  .od-card,
   .od-step {
-    padding: 24px 24px;
+    padding: 24px;
   }
 
   .od-step-legend {
