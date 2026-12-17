@@ -222,13 +222,7 @@ html:has(.od) {
   box-shadow: 0 22px 46px -24px rgba(0, 0, 0, 0.85), 0 2px 0 rgba(0, 0, 0, 0.12);
 }
 
-/* 카드 안에서 한 번 더 들어가는 면(입금 계좌·수업 목록 안쪽). */
-.od-panel {
-  padding: 18px;
-  background: var(--od-surface);
-  border: 1px solid var(--od-line);
-  border-radius: 14px;
-}
+/* 카드 안에서 한 번 더 들어가는 흰 면(입금 계좌)은 수강료 절에서 정의한다. */
 
 /* ───────── 버튼 ───────── */
 
@@ -239,6 +233,7 @@ html:has(.od) {
   gap: 9px;
   height: 52px;
   padding: 0 22px;
+  border-radius: 12px;
   font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
