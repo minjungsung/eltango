@@ -28,8 +28,8 @@ type OnedayPayload = {
   consent?: boolean;
 };
 
-/** 유입 태그는 채널이 늘어도 막히지 않도록 형식만 검사한다(소문자 영숫자·하이픈·밑줄). */
-const SOURCE_PATTERN = /^[a-z0-9_-]{1,30}$/;
+/** 유입 태그는 채널이 늘어도 막히지 않도록 형식만 검사한다(소문자 영숫자·하이픈·밑줄, 64자 — `blog-<slug>` 포함). */
+const SOURCE_PATTERN = /^[a-z0-9_-]{1,64}$/;
 
 function normalizeSource(raw: string): string {
   const value = raw.trim().toLowerCase();

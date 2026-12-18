@@ -227,8 +227,8 @@ export default async function BlogPostPage({ params }: Props) {
           {isKo && (
             <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
               탱고가 처음이라면{" "}
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- /guide 는 public/guide.html rewrite 주소(앱 라우트 아님) */}
-              <a href="/guide" className="font-semibold text-primary hover:underline">
+              {/* /guide 는 public/guide.html rewrite 주소(앱 라우트 아님) — 글마다 어느 칼럼에서 왔는지 source 를 붙인다. */}
+              <a href={`/guide?source=blog-${slug}`} className="font-semibold text-primary hover:underline">
                 첫 수업 안내서
               </a>
               를 먼저 읽어보세요. 첫 90분 흐름·준비물·수강료를 10페이지로 정리했습니다.
