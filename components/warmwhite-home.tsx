@@ -127,6 +127,18 @@ const TRUST = [
 export function WarmWhiteHome() {
   return (
     <main className="ww">
+      {/* ─────────── 시즌 공지 바 — /xmas 진입 (2026-12-18 홈 링크 복구) ───────────
+          12/25 크리스마스 원데이 한정 공지. 행사(12/25) 종료 뒤에는 이 aside 를 지운다. */}
+      <aside className="ww-notice" aria-label="진행 중인 클래스">
+        <div className="ww-wrap ww-notice-in">
+          <p>
+            <span className="ww-notice-tag">12/25(금) 17:00</span>
+            <span className="ww-notice-text">크리스마스 원데이 · 탱고 60분 + 와인 30분 · 선착순 20명</span>
+          </p>
+          <Link href="/xmas?source=home">자세히 보기 →</Link>
+        </div>
+      </aside>
+
       {/* ─────────── 히어로 ─────────── */}
       <section className="ww-wrap ww-hero">
         <div className="ww-hero-photo">
@@ -338,6 +350,10 @@ export function WarmWhiteHome() {
             <a className="ww-btn" href={BOOK_ONEDAY} target="_blank" rel="noopener noreferrer">
               원데이 예약하기
             </a>
+            {/* /oneday — 연령대별 수업 고르기·신청서 화면으로 가는 진입 링크 (2026-12-18) */}
+            <Link className="ww-btn ww-btn-ghost" href="/oneday?source=home">
+              연령대별 신청서 작성 →
+            </Link>
             <p className="ww-ask">
               날짜가 고민되시면{" "}
               <a href={KAKAO} target="_blank" rel="noopener noreferrer">
