@@ -406,6 +406,32 @@
 
   .note a { color: var(--burgundy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
+  /* 더 읽어보기 — 안내서 ↔ /blog 내부 링크 (2026-12-18 색인 회복) */
+  .rel {
+    display: grid;
+    gap: 10px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rel a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 17px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    background: var(--surface);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .rel a::after { content: "→"; flex: 0 0 auto; color: var(--burgundy); font-weight: 800; }
+  .rel a:hover { border-color: var(--ink); }
+
   /* ───────── 목차 ───────── */
   .tparts {
     display: grid;
@@ -2580,6 +2606,23 @@
     </section>
 
   </div><!-- /guide-body -->
+
+  <!-- 더 읽어보기 — /blog 칼럼 ↔ 안내서 내부 링크 (2026-12-18 색인 회복: 미색인 7편으로 보내는 링크) -->
+  <section class="sec" id="read-more" aria-labelledby="read-more-title">
+    <div class="wrap">
+      <p class="eyebrow">더 읽어보기</p>
+      <h2 class="stit" id="read-more-title">첫 수업 앞두고 <em>많이 읽는 글</em></h2>
+      <ul class="rel">
+        <li><a href="/blog/yearend-indoor-experience-tango-oneday">연말 실내 이색 체험, 호텔 뷔페 대신 3만 원 탱고 원데이</a></li>
+        <li><a href="/blog/gangnam-tango-oneday-30000-90-minutes">강남 탱고 원데이클래스 3만 원, 첫날 90분 동안 실제로 배우는 것</a></li>
+        <li><a href="/blog/sinnonhyeon-4min-parking-1min-guide">신논현역 1번 출구 도보 4분, 엘땅고 오시는 길과 주차 1분 팁</a></li>
+        <li><a href="/blog/tango-level-2-4-after-beginner">탱고 초급 4주 끝나면 뭐 배울까? Level 2~4 로드맵</a></li>
+        <li><a href="/blog/couple-hobby-tango-married-couple">부부 취미 댄스 추천, 결혼 12년차 부부원장이 권하는 탱고</a></li>
+        <li><a href="/blog/tango-vs-vals-34-waltz">탱고 vs 발스, 음악·박자가 어떻게 다를까?</a></li>
+        <li><a href="/blog/tanguera-oneday-35000-vs-30000">원데이 3만 원과 3만 5천 원 과정, 무엇이 다른가</a></li>
+      </ul>
+    </div>
+  </section>
 
 
   <p class="quote">틀려도 괜찮아.<br /><em>스텝이 엉키면 그게 바로 탱고.</em></p>
