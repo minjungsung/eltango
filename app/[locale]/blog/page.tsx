@@ -108,7 +108,7 @@ export default async function BlogIndexPage({ params }: Props) {
         {isKo && (
           /* eslint-disable-next-line @next/next/no-html-link-for-pages -- /guide 는 app 라우트가 아니라 public/guide.html rewrite 주소다. next-intl Link 는 /ko/guide(404) 로 붙인다. */
           <a
-            href="/guide"
+            href="/guide?source=blog"
             className="mb-10 flex flex-col gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-5 transition-colors hover:border-primary/60 sm:flex-row sm:items-center sm:justify-between"
           >
             <span>

@@ -30,7 +30,7 @@ import "./beginner.css";
 const TEL_TEXT = "0507-1404-9899";
 const TEL_HREF = `tel:${TEL_TEXT.replace(/-/g, "")}`;
 const BOOK_ONEDAY = "https://m.booking.naver.com/booking/6/bizes/1663050/items/8200234";
-const GUIDE = "/guide";
+const GUIDE = "/guide?source=beginner";
 const HER0_PHOTO = "/images/warmwhite/hero-hall.jpg";
 
 export const metadata: Metadata = {

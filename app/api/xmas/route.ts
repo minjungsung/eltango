@@ -76,7 +76,7 @@ export async function POST(request: Request) {
   const companionGender = clean(body.companionGender, 10);
   const firstVisit = clean(body.firstVisit, 40);
   const channel = clean(body.channel, 30);
-  const source = clean(body.source, 24).toLowerCase().replace(/[^a-z0-9_-]/g, "");
+  const source = clean(body.source, 64).toLowerCase().replace(/[^a-z0-9_-]/g, "");
   const consent = body.consent === true;
 
   if (!name) {

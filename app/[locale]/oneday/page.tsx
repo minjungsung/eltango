@@ -276,7 +276,7 @@ export default async function OnedayPage({
             <nav className="od-more" aria-label="더 보기">
               <Link href="/beginner">초급반 자세히 보기</Link>
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- /guide 는 app 라우트가 아니라 public/guide.html rewrite 주소다. next-intl Link 로 감싸면 /ko/guide(404) 로 붙는다. */}
-              <a href="/guide">첫 수업 안내서</a>
+              <a href="/guide?source=oneday">첫 수업 안내서</a>
             </nav>
           </div>
         </section>

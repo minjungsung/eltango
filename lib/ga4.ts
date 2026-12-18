@@ -62,20 +62,60 @@ export const GA4_ID = normalizeGaId(ENV_GA_ID || DEFAULT_GA4_ID);
 /** GA4 를 실제로 심을지 여부. false 면 스크립트·이벤트가 전부 없다. */
 export const GA4_ENABLED = GA4_ID.length > 0;
 
-/** `?source=` 유입 구분자 — 시트·광고에서 쓰는 짧은 값만 받는다. */
-const SOURCE_OK = /^[a-z0-9_-]{1,24}$/;
+/**
+ * 유입 구분자 — 시트 E열(`guide (blog-<slug>)`)·광고에서 쓰는 짧은 값만 받는다.
+ * 서버(`normalizeSource`)·public/guide.html 과 같은 규칙(소문자 영숫자·하이픈·밑줄, 64자)으로
+ * 맞춰, 한쪽에서만 버려져 `(직접)`으로 떨어지는 일을 막는다. 글 슬러그가 붙은 `blog-<slug>` 도 담는다.
+ */
+const SOURCE_OK = /^[a-z0-9_-]{1,64}$/;
+/** 같은 탭에서 화면을 옮겨 다녀도 처음 들어온 유입을 잃지 않게 보관하는 자리. */
+const SOURCE_STORAGE_KEY = "eltango_source_v1";
 
-/** 지금 주소의 `?source=` 를 읽는다. 허용 형식이 아니면 빈 문자열. */
-export function readSourceParam(search?: string): string {
-  if (typeof window === "undefined") return "";
-  let raw = "";
+function cleanSource(raw: string | null | undefined): string {
+  const value = (raw ?? "").trim().toLowerCase();
+  return SOURCE_OK.test(value) ? value : "";
+}
+
+/** `?source=` 우선, 없거나 형식 밖이면 `?utm_source=` 로 폴백. */
+function pickSource(params: URLSearchParams): string {
+  return cleanSource(params.get("source")) || cleanSource(params.get("utm_source"));
+}
+
+function rememberSource(value: string): void {
   try {
-    raw = new URLSearchParams(search ?? window.location.search).get("source") ?? "";
+    window.sessionStorage.setItem(SOURCE_STORAGE_KEY, value);
+  } catch {
+    /* 시크릿 모드 등 저장이 막혀 있어도 이번 화면의 값은 그대로 돌려준다. */
+  }
+}
+
+function storedSource(): string {
+  try {
+    return cleanSource(window.sessionStorage.getItem(SOURCE_STORAGE_KEY));
   } catch {
     return "";
   }
-  const value = raw.trim().toLowerCase();
-  return SOURCE_OK.test(value) ? value : "";
+}
+
+/**
+ * 지금 주소의 유입 구분자를 읽는다(`source` → `utm_source`).
+ * 주소에 값이 있으면 이 탭에 기억해 두고, 내부 이동 뒤 주소가 비어 있으면 그 값을 돌려준다.
+ * 허용 형식이 아니면 빈 문자열.
+ */
+export function readSourceParam(search?: string): string {
+  if (typeof window === "undefined") return "";
+  let params: URLSearchParams;
+  try {
+    params = new URLSearchParams(search ?? window.location.search);
+  } catch {
+    return storedSource();
+  }
+  const fromUrl = pickSource(params);
+  if (fromUrl) {
+    rememberSource(fromUrl);
+    return fromUrl;
+  }
+  return storedSource();
 }
 
 /**

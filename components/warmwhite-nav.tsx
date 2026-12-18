@@ -13,7 +13,7 @@ const LINKS = [
   { href: "#space", label: "공간" },
   { href: "#visit", label: "오시는 길" },
   /** /guide — 첫 수업 안내서(public/guide.html). 로케일 없는 단일 주소라 반드시 <a href> 로 건다. */
-  { href: "/guide", label: "안내서" },
+  { href: "/guide?source=nav", label: "안내서" },
   { href: "/blog", label: "칼럼" },
 ];
 

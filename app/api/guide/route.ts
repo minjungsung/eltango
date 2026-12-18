@@ -32,9 +32,9 @@ const DAY_OPTIONS = ["", "평일 저녁", "주말 오후", "평일 낮"];
 
 /**
  * 유입 경로 태그 — 채널이 늘어도 신청이 막히지 않도록 허용 목록 대신 형식만 검사한다.
- * 소문자 영숫자·하이픈·언더스코어 1~30자만 통과시키고, 비었거나 형식 밖이면 "직접"으로 폴백.
+ * 소문자 영숫자·하이픈·언더스코어 1~64자만 통과시키고, 비었거나 형식 밖이면 "직접"으로 폴백.
  */
-const SOURCE_PATTERN = /^[a-z0-9_-]{1,30}$/;
+const SOURCE_PATTERN = /^[a-z0-9_-]{1,64}$/;
 
 function normalizeSource(raw: string): string {
   const value = raw.trim().toLowerCase();
