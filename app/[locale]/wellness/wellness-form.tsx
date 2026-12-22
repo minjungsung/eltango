@@ -263,26 +263,17 @@ export function WellnessForm() {
             </div>
             <div>
               <dt>수강권</dt>
-              <dd>
-                {done.plan.name}
-                <br />
-                <span className="wl-done-price">{done.plan.price}</span>
-              </dd>
+              <dd>{done.plan.name}</dd>
             </div>
           </dl>
 
-          <AccountCopy />
+          <AccountCopy plan={done.plan} />
 
           <p className="wl-done-note">
-            입금은 확인 연락을 받으신 뒤에 하셔도 됩니다. 입금하실 때 입금자명을 신청하신 성함과
-            같게 적어 주세요.
+            입금 확인 후 안내 문자를 보내드립니다. 입금자명을 신청자 성함과 같게 적어주세요.
           </p>
           <p className="wl-done-note">
-            급하시면{" "}
-            <a href={KAKAO_URL} target="_blank" rel="noopener noreferrer">
-              카카오톡 채널
-            </a>
-            로 알려 주세요.
+            문의는 안심번호 <b className="wl-done-tel">0507-1404-9899</b>로 해주세요.
           </p>
         </div>
       </div>
@@ -644,9 +635,13 @@ export function WellnessForm() {
   );
 }
 
-/** 입금 계좌 — 누르면 계좌번호 숫자만 복사된다(은행 앱 계좌번호 칸에 그대로). */
-export function AccountCopy() {
-  const [state, setState] = useState<"idle" | "copied" | "fail">("idle");
+/**
+ * 입금 계좌 카드 — 누르면 계좌번호 숫자만 복사된다(은행 앱 계좌번호 칸에 그대로).
+ * /xmas 완료 화면과 같은 방식: 카드 전체가 복사 버튼, '금액까지 함께 복사'는
+ * 은행·계좌번호·예금주·수강권 금액을 한 줄로 넣는다(문자·카톡으로 확인할 때 쓰는 값).
+ */
+export function AccountCopy({ plan }: { plan: WellnessPlan }) {
+  const [state, setState] = useState<"idle" | "number" | "line" | "fail">("idle");
   const timer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -655,40 +650,74 @@ export function AccountCopy() {
     };
   }, []);
 
-  async function copy() {
+  async function copy(text: string, kind: "number" | "line") {
     let ok = false;
     try {
       if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(PAY_ACCOUNT.number);
+        await navigator.clipboard.writeText(text);
         ok = true;
       }
     } catch {
       ok = false;
     }
-    if (!ok) ok = copyFallback(PAY_ACCOUNT.number);
+    if (!ok) ok = copyFallback(text);
 
-    setState(ok ? "copied" : "fail");
+    setState(ok ? kind : "fail");
     if (timer.current) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setState("idle"), 2200);
   }
 
+  const line = `${PAY_ACCOUNT.bank} ${PAY_ACCOUNT.number} ${PAY_ACCOUNT.holder} ${plan.price} (${plan.name})`;
+
   return (
-    <button
-      type="button"
-      className={`wl-copy ${state === "copied" ? "is-copied" : ""}`}
-      onClick={copy}
-      aria-label={`${PAY_ACCOUNT.bank} ${PAY_ACCOUNT.number} ${PAY_ACCOUNT.holder} 계좌번호 복사`}
-    >
-      <span className="wl-copy-top">
-        <span>입금 계좌</span>
-        <span aria-hidden>
-          {state === "copied" ? "복사했어요" : state === "fail" ? "길게 눌러 복사" : "계좌번호 복사"}
+    <div className="wl-paybox">
+      <button
+        type="button"
+        className={`wl-copy ${state === "number" ? "is-copied" : ""}`}
+        onClick={() => copy(PAY_ACCOUNT.number, "number")}
+        aria-label={`${PAY_ACCOUNT.bank} ${PAY_ACCOUNT.number} ${PAY_ACCOUNT.holder} 계좌번호 복사`}
+      >
+        <span className="wl-copy-top">
+          <span>입금 계좌</span>
+          <span aria-hidden>
+            {state === "number"
+              ? "복사됐어요"
+              : state === "fail"
+                ? "길게 눌러 복사"
+                : "계좌번호 복사"}
+          </span>
         </span>
+        <span className="wl-copy-amount">
+          <b>{plan.price}</b>
+          <em>{plan.name}</em>
+        </span>
+        <span className="wl-copy-acct">
+          <b>{PAY_ACCOUNT.bank}</b> {PAY_ACCOUNT.number}
+          <em>{PAY_ACCOUNT.holder}</em>
+        </span>
+      </button>
+
+      <button
+        type="button"
+        className={`wl-copy-line ${state === "line" ? "is-copied" : ""}`}
+        onClick={() => copy(line, "line")}
+      >
+        {state === "line"
+          ? "복사됐어요"
+          : state === "fail"
+            ? "길게 눌러 복사"
+            : "금액까지 함께 복사"}
+      </button>
+
+      <span className="wl-sr" role="status" aria-live="polite">
+        {state === "number"
+          ? "계좌번호를 복사했어요"
+          : state === "line"
+            ? "금액까지 함께 복사했어요"
+            : state === "fail"
+              ? "복사가 막혀 있어요. 계좌번호를 길게 눌러 복사해 주세요"
+              : ""}
       </span>
-      <span className="wl-copy-acct">
-        <b>{PAY_ACCOUNT.bank}</b> {PAY_ACCOUNT.number}
-        <em>{PAY_ACCOUNT.holder}</em>
-      </span>
-    </button>
+    </div>
   );
 }

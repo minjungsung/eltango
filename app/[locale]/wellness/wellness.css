@@ -1035,13 +1035,13 @@ html:has(.wl) {
   border-bottom: 1px solid rgba(15, 61, 49, 0.32);
 }
 
-/* 계좌 복사 — 누르면 숫자만 복사된다 */
+/* 입금 계좌 카드 — 누르면 숫자만 복사된다(/xmas 완료 화면과 같은 방식) */
 
 .wl-copy {
   display: block;
   width: 100%;
   margin-top: 18px;
-  padding: 16px;
+  padding: 15px 16px 16px;
   border: 1px solid var(--wl-green);
   border-radius: 14px;
   background: var(--wl-green);
@@ -1054,6 +1054,12 @@ html:has(.wl) {
 
 .wl-copy:hover {
   background: var(--wl-green-deep);
+}
+
+.wl-copy:focus-visible,
+.wl-copy-line:focus-visible {
+  outline: 2px solid var(--wl-gold-cta);
+  outline-offset: 2px;
 }
 
 .wl-copy.is-copied {
@@ -1071,16 +1077,80 @@ html:has(.wl) {
 }
 
 .wl-copy-top span:last-child {
-  color: var(--wl-gold-on-dark);
+  flex: none;
+  padding: 3px 10px;
+  font-size: 12.5px;
   font-weight: 700;
+  color: var(--wl-gold-on-dark);
+  border: 1px solid rgba(229, 185, 92, 0.55);
+  border-radius: 999px;
+}
+
+.wl-copy.is-copied .wl-copy-top span:last-child {
+  color: var(--wl-green-deep);
+  background: var(--wl-gold-cta);
+  border-color: var(--wl-gold-cta);
+}
+
+.wl-copy-amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin-top: 6px;
+}
+
+.wl-copy-amount b {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fdfaf4;
+}
+
+.wl-copy-amount em {
+  font-size: 13px;
+  font-style: normal;
+  color: rgba(253, 250, 244, 0.72);
 }
 
 .wl-copy-acct {
   display: block;
-  margin-top: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(253, 250, 244, 0.18);
   font-size: 19px;
   font-weight: 700;
   letter-spacing: 0.02em;
+}
+
+/* 금액까지 한 줄로 복사 — 문자·카톡으로 학원에 확인할 때 쓰는 값. */
+.wl-copy-line {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 4px;
+  padding: 0 2px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wl-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.wl-copy-line.is-copied {
+  color: var(--wl-gold-deep);
+  text-decoration-thickness: 1px;
+}
+
+.wl-done-tel {
+  font-weight: 700;
+  color: var(--wl-green-deep);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .wl-copy-acct b {
