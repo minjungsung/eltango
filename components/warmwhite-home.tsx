@@ -198,7 +198,7 @@ export function WarmWhiteHome() {
             </div>
             <div className="row">
               <div className="num">3만 원</div>
-              <div className="desc">운동화로 시작 · 당일 정규 등록 시 전액 차감</div>
+              <div className="desc">운동화로 시작 · 당일 정규 등록 1만 원 할인, 리뷰 시 1만 원 추가</div>
             </div>
           </div>
         </div>
@@ -342,8 +342,8 @@ export function WarmWhiteHome() {
               30,000원 <span>90분 체험</span>
             </div>
             <ul>
-              <li>리뷰를 남겨 주시면 1만 원을 돌려드립니다.</li>
-              <li>그날 정규반에 등록하시면 체험비 전액을 빼 드립니다.</li>
+              <li>그날 정규반에 등록하시면 1만 원 할인해 드립니다.</li>
+              <li>네이버 리뷰를 남겨 주시면 1만 원을 더 할인해 드립니다.</li>
               <li>매월 첫째 주가 아니라 매주 상시 · 수 19:00 · 일 17:00 · 월 11:30 정규반과 연계</li>
               <li>운동화, 편한 바지면 충분합니다.</li>
             </ul>
@@ -689,7 +689,7 @@ export function WarmWhiteHome() {
               <br />
               신고 오세요.
             </h2>
-            <p>원데이 90분 3만 원 · 당일 정규 등록하시면 체험비는 전액 빼 드립니다.</p>
+            <p>원데이 90분 3만 원 · 당일 정규 등록하시면 1만 원 할인, 리뷰 남기면 1만 원 추가 할인.</p>
           </div>
           <div className="btns">
             <a className="ww-btn ww-btn-cream" href={BOOK_ONEDAY} target="_blank" rel="noopener noreferrer">

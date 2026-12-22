@@ -235,7 +235,7 @@ export function XmasFit() {
             <b>2023 로마</b> 부부 챔피언
           </span>
         </p>
-        <p className="xmas-fit-note">마음에 드시면 당일 초급반 등록 시 참가비 전액 차감</p>
+        <p className="xmas-fit-note">마음에 드시면 당일 초급반 등록 시 1만 원 할인, 리뷰 남기면 1만 원 추가 할인</p>
       </div>
     </section>
   );
