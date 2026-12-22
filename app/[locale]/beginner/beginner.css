@@ -284,12 +284,19 @@ html:has(.bn) {
   color: var(--bn-gold);
 }
 
+/* 히어로 헤드라인 — 원장님이 쓴 두 문장을 모바일에서도 두 줄 그대로(2줄, 줄임 없음).
+   모바일은 350px 안에 문장이 들어가는 가장 큰 크기, 넓은 화면에서는 52px까지 키운다. */
 .bn-title {
   margin-top: 16px;
-  font-size: clamp(29px, 8.2vw, 52px);
-  line-height: 1.3;
+  font-size: clamp(17px, 5.6vw, 22px);
+  line-height: 1.4;
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
+}
+
+/* 모바일 전용 줄바꿈 자리 — 두 줄을 그대로 보이므로 쓰지 않는다. */
+.bn-title-mbr {
+  display: none;
 }
 
 .bn-title em {
@@ -778,11 +785,6 @@ html:has(.bn) {
   width: 100%;
 }
 
-/* 입금 안내(PayBlock) — 신청 버튼과 준비물 사이에 놓는다. */
-.bn-pay {
-  margin-top: 22px;
-}
-
 .bn-prep {
   margin-top: 18px;
   font-size: 12.5px;
@@ -809,6 +811,604 @@ html:has(.bn) {
   border-bottom: 1px solid rgba(243, 239, 230, 0.45);
   padding-bottom: 2px;
   margin-top: 4px;
+  white-space: nowrap;
+}
+
+/* ───────── ⑥-2 인라인 신청서 · 접수 완료 (beginner-form.tsx) ───────── */
+
+.bn-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bn-form {
+  max-width: 760px;
+  margin: 26px auto 0;
+  padding: 22px 18px 20px;
+  border-radius: 4px;
+  background: #fffdf9;
+  color: var(--bn-ink);
+  box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.55);
+}
+
+.bn-form-head {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--bn-line);
+}
+
+.bn-form-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--bn-gold);
+}
+
+.bn-form-title {
+  margin-top: 8px;
+  font-size: 21px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--bn-ink);
+}
+
+.bn-form-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--bn-muted);
+}
+
+.bn-step {
+  margin: 0;
+  padding: 18px 0 0;
+  border: 0;
+  min-width: 0;
+}
+
+.bn-step + .bn-step {
+  margin-top: 18px;
+  border-top: 1px solid var(--bn-line);
+}
+
+/* legend 를 fieldset 테두리 위가 아니라 카드 안쪽 첫 줄에 놓는다(float 트릭). */
+.bn-step-legend {
+  float: left;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--bn-ink);
+}
+
+.bn-step > :not(.bn-step-legend) {
+  clear: both;
+}
+
+.bn-step-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--bn-green);
+  color: #fdfaf4;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bn-step-title em {
+  margin-left: 2px;
+  font-style: normal;
+  color: var(--bn-gold);
+}
+
+.bn-step-help {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--bn-muted);
+}
+
+.bn-picks {
+  display: grid;
+  gap: 8px;
+}
+
+.bn-pick {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 12px;
+  padding: 12px 13px;
+  border: 1px solid var(--bn-line);
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.bn-pick:hover {
+  border-color: #b9ae99;
+}
+
+.bn-pick.is-on {
+  background: var(--bn-green);
+  border-color: var(--bn-green);
+  color: #fdfaf4;
+}
+
+.bn-pick:has(input:focus-visible) {
+  outline: 2px solid rgba(15, 61, 49, 0.55);
+  outline-offset: 2px;
+}
+
+.bn-pick-day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 100px;
+  background: var(--bn-cream);
+  color: var(--bn-green);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.bn-pick.is-on .bn-pick-day {
+  background: rgba(253, 250, 244, 0.16);
+  color: #fdfaf4;
+}
+
+.bn-pick-body {
+  display: block;
+  min-width: 0;
+}
+
+.bn-pick-time {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--bn-green);
+}
+
+.bn-pick-time em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bn-gold-ink);
+}
+
+.bn-pick.is-on .bn-pick-time {
+  color: #fdfaf4;
+}
+
+.bn-pick.is-on .bn-pick-time em {
+  color: #e9c583;
+}
+
+.bn-pick-name {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.bn-pick-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--bn-muted);
+}
+
+.bn-pick.is-on .bn-pick-meta {
+  color: rgba(243, 239, 230, 0.72);
+}
+
+.bn-pick-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--bn-line);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  color: transparent;
+}
+
+.bn-pick.is-on .bn-pick-check {
+  background: #fdfaf4;
+  border-color: #fdfaf4;
+  color: var(--bn-green);
+}
+
+.bn-grid2 {
+  display: grid;
+  gap: 14px;
+}
+
+.bn-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.bn-field-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #5a554b;
+}
+
+.bn-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 13px;
+  border: 1px solid #dcd4c4;
+  border-radius: 4px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--bn-ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bn-input::placeholder {
+  color: #aaa293;
+}
+
+.bn-input:focus {
+  outline: none;
+  border-color: var(--bn-green);
+  box-shadow: 0 0 0 3px rgba(15, 61, 49, 0.12);
+}
+
+.bn-textarea {
+  height: auto;
+  padding: 11px 13px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.has-error .bn-input {
+  border-color: #b3261e;
+}
+
+.bn-error {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b3261e;
+}
+
+.bn-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 340px;
+}
+
+.bn-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  border: 1px solid #dcd4c4;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3d3830;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.bn-chip:hover {
+  border-color: #b9ae99;
+}
+
+.bn-chip.is-on {
+  background: var(--bn-green);
+  border-color: var(--bn-green);
+  color: #fdfaf4;
+  font-weight: 700;
+}
+
+.bn-chip:has(input:focus-visible) {
+  outline: 2px solid rgba(15, 61, 49, 0.55);
+  outline-offset: 2px;
+}
+
+.bn-consent {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--bn-line);
+}
+
+.bn-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--bn-ink);
+  cursor: pointer;
+}
+
+.bn-check em {
+  margin-left: 2px;
+  font-style: normal;
+  color: var(--bn-gold);
+}
+
+.bn-check input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.bn-check-box {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1px solid #cfc6b5;
+  border-radius: 3px;
+  background: #fff;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.bn-check input:checked + .bn-check-box {
+  background: var(--bn-green);
+  border-color: var(--bn-green);
+}
+
+.bn-check input:checked + .bn-check-box::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid #fdfaf4;
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+
+.bn-check input:focus-visible + .bn-check-box {
+  outline: 2px solid rgba(15, 61, 49, 0.55);
+  outline-offset: 2px;
+}
+
+.bn-consent.has-error .bn-check-box {
+  border-color: #b3261e;
+}
+
+.bn-help {
+  margin-top: 8px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--bn-muted);
+}
+
+.bn-fail {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 4px;
+  background: rgba(179, 38, 30, 0.08);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #b3261e;
+}
+
+.bn-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 18px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--bn-green);
+  color: #fdfaf4;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.bn-submit:hover {
+  background: var(--bn-green-deep);
+}
+
+.bn-submit:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.bn-submit svg {
+  width: 20px;
+  height: 20px;
+}
+
+.bn-form-foot {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--bn-muted);
+  text-align: center;
+}
+
+/* 접수 완료 + 입금 계좌 */
+
+.bn-done {
+  max-width: 760px;
+  margin: 26px auto 0;
+  padding: 26px 18px 22px;
+  border-radius: 4px;
+  background: #fffdf9;
+  color: var(--bn-ink);
+  text-align: center;
+  box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.55);
+}
+
+.bn-done-mark {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto;
+  color: var(--bn-green);
+}
+
+.bn-done-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bn-done-label {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--bn-gold);
+}
+
+.bn-done-title {
+  margin-top: 6px;
+  font-size: 22px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--bn-ink);
+}
+
+.bn-done-sub {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #4a463f;
+}
+
+.bn-done-list {
+  margin-top: 18px;
+  border-top: 1px solid var(--bn-line);
+  text-align: left;
+}
+
+.bn-done-list > div {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--bn-line);
+}
+
+.bn-done-list dt {
+  font-size: 12px;
+  color: var(--bn-muted);
+}
+
+.bn-done-list dd {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--bn-ink);
+}
+
+.bn-copy {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px 15px;
+  border: 1px solid rgba(15, 61, 49, 0.25);
+  border-radius: 4px;
+  background: var(--bn-green);
+  color: #fdfaf4;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.bn-copy:hover {
+  background: var(--bn-green-deep);
+}
+
+.bn-copy.is-copied {
+  background: #165542;
+}
+
+.bn-copy-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  color: rgba(243, 239, 230, 0.75);
+}
+
+.bn-copy-top span:last-child {
+  font-weight: 700;
+  color: #ffe9bd;
+}
+
+.bn-copy-acct {
+  display: block;
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.bn-copy-acct b {
+  margin-right: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffe9bd;
+}
+
+.bn-copy-acct em {
+  margin-left: 6px;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(243, 239, 230, 0.85);
+}
+
+.bn-done-note {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--bn-muted);
+}
+
+.bn-done-tel {
+  font-weight: 700;
+  color: var(--bn-green);
   white-space: nowrap;
 }
 
@@ -1037,6 +1637,12 @@ html:has(.bn) {
     margin-top: 34px;
   }
 
+  /* 남은 폭(760~1080px)에 맞춰 두 문장이 각각 한 줄에 들어가도록 크기를 맞춘다. */
+  .bn-title {
+    font-size: clamp(34px, 5.4vw, 52px);
+    line-height: 1.3;
+  }
+
   .bn-hero-photo img {
     aspect-ratio: 16 / 9;
   }
@@ -1100,6 +1706,34 @@ html:has(.bn) {
   .bn-week h3 span {
     display: block;
     margin: 3px 0 0;
+  }
+
+  /* 인라인 신청서 — 넓은 화면에서는 반 선택 2×2, 이름·연락처 2열. */
+  .bn-form {
+    padding: 32px 34px 28px;
+  }
+
+  .bn-picks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .bn-grid2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .bn-submit {
+    width: auto;
+    min-width: 260px;
+  }
+
+  .bn-form-foot {
+    text-align: left;
+  }
+
+  .bn-done {
+    padding: 34px 40px 30px;
   }
 
   .bn-obj > li {

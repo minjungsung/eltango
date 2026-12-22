@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
-import { NAVER_PLACE_URL, BEGINNER_FORM_URL } from "@/lib/site";
-import { PayBlock } from "@/components/pay-block";
+import { NAVER_PLACE_URL } from "@/lib/site";
+import { CLASSES } from "./classes";
+import { BeginnerApplySection } from "./beginner-form";
 import "./beginner.css";
 
 /* /guide 는 next.config rewrite 로 public/guide.html 을 받는 주소라 <Link>(typedRoutes) 대신 <a> 로 건다. */
@@ -17,10 +18,14 @@ import "./beginner.css";
  * · /oneday(원데이 체험·30초 신청·밤 바탕)와 겹치지 않게, 원데이 문구·링크·
  *   가격(30,000원 / 첫 4주 70,000원)을 이 화면에서 모두 걷어냈다.
  * · 월·수·일 네 반(정규 4주 100,000원) 안내 → 4주 로드맵 → 시작 전 세 가지 →
- *   실제 네이버 리뷰 → 시간표·수강료·신청(구글 폼·입금 안내) → 원장 → 오시는 길.
- * · 수업 길이는 반마다 다르다(2026-12-22 원장님 정정):
- *     월 11:30–12:20 낮반 50분 · 수 11:30–12:30 수요일 낮반 60분 ·
- *     수 19:00–20:30 평일 저녁반 90분 · 일 17:00–18:30 주말반 90분.
+ *   실제 네이버 리뷰 → 시간표·수강료·인라인 신청서 → 원장 → 오시는 길.
+ * · 신청은 구글 폼(forms.gle) 링크 대신 이 화면 안에서 바로 받는다(beginner-form.tsx):
+ *   반 카드·초급반 신청하기·하단 바는 모두 #apply 로 스크롤하고, 반 카드의
+ *   `이 반으로 신청하기`(data-pick)는 그 반을 미리 골라 둔다. 제출은 POST /api/beginner
+ *   → Apps Script → 수강신청 시트, 접수 뒤 완료 화면과 입금 계좌 카드를 보여 준다.
+ * · 수업 길이는 반마다 다르다(2026-12-22 원장님 정정, 표시 순서 일 → 수 저녁 → 수 낮 → 월):
+ *     일 17:00–18:30 주말반 90분 · 수 19:00–20:30 평일 저녁반 90분 ·
+ *     수 11:30–12:30 수요일 낮반 60분 · 월 11:30–12:20 낮반 50분.
  *   네 반 모두 1월 첫 주 개강: 1/4(월) · 1/6(수) · 1/3(일).
  * · 전화 유도(tel: 링크·전화 버튼) 없음. 안심번호 0507-1404-9899 는 푸터·오시는 길에
  *   글자로만 둔다.
@@ -42,7 +47,7 @@ const SAFETY_NUMBER = "0507-1404-9899";
 const HERO_PHOTO = "/images/warmwhite/hero-hall.jpg";
 
 const PAGE_DESCRIPTION =
-  "탱고가 처음이어도 걷기부터. 주 1회·4주 정규 초급반 100,000원. 월 11:30 낮반(50분) · 수 11:30 낮반(60분) · 수 19:00 저녁반(90분) · 일 17:00 주말반(90분), 서초구 주흥길 12 2층.";
+  "탱고가 처음이어도 걷기부터. 주 1회·4주 정규 초급반 100,000원. 일 17:00 주말반(90분) · 수 19:00 저녁반(90분) · 수 11:30 낮반(60분) · 월 11:30 낮반(50분), 서초구 주흥길 12 2층.";
 
 export const metadata: Metadata = {
   title: "정규 초급반 4주 신청 — 월·수·일 | 엘땅고 강남본점",
@@ -81,50 +86,6 @@ export const metadata: Metadata = {
   ],
   robots: { index: false, follow: false },
 };
-
-/** 월·수·일 네 반 — 반마다 수업 길이가 다르다(월 낮반 50분, 수 낮반 60분, 수 저녁·일 주말반 90분). */
-const CLASSES = [
-  {
-    id: "mon",
-    day: "월",
-    name: "낮반 · 웰니스 Lv.1",
-    time: "11:30 – 12:20",
-    minutes: "50분",
-    first: "1월 4일(월) 개강",
-    who: "낮 시간이 편한 분, 은퇴 후 시작하고 싶은 분",
-    note: "햇살 드는 낮 시간에 천천히. 몸을 풀고 걷기부터 시작합니다.",
-  },
-  {
-    id: "wed-day",
-    day: "수",
-    name: "수요일 낮반 · Lv.1",
-    time: "11:30 – 12:30",
-    minutes: "60분",
-    first: "1월 6일(수) 개강",
-    who: "수요일 낮이 편한 분, 월요일 대신 주중 낮에 시작하고 싶은 분",
-    note: "월요일이 어려우신 분은 수요일 낮으로 편하게 시작하시면 됩니다.",
-  },
-  {
-    id: "wed-eve",
-    day: "수",
-    name: "평일 저녁반 · Lv.1",
-    time: "19:00 – 20:30",
-    minutes: "90분",
-    first: "1월 6일(수) 개강",
-    who: "퇴근길에 잠깐 들르는 직장인",
-    note: "신논현역 1번 출구 도보 4분. 일 끝나고 한 시간 반이면 충분합니다.",
-  },
-  {
-    id: "sun",
-    day: "일",
-    name: "주말반 · Lv.1",
-    time: "17:00 – 18:30",
-    minutes: "90분",
-    first: "1월 3일(일) 개강",
-    who: "주중엔 시간이 없는 분, 주말에 몰아서",
-    note: "일요일 늦은 오후, 한 주를 마무리하기에 좋습니다.",
-  },
-];
 
 /** 4주 로드맵 — /guide(첫 수업 안내서)의 4주 흐름과 같은 순서. */
 const WEEKS = [
@@ -215,9 +176,13 @@ export default async function BeginnerPage({
           </p>
 
           <h1 className="bn-title">
-            탱고, 4주를
+            망설이던 탱고,{" "}
+            <br className="bn-title-mbr" />
+            <em>오늘이 시작하기 딱 좋은 날!</em>
             <br />
-            <em>한 반</em>에서 시작합니다.
+            &apos;여인의 향기&apos; 속{" "}
+            <br className="bn-title-mbr" />
+            주인공이 되어보세요~
           </h1>
 
           <p className="bn-sub">
@@ -226,12 +191,7 @@ export default async function BeginnerPage({
           </p>
 
           <div className="bn-cta">
-            <a
-              className="bn-btn bn-btn--green"
-              href={BEGINNER_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a className="bn-btn bn-btn--green" href="#apply">
               초급반 신청하기
               <span aria-hidden>→</span>
             </a>
@@ -259,12 +219,12 @@ export default async function BeginnerPage({
             <div>
               <dt>수업</dt>
               <dd>주 1회</dd>
-              <small>월 50분 · 수 낮 60분 · 수 저녁·일 90분</small>
+              <small>수 저녁·일 90분 · 수 낮 60분 · 월 50분</small>
             </div>
             <div>
               <dt>반</dt>
               <dd>네 반</dd>
-              <small>월·수 낮 · 수 저녁 · 일&nbsp;주말</small>
+              <small>일&nbsp;주말 · 수&nbsp;저녁 · 수&nbsp;낮 · 월&nbsp;낮</small>
             </div>
           </dl>
 
@@ -307,9 +267,8 @@ export default async function BeginnerPage({
                 <p className="bn-class-note">{c.note}</p>
                 <a
                   className="bn-class-cta"
-                  href={BEGINNER_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#apply"
+                  data-pick={c.id}
                   aria-label={`${c.day}요일 ${c.time} · ${c.name} 신청하기`}
                 >
                   이 반으로 신청하기 <span aria-hidden>→</span>
@@ -319,8 +278,9 @@ export default async function BeginnerPage({
           </ul>
 
           <p className="bn-class-foot">
-            네 반 모두 주 1회 · 4주 100,000원으로 같습니다. 수업 길이는 월 낮반 50분, 수 낮반 60분,
-            수 저녁·주말반 90분입니다. 신청서를 보내실 때 원하시는 반을 함께 적어 주세요.
+            네 반 모두 주 1회 · 4주 100,000원으로 같습니다. 수업 길이는 일 주말·수 저녁반 90분, 수 낮반 60분,
+            월 낮반 50분입니다. ‘이 반으로 신청하기’를 누르시면 그 반이 미리 골라진 채로
+            신청서로 이동합니다.
           </p>
         </div>
       </section>
@@ -441,93 +401,8 @@ export default async function BeginnerPage({
         </div>
       </section>
 
-      {/* ─────────── 시간표 · 수강료 · 신청 ─────────── */}
-      <section className="bn-sec bn-sec--green" id="apply" aria-labelledby="bn-tt-title">
-        <div className="bn-wrap">
-          <p className="bn-label bn-label--light">TIME TABLE · TUITION</p>
-          <h2 className="bn-h2 bn-h2--light" id="bn-tt-title">
-            네 반 모두,
-            <br />4주 100,000원.
-          </h2>
-          <p className="bn-lead bn-lead--light">
-            주 1회, 4주 과정입니다. 수업 길이는 반마다 달라서 월 낮반 50분, 수 낮반 60분, 수
-            저녁·주말반 90분입니다.
-          </p>
-
-          <ul className="bn-tt">
-            {CLASSES.map((c) => (
-              <li key={c.id}>
-                <span className="bn-tt-day">{c.day}</span>
-                <span className="bn-tt-time">{c.time}</span>
-                <span className="bn-tt-name">{c.name}</span>
-                <span className="bn-tt-who">
-                  {c.minutes} · {c.first}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="bn-price">
-            <p>
-              <span>정규 초급반 4주 (주 1회)</span>
-              <b>100,000원</b>
-            </p>
-            <p className="bn-price-note">
-              월·수·일 네 반 모두 같은 수강료입니다. 교재비·입회비는 따로 없습니다.
-            </p>
-          </div>
-
-          <div className="bn-apply">
-            <a
-              className="bn-btn bn-btn--cream"
-              href={BEGINNER_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              초급반 신청하기
-              <span aria-hidden>→</span>
-            </a>
-            <a
-              className="bn-btn bn-btn--ghost"
-              href={NAVER_MAP}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              네이버 지도 보기
-            </a>
-          </div>
-
-          {/* 계좌이체로 등록하실 때 — 정규 4주 금액 하나만 고른다. */}
-          <PayBlock
-            className="bn-pay"
-            tone="dark"
-            title="입금으로 등록하실 때"
-            lead="신청서를 보내 주시고, 아래 계좌로 수강료를 입금하시면 등록이 끝납니다."
-            defaultId="regular4"
-            amounts={[
-              {
-                id: "regular4",
-                label: "정규 4주",
-                amount: 100000,
-                note: "주 1회 · 4주 과정",
-                confirm: "정규 초급반 4주 수강료입니다.",
-              },
-            ]}
-            footnote="입금자명은 신청서에 적으신 성함과 같게 적어 주세요."
-          />
-
-          <p className="bn-prep">
-            준비물은 <b>바닥이 매끄러운 실내용 운동화</b>와 <b>움직임이 편한 복장</b>이면
-            충분합니다. 2층에 드레스룸과 사물함이 있어 갈아입고 들어가시면 됩니다.
-          </p>
-
-          <p className="bn-guide">
-            수업이 어떻게 진행되는지 먼저 읽어보시겠어요?{" "}
-            {/* /guide 는 next.config rewrite 로 public/guide.html 을 받는 주소라 Link(typedRoutes) 대신 a 로 건다. */}
-            <a href={GUIDE}>첫 수업 안내서 보기 →</a>
-          </p>
-        </div>
-      </section>
+      {/* ─────────── 시간표 · 수강료 · 인라인 신청서 (#apply, beginner-form.tsx) ─────────── */}
+      <BeginnerApplySection />
 
       {/* ─────────── 원장 ─────────── */}
       <section className="bn-sec bn-sec--paper" aria-labelledby="bn-dir-title">
@@ -600,7 +475,7 @@ export default async function BeginnerPage({
             </div>
             <div>
               <dt>수업</dt>
-              <dd>월 11:30(50분) · 수 11:30(60분) · 수 19:00(90분) · 일 17:00(90분)</dd>
+              <dd>일 17:00(90분) · 수 19:00(90분) · 수 11:30(60분) · 월 11:30(50분)</dd>
             </div>
             <div>
               <dt>문의</dt>
@@ -609,12 +484,7 @@ export default async function BeginnerPage({
           </dl>
 
           <div className="bn-apply bn-apply--end">
-            <a
-              className="bn-btn bn-btn--green"
-              href={BEGINNER_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a className="bn-btn bn-btn--green" href="#apply">
               초급반 신청하기
               <span aria-hidden>→</span>
             </a>
@@ -634,7 +504,7 @@ export default async function BeginnerPage({
         <div className="bn-wrap">
           <p className="bn-foot-brand">EL TANGO</p>
           <p className="bn-foot-classes">
-            정규 초급반 Lv.1 · 월 11:30(50분) · 수 11:30(60분) · 수 19:00(90분) · 일 17:00(90분) ·
+            정규 초급반 Lv.1 · 일 17:00(90분) · 수 19:00(90분) · 수 11:30(60분) · 월 11:30(50분) ·
             4주 100,000원
           </p>
           <p>
@@ -653,12 +523,7 @@ export default async function BeginnerPage({
         <a className="bn-bar-guide" href={GUIDE}>
           첫 수업 안내서
         </a>
-        <a
-          className="bn-bar-apply"
-          href={BEGINNER_FORM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a className="bn-bar-apply" href="#apply">
           초급반 신청하기
         </a>
       </div>
