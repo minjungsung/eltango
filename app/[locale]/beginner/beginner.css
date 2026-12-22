@@ -395,7 +395,7 @@ html:has(.bn) {
   font-weight: 600;
 }
 
-/* ───────── ② 월·수·일 세 반 ───────── */
+/* ───────── ② 월·수·일 네 반 ───────── */
 
 .bn-class {
   display: grid;
@@ -943,6 +943,12 @@ html:has(.bn) {
   border-bottom: 1px solid rgba(87, 83, 74, 0.3);
 }
 
+.bn-foot-classes {
+  margin-bottom: 6px !important;
+  color: #57534a !important;
+  font-weight: 600;
+}
+
 .bn-foot-links {
   display: flex;
   flex-wrap: wrap;
@@ -1047,13 +1053,14 @@ html:has(.bn) {
     font-size: 23px;
   }
 
+  /* 네 반 → 데스크톱은 2×2 격자(3+1 고아 카드 방지). */
   .bn-class {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 16px;
   }
 
   .bn-class-card {
-    padding: 26px 24px 22px;
+    padding: 28px 28px 24px;
   }
 
   .bn-class-note {
