@@ -1,10 +1,27 @@
 /* ============================================================
-   /beginner — 초급반 메인 신규 시안
+   /beginner — 정규 4주 초급반(Lv.1) 신청 전용 (2026-12-22 리뉴얼)
    ------------------------------------------------------------
-   기존 화면에 영향이 없도록 모든 선택자를 .bn 아래로만 스코프한다.
-   웜화이트 홈(#FBF9F5)과 같은 종이 톤 + 딥그린 + 골드 한 줄.
-   강조는 한 곳(가격 · 첫 90분 3만 원)에만 쓰고 나머지는 여백으로 둔다.
+   · 기존 화면에 영향이 없도록 모든 선택자를 .bn 아래로만 스코프한다.
+   · 웜화이트 종이 톤(#FBF9F5) + 딥그린(#0F3D31) + 골드 한 줄 — /oneday 의
+     밤 바탕·아이보리 카드와 확실히 다른 낮의 에디토리얼 톤.
+   · 사이트 공통 헤더(.ww-head)·하단고정바(.ww-bar: 전화 상담·원데이 예약)는
+     이 화면에서만 감추고, 이 페이지의 자체 헤더(.bn-head)와 모바일 하단 바(.bn-bar)를 쓴다.
+   · 강조는 한 곳(수강료 100,000원)에만 쓰고 나머지는 여백으로 둔다.
    ============================================================ */
+
+body:has(.bn) {
+  background: #fbf9f5;
+}
+
+/* 이 화면은 자체 헤더·하단 바를 쓰므로 공통 헤더·하단 고정바를 감춘다. */
+body:has(.bn) .ww-head,
+body:has(.bn) .ww-bar {
+  display: none !important;
+}
+
+html:has(.bn) {
+  scroll-behavior: smooth;
+}
 
 .bn {
   --bn-paper: #fbf9f5;
@@ -13,6 +30,7 @@
   --bn-green: #0f3d31;
   --bn-green-deep: #0a2a22;
   --bn-gold: #c8963f;
+  --bn-gold-ink: #8a6522;
   --bn-line: #e6dfd2;
   --bn-muted: #6c675d;
   --bn-wrap: 1080px;
@@ -27,12 +45,8 @@
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
-  /* 사이트 공통 하단 고정 바(전화 상담 · 원데이 예약) 높이만큼 비워 둔다. */
+  /* 모바일 하단 고정 바(.bn-bar) 높이만큼 비워 둔다. */
   padding-bottom: calc(72px + env(safe-area-inset-bottom));
-}
-
-body:has(.bn) {
-  background: var(--bn-paper);
 }
 
 .bn *,
@@ -67,10 +81,20 @@ body:has(.bn) {
   text-decoration: none;
 }
 
+.bn a:focus-visible,
+.bn button:focus-visible {
+  outline: 2px solid var(--bn-gold);
+  outline-offset: 3px;
+}
+
 .bn img {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+.bn [id] {
+  scroll-margin-top: 70px;
 }
 
 .bn-wrap {
@@ -78,6 +102,63 @@ body:has(.bn) {
   max-width: var(--bn-wrap);
   margin: 0 auto;
   padding: 0 var(--bn-pad);
+}
+
+/* ───────── 자체 헤더 ───────── */
+
+.bn-head {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(251, 249, 245, 0.95);
+  border-bottom: 1px solid var(--bn-line);
+  backdrop-filter: blur(8px);
+}
+
+.bn-head-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 54px;
+}
+
+.bn-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bn-brand b {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--bn-green);
+  white-space: nowrap;
+}
+
+.bn-brand span {
+  font-size: 11px;
+  color: var(--bn-muted);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.bn-nav {
+  display: none;
+  gap: 22px;
+}
+
+.bn-nav a {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4a463f;
+  white-space: nowrap;
+}
+
+.bn-nav a:hover {
+  color: var(--bn-green);
 }
 
 /* ───────── 공통 글자 ───────── */
@@ -113,13 +194,12 @@ body:has(.bn) {
   color: var(--bn-muted);
 }
 
-.bn-br {
-  display: none;
+.bn-lead--light {
+  color: rgba(243, 239, 230, 0.74);
 }
 
-/* "3만 원"처럼 숫자와 단위가 다른 줄로 갈라지지 않게 묶는다. */
-.bn-nb {
-  white-space: nowrap;
+.bn-br {
+  display: none;
 }
 
 /* ───────── 섹션 ───────── */
@@ -196,7 +276,7 @@ body:has(.bn) {
   gap: 8px;
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   color: var(--bn-green);
 }
 
@@ -206,7 +286,7 @@ body:has(.bn) {
 
 .bn-title {
   margin-top: 16px;
-  font-size: clamp(29px, 8.6vw, 52px);
+  font-size: clamp(29px, 8.2vw, 52px);
   line-height: 1.3;
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -235,19 +315,6 @@ body:has(.bn) {
 
 .bn-cta .bn-btn {
   width: 100%;
-}
-
-.bn-call {
-  margin-top: 14px;
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--bn-muted);
-}
-
-.bn-call a {
-  color: var(--bn-green);
-  font-weight: 600;
-  border-bottom: 1px solid rgba(15, 61, 49, 0.3);
 }
 
 .bn-hero-photo {
@@ -286,6 +353,7 @@ body:has(.bn) {
 
 .bn-facts > div {
   padding: 16px 8px 16px 0;
+  min-width: 0;
 }
 
 .bn-facts > div + div {
@@ -300,10 +368,11 @@ body:has(.bn) {
 
 .bn-facts dd {
   margin-top: 5px;
-  font-size: 19px;
+  font-size: clamp(15px, 4.4vw, 19px);
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--bn-green);
+  white-space: nowrap;
 }
 
 .bn-facts small {
@@ -326,7 +395,166 @@ body:has(.bn) {
   font-weight: 600;
 }
 
-/* ───────── ② 반박 제거 3종 ───────── */
+/* ───────── ② 월·수·일 세 반 ───────── */
+
+.bn-class {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.bn-class-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 18px 18px;
+  border: 1px solid var(--bn-line);
+  border-radius: 4px;
+  background: #fffdf9;
+  box-shadow: 0 1px 0 rgba(27, 26, 23, 0.05), 0 14px 30px -26px rgba(27, 26, 23, 0.4);
+}
+
+.bn-class-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bn-class-day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 100px;
+  background: var(--bn-green);
+  color: #fdfaf4;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bn-class-open {
+  padding: 5px 10px;
+  border-radius: 2px;
+  background: rgba(200, 150, 63, 0.14);
+  color: var(--bn-gold-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.bn-class-time {
+  margin-top: 16px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--bn-green);
+}
+
+.bn-class-time span {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--bn-gold-ink);
+}
+
+.bn-class-name {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--bn-ink);
+}
+
+.bn-class-who {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4a463f;
+}
+
+.bn-class-note {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--bn-muted);
+}
+
+.bn-class-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--bn-line);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--bn-green);
+}
+
+.bn-class-foot {
+  margin-top: 18px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--bn-muted);
+}
+
+/* ───────── ③ 4주 과정 ───────── */
+
+.bn-weeks {
+  margin-top: 26px;
+  border-top: 1px solid var(--bn-line);
+}
+
+.bn-week {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  column-gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--bn-line);
+}
+
+.bn-week-no {
+  padding-top: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--bn-gold);
+}
+
+.bn-week-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--bn-gold-ink);
+}
+
+.bn-week h3 {
+  margin-top: 4px;
+  font-size: 16.5px;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.bn-week h3 span {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bn-muted);
+  letter-spacing: -0.01em;
+}
+
+.bn-week div > p:last-child {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #4a463f;
+}
+
+/* ───────── ④ 시작 전에 세 가지 ───────── */
 
 .bn-obj {
   margin-top: 30px;
@@ -372,184 +600,7 @@ body:has(.bn) {
   color: var(--bn-green) !important;
 }
 
-/* ───────── ③ 상황별 탭 ───────── */
-
-.bn-fit {
-  padding-top: 60px;
-}
-
-.bn-fit-tabs {
-  display: flex;
-  gap: 6px;
-  margin-top: 24px;
-  padding: 5px;
-  border: 1px solid var(--bn-line);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.6);
-}
-
-.bn-fit-tab {
-  flex: 1 1 0;
-  min-height: 42px;
-  padding: 0 6px;
-  border: 0;
-  border-radius: 3px;
-  background: transparent;
-  color: #5b564c;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.bn-fit-tab.is-on {
-  background: var(--bn-green);
-  color: #fdfaf4;
-}
-
-.bn-fit-tab:focus-visible {
-  outline: 2px solid var(--bn-gold);
-  outline-offset: 2px;
-}
-
-.bn-fit-panel {
-  margin-top: 18px;
-  border-radius: 4px;
-  background: #fffdf9;
-  box-shadow: 0 1px 0 rgba(27, 26, 23, 0.06), 0 14px 34px -26px rgba(27, 26, 23, 0.45);
-  overflow: hidden;
-}
-
-.bn-fit-panel:focus-visible {
-  outline: 2px solid var(--bn-gold);
-  outline-offset: 3px;
-}
-
-.bn-fit-photo {
-  position: relative;
-  background: #ddd6c8;
-}
-
-.bn-fit-photo img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.bn-fit-photo figcaption {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  padding: 6px 10px;
-  border-radius: 2px;
-  background: rgba(10, 42, 34, 0.78);
-  color: #f6f1e6;
-  font-size: 11px;
-  letter-spacing: -0.01em;
-}
-
-.bn-fit-body {
-  padding: 22px 18px 24px;
-}
-
-.bn-fit-body h3 {
-  font-size: 19px;
-  line-height: 1.42;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--bn-green);
-}
-
-.bn-fit-lead {
-  margin-top: 10px;
-  font-size: 14px;
-  line-height: 1.75;
-  color: #4a463f;
-}
-
-.bn-fit-flow {
-  margin-top: 20px;
-}
-
-.bn-fit-flow > li {
-  display: flex;
-  gap: 12px;
-  padding: 12px 0;
-  border-top: 1px solid var(--bn-line);
-}
-
-.bn-fit-flow > li:first-child {
-  border-top: 0;
-  padding-top: 4px;
-}
-
-.bn-fit-no {
-  flex: none;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--bn-gold);
-  padding-top: 3px;
-}
-
-.bn-fit-step {
-  display: block;
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: #4a463f;
-}
-
-.bn-fit-step b {
-  display: block;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--bn-ink);
-  letter-spacing: -0.02em;
-  margin-bottom: 2px;
-}
-
-.bn-fit-point {
-  margin-top: 16px;
-  padding: 13px 14px;
-  border-radius: 3px;
-  background: rgba(15, 61, 49, 0.06);
-  font-size: 13px;
-  line-height: 1.7;
-  font-weight: 600;
-  color: var(--bn-green);
-}
-
-.bn-fit-prep {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 14px;
-}
-
-.bn-fit-prep li {
-  padding: 6px 10px;
-  border: 1px solid var(--bn-line);
-  border-radius: 100px;
-  font-size: 11.5px;
-  color: #5b564c;
-}
-
-.bn-fit-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 20px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--bn-green);
-  border-bottom: 1px solid rgba(15, 61, 49, 0.35);
-  padding-bottom: 3px;
-}
-
-/* ───────── ④ 리뷰 ───────── */
+/* ───────── ⑤ 리뷰 ───────── */
 
 .bn-rev {
   display: grid;
@@ -569,7 +620,7 @@ body:has(.bn) {
   padding: 4px 9px;
   border-radius: 2px;
   background: rgba(200, 150, 63, 0.14);
-  color: #8a6522;
+  color: var(--bn-gold-ink);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -618,7 +669,7 @@ body:has(.bn) {
   padding-bottom: 3px;
 }
 
-/* ───────── ⑤ 시간표 · 가격 ───────── */
+/* ───────── ⑥ 시간표 · 가격 · 신청 ───────── */
 
 .bn-tt {
   margin-top: 26px;
@@ -703,6 +754,7 @@ body:has(.bn) {
   font-weight: 700;
   letter-spacing: -0.03em;
   color: #ffe9bd;
+  white-space: nowrap;
 }
 
 .bn-price .bn-price-note {
@@ -760,7 +812,7 @@ body:has(.bn) {
   white-space: nowrap;
 }
 
-/* ───────── ⑥ 원장 ───────── */
+/* ───────── ⑦ 원장 ───────── */
 
 .bn-dir {
   display: grid;
@@ -801,10 +853,10 @@ body:has(.bn) {
   border-radius: 2px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #8a6522;
+  color: var(--bn-gold-ink);
 }
 
-/* ───────── ⑦ 오시는 길 · 푸터 ───────── */
+/* ───────── ⑧ 오시는 길 · 푸터 ───────── */
 
 .bn-visit {
   background: var(--bn-paper);
@@ -862,11 +914,6 @@ body:has(.bn) {
   color: #332f2a;
 }
 
-.bn-visit-rows dd a {
-  color: var(--bn-green);
-  font-weight: 600;
-}
-
 .bn-apply--end {
   margin-top: 24px;
 }
@@ -903,11 +950,59 @@ body:has(.bn) {
   margin-top: 12px !important;
 }
 
+/* ───────── 모바일 하단 고정 바 (전화·원데이 없음) ───────── */
+
+.bn-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 8px;
+  padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+  background: rgba(251, 249, 245, 0.97);
+  border-top: 1px solid var(--bn-line);
+  backdrop-filter: blur(8px);
+}
+
+.bn-bar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.bn-bar-guide {
+  border: 1px solid rgba(15, 61, 49, 0.32);
+  color: var(--bn-green);
+}
+
+.bn-bar-apply {
+  background: var(--bn-green);
+  color: #fdfaf4;
+}
+
 /* ───────── 넓은 화면 ───────── */
 
 @media (min-width: 760px) {
   .bn {
     --bn-pad: 40px;
+    padding-bottom: 0;
+  }
+
+  .bn-nav {
+    display: flex;
+  }
+
+  .bn-bar {
+    display: none;
   }
 
   .bn-sec {
@@ -952,6 +1047,54 @@ body:has(.bn) {
     font-size: 23px;
   }
 
+  .bn-class {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .bn-class-card {
+    padding: 26px 24px 22px;
+  }
+
+  .bn-class-note {
+    margin-bottom: 16px;
+  }
+
+  .bn-class-cta {
+    margin-top: auto;
+  }
+
+  .bn-weeks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--bn-line);
+  }
+
+  .bn-week {
+    display: block;
+    padding: 22px 20px 24px 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--bn-line);
+  }
+
+  .bn-week + .bn-week {
+    padding-left: 20px;
+  }
+
+  .bn-week:last-child {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .bn-week h3 {
+    font-size: 18px;
+  }
+
+  .bn-week h3 span {
+    display: block;
+    margin: 3px 0 0;
+  }
+
   .bn-obj > li {
     gap: 22px;
     padding: 26px 0;
@@ -961,33 +1104,8 @@ body:has(.bn) {
     font-size: 19px;
   }
 
-  .bn-fit-tab {
-    font-size: 13.5px;
-    min-height: 46px;
-  }
-
-  .bn-fit-panel {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: stretch;
-  }
-
-  .bn-fit-photo img {
-    height: 100%;
-    aspect-ratio: auto;
-    min-height: 420px;
-  }
-
-  .bn-fit-body {
-    padding: 34px 32px 36px;
-  }
-
-  .bn-fit-body h3 {
-    font-size: 24px;
-  }
-
   .bn-rev {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 14px;
   }
 
