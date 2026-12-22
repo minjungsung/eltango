@@ -16,11 +16,12 @@ import "./beginner.css";
  *
  * · /oneday(원데이 체험·30초 신청·밤 바탕)와 겹치지 않게, 원데이 문구·링크·
  *   가격(30,000원 / 첫 4주 70,000원)을 이 화면에서 모두 걷어냈다.
- * · 월·수·일 세 반(정규 4주 100,000원) 안내 → 4주 로드맵 → 시작 전 세 가지 →
+ * · 월·수·일 네 반(정규 4주 100,000원) 안내 → 4주 로드맵 → 시작 전 세 가지 →
  *   실제 네이버 리뷰 → 시간표·수강료·신청(구글 폼·입금 안내) → 원장 → 오시는 길.
  * · 수업 길이는 반마다 다르다(2026-12-22 원장님 정정):
- *     월 11:30–12:20 낮반 50분 · 수 19:00–20:30 평일 저녁반 90분 · 일 17:00–18:30 주말반 90분.
- *   세 반 모두 1월 첫 주 개강: 1/4(월) · 1/6(수) · 1/3(일).
+ *     월 11:30–12:20 낮반 50분 · 수 11:30–12:30 수요일 낮반 60분 ·
+ *     수 19:00–20:30 평일 저녁반 90분 · 일 17:00–18:30 주말반 90분.
+ *   네 반 모두 1월 첫 주 개강: 1/4(월) · 1/6(수) · 1/3(일).
  * · 전화 유도(tel: 링크·전화 버튼) 없음. 안심번호 0507-1404-9899 는 푸터·오시는 길에
  *   글자로만 둔다.
  * · 사이트 공통 헤더·하단고정바(원데이 예약·전화 상담)는 beginner.css 의
@@ -41,7 +42,7 @@ const SAFETY_NUMBER = "0507-1404-9899";
 const HERO_PHOTO = "/images/warmwhite/hero-hall.jpg";
 
 const PAGE_DESCRIPTION =
-  "탱고가 처음이어도 걷기부터. 주 1회·4주 정규 초급반 100,000원. 월 11:30 낮반(50분) · 수 19:00 저녁반(90분) · 일 17:00 주말반(90분), 서초구 주흥길 12 2층.";
+  "탱고가 처음이어도 걷기부터. 주 1회·4주 정규 초급반 100,000원. 월 11:30 낮반(50분) · 수 11:30 낮반(60분) · 수 19:00 저녁반(90분) · 일 17:00 주말반(90분), 서초구 주흥길 12 2층.";
 
 export const metadata: Metadata = {
   title: "정규 초급반 4주 신청 — 월·수·일 | 엘땅고 강남본점",
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** 월·수·일 세 반 — 반마다 수업 길이가 다르다(낮반 50분, 저녁·주말반 90분). */
+/** 월·수·일 네 반 — 반마다 수업 길이가 다르다(월 낮반 50분, 수 낮반 60분, 수 저녁·일 주말반 90분). */
 const CLASSES = [
   {
     id: "mon",
@@ -94,7 +95,17 @@ const CLASSES = [
     note: "햇살 드는 낮 시간에 천천히. 몸을 풀고 걷기부터 시작합니다.",
   },
   {
-    id: "wed",
+    id: "wed-day",
+    day: "수",
+    name: "수요일 낮반 · Lv.1",
+    time: "11:30 – 12:30",
+    minutes: "60분",
+    first: "1월 6일(수) 개강",
+    who: "수요일 낮이 편한 분, 월요일 대신 주중 낮에 시작하고 싶은 분",
+    note: "월요일이 어려우신 분은 수요일 낮으로 편하게 시작하시면 됩니다.",
+  },
+  {
+    id: "wed-eve",
     day: "수",
     name: "평일 저녁반 · Lv.1",
     time: "19:00 – 20:30",
@@ -211,7 +222,7 @@ export default async function BeginnerPage({
 
           <p className="bn-sub">
             매주 한 번, 같은 반 사람들과 걷기부터 한 곡까지 순서대로 갑니다.
-            <br className="bn-br" /> 월·수·일 세 반 중에 편한 날을 고르시면 됩니다.
+            <br className="bn-br" /> 월·수·일 네 반 중에 편한 날을 고르시면 됩니다.
           </p>
 
           <div className="bn-cta">
@@ -248,12 +259,12 @@ export default async function BeginnerPage({
             <div>
               <dt>수업</dt>
               <dd>주 1회</dd>
-              <small>월 50분 · 수·일 90분</small>
+              <small>월 50분 · 수 낮 60분 · 수 저녁·일 90분</small>
             </div>
             <div>
               <dt>반</dt>
-              <dd>월·수·일</dd>
-              <small>11:30 · 19:00 · 17:00</small>
+              <dd>네 반</dd>
+              <small>월·수 낮 · 수 저녁 · 일&nbsp;주말</small>
             </div>
           </dl>
 
@@ -264,17 +275,17 @@ export default async function BeginnerPage({
         </div>
       </section>
 
-      {/* ─────────── 월·수·일 세 반 ─────────── */}
+      {/* ─────────── 월·수·일 네 반 ─────────── */}
       <section className="bn-sec bn-sec--cream" id="classes" aria-labelledby="bn-class-title">
         <div className="bn-wrap">
           <p className="bn-label">CLASSES · 월·수·일</p>
           <h2 className="bn-h2" id="bn-class-title">
             편한 날을 고르시면 됩니다.
             <br />
-            세 반 모두 Lv.1, 같은 순서.
+            네 반 모두 Lv.1, 같은 순서.
           </h2>
           <p className="bn-lead">
-            세 반 모두 정규 4주 과정이고, 1월 첫 주에 새로 시작합니다. 어느 반이든 1주차에는
+            네 반 모두 정규 4주 과정이고, 1월 첫 주에 새로 시작합니다. 어느 반이든 1주차에는
             같은 것부터 배웁니다.
           </p>
 
@@ -299,7 +310,7 @@ export default async function BeginnerPage({
                   href={BEGINNER_FORM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${c.day}요일 ${c.name}으로 신청하기`}
+                  aria-label={`${c.day}요일 ${c.time} · ${c.name} 신청하기`}
                 >
                   이 반으로 신청하기 <span aria-hidden>→</span>
                 </a>
@@ -308,8 +319,8 @@ export default async function BeginnerPage({
           </ul>
 
           <p className="bn-class-foot">
-            세 반 모두 주 1회 · 4주 100,000원으로 같습니다. 수업 길이는 낮반 50분, 평일 저녁·주말반
-            90분입니다. 신청서를 보내실 때 원하시는 반을 함께 적어 주세요.
+            네 반 모두 주 1회 · 4주 100,000원으로 같습니다. 수업 길이는 월 낮반 50분, 수 낮반 60분,
+            수 저녁·주말반 90분입니다. 신청서를 보내실 때 원하시는 반을 함께 적어 주세요.
           </p>
         </div>
       </section>
@@ -435,12 +446,12 @@ export default async function BeginnerPage({
         <div className="bn-wrap">
           <p className="bn-label bn-label--light">TIME TABLE · TUITION</p>
           <h2 className="bn-h2 bn-h2--light" id="bn-tt-title">
-            세 반 모두,
+            네 반 모두,
             <br />4주 100,000원.
           </h2>
           <p className="bn-lead bn-lead--light">
-            주 1회, 4주 과정입니다. 수업 길이는 반마다 달라서 낮반은 50분, 평일 저녁·주말반은
-            90분입니다.
+            주 1회, 4주 과정입니다. 수업 길이는 반마다 달라서 월 낮반 50분, 수 낮반 60분, 수
+            저녁·주말반 90분입니다.
           </p>
 
           <ul className="bn-tt">
@@ -462,7 +473,7 @@ export default async function BeginnerPage({
               <b>100,000원</b>
             </p>
             <p className="bn-price-note">
-              월·수·일 세 반 모두 같은 수강료입니다. 교재비·입회비는 따로 없습니다.
+              월·수·일 네 반 모두 같은 수강료입니다. 교재비·입회비는 따로 없습니다.
             </p>
           </div>
 
@@ -589,7 +600,7 @@ export default async function BeginnerPage({
             </div>
             <div>
               <dt>수업</dt>
-              <dd>월 11:30(50분) · 수 19:00(90분) · 일 17:00(90분)</dd>
+              <dd>월 11:30(50분) · 수 11:30(60분) · 수 19:00(90분) · 일 17:00(90분)</dd>
             </div>
             <div>
               <dt>문의</dt>
@@ -622,6 +633,10 @@ export default async function BeginnerPage({
       <footer className="bn-foot">
         <div className="bn-wrap">
           <p className="bn-foot-brand">EL TANGO</p>
+          <p className="bn-foot-classes">
+            정규 초급반 Lv.1 · 월 11:30(50분) · 수 11:30(60분) · 수 19:00(90분) · 일 17:00(90분) ·
+            4주 100,000원
+          </p>
           <p>
             서울탱고아카데미 엘땅고 강남본점 · 서울 서초구 주흥길 12, 2층 · {SAFETY_NUMBER}
           </p>
