@@ -10,10 +10,12 @@ import { PAY_ACCOUNT } from "@/lib/payment";
 import { CLASSES, type BeginnerClass } from "./classes";
 
 /**
- * /beginner — 시간표·수강료·인라인 신청서(#apply) 한 덩어리.
+ * /beginner — 반 선택 카드 · 4주 수강료 · 인라인 신청서(#apply) 한 덩어리.
  *
+ * · 화면마다 따로 있던 `월·수·일 네 반` 카드와 `TIME TABLE · TUITION` 시간표를
+ *   이 신청서의 1단계(반 선택 카드) 하나로 합쳤다(2026-12-22 원장님 "하나로 합치기").
+ *   네 반은 이 화면 전체에서 여기 한 번만 나온다 — 카드를 누르면 그 반이 골라진다.
  * · 구글 신청서(forms.gle) 링크 대신 이 화면 안에서 바로 신청한다(/oneday·/wellness 와 같은 결).
- * · 반 카드의 `이 반으로 신청하기`(a[data-pick])를 누르면 그 반이 미리 골라진 채로 #apply 로 온다.
  * · 제출 → POST /api/beginner → Apps Script → 수강신청 시트.
  * · 접수되면 완료 화면 + 입금 계좌 카드(계좌번호 복사)를 보여 준다.
  * · 전화 유도(tel: 링크) 없음. 안심번호는 글자로만 둔다.
@@ -68,23 +70,6 @@ export function BeginnerApplySection() {
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
   const copyTimer = useRef<number | null>(null);
-
-  /** 반 카드의 `이 반으로 신청하기`(a[data-pick])를 누르면 그 반을 골라 둔다. */
-  useEffect(() => {
-    function onDocumentClick(e: MouseEvent) {
-      const target = e.target as HTMLElement | null;
-      const link = target?.closest?.("a[data-pick]");
-      if (!link) return;
-      const id = link.getAttribute("data-pick") ?? "";
-      if (!CLASSES.some((c) => c.id === id)) return;
-      setPicked(id);
-      setDone(null);
-      setFail("");
-      setErrors((prev) => (prev.classId ? { ...prev, classId: undefined } : prev));
-    }
-    document.addEventListener("click", onDocumentClick);
-    return () => document.removeEventListener("click", onDocumentClick);
-  }, []);
 
   useEffect(() => {
     return () => {
@@ -194,41 +179,8 @@ export function BeginnerApplySection() {
   /* ─────────── 접수 완료 + 입금 계좌 ─────────── */
   if (done) {
     return (
-      <section className="bn-sec bn-sec--green" id="apply" aria-labelledby="bn-tt-title">
+      <section className="bn-sec bn-sec--green" id="apply" aria-label="정규 초급반 신청 완료">
         <div className="bn-wrap">
-          <p className="bn-label bn-label--light">TIME TABLE · TUITION</p>
-          <h2 className="bn-h2 bn-h2--light" id="bn-tt-title">
-            네 반 모두,
-            <br />4주 100,000원.
-          </h2>
-          <p className="bn-lead bn-lead--light">
-            주 1회, 4주 과정입니다. 수업 길이는 반마다 달라서 일 주말·수 저녁반 90분, 수 낮반 60분,
-            월 낮반 50분입니다.
-          </p>
-
-          <ul className="bn-tt">
-            {CLASSES.map((c) => (
-              <li key={c.id}>
-                <span className="bn-tt-day">{c.day}</span>
-                <span className="bn-tt-time">{c.time}</span>
-                <span className="bn-tt-name">{c.name}</span>
-                <span className="bn-tt-who">
-                  {c.minutes} · {c.first}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="bn-price">
-            <p>
-              <span>정규 초급반 4주 (주 1회)</span>
-              <b>100,000원</b>
-            </p>
-            <p className="bn-price-note">
-              월·수·일 네 반 모두 같은 수강료입니다. 교재비·입회비는 따로 없습니다.
-            </p>
-          </div>
-
           <div className="bn-done" ref={doneRef} role="status" aria-live="polite">
             <div className="bn-done-mark" aria-hidden>
               <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.4">
@@ -317,53 +269,29 @@ export function BeginnerApplySection() {
     );
   }
 
-  /* ─────────── 신청서 ─────────── */
+  /* ─────────── 반 선택 + 신청서 ─────────── */
   return (
-    <section className="bn-sec bn-sec--green" id="apply" aria-labelledby="bn-tt-title">
+    <section className="bn-sec bn-sec--green" id="apply" aria-labelledby="bn-apply-title">
       <div className="bn-wrap">
-        <p className="bn-label bn-label--light">TIME TABLE · TUITION</p>
-        <h2 className="bn-h2 bn-h2--light" id="bn-tt-title">
-          네 반 모두,
-          <br />4주 100,000원.
+        <p className="bn-label bn-label--light">CLASSES · APPLICATION</p>
+        <h2 className="bn-h2 bn-h2--light" id="bn-apply-title">
+          편한 날을 고르시면 됩니다.
         </h2>
         <p className="bn-lead bn-lead--light">
-          주 1회, 4주 과정입니다. 수업 길이는 반마다 달라서 일 주말·수 저녁반 90분, 수 낮반 60분,
-          월 낮반 50분입니다.
+          반을 고르고 아래에 이름·연락처만 적어 주시면 바로 신청됩니다.
         </p>
-
-        <ul className="bn-tt">
-          {CLASSES.map((c) => (
-            <li key={c.id}>
-              <span className="bn-tt-day">{c.day}</span>
-              <span className="bn-tt-time">{c.time}</span>
-              <span className="bn-tt-name">{c.name}</span>
-              <span className="bn-tt-who">
-                {c.minutes} · {c.first}
-              </span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="bn-price">
-          <p>
-            <span>정규 초급반 4주 (주 1회)</span>
-            <b>100,000원</b>
-          </p>
-          <p className="bn-price-note">
-            월·수·일 네 반 모두 같은 수강료입니다. 교재비·입회비는 따로 없습니다.
-          </p>
-        </div>
 
         <form className="bn-form" onSubmit={onSubmit} ref={formRef} noValidate>
           <div className="bn-form-head">
             <p className="bn-form-label">APPLICATION · 신청서</p>
-            <h3 className="bn-form-title">이 화면에서 바로 신청합니다</h3>
+            <h3 className="bn-form-title">네 반 모두 Lv.1, 같은 순서 · 4주 100,000원</h3>
             <p className="bn-form-sub">
-              반을 고르고 성함·연락처·성별만 적어 주시면 됩니다. 확인하고 연락드립니다.
+              주 1회 4주 과정입니다. 수업 길이는 일 주말·수 저녁반 90분, 수 낮반 60분, 월 낮반
+              50분입니다. 확인하고 연락드립니다.
             </p>
           </div>
 
-          {/* 1. 신청 반 — 표시 순서는 일 → 수 저녁 → 수 낮 → 월 */}
+          {/* 1. 신청 반 — 네 반 카드(표시 순서는 일 → 수 저녁 → 수 낮 → 월) */}
           <fieldset className={`bn-step ${errors.classId ? "has-error" : ""}`} data-field="classId">
             <legend className="bn-step-legend">
               <span className="bn-step-no">1</span>
@@ -387,8 +315,14 @@ export function BeginnerApplySection() {
                     className="bn-sr"
                     aria-label={`${c.day}요일 ${c.time} ${c.name} ${c.minutes} ${c.first} 4주 100,000원`}
                   />
-                  <span className="bn-pick-day" aria-hidden>
-                    {c.day}
+                  <span className="bn-pick-top">
+                    <span className="bn-pick-day" aria-hidden>
+                      {c.day}
+                    </span>
+                    <span className="bn-pick-open">{c.first}</span>
+                    <span className="bn-pick-check" aria-hidden>
+                      ✓
+                    </span>
                   </span>
                   <span className="bn-pick-body">
                     <span className="bn-pick-time">
@@ -396,10 +330,8 @@ export function BeginnerApplySection() {
                       <em> · {c.minutes}</em>
                     </span>
                     <span className="bn-pick-name">{c.name}</span>
-                    <span className="bn-pick-meta">{c.first} · 4주 100,000원</span>
-                  </span>
-                  <span className="bn-pick-check" aria-hidden>
-                    ✓
+                    <span className="bn-pick-who">{c.who}</span>
+                    <span className="bn-pick-price">4주 100,000원</span>
                   </span>
                 </label>
               ))}

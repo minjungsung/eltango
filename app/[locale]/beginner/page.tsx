@@ -5,7 +5,6 @@ import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { NAVER_PLACE_URL } from "@/lib/site";
-import { CLASSES } from "./classes";
 import { BeginnerApplySection } from "./beginner-form";
 import "./beginner.css";
 
@@ -17,12 +16,15 @@ import "./beginner.css";
  *
  * · /oneday(원데이 체험·30초 신청·밤 바탕)와 겹치지 않게, 원데이 문구·링크·
  *   가격(30,000원 / 첫 4주 70,000원)을 이 화면에서 모두 걷어냈다.
- * · 월·수·일 네 반(정규 4주 100,000원) 안내 → 4주 로드맵 → 시작 전 세 가지 →
- *   실제 네이버 리뷰 → 시간표·수강료·인라인 신청서 → 원장 → 오시는 길.
+ * · 4주 로드맵 → 시작 전 세 가지 → 실제 네이버 리뷰 → 반 선택·수강료·인라인 신청서
+ *   (#apply, beginner-form.tsx) → 원장 → 오시는 길.
+ * · 따로 있던 `월·수·일 네 반` 카드 섹션과 `TIME TABLE · TUITION` 시간표를 신청서
+ *   안의 반 선택 카드(1단계) 하나로 합쳤다(2026-12-22 "하나로 합치기"). 네 반은
+ *   이 화면 전체에서 #apply 안에 한 번만 나온다.
  * · 신청은 구글 폼(forms.gle) 링크 대신 이 화면 안에서 바로 받는다(beginner-form.tsx):
- *   반 카드·초급반 신청하기·하단 바는 모두 #apply 로 스크롤하고, 반 카드의
- *   `이 반으로 신청하기`(data-pick)는 그 반을 미리 골라 둔다. 제출은 POST /api/beginner
- *   → Apps Script → 수강신청 시트, 접수 뒤 완료 화면과 입금 계좌 카드를 보여 준다.
+ *   히어로·오시는 길·하단 바의 `초급반 신청하기`는 모두 #apply 로 스크롤한다.
+ *   제출은 POST /api/beginner → Apps Script → 수강신청 시트, 접수 뒤 완료 화면과
+ *   입금 계좌 카드를 보여 준다.
  * · 수업 길이는 반마다 다르다(2026-12-22 원장님 정정, 표시 순서 일 → 수 저녁 → 수 낮 → 월):
  *     일 17:00–18:30 주말반 90분 · 수 19:00–20:30 평일 저녁반 90분 ·
  *     수 11:30–12:30 수요일 낮반 60분 · 월 11:30–12:20 낮반 50분.
@@ -160,9 +162,8 @@ export default async function BeginnerPage({
             <span>강남 탱고학원 · 정규 초급반</span>
           </Link>
           <nav className="bn-nav" aria-label="페이지 메뉴">
-            <a href="#classes">월·수·일 반</a>
+            <a href="#apply">반 선택·신청</a>
             <a href="#course">4주 과정</a>
-            <a href="#apply">수강료·신청</a>
             <a href="#visit">오시는 길</a>
           </nav>
         </div>
@@ -176,13 +177,11 @@ export default async function BeginnerPage({
           </p>
 
           <h1 className="bn-title">
-            망설이던 탱고,{" "}
-            <br className="bn-title-mbr" />
+            망설이던 탱고,
+            <br />
             <em>오늘이 시작하기 딱 좋은 날!</em>
             <br />
-            &apos;여인의 향기&apos; 속{" "}
-            <br className="bn-title-mbr" />
-            주인공이 되어보세요~
+            &apos;여인의 향기&apos; 속 주인공이 되어보세요~
           </h1>
 
           <p className="bn-sub">
@@ -231,56 +230,6 @@ export default async function BeginnerPage({
           <p className="bn-micro">
             2002년 시작 <b>24년차</b> · 2009년 개원 <b>17년</b> · 누적 <b>1만 명</b> · 2023 로마
             부부 챔피언
-          </p>
-        </div>
-      </section>
-
-      {/* ─────────── 월·수·일 네 반 ─────────── */}
-      <section className="bn-sec bn-sec--cream" id="classes" aria-labelledby="bn-class-title">
-        <div className="bn-wrap">
-          <p className="bn-label">CLASSES · 월·수·일</p>
-          <h2 className="bn-h2" id="bn-class-title">
-            편한 날을 고르시면 됩니다.
-            <br />
-            네 반 모두 Lv.1, 같은 순서.
-          </h2>
-          <p className="bn-lead">
-            네 반 모두 정규 4주 과정이고, 1월 첫 주에 새로 시작합니다. 어느 반이든 1주차에는
-            같은 것부터 배웁니다.
-          </p>
-
-          <ul className="bn-class">
-            {CLASSES.map((c) => (
-              <li key={c.id} className="bn-class-card">
-                <div className="bn-class-top">
-                  <span className="bn-class-day" aria-hidden>
-                    {c.day}
-                  </span>
-                  <span className="bn-class-open">{c.first}</span>
-                </div>
-                <p className="bn-class-time">
-                  {c.time}
-                  <span> · {c.minutes}</span>
-                </p>
-                <h3 className="bn-class-name">{c.name}</h3>
-                <p className="bn-class-who">{c.who}</p>
-                <p className="bn-class-note">{c.note}</p>
-                <a
-                  className="bn-class-cta"
-                  href="#apply"
-                  data-pick={c.id}
-                  aria-label={`${c.day}요일 ${c.time} · ${c.name} 신청하기`}
-                >
-                  이 반으로 신청하기 <span aria-hidden>→</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <p className="bn-class-foot">
-            네 반 모두 주 1회 · 4주 100,000원으로 같습니다. 수업 길이는 일 주말·수 저녁반 90분, 수 낮반 60분,
-            월 낮반 50분입니다. ‘이 반으로 신청하기’를 누르시면 그 반이 미리 골라진 채로
-            신청서로 이동합니다.
           </p>
         </div>
       </section>
@@ -401,7 +350,7 @@ export default async function BeginnerPage({
         </div>
       </section>
 
-      {/* ─────────── 시간표 · 수강료 · 인라인 신청서 (#apply, beginner-form.tsx) ─────────── */}
+      {/* ─────────── 반 선택 · 인라인 신청서 (#apply, beginner-form.tsx) ─────────── */}
       <BeginnerApplySection />
 
       {/* ─────────── 원장 ─────────── */}
