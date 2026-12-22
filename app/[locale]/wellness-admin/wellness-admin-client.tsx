@@ -166,8 +166,20 @@ const CLASS_META = CLASSES.map((c) => {
     when: parts.slice(0, 2).join(" "),
     name: parts.slice(2).join(" "),
     day: DAYS.find((d) => d.key === c.day)?.short ?? "",
+    dayKey: c.day,
   };
 });
+
+/**
+ * 출석부 과목 버튼 2열 배열 — 원장님 지시(2026-12-22): "월 목 왼쪽으로 수 오른쪽 정렬".
+ *  · 왼쪽 열(월 · 목): 월 5과목(시간순) + 목 1과목 = 6칸
+ *  · 오른쪽 열(수): 수 4과목(시간순) = 4칸
+ * 과목 순서는 CLASSES 배열 순서를 그대로 따른다.
+ */
+const ATT_COLUMNS: { key: string; label: string; dayKeys: string[] }[] = [
+  { key: "mon-thu", label: "월 · 목", dayKeys: ["MON", "THU"] },
+  { key: "wed", label: "수", dayKeys: ["WED"] },
+];
 
 export function WellnessAdminClient() {
   const [tab, setTab] = useState<"list" | "attendance">("list");
@@ -649,17 +661,24 @@ export function WellnessAdminClient() {
               </div>
 
               <div className="wa-class-grid" role="group" aria-label="월·수·목 10과목 선택">
-                {CLASS_META.map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    className={`wa-class-btn ${selectedClass === c.id ? "is-on" : ""}`}
-                    onClick={() => setSelectedClass(c.id)}
-                    aria-pressed={selectedClass === c.id}
-                  >
-                    <span>{c.when}</span>
-                    <b>{c.name}</b>
-                  </button>
+                {ATT_COLUMNS.map((col) => (
+                  <div className="wa-class-col" key={col.key} role="group" aria-label={col.label}>
+                    <span className="wa-class-col-label" aria-hidden="true">
+                      {col.label}
+                    </span>
+                    {CLASS_META.filter((c) => col.dayKeys.includes(c.dayKey)).map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        className={`wa-class-btn ${selectedClass === c.id ? "is-on" : ""}`}
+                        onClick={() => setSelectedClass(c.id)}
+                        aria-pressed={selectedClass === c.id}
+                      >
+                        <span>{c.when}</span>
+                        <b>{c.name}</b>
+                      </button>
+                    ))}
+                  </div>
                 ))}
               </div>
             </section>
