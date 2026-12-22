@@ -295,10 +295,6 @@ html:has(.bn) {
 }
 
 /* 모바일 전용 줄바꿈 자리 — 두 줄을 그대로 보이므로 쓰지 않는다. */
-.bn-title-mbr {
-  display: none;
-}
-
 .bn-title em {
   font-style: normal;
   position: relative;
@@ -400,112 +396,6 @@ html:has(.bn) {
 .bn-micro b {
   color: #57534a;
   font-weight: 600;
-}
-
-/* ───────── ② 월·수·일 네 반 ───────── */
-
-.bn-class {
-  display: grid;
-  gap: 14px;
-  margin-top: 28px;
-}
-
-.bn-class-card {
-  display: flex;
-  flex-direction: column;
-  padding: 20px 18px 18px;
-  border: 1px solid var(--bn-line);
-  border-radius: 4px;
-  background: #fffdf9;
-  box-shadow: 0 1px 0 rgba(27, 26, 23, 0.05), 0 14px 30px -26px rgba(27, 26, 23, 0.4);
-}
-
-.bn-class-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.bn-class-day {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 100px;
-  background: var(--bn-green);
-  color: #fdfaf4;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.bn-class-open {
-  padding: 5px 10px;
-  border-radius: 2px;
-  background: rgba(200, 150, 63, 0.14);
-  color: var(--bn-gold-ink);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.bn-class-time {
-  margin-top: 16px;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--bn-green);
-}
-
-.bn-class-time span {
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--bn-gold-ink);
-}
-
-.bn-class-name {
-  margin-top: 6px;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--bn-ink);
-}
-
-.bn-class-who {
-  margin-top: 8px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #4a463f;
-}
-
-.bn-class-note {
-  margin-top: 6px;
-  font-size: 12.5px;
-  line-height: 1.7;
-  color: var(--bn-muted);
-}
-
-.bn-class-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  margin-top: 16px;
-  padding-top: 13px;
-  border-top: 1px solid var(--bn-line);
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--bn-green);
-}
-
-.bn-class-foot {
-  margin-top: 18px;
-  font-size: 12.5px;
-  line-height: 1.7;
-  color: var(--bn-muted);
 }
 
 /* ───────── ③ 4주 과정 ───────── */
@@ -676,103 +566,7 @@ html:has(.bn) {
   padding-bottom: 3px;
 }
 
-/* ───────── ⑥ 시간표 · 가격 · 신청 ───────── */
-
-.bn-tt {
-  margin-top: 26px;
-  border-top: 1px solid rgba(243, 239, 230, 0.18);
-}
-
-.bn-tt > li {
-  display: grid;
-  grid-template-columns: 34px 1fr;
-  grid-template-areas:
-    "day time"
-    "day name"
-    "day who";
-  column-gap: 12px;
-  align-items: baseline;
-  padding: 16px 0;
-  border-bottom: 1px solid rgba(243, 239, 230, 0.18);
-}
-
-.bn-tt-day {
-  grid-area: day;
-  align-self: start;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 100px;
-  background: rgba(243, 239, 230, 0.12);
-  color: #f3efe6;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.bn-tt-time {
-  grid-area: time;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: #ffe9bd;
-}
-
-.bn-tt-name {
-  grid-area: name;
-  margin-top: 4px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #f6f2e8;
-}
-
-.bn-tt-who {
-  grid-area: who;
-  margin-top: 4px;
-  font-size: 11.5px;
-  line-height: 1.6;
-  color: rgba(243, 239, 230, 0.62);
-}
-
-.bn-price {
-  margin-top: 26px;
-  padding: 20px 18px;
-  border-radius: 4px;
-  background: rgba(243, 239, 230, 0.07);
-  border: 1px solid rgba(243, 239, 230, 0.16);
-}
-
-.bn-price p {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 7px 0;
-}
-
-.bn-price span {
-  font-size: 13.5px;
-  color: rgba(243, 239, 230, 0.78);
-}
-
-.bn-price b {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: #ffe9bd;
-  white-space: nowrap;
-}
-
-.bn-price .bn-price-note {
-  display: block;
-  margin-top: 8px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(243, 239, 230, 0.18);
-  font-size: 11.5px;
-  line-height: 1.65;
-  color: rgba(243, 239, 230, 0.66);
-}
+/* ───────── ⑥ 반 선택 · 신청 ───────── */
 
 .bn-apply {
   display: flex;
@@ -926,31 +720,35 @@ html:has(.bn) {
 
 .bn-picks {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
+
+/* 반 선택 카드 — 안 고른 카드는 흰 카드, 고른 카드는 딥그린으로 채운다. */
 
 .bn-pick {
   position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0 12px;
-  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 15px;
   border: 1px solid var(--bn-line);
   border-radius: 4px;
   background: #fff;
+  color: var(--bn-ink);
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .bn-pick:hover {
   border-color: #b9ae99;
+  box-shadow: 0 12px 26px -24px rgba(27, 26, 23, 0.55);
 }
 
 .bn-pick.is-on {
   background: var(--bn-green);
   border-color: var(--bn-green);
   color: #fdfaf4;
+  box-shadow: 0 16px 30px -24px rgba(15, 61, 49, 0.8);
 }
 
 .bn-pick:has(input:focus-visible) {
@@ -958,15 +756,22 @@ html:has(.bn) {
   outline-offset: 2px;
 }
 
+.bn-pick-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .bn-pick-day {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: none;
   width: 34px;
   height: 34px;
   border-radius: 100px;
-  background: var(--bn-cream);
-  color: var(--bn-green);
+  background: var(--bn-green);
+  color: #fdfaf4;
   font-size: 14px;
   font-weight: 700;
 }
@@ -976,6 +781,43 @@ html:has(.bn) {
   color: #fdfaf4;
 }
 
+.bn-pick-open {
+  padding: 5px 9px;
+  border-radius: 2px;
+  background: rgba(200, 150, 63, 0.14);
+  color: var(--bn-gold-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.bn-pick.is-on .bn-pick-open {
+  background: rgba(253, 250, 244, 0.12);
+  color: #ffe9bd;
+}
+
+.bn-pick-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  border: 1px solid var(--bn-line);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  color: transparent;
+}
+
+.bn-pick.is-on .bn-pick-check {
+  background: #fdfaf4;
+  border-color: #fdfaf4;
+  color: var(--bn-green);
+}
+
 .bn-pick-body {
   display: block;
   min-width: 0;
@@ -983,7 +825,8 @@ html:has(.bn) {
 
 .bn-pick-time {
   display: block;
-  font-size: 16px;
+  margin-top: 14px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--bn-green);
@@ -991,8 +834,9 @@ html:has(.bn) {
 
 .bn-pick-time em {
   font-style: normal;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--bn-gold-ink);
 }
 
@@ -1006,39 +850,42 @@ html:has(.bn) {
 
 .bn-pick-name {
   display: block;
-  margin-top: 2px;
-  font-size: 13.5px;
-  font-weight: 600;
-}
-
-.bn-pick-meta {
-  display: block;
-  margin-top: 2px;
-  font-size: 11.5px;
-  color: var(--bn-muted);
-}
-
-.bn-pick.is-on .bn-pick-meta {
-  color: rgba(243, 239, 230, 0.72);
-}
-
-.bn-pick-check {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border: 1px solid var(--bn-line);
-  border-radius: 50%;
-  font-size: 12px;
+  margin-top: 4px;
+  font-size: 14.5px;
   font-weight: 700;
-  color: transparent;
+  letter-spacing: -0.02em;
+  color: var(--bn-ink);
 }
 
-.bn-pick.is-on .bn-pick-check {
-  background: #fdfaf4;
-  border-color: #fdfaf4;
+.bn-pick.is-on .bn-pick-name {
+  color: #fdfaf4;
+}
+
+.bn-pick-who {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4a463f;
+}
+
+.bn-pick.is-on .bn-pick-who {
+  color: rgba(243, 239, 230, 0.86);
+}
+
+.bn-pick-price {
+  display: block;
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid var(--bn-line);
+  font-size: 13px;
+  font-weight: 700;
   color: var(--bn-green);
+}
+
+.bn-pick.is-on .bn-pick-price {
+  border-top-color: rgba(243, 239, 230, 0.22);
+  color: #ffe9bd;
 }
 
 .bn-grid2 {
@@ -1276,6 +1123,10 @@ html:has(.bn) {
   color: var(--bn-ink);
   text-align: center;
   box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.55);
+}
+
+.bn-done:first-child {
+  margin-top: 0;
 }
 
 .bn-done-mark {
@@ -1659,24 +1510,6 @@ html:has(.bn) {
     font-size: 23px;
   }
 
-  /* 네 반 → 데스크톱은 2×2 격자(3+1 고아 카드 방지). */
-  .bn-class {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-
-  .bn-class-card {
-    padding: 28px 28px 24px;
-  }
-
-  .bn-class-note {
-    margin-bottom: 16px;
-  }
-
-  .bn-class-cta {
-    margin-top: auto;
-  }
-
   .bn-weeks {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1715,7 +1548,11 @@ html:has(.bn) {
 
   .bn-picks {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
+  }
+
+  .bn-pick {
+    padding: 18px 18px 17px;
   }
 
   .bn-grid2 {
@@ -1748,27 +1585,6 @@ html:has(.bn) {
   .bn-rev {
     grid-template-columns: repeat(3, 1fr);
     gap: 14px;
-  }
-
-  .bn-tt > li {
-    grid-template-columns: 44px 190px 1fr;
-    grid-template-areas:
-      "day time name"
-      "day time who";
-    padding: 20px 0;
-  }
-
-  .bn-tt-who {
-    margin-top: 3px;
-    text-align: right;
-  }
-
-  .bn-price {
-    padding: 26px 28px;
-  }
-
-  .bn-price b {
-    font-size: 28px;
   }
 
   .bn-apply {
