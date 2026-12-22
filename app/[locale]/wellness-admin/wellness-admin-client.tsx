@@ -50,7 +50,6 @@ type ListResponse = {
   message?: string;
 };
 
-const SAFE_TEL = "0507-1404-9899";
 
 /** 신청일시 "2026-12-22 12:28:07" → "12.22 12:28" */
 function shortDate(value: string): string {
@@ -95,8 +94,8 @@ function shortPlan(plan: string): string {
 }
 
 /**
- * 입금 확인 후 보내는 안내문자 — 원장님 지시 문구 그대로(2026-12-22 13:25).
- * 이름·신청수업·수강권만 채우고, 중복 표현 없이 네이버 지도 링크를 넣는다.
+ * 입금 확인 후 보내는 안내문자 — 원장님 직접 확정 문구(2026-12-22 13:30).
+ * 문구는 토씨 하나 바꾸지 않고 그대로 쓰고, {이름}·{신청수업}·{수강권}만 신청자 데이터로 치환한다.
  */
 function buildSms(a: Applicant): string {
   const name = (a.name || "").trim() || "선생님";
@@ -104,15 +103,14 @@ function buildSms(a: Applicant): string {
   const plan = shortPlan(a.plan);
   return [
     `[엘땅고 강남본점] ${name} 님, 입금 확인 및 등록 완료됐어요!`,
+    "1월 4일 첫 수업때 뵐게요~",
     "",
     `• 수업: ${classes}`,
     `• 수강권: ${plan}`,
-    "• 준비물: 실내용 운동화, 편한 복장",
+    "• 준비물: 플로어에 들어갈때 갈아신을 바닥이 매끄러운 실내용 운동화, 움직임이 편한 복장, 낯선 문을 열고 들어올 용기, 서로 존중하는 매너",
     "• 위치: 서울 서초구 주흥길 12 2층 (신논현역 도보 4분)",
     "https://map.naver.com/p/entry/place/20526245",
-    "",
-    `문의: ${SAFE_TEL}`,
-    "수업 날 뵙겠습니다!",
+    "주차안내 -언구비공영주차장 30초거리",
   ].join("\n");
 }
 
