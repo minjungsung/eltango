@@ -331,14 +331,35 @@ html:has(.od) {
 .od-hero-actions {
   margin-top: 26px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   width: 100%;
   max-width: 420px;
 }
 
 .od-hero-actions .od-btn {
-  padding: 0 12px;
+  padding: 0 16px;
+}
+
+/* 2026-12-23: 주 버튼(네이버 원데이 바로 예약·결제) 바로 아래 작은 보조 링크 — 계좌입금·신청서. */
+.od-hero-alt {
+  justify-self: center;
+  margin-top: -2px;
+  padding: 2px 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--od-cream-soft) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--od-cream-line-strong);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.od-hero-alt:hover {
+  color: var(--od-cream) !important;
+  text-decoration-color: var(--od-cream);
 }
 
 /* 첫 화면 아래 사실 세 줄(od-facts)은 2026-12-17 원장님 지시로 삭제 —
