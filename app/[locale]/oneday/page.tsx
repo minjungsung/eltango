@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { NAVER_PLACE_URL, SITE_URL } from "@/lib/site";
 import { PAY_ACCOUNT } from "@/lib/payment";
+import { BOOKING_URLS } from "@/lib/oneday";
 import { OnedayAccount, OnedayForm } from "./oneday-form";
 import "./oneday.css";
 
@@ -40,6 +41,12 @@ const KAKAO_URL = "https://open.kakao.com/o/sVeY3gPi";
  *     오시는 길·푸터에 정보로만 적는다(tel: 링크를 걸지 않는다).
  *  4) 히어로 아래 3줄 요약 카드(od-facts)는 삭제 — 수강료·오시는 길 절과 내용이 반복된다.
  *     지운 자리는 비우지 않고, 버튼 아래에서 신청서 1번(연령대)으로 바로 이어지게 붙였다.
+ *
+ * 2026-12-23 원장님 승인("좋아") — 원데이 결제를 쉽게.
+ *  · 히어로 주 버튼은 네이버 원데이 예약(상품 8200234 · N페이 선결제 30,000원 · 바로확정)으로
+ *    새 탭 연결한다. 클릭 전환(InitiateCheckout)은 conversion-tracker 가 href 로 자동으로 잡는다.
+ *  · 계좌입금·간편 신청을 원하는 분은 주 버튼 바로 아래 작은 링크(계좌입금·간편 신청하기)로
+ *    기존 신청서(#apply)에 이어지게 남겨 둔다. 초급 정규반(BOOKING_URLS.regular)은 쓰지 않는다.
  */
 
 export const metadata: Metadata = {
@@ -137,11 +144,22 @@ export default async function OnedayPage({
             </p>
 
             <div className="od-hero-actions">
-              <a href="#apply" className="od-btn od-btn--gold">
-                신청서 쓰기
+              {/* 2026-12-23: 주 신청 버튼 → 네이버 원데이 예약(8200234) N페이 선결제 30,000원.
+                  클릭하면 conversion-tracker 가 InitiateCheckout(GA4·Meta)을 자동으로 보낸다. */}
+              <a
+                href={BOOKING_URLS.oneday}
+                className="od-btn od-btn--gold"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                네이버로 원데이 바로 예약·결제
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
                   <path d="M4 12h15M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
+              </a>
+              {/* 계좌입금을 원하시는 분용 작은 보조 링크 — 기존 신청서(#apply)로 이어진다. */}
+              <a href="#apply" className="od-hero-alt">
+                계좌입금·간편 신청하기
               </a>
               {/* 2026-12-17 원장님 지시: 히어로 보조 버튼을 첫 수업 안내서 → 네이버 지도.
                   오시는 길 카드와 같은 NAVER_PLACE_URL(플레이스 20526245)을 새 탭으로 연다. */}
