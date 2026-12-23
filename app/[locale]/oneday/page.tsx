@@ -130,11 +130,11 @@ export default async function OnedayPage({
             </p>
 
             <h1 className="od-title">
-              어떤 반부터
+              탱고, 나에게 맞는
               <br />
-              시작할지,
+              취미일지
               <br />
-              <em>30초면</em> 정해집니다.
+              <em>1일 체험해보기</em>
             </h1>
 
             <p className="od-sub">
