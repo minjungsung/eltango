@@ -10,6 +10,10 @@
 export type BeginnerClass = {
   /** API 검증용 키 — 화면·시트에는 이름과 시간으로만 보인다. */
   id: string;
+  /** 외부(danceinfo.net 등)에서 반별로 바로 링크하는 앵커 id — #sun-1700 · #wed-1900 · #wed-1130 · #mon-1130 */
+  anchor: string;
+  /** 2027년 1월 개강 3040 / 5060 트랙 태그 */
+  track: "3040 추천" | "5060 추천";
   day: string;
   name: string;
   time: string;
@@ -22,6 +26,8 @@ export type BeginnerClass = {
 export const CLASSES: BeginnerClass[] = [
   {
     id: "sun",
+    anchor: "sun-1700",
+    track: "3040 추천",
     day: "일",
     name: "주말반 · Lv.1",
     time: "17:00 – 18:30",
@@ -32,6 +38,8 @@ export const CLASSES: BeginnerClass[] = [
   },
   {
     id: "wed-eve",
+    anchor: "wed-1900",
+    track: "3040 추천",
     day: "수",
     name: "평일 저녁반 · Lv.1",
     time: "19:00 – 20:30",
@@ -42,6 +50,8 @@ export const CLASSES: BeginnerClass[] = [
   },
   {
     id: "wed-day",
+    anchor: "wed-1130",
+    track: "5060 추천",
     day: "수",
     name: "수요일 낮반 · Lv.1",
     time: "11:30 – 12:30",
@@ -52,6 +62,8 @@ export const CLASSES: BeginnerClass[] = [
   },
   {
     id: "mon",
+    anchor: "mon-1130",
+    track: "5060 추천",
     day: "월",
     name: "낮반 · 웰니스 Lv.1",
     time: "11:30 – 12:20",
