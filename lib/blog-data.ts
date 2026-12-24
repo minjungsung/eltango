@@ -19,6 +19,46 @@ export interface BlogPost {
 /** 슬러그·발행일·CTA·관련 글. 본문은 messages/{locale}.json 의 blog.posts[slug] 에 있습니다. */
 const blogPostSeeds = [
   {
+    slug: "seoul-tango-academy-criteria-2027-01",
+    date: "2026-12-25",
+    cta: "form",
+    related: [
+      "tango-academy-vs-club-choice",
+      "seoul-tango-beginner-where-to-start",
+      "tango-first-class-4050-three-checks",
+    ],
+  },
+  {
+    slug: "jigumabul-tango-basic-step-seoul-2027",
+    date: "2026-12-25",
+    cta: "form",
+    related: [
+      "gangnam-tango-oneday-30000-90-minutes",
+      "no-rhythm-beginner-tango-walking-first-90",
+      "seoul-tango-beginner-where-to-start",
+    ],
+  },
+  {
+    slug: "2027-new-year-bucket-list-tango-oneday-90min",
+    date: "2026-12-25",
+    cta: "form",
+    related: [
+      "gangnam-tango-oneday-30000-90-minutes",
+      "oneday-30000-register-refund-real-cost",
+      "tango-first-class-4050-three-checks",
+    ],
+  },
+  {
+    slug: "men-solo-tango-winter-indoor-hobby-2027",
+    date: "2026-12-25",
+    cta: "form",
+    related: [
+      "male-leader-tango-guide-4050",
+      "tango-alone-partner-not-needed",
+      "tango-beginner-alone-guide",
+    ],
+  },
+  {
     slug: "tango-first-class-4050-three-checks",
     date: "2026-12-15",
     cta: "form",
