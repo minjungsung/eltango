@@ -6,6 +6,19 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-25 — /blog 2027년 1월 핵심 4편 + /oneday 수업 길이·무료 재수강 패치
+
+**Shipped (PR 대기):** 2027년 1월 개강에 맞춘 `/blog` 핵심 4편을 ko/en 으로 추가하고 `/oneday` 오류를 고쳤다. `blogPosts` 39 → 43편.
+
+- **4편** — ① `seoul-tango-academy-criteria-2027-01` 「서울 탱고학원 추천, 처음 배우는 분이 고르는 법 (2027년 1월 기준)」 ② `jigumabul-tango-basic-step-seoul-2027` 「지구마불 세계여행4 빠니보틀·강소라 탱고 베이직스텝, 서울에서 배우려면 어디서?」 ③ `2027-new-year-bucket-list-tango-oneday-90min` 「새해 목표 버킷리스트, 탱고 원데이 체험 90분으로 시작」 ④ `men-solo-tango-winter-indoor-hobby-2027` 「남자 혼자 탱고학원 가도 되나? 겨울 실내 취미 추천」.
+- **각색** — 티스토리 발행본과 문장·표·FAQ 구성을 다르게 썼다. 질문형 H2 4~6개, 표 1~2개, FAQ 5문항, 마무리 인용구, 끝 CTA `https://eltango.vercel.app/beginner?source=blog-<slug>`·`/oneday?source=blog-<slug>`.
+- **고정값(2027년 1월 기준)** — 2002년 시작 25년차 · 2009년 개원 18년 · 누적 1만 명 · 2023 로마 FARABUTE 부부 챔피언 · 원데이 30,000원(땅게라 35,000원) · 4주 100,000원 · 당일+리뷰 최저 80,000원 · 등록 후 1년간 초급 무료 재수강(정원 내 사전 신청 시) · 네 반 · 안심번호 0507-1404-9899. 타 상호 실명·`전액 차감`·`70,000`·`평생`·개인레슨 가격·마감 표현·개인번호 0건.
+- **부속** — OG 카드 4장(1200×630) + `lib/og-images.ts` 등록, sitemap·rss·llms 자동, 관련 글 3개씩.
+- **/oneday** — `lib/oneday.ts` 월 웰니스 낮반 11:30–12:20(50분)·시니어 월 50분, 수 낮반·시니어 11:30–12:30(60분); `page.tsx`·`oneday-form.tsx`에 `등록 후 1년간 초급 무료 재수강 (정원 내 사전 신청 시)` 추가·메타 설명 갱신.
+- **검증** — `tsc --noEmit`·`eslint`(변경 파일)·`next build --webpack` 통과, 로컬 `next start` 5개 라우트 200 + sitemap 8줄 + 프리렌더 HTML 에서 FAQPage·OG·source 링크 확인.
+
+---
+
 ## 2026-12-15 — /blog 대형 키워드 AEO 칼럼 3편 (탱고 배우기 · 직장인 취미 · 50대 유산소)
 
 **Shipped (PR 대기):** 신규 수강생 유입 1단계로 대형 키워드 타깃 칼럼 3편을 ko/en 동시 작성했다. `blogPosts` 36 → 39편.
