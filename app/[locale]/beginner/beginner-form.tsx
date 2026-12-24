@@ -19,14 +19,29 @@ import { CLASSES, type BeginnerClass } from "./classes";
  * · 제출 → POST /api/beginner → Apps Script → 수강신청 시트.
  * · 접수되면 완료 화면 + 입금 계좌 카드(계좌번호 복사)를 보여 준다.
  * · 전화 유도(tel: 링크) 없음. 안심번호는 글자로만 둔다.
+ * · 2026-12-25 Phase 1: 반 카드에 3040 / 5060 트랙 태그와 반별 앵커 id
+ *   (#sun-1700 · #wed-1900 · #wed-1130 · #mon-1130), 선택 항목 `어디서 알게 됐나요?`
+ *   유입경로(channel) 추가. channel 은 메모에만 `유입: ...` 로 붙고 기존 source 태그·
+ *   payload 필드(classId·name·phone·gender·memo·source·consent)는 그대로 둔다.
  */
 
 const GUIDE = "/guide?source=beginner";
 const SAFETY_NUMBER = "0507-1404-9899";
 const GENDERS = ["여성", "남성"] as const;
 
+/** 유입경로 선택지 — /oneday(lib/oneday.ts)와 같은 문구, app/api/beginner/route.ts 허용 목록과 한 쌍. */
+const CHANNELS = [
+  "네이버 검색·블로그",
+  "인스타·스레드",
+  "유튜브",
+  "당근",
+  "지인 소개",
+  "ChatGPT·AI 추천",
+  "기타",
+] as const;
+
 const CONSENT_HELP =
-  "수집 항목: 성함·연락처·성별·신청 반 · 이용 목적: 신청 접수와 안내 연락 · 보유 기간: 상담 종료 후 3개월 이내 파기";
+  "수집 항목: 성함·연락처·성별·신청 반·유입경로 · 이용 목적: 신청 접수와 안내 연락 · 보유 기간: 상담 종료 후 3개월 이내 파기";
 
 /** https 가 아니거나 클립보드 권한이 막힌 브라우저를 위한 예비 복사. */
 function copyFallback(text: string): boolean {
@@ -60,6 +75,7 @@ export function BeginnerApplySection() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [gender, setGender] = useState<(typeof GENDERS)[number] | "">("");
+  const [channel, setChannel] = useState("");
   const [note, setNote] = useState("");
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
@@ -149,6 +165,7 @@ export function BeginnerApplySection() {
           name: name.trim(),
           phone: phone.trim(),
           gender,
+          channel,
           memo: note.trim(),
           source: src,
           consent,
@@ -302,7 +319,11 @@ export function BeginnerApplySection() {
             </legend>
             <div className="bn-picks">
               {CLASSES.map((c) => (
-                <label key={c.id} className={`bn-pick ${picked === c.id ? "is-on" : ""}`}>
+                <label
+                  key={c.id}
+                  id={c.anchor}
+                  className={`bn-pick ${picked === c.id ? "is-on" : ""}`}
+                >
                   <input
                     type="radio"
                     name="classId"
@@ -313,12 +334,13 @@ export function BeginnerApplySection() {
                       clearError("classId");
                     }}
                     className="bn-sr"
-                    aria-label={`${c.day}요일 ${c.time} ${c.name} ${c.minutes} ${c.first} 4주 100,000원`}
+                    aria-label={`${c.track} ${c.day}요일 ${c.time} ${c.name} ${c.minutes} ${c.first} 4주 100,000원`}
                   />
                   <span className="bn-pick-top">
                     <span className="bn-pick-day" aria-hidden>
                       {c.day}
                     </span>
+                    <span className="bn-pick-track">{c.track}</span>
                     <span className="bn-pick-open">{c.first}</span>
                     <span className="bn-pick-check" aria-hidden>
                       ✓
@@ -427,10 +449,34 @@ export function BeginnerApplySection() {
             {errors.gender && <p className="bn-error">{errors.gender}</p>}
           </fieldset>
 
-          {/* 4. 메모 (선택) */}
+          {/* 4. 유입경로 (선택) — 2026-12-25 Phase 1 */}
           <fieldset className="bn-step">
             <legend className="bn-step-legend">
               <span className="bn-step-no">4</span>
+              <span className="bn-step-title">어디서 알게 됐나요?</span>
+              <span className="bn-step-help">선택 · 안 골라도 됩니다</span>
+            </legend>
+            <div className="bn-chips bn-chips--channel">
+              {CHANNELS.map((c) => (
+                <label key={c} className={`bn-chip bn-chip--sm ${channel === c ? "is-on" : ""}`}>
+                  <input
+                    type="radio"
+                    name="channel"
+                    value={c}
+                    checked={channel === c}
+                    onChange={() => setChannel(channel === c ? "" : c)}
+                    className="bn-sr"
+                  />
+                  <span>{c}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          {/* 5. 메모 (선택) */}
+          <fieldset className="bn-step">
+            <legend className="bn-step-legend">
+              <span className="bn-step-no">5</span>
               <span className="bn-step-title">메모</span>
               <span className="bn-step-help">선택 · 안 쓰셔도 됩니다</span>
             </legend>

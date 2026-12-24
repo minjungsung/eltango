@@ -40,6 +40,12 @@ import "./beginner.css";
  * 2023 로마 FARABUTE 부부 챔피언(피쉬·태봉) · 정규 4주 100,000원 ·
  * 주차는 건물 옆 언구비공영주차장(1시간 1,800원).
  * 리뷰는 네이버 플레이스(20526245) 방문자 리뷰 원문만 옮겼다(지어낸 후기 없음).
+ *
+ * 2026-12-25 Phase 1 패치(원장님 확정 기준):
+ * · 히어로에 `당일+리뷰 할인 최저 80,000원` · `등록 후 1년간 초급 무료 재수강(정원 내 사전 신청 시)` 노출.
+ * · `서울 강남`을 title·description·히어로 배지·서브카피에 반영(H1 감성 문장은 그대로).
+ * · 4개 반 카드에 3040 / 5060 트랙 태그와 반별 앵커(#sun-1700 · #wed-1900 · #wed-1130 · #mon-1130).
+ * · 자주 묻는 질문(FAQ) 섹션 추가. 유입경로 필드는 beginner-form.tsx.
  */
 
 const GUIDE = "/guide?source=beginner";
@@ -48,16 +54,17 @@ const NAVER_REVIEWS = `${NAVER_PLACE_URL}/review/visitor`;
 const SAFETY_NUMBER = "0507-1404-9899";
 const HERO_PHOTO = "/images/warmwhite/hero-hall.jpg";
 
+const PAGE_TITLE = "서울 강남 탱고 초급반 4주 신청 — 월·수·일 | 엘땅고 강남본점";
 const PAGE_DESCRIPTION =
-  "탱고가 처음이어도 걷기부터. 주 1회·4주 정규 초급반 100,000원. 일 17:00 주말반(90분) · 수 19:00 저녁반(90분) · 수 11:30 낮반(60분) · 월 11:30 낮반(50분), 서초구 주흥길 12 2층.";
+  "서울 강남·신논현역 4분, 탱고가 처음이어도 걷기부터. 주 1회·4주 정규 초급반 100,000원 · 당일+리뷰 할인 최저 80,000원 · 등록 후 1년간 초급 무료 재수강(정원 내 사전 신청 시). 3040 일 17:00·수 19:00 / 5060 수 11:30·월 11:30, 서초구 주흥길 12 2층.";
 
 export const metadata: Metadata = {
-  title: "정규 초급반 4주 신청 — 월·수·일 | 엘땅고 강남본점",
+  title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   // 루트 레이아웃의 공유 OG·트위터 문구에는 원데이 안내가 들어 있어,
   // 이 화면의 메타에는 정규 초급반 문구만 따로 둔다.
   openGraph: {
-    title: "정규 초급반 4주 신청 — 월·수·일 | 엘땅고 강남본점",
+    title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     type: "website",
     locale: "ko_KR",
@@ -72,16 +79,21 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "정규 초급반 4주 신청 — 월·수·일 | 엘땅고 강남본점",
+    title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     images: ["/images/warmwhite/og-cover.jpg"],
   },
   keywords: [
-
+    "서울 탱고학원",
+    "서울 탱고학원 추천",
+    "강남 탱고",
     "강남 탱고학원",
+    "신논현 탱고",
     "탱고 초급반",
     "탱고 정규반",
     "4주 초급반",
+    "3040 탱고",
+    "5060 탱고",
     "혼자 배우는 탱고",
     "서초 탱고",
     "엘땅고",
@@ -143,6 +155,25 @@ const OBJECTIONS = [
   },
 ];
 
+/** 자주 묻는 질문 — 2026-12-25 Phase 1 (무료 재수강 · 할인 · 3040/5060 트랙). */
+const FAQS = [
+  {
+    q: "등록 후에도 초급반을 다시 들을 수 있나요?",
+    a: "네. 정규 초급반(Lv.1)에 등록하시면 등록 후 1년간 초급반을 무료로 재수강하실 수 있습니다. 정원 내 사전 신청 시 가능합니다.",
+    tail: "등록 후 1년간 초급 무료 재수강 · 정원 내 사전 신청 시",
+  },
+  {
+    q: "수강료 할인은 어떻게 받나요?",
+    a: "정규 초급반 4주는 100,000원입니다. 원데이 체험 후 당일 등록하시면 1만 원 할인된 90,000원, 리뷰를 남기시면 1만 원을 더 할인해 최저 80,000원입니다.",
+    tail: "당일 등록 1만 원 + 리뷰 1만 원 = 최저 80,000원",
+  },
+  {
+    q: "3040 트랙과 5060 트랙은 무엇이 다른가요?",
+    a: "둘 다 같은 Lv.1 초급반이고 4주 과정도 같습니다. 3040 트랙은 일 17:00·수 19:00(90분), 5060 트랙은 수 11:30(60분)·월 11:30(50분, 웰니스 Lv.1)입니다.",
+    tail: "편한 시간과 연령대에 맞춰 고르시면 됩니다",
+  },
+];
+
 export default async function BeginnerPage({
   params,
 }: {
@@ -173,7 +204,7 @@ export default async function BeginnerPage({
       <section className="bn-hero">
         <div className="bn-wrap">
           <p className="bn-eyebrow">
-            <span aria-hidden>✦</span> EL TANGO · 정규 초급반 Lv.1 · 월·수·일
+            <span aria-hidden>✦</span> 서울 강남 · 정규 초급반 Lv.1 · 월·수·일
           </p>
 
           <h1 className="bn-title">
@@ -185,7 +216,9 @@ export default async function BeginnerPage({
           </h1>
 
           <p className="bn-sub">
-            매주 한 번, 같은 반 사람들과 걷기부터 한 곡까지 순서대로 갑니다.
+            서울 강남 · 신논현역 1번 출구 도보 4분.
+            <br className="bn-br" /> 매주 한 번, 같은 반 사람들과 걷기부터 한 곡까지 순서대로
+            갑니다.
             <br className="bn-br" /> 월·수·일 네 반 중에 편한 날을 고르시면 됩니다.
           </p>
 
@@ -226,6 +259,21 @@ export default async function BeginnerPage({
               <small>일&nbsp;주말 · 수&nbsp;저녁 · 수&nbsp;낮 · 월&nbsp;낮</small>
             </div>
           </dl>
+
+          <ul className="bn-perks" aria-label="등록 혜택">
+            <li className="bn-perk">
+              <span className="bn-perk-kicker">할인</span>
+              <strong className="bn-perk-main">당일+리뷰 할인 최저 80,000원</strong>
+              <span className="bn-perk-sub">
+                원데이 후 당일 등록 1만 원 · 리뷰 남기면 1만 원 추가 할인
+              </span>
+            </li>
+            <li className="bn-perk">
+              <span className="bn-perk-kicker">재수강</span>
+              <strong className="bn-perk-main">등록 후 1년간 초급 무료 재수강</strong>
+              <span className="bn-perk-sub">정원 내 사전 신청 시</span>
+            </li>
+          </ul>
 
           <p className="bn-micro">
             2002년 시작 <b>24년차</b> · 2009년 개원 <b>17년</b> · 누적 <b>1만 명</b> · 2023 로마
@@ -347,6 +395,36 @@ export default async function BeginnerPage({
           <a className="bn-more" href={NAVER_REVIEWS} target="_blank" rel="noopener noreferrer">
             네이버 방문자 리뷰 더 보기 <span aria-hidden>↗</span>
           </a>
+        </div>
+      </section>
+
+      {/* ─────────── 자주 묻는 질문 (2026-12-25 Phase 1) ─────────── */}
+      <section className="bn-sec bn-sec--paper" id="faq" aria-labelledby="bn-faq-title">
+        <div className="bn-wrap">
+          <p className="bn-label">FAQ</p>
+          <h2 className="bn-h2" id="bn-faq-title">
+            등록하기 전에,
+            <br />
+            자주 묻는 질문.
+          </h2>
+          <p className="bn-lead">
+            재수강·할인·트랙에 대해 가장 많이 묻는 세 가지입니다.
+          </p>
+
+          <ul className="bn-obj">
+            {FAQS.map((f, i) => (
+              <li key={f.q}>
+                <span className="bn-obj-no" aria-hidden>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="bn-obj-body">
+                  <h3>{f.q}</h3>
+                  <p>{f.a}</p>
+                  <p className="bn-obj-tail">{f.tail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

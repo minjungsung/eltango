@@ -14,6 +14,10 @@ export const dynamic = "force-dynamic";
  * 반 id 목록은 app/[locale]/beginner/classes.ts 와 같은 순서·같은 키다
  * (일 → 수 저녁 → 수 낮 → 월, 2026-12-22 원장님 "순서 거꾸로").
  * 검증을 통과하지 못한 요청은 Apps Script 를 부르지 않으므로 시트에 테스트 행이 남지 않는다.
+ *
+ * 2026-12-25 Phase 1: 신청서의 선택 항목 `어디서 알게 됐나요?(channel)` 를 나머지 항목과 같이
+ * 메모 한 칸에 `유입: ...` 로 합쳐 보낸다(시트 열 구조·Apps Script 전달 필드는 그대로).
+ * channel 은 허용 목록(아래 CHANNELS)에 있는 값만 받고, 잘못된 값은 400 INVALID_CHANNEL.
  */
 
 type BeginnerPayload = {
@@ -21,6 +25,7 @@ type BeginnerPayload = {
   name?: string;
   phone?: string;
   gender?: string;
+  channel?: string;
   memo?: string;
   source?: string;
   consent?: boolean;
@@ -35,6 +40,17 @@ const CLASS_LABELS: Record<string, string> = {
 };
 
 const GENDERS = ["여성", "남성"];
+
+/** 유입경로 허용 목록 — beginner-form.tsx · lib/oneday.ts 와 같은 문구. */
+const CHANNELS = [
+  "네이버 검색·블로그",
+  "인스타·스레드",
+  "유튜브",
+  "당근",
+  "지인 소개",
+  "ChatGPT·AI 추천",
+  "기타",
+];
 
 /** 유입 태그는 채널이 늘어도 막히지 않도록 형식만 검사한다(소문자 영숫자·하이픈·밑줄, 64자 — `blog-<slug>` 포함). */
 const SOURCE_PATTERN = /^[a-z0-9_-]{1,64}$/;
@@ -69,6 +85,7 @@ export async function POST(request: Request) {
   const name = (body.name ?? "").trim().slice(0, 50);
   const phone = sanitizePhone(body.phone ?? "");
   const gender = (body.gender ?? "").trim();
+  const channel = (body.channel ?? "").trim();
   const note = (body.memo ?? "").trim().slice(0, 300);
   const classId = (body.classId ?? "").trim();
   const src = normalizeSource(body.source ?? "");
@@ -86,6 +103,9 @@ export async function POST(request: Request) {
   if (!GENDERS.includes(gender)) {
     return NextResponse.json({ ok: false, error: "INVALID_GENDER" }, { status: 400 });
   }
+  if (channel && !CHANNELS.includes(channel)) {
+    return NextResponse.json({ ok: false, error: "INVALID_CHANNEL" }, { status: 400 });
+  }
   if (!consent) {
     return NextResponse.json({ ok: false, error: "CONSENT_REQUIRED" }, { status: 400 });
   }
@@ -93,6 +113,7 @@ export async function POST(request: Request) {
   const memo = [
     `수업: ${CLASS_LABELS[classId]}`,
     `성별: ${gender}`,
+    `유입: ${channel || "미선택"}`,
     note ? `메모: ${note}` : "",
   ]
     .filter(Boolean)

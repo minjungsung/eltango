@@ -398,6 +398,52 @@ html:has(.bn) {
   font-weight: 600;
 }
 
+/* ───────── 히어로 혜택 두 줄 (2026-12-25 Phase 1) ─────────
+   `당일+리뷰 할인 최저 80,000원` · `등록 후 1년간 초급 무료 재수강` */
+
+.bn-perks {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.bn-perk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 9px;
+  padding: 12px 14px;
+  border: 1px solid rgba(200, 150, 63, 0.42);
+  border-left: 3px solid var(--bn-gold);
+  border-radius: 3px;
+  background: #fffdf7;
+}
+
+.bn-perk-kicker {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: rgba(200, 150, 63, 0.16);
+  color: var(--bn-gold-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.bn-perk-main {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--bn-green);
+}
+
+.bn-perk-sub {
+  flex-basis: 100%;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--bn-muted);
+}
+
 /* ───────── ③ 4주 과정 ───────── */
 
 .bn-weeks {
@@ -797,6 +843,24 @@ html:has(.bn) {
   color: #ffe9bd;
 }
 
+/* 3040 / 5060 트랙 태그 (2026-12-25 Phase 1) */
+.bn-pick-track {
+  flex: none;
+  padding: 4px 8px;
+  border: 1px solid rgba(15, 61, 49, 0.28);
+  border-radius: 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--bn-green);
+  white-space: nowrap;
+}
+
+.bn-pick.is-on .bn-pick-track {
+  border-color: rgba(253, 250, 244, 0.42);
+  color: #fdfaf4;
+}
+
 .bn-pick-check {
   display: inline-flex;
   align-items: center;
@@ -983,6 +1047,20 @@ html:has(.bn) {
 .bn-chip:has(input:focus-visible) {
   outline: 2px solid rgba(15, 61, 49, 0.55);
   outline-offset: 2px;
+}
+
+/* 유입경로 선택지 7개 — 2열 그대로, 글자는 한 단계 작게 (2026-12-25 Phase 1) */
+.bn-chips--channel {
+  max-width: 420px;
+}
+
+.bn-chip--sm {
+  height: auto;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-align: center;
 }
 
 .bn-consent {
@@ -1508,6 +1586,11 @@ html:has(.bn) {
 
   .bn-facts dd {
     font-size: 23px;
+  }
+
+  .bn-perks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .bn-weeks {
