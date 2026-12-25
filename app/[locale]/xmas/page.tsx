@@ -85,11 +85,19 @@ const eventJsonLd = {
     url: SITE_URL,
     telephone: TEL,
   },
+  // 강사: 24년차 부부원장 피쉬·태봉 (화면 「강사」와 같은 표기)
+  performer: {
+    "@type": "PerformingGroup",
+    name: "엘땅고 강남본점 부부원장 이인경(피쉬)·길태호(태봉)",
+    url: SITE_URL,
+  },
   offers: {
     "@type": "Offer",
     price: "30000",
     priceCurrency: "KRW",
     availability: "https://schema.org/InStock",
+    // 신청 페이지 공개(신청 시작)일: 2026-12-14 (PR #223)
+    validFrom: "2026-12-14T00:00:00+09:00",
     url: PAGE_URL,
     description: "1인 신청 30,000원 / 2인 동반 50,000원",
   },

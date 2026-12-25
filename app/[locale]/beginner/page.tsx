@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
-import { NAVER_PLACE_URL } from "@/lib/site";
+import { NAVER_PLACE_URL, SITE_URL } from "@/lib/site";
 import { BeginnerApplySection } from "./beginner-form";
 import "./beginner.css";
 
@@ -34,7 +34,9 @@ import "./beginner.css";
  * · 사이트 공통 헤더·하단고정바(원데이 예약·전화 상담)는 beginner.css 의
  *   `body:has(.bn)` 규칙으로 이 화면에서만 감추고, 이 페이지의 자체 헤더·하단 바를 쓴다.
  * · 기존 라우트·공유 컴포넌트는 한 줄도 건드리지 않는다. 이 폴더
- *   (page.tsx · beginner.css)만 수정한다. 검색 색인에는 올리지 않는다(noindex).
+ *   (page.tsx · beginner.css)만 수정한다.
+ *   2026-12-25: 2027년 1월 정규 초급 주 전환 랜딩이 되어 검색 색인을 허용한다
+ *   (noindex → index, canonical /beginner, sitemap·llms.txt 추가).
  *
  * 사실 기준(2026-12-22): 2002년 시작 24년차 · 2009년 개원 17년 · 누적 1만 명 ·
  * 2023 로마 FARABUTE 부부 챔피언(피쉬·태봉) · 정규 4주 100,000원 ·
@@ -53,6 +55,7 @@ const NAVER_MAP = "https://map.naver.com/p/entry/place/20526245";
 const NAVER_REVIEWS = `${NAVER_PLACE_URL}/review/visitor`;
 const SAFETY_NUMBER = "0507-1404-9899";
 const HERO_PHOTO = "/images/warmwhite/hero-hall.jpg";
+const PAGE_URL = `${SITE_URL}/beginner`;
 
 const PAGE_TITLE = "서울 강남 탱고 초급반 4주 신청 — 월·수·일 | 엘땅고 강남본점";
 const PAGE_DESCRIPTION =
@@ -63,6 +66,9 @@ export const metadata: Metadata = {
   description: PAGE_DESCRIPTION,
   // 루트 레이아웃의 공유 OG·트위터 문구에는 원데이 안내가 들어 있어,
   // 이 화면의 메타에는 정규 초급반 문구만 따로 둔다.
+  // canonical 을 지정하지 않으면 레이아웃의 홈(`/`) canonical 을 물려받아
+  // 색인을 허용한 뒤 홈의 중복 페이지로 묶이므로 반드시 이 주소로 고정한다.
+  alternates: { canonical: PAGE_URL },
   openGraph: {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
@@ -98,7 +104,7 @@ export const metadata: Metadata = {
     "서초 탱고",
     "엘땅고",
   ],
-  robots: { index: false, follow: false },
+  robots: { index: true, follow: true },
 };
 
 /** 4주 로드맵 — /guide(첫 수업 안내서)의 4주 흐름과 같은 순서. */

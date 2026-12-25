@@ -6,6 +6,18 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-25 — SEO·GEO·스키마 수정: robots.txt·llms.txt 보강 + Event JSON-LD 경고 2건 + /beginner 색인 허용
+
+**Shipped (PR 대기):** SEOExpress.ai 제안 중 무료 1·2번(robots.txt·llms.txt 점검, Search Console 이벤트 스키마 경고 2건)을 반영하고, 점검에서 찾은 `/beginner` noindex를 해제했다.
+
+- **robots.ts** — 공개 콘텐츠(/, /beginner, /oneday, /blog, /guide, /xmas) 허용 유지(차단된 검색·AI봇 0건), AI 목록에 `Claude-User` 추가, 비공개 경로 `/api`·`/review`·`/wellness-admin`·`/staff`·`/student`·`/rental`·`/guide-v6` Disallow 추가(각 화면 noindex 메타는 유지).
+- **llms.txt / llms-full.txt** — 2027년 1월 초급반 4개 반(일 17:00–18:30 90분 3040 · 수 19:00–20:30 90분 3040 · 수 11:30–12:30 60분 5060 · 월 11:30–12:20 50분 웰니스 Lv.1 5060), `등록 후 1년간 초급 무료 재수강 (정원 내 사전 신청 시)`, 핵심 랜딩 `/beginner`·`/oneday`·`/blog`(43편)·`/guide` 추가. 옛 `전액 차감`·`첫 4주 7만`·`평생`·개인번호·타 학원 실명 0건.
+- **Event JSON-LD** — `/xmas`·`/championship` 두 페이지에 `performer`(PerformingGroup, 부부원장 이인경(피쉬)·길태호(태봉))와 `offers.validFrom`(xmas 2026-12-14 · championship 2026-12-11, +09:00) 추가 → Search Console 경고 2건(offers.validFrom · performer) 해소.
+- **/beginner 색인 전환** — `robots: { index: true, follow: true }` + `alternates.canonical` `${SITE_URL}/beginner`(종전에는 레이아웃의 홈 canonical 을 상속) + `sitemap.ts` LANDING_PAGES 추가(사이트맵 100→101 URL).
+- **검증** — `tsc --noEmit`·`eslint`(변경 7파일 0 errors)·`npm run build` 통과, 로컬 `next start`에서 GPTBot UA로 공개 경로 200·robots.txt·llms.txt·llms-full.txt·sitemap 확인, 프리렌더 HTML에서 Event JSON-LD `performer`·`validFrom`과 `/beginner` 메타 확인.
+
+---
+
 ## 2026-12-25 — /blog 2027년 1월 핵심 4편 + /oneday 수업 길이·무료 재수강 패치
 
 **Shipped (PR 대기):** 2027년 1월 개강에 맞춘 `/blog` 핵심 4편을 ko/en 으로 추가하고 `/oneday` 오류를 고쳤다. `blogPosts` 39 → 43편.
