@@ -328,11 +328,11 @@ export function WarmWhiteHome() {
               >
                 네이버 예약
               </a>
-              으로도 확인하실 수 있습니다. 수요일 11:30은{" "}
+              으로도 확인하실 수 있습니다. 수요일 11:30은 수요일 낮반 Lv.1(60분)과{" "}
               <a href="#senior" style={{ color: "var(--ww-point)", borderBottom: "1px solid #c9d3cd" }}>
                 시니어 탱고 전문가 과정
               </a>
-              으로 진행합니다.
+              이 A·B홀 병행 운영(홀 배정은 상황에 따라)으로 진행됩니다.
             </p>
           </div>
 
@@ -434,6 +434,7 @@ export function WarmWhiteHome() {
             </p>
             <ul>
               <li>매주 수요일 11:30, 60분 수업 · 6개월 과정</li>
+              <li>수요일 낮반 Lv.1(60분)과 A·B홀 병행 운영(홀 배정은 상황에 따라)</li>
               <li>크루즈 인텐시브 — 2027 선상 파티에서 추는 한 곡을 완성합니다</li>
               <li>기초 워킹 · 우아한 포즈 · 파티 에티켓까지 순서대로</li>
               <li>50·60대 환영 · 운동화로 시작해도 괜찮습니다</li>
@@ -467,7 +468,7 @@ export function WarmWhiteHome() {
             </div>
             <div className="ww-senior-row">
               <div className="k">시간</div>
-              <div className="v">매주 수요일 11:30 – 12:30</div>
+              <div className="v">매주 수요일 11:30 – 12:30 · A·B홀 병행 운영(홀 배정은 상황에 따라)</div>
             </div>
             <div className="ww-senior-row">
               <div className="k">기간·수강료</div>
