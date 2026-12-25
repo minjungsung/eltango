@@ -6,6 +6,20 @@ Note: historical commit messages were mostly Korean shorthand (`temp`, `폰`, `�
 
 ---
 
+## 2026-12-25 — 수 11:30–12:30 A·B홀 병행 운영 표기 (시니어 탱고 전문가 과정 ↔ 수요일 낮반 Lv.1)
+
+**Shipped (PR 대기):** 원장님 확정(`"병행 a홀 b홀"`, `"상황에따라"`)에 따라 `수 11:30–12:30`에 함께 열리는 시니어 탱고 전문가 과정(6개월)과 수요일 낮반 Lv.1(60분)을 특정 홀에 고정하지 않고 `A·B홀 병행 운영(홀 배정은 상황에 따라)`으로 표기했다.
+
+- **lib/school-info.ts** — `hours`에 `수요일 낮반 Lv.1 (60분)` 추가, 두 반 label에 병행 표기, `hoursText` 한 줄과 시니어 과정 offer description에 병행 문장 추가.
+- **lib/timetable.ts** — 수요일 11:30에 `수요일 낮반 Lv.1` 항목 추가, 두 항목 note에 상호 병행 표기.
+- **app/llms.txt/route.ts · app/llms-full.txt/route.ts** — `수 11:30–12:30 병행 안내` 불릿 추가, llms-full 시니어 과정 FAQ 답변에 병행 문장 추가.
+- **components/warmwhite-home.tsx** — 홈 시간표 안내 `수요일 11:30은 시니어 탱고 전문가 과정으로 진행합니다` → 두 반 병행으로 수정, 시니어 카드 목록·시간 행에 병행 표기.
+- **app/[locale]/beginner/classes.ts · beginner-form.tsx** — 수요일 낮반 신청 안내 문구에 병행 문장 추가.
+- **무변경** — 가격·시간·개강일·다른 반 정보·기존 두 반 이름. `public/intro.html`·`public/columns/gangnam-tango-first-month-cost.html`·블로그 글 일부의 `수 11:30=시니어 과정` 단독 표기는 이번 범위 밖.
+- **검증** — `tsc --noEmit`·`eslint`(변경 7파일 0 errors)·`npm run build` 통과, 프리렌더 HTML·`llms.txt`·`llms-full.txt`에서 병행 문구 확인.
+
+---
+
 ## 2026-12-25 — SEO·GEO·스키마 수정: robots.txt·llms.txt 보강 + Event JSON-LD 경고 2건 + /beginner 색인 허용
 
 **Shipped (PR 대기):** SEOExpress.ai 제안 중 무료 1·2번(robots.txt·llms.txt 점검, Search Console 이벤트 스키마 경고 2건)을 반영하고, 점검에서 찾은 `/beginner` noindex를 해제했다.
