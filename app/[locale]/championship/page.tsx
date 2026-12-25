@@ -80,6 +80,12 @@ const eventJsonLd = {
     name: "엘땅고",
     url: SITE_URL,
   },
+  // 진행·심사: 엘땅고 강남본점 부부원장 피쉬·태봉 (화면 「심사위원」에 포함)
+  performer: {
+    "@type": "PerformingGroup",
+    name: "엘땅고 강남본점 부부원장 이인경(피쉬)·길태호(태봉)",
+    url: SITE_URL,
+  },
   offers: {
     "@type": "Offer",
     price: "25000",
@@ -87,6 +93,8 @@ const eventJsonLd = {
     availability: "https://schema.org/InStock",
     url: PAGE_URL,
     description: "1인 1부문 25,000원 / 2부문 40,000원",
+    // 신청 페이지 공개(신청 시작)일: 2026-12-11 (PR #214)
+    validFrom: "2026-12-11T00:00:00+09:00",
     // 신청 마감: 2026년 12월 24일(목) 자정(24:00) 입금 완료 기준.
     validThrough: "2026-12-25T00:00:00+09:00",
   },
