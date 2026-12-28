@@ -309,11 +309,41 @@ html:has(.bn) {
   color: #3f3c36;
 }
 
+/* 히어로 공감 3줄 — 처음 오는 사람이 본인 상황을 바로 알아보는 한 줄씩 (2026-12-28 가치 중심 재배치).
+   히어로에 몰려 있던 가격·할인·스펙 요약을 걷어낸 자리다. */
+.bn-empathy {
+  display: grid;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.bn-empathy li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #2f2c27;
+}
+
+.bn-empathy li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.42em;
+  width: 11px;
+  height: 6px;
+  border-left: 1.8px solid var(--bn-gold);
+  border-bottom: 1.8px solid var(--bn-gold);
+  transform: rotate(-45deg);
+}
+
 .bn-cta {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 24px;
+  margin-top: 22px;
 }
 
 .bn-cta .bn-btn {
@@ -346,60 +376,58 @@ html:has(.bn) {
   letter-spacing: -0.01em;
 }
 
-.bn-facts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 22px;
-  border-top: 1px solid var(--bn-line);
-  border-bottom: 1px solid var(--bn-line);
+/* ───────── 신청서 안 수강료·혜택 (2026-12-28 가치 중심 재배치) ─────────
+   히어로에서 옮긴 정규 4주 100,000원 · 할인 · 1년 무료 재수강.
+   `편한 날을 고르시면 됩니다.` 섹션의 반 카드 4장 바로 위에 둔다. */
+
+.bn-tuition {
+  margin-top: 16px;
+  padding: 14px 14px 12px;
+  border: 1px solid rgba(200, 150, 63, 0.36);
+  border-radius: 3px;
+  background: #fffaf0;
 }
 
-.bn-facts > div {
-  padding: 16px 8px 16px 0;
-  min-width: 0;
+.bn-tuition-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 9px;
 }
 
-.bn-facts > div + div {
-  padding-left: 12px;
-  border-left: 1px solid var(--bn-line);
+.bn-tuition-kicker {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: rgba(200, 150, 63, 0.16);
+  color: var(--bn-gold-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
-.bn-facts dt {
-  font-size: 11.5px;
-  color: var(--bn-muted);
-}
-
-.bn-facts dd {
-  margin-top: 5px;
-  font-size: clamp(15px, 4.4vw, 19px);
+.bn-tuition-main {
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--bn-green);
-  white-space: nowrap;
 }
 
-.bn-facts small {
-  display: block;
-  margin-top: 4px;
-  font-size: 10.5px;
-  line-height: 1.45;
-  color: #8d877a;
-}
-
-.bn-micro {
-  margin-top: 16px;
+.bn-tuition-sub {
+  flex-basis: 100%;
   font-size: 11.5px;
-  line-height: 1.8;
-  color: #8d877a;
+  line-height: 1.5;
+  color: var(--bn-muted);
 }
 
-.bn-micro b {
-  color: #57534a;
-  font-weight: 600;
+.bn-tuition .bn-perks {
+  grid-template-columns: 1fr;
+  margin-top: 10px;
 }
 
-/* ───────── 히어로 혜택 두 줄 (2026-12-25 Phase 1) ─────────
-   `당일+리뷰 할인 최저 80,000원` · `등록 후 1년간 초급 무료 재수강` */
+.bn-tuition .bn-perk {
+  padding: 11px 12px;
+}
 
 .bn-perks {
   display: grid;
@@ -1576,16 +1604,25 @@ html:has(.bn) {
     aspect-ratio: 16 / 9;
   }
 
-  .bn-facts > div {
-    padding: 20px 0;
+  .bn-empathy {
+    gap: 10px;
+    margin-top: 24px;
   }
 
-  .bn-facts > div + div {
-    padding-left: 28px;
+  .bn-empathy li {
+    font-size: 15.5px;
   }
 
-  .bn-facts dd {
-    font-size: 23px;
+  .bn-tuition {
+    padding: 18px 20px 16px;
+  }
+
+  .bn-tuition-main {
+    font-size: 21px;
+  }
+
+  .bn-tuition .bn-perk-main {
+    font-size: 15.5px;
   }
 
   .bn-perks {

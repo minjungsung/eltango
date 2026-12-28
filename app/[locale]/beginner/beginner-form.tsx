@@ -23,6 +23,8 @@ import { CLASSES, type BeginnerClass } from "./classes";
  *   (#sun-1700 · #wed-1900 · #wed-1130 · #mon-1130), 선택 항목 `어디서 알게 됐나요?`
  *   유입경로(channel) 추가. channel 은 메모에만 `유입: ...` 로 붙고 기존 source 태그·
  *   payload 필드(classId·name·phone·gender·memo·source·consent)는 그대로 둔다.
+ * · 2026-12-28 가치 중심 재배치: 히어로에 있던 정규 4주 100,000원 · 할인 · 1년 무료
+ *   재수강 혜택을 이 신청 섹션의 반 카드 4장 바로 위(`.bn-tuition`)로 옮겼다.
  */
 
 const GUIDE = "/guide?source=beginner";
@@ -307,6 +309,30 @@ export function BeginnerApplySection() {
               50분입니다. 수 11:30–12:30 수요일 낮반은 시니어 탱고 전문가 과정과 A·B홀 병행 운영(홀
               배정은 상황에 따라)으로 진행합니다. 확인하고 연락드립니다.
             </p>
+          </div>
+
+          {/* 정규 4주 수강료 · 할인 · 1년 무료 재수강 — 2026-12-28 가치 중심 재배치로 히어로에서 이동 */}
+          <div className="bn-tuition" aria-label="정규 4주 수강료와 등록 혜택">
+            <p className="bn-tuition-base">
+              <span className="bn-tuition-kicker">수강료</span>
+              <strong className="bn-tuition-main">정규 4주 100,000원</strong>
+              <span className="bn-tuition-sub">주 1회 · 교재비·입회비 없음</span>
+            </p>
+            <ul className="bn-perks">
+              <li className="bn-perk">
+                <span className="bn-perk-kicker">할인</span>
+                <strong className="bn-perk-main">
+                  원데이 후 당일 등록 1만 원 할인(90,000원) · 리뷰 작성 시 1만 원 추가 할인(최저
+                  80,000원)
+                </strong>
+              </li>
+              <li className="bn-perk">
+                <span className="bn-perk-kicker">재수강</span>
+                <strong className="bn-perk-main">
+                  등록 후 1년간 초급 무료 재수강 (정원 내 사전 신청 시)
+                </strong>
+              </li>
+            </ul>
           </div>
 
           {/* 1. 신청 반 — 네 반 카드(표시 순서는 일 → 수 저녁 → 수 낮 → 월) */}

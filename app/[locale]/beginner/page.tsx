@@ -16,8 +16,8 @@ import "./beginner.css";
  *
  * · /oneday(원데이 체험·30초 신청·밤 바탕)와 겹치지 않게, 원데이 문구·링크·
  *   가격(30,000원 / 첫 4주 70,000원)을 이 화면에서 모두 걷어냈다.
- * · 4주 로드맵 → 시작 전 세 가지 → 실제 네이버 리뷰 → 반 선택·수강료·인라인 신청서
- *   (#apply, beginner-form.tsx) → 원장 → 오시는 길.
+ * · 히어로(공감 3줄) → 실제 네이버 리뷰 → 4주 로드맵 → 시작 전 세 가지 → 자주 묻는 질문 →
+ *   반 선택·수강료·혜택·인라인 신청서(#apply, beginner-form.tsx) → 원장 → 오시는 길.
  * · 따로 있던 `월·수·일 네 반` 카드 섹션과 `TIME TABLE · TUITION` 시간표를 신청서
  *   안의 반 선택 카드(1단계) 하나로 합쳤다(2026-12-22 "하나로 합치기"). 네 반은
  *   이 화면 전체에서 #apply 안에 한 번만 나온다.
@@ -45,9 +45,17 @@ import "./beginner.css";
  *
  * 2026-12-25 Phase 1 패치(원장님 확정 기준):
  * · 히어로에 `당일+리뷰 할인 최저 80,000원` · `등록 후 1년간 초급 무료 재수강(정원 내 사전 신청 시)` 노출.
- * · `서울 강남`을 title·description·히어로 배지·서브카피에 반영(H1 감성 문장은 그대로).
+ * · `서울 강남`을 title·description·히어로 배지·서브카피에 반영(H1은 2026-12-28 상황 공감 문장으로 교체).
  * · 4개 반 카드에 3040 / 5060 트랙 태그와 반별 앵커(#sun-1700 · #wed-1900 · #wed-1130 · #mon-1130).
  * · 자주 묻는 질문(FAQ) 섹션 추가. 유입경로 필드는 beginner-form.tsx.
+ *
+ * 2026-12-28 가치 중심 재배치(원장님 확정):
+ * · 첫 화면 H1을 상황 공감 문장으로 바꾸고, 스펙·가격 요약(4주 100,000원·할인·무료 재수강·
+ *   24년차·1만 명)을 히어로에서 걷어냈다. 그 자리에 공감 3줄(혼자·몸치·운동화)만 둔다.
+ * · 실제 네이버 리뷰 3편을 4주 과정 바로 위로 끌어올렸다.
+ * · 정규 4주 100,000원·할인·1년 무료 재수강 혜택은 신청 섹션(`편한 날을 고르시면 됩니다.`)
+ *   안, 반 카드 4장 바로 위(beginner-form.tsx `.bn-tuition`)로 옮겼다.
+ * · 24년차·로마 챔피언·1만 명 경력은 하단 부부원장 섹션 1곳에만 둔다.
  */
 
 const GUIDE = "/guide?source=beginner";
@@ -214,11 +222,9 @@ export default async function BeginnerPage({
           </p>
 
           <h1 className="bn-title">
-            망설이던 탱고,
+            혼자 오고 몸치여도 괜찮아요.
             <br />
-            <em>오늘이 시작하기 딱 좋은 날!</em>
-            <br />
-            &apos;여인의 향기&apos; 속 주인공이 되어보세요~
+            <em>퇴근길 걷기부터 시작하는 강남 탱고</em>
           </h1>
 
           <p className="bn-sub">
@@ -227,6 +233,12 @@ export default async function BeginnerPage({
             갑니다.
             <br className="bn-br" /> 월·수·일 네 반 중에 편한 날을 고르시면 됩니다.
           </p>
+
+          <ul className="bn-empathy" aria-label="처음 오시는 분께">
+            <li>혼자 와도 서 있을 자리는 있습니다</li>
+            <li>몸치·박치여도 걷기부터 시작합니다</li>
+            <li>실내용 운동화와 편한 옷이면 충분합니다</li>
+          </ul>
 
           <div className="bn-cta">
             <a className="bn-btn bn-btn--green" href="#apply">
@@ -247,44 +259,59 @@ export default async function BeginnerPage({
             />
             <figcaption>서초구 주흥길 12, 2층 · 신논현역 1번 출구 도보 4분</figcaption>
           </figure>
+        </div>
+      </section>
 
-          <dl className="bn-facts">
-            <div>
-              <dt>정규 4주</dt>
-              <dd>100,000원</dd>
-              <small>교재비·입회비 없음</small>
-            </div>
-            <div>
-              <dt>수업</dt>
-              <dd>주 1회</dd>
-              <small>수 저녁·일 90분 · 수 낮 60분 · 월 50분</small>
-            </div>
-            <div>
-              <dt>반</dt>
-              <dd>네 반</dd>
-              <small>일&nbsp;주말 · 수&nbsp;저녁 · 수&nbsp;낮 · 월&nbsp;낮</small>
-            </div>
-          </dl>
+      {/* ─────────── 실제 네이버 방문자 리뷰 ─────────── */}
+      <section className="bn-sec bn-sec--cream" aria-labelledby="bn-rev-title">
+        <div className="bn-wrap">
+          <p className="bn-label">REAL REVIEWS · NAVER</p>
+          <h2 className="bn-h2" id="bn-rev-title">
+            먼저 다녀간 분들이
+            <br />남긴 말
+          </h2>
+          <p className="bn-lead">
+            네이버 플레이스 방문자 리뷰 가운데, 초급반을 고민하는 분께 도움이 되는 세 편만
+            그대로 옮겼습니다. 닉네임은 네이버에 공개된 그대로입니다.
+          </p>
 
-          <ul className="bn-perks" aria-label="등록 혜택">
-            <li className="bn-perk">
-              <span className="bn-perk-kicker">할인</span>
-              <strong className="bn-perk-main">당일+리뷰 할인 최저 80,000원</strong>
-              <span className="bn-perk-sub">
-                원데이 후 당일 등록 1만 원 · 리뷰 남기면 1만 원 추가 할인
-              </span>
+          <ul className="bn-rev">
+            <li>
+              <span className="bn-rev-tag">혼자 와도</span>
+              <blockquote>
+                &ldquo;친구 추천으로 혼자 엘땅고를 방문했습니다. … 초보자도 부담 없이 참여할 수
+                있었습니다. 가보니 30대부터 60대까지 20여 명이 함께 연습하고 있었고 분위기도 정말
+                좋았습니다.&rdquo;
+              </blockquote>
+              <p className="bn-rev-who">
+                <span aria-hidden>N</span> 용용블루 · 2026. 6. 28. 방문
+              </p>
             </li>
-            <li className="bn-perk">
-              <span className="bn-perk-kicker">재수강</span>
-              <strong className="bn-perk-main">등록 후 1년간 초급 무료 재수강</strong>
-              <span className="bn-perk-sub">정원 내 사전 신청 시</span>
+            <li>
+              <span className="bn-rev-tag">기초가 탄탄한 수업</span>
+              <blockquote>
+                &ldquo;이제 탱고 접한지 1달하고 반 되었는데 … 기초 수업이 탄탄하고 강사님들도 많고
+                선배님들이 많아서 1개월 짜리 초보자를 잘 끌어주셨어요.&rdquo;
+              </blockquote>
+              <p className="bn-rev-who">
+                <span aria-hidden>N</span> 필라테스애플 · 2026. 5. 16. 방문
+              </p>
+            </li>
+            <li>
+              <span className="bn-rev-tag">요일·레벨별 수업</span>
+              <blockquote>
+                &ldquo;기초부터 고급과정까지 잘 세분화 돼있어서 필요에 따라 요일/레벨별로 골라서
+                수강 할 수 있어요. 여가 취미활동으로 부담없이 다니기에 좋아요.&rdquo;
+              </blockquote>
+              <p className="bn-rev-who">
+                <span aria-hidden>N</span> 언제나6043 · 2026. 9. 13. 방문
+              </p>
             </li>
           </ul>
 
-          <p className="bn-micro">
-            2002년 시작 <b>24년차</b> · 2009년 개원 <b>17년</b> · 누적 <b>1만 명</b> · 2023 로마
-            부부 챔피언
-          </p>
+          <a className="bn-more" href={NAVER_REVIEWS} target="_blank" rel="noopener noreferrer">
+            네이버 방문자 리뷰 더 보기 <span aria-hidden>↗</span>
+          </a>
         </div>
       </section>
 
@@ -348,59 +375,6 @@ export default async function BeginnerPage({
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* ─────────── 실제 네이버 방문자 리뷰 ─────────── */}
-      <section className="bn-sec bn-sec--cream" aria-labelledby="bn-rev-title">
-        <div className="bn-wrap">
-          <p className="bn-label">REAL REVIEWS · NAVER</p>
-          <h2 className="bn-h2" id="bn-rev-title">
-            먼저 다녀간 분들이
-            <br />남긴 말
-          </h2>
-          <p className="bn-lead">
-            네이버 플레이스 방문자 리뷰 가운데, 초급반을 고민하는 분께 도움이 되는 세 편만
-            그대로 옮겼습니다. 닉네임은 네이버에 공개된 그대로입니다.
-          </p>
-
-          <ul className="bn-rev">
-            <li>
-              <span className="bn-rev-tag">혼자 와도</span>
-              <blockquote>
-                &ldquo;친구 추천으로 혼자 엘땅고를 방문했습니다. … 초보자도 부담 없이 참여할 수
-                있었습니다. 가보니 30대부터 60대까지 20여 명이 함께 연습하고 있었고 분위기도 정말
-                좋았습니다.&rdquo;
-              </blockquote>
-              <p className="bn-rev-who">
-                <span aria-hidden>N</span> 용용블루 · 2026. 6. 28. 방문
-              </p>
-            </li>
-            <li>
-              <span className="bn-rev-tag">기초가 탄탄한 수업</span>
-              <blockquote>
-                &ldquo;이제 탱고 접한지 1달하고 반 되었는데 … 기초 수업이 탄탄하고 강사님들도 많고
-                선배님들이 많아서 1개월 짜리 초보자를 잘 끌어주셨어요.&rdquo;
-              </blockquote>
-              <p className="bn-rev-who">
-                <span aria-hidden>N</span> 필라테스애플 · 2026. 5. 16. 방문
-              </p>
-            </li>
-            <li>
-              <span className="bn-rev-tag">요일·레벨별 수업</span>
-              <blockquote>
-                &ldquo;기초부터 고급과정까지 잘 세분화 돼있어서 필요에 따라 요일/레벨별로 골라서
-                수강 할 수 있어요. 여가 취미활동으로 부담없이 다니기에 좋아요.&rdquo;
-              </blockquote>
-              <p className="bn-rev-who">
-                <span aria-hidden>N</span> 언제나6043 · 2026. 9. 13. 방문
-              </p>
-            </li>
-          </ul>
-
-          <a className="bn-more" href={NAVER_REVIEWS} target="_blank" rel="noopener noreferrer">
-            네이버 방문자 리뷰 더 보기 <span aria-hidden>↗</span>
-          </a>
         </div>
       </section>
 
