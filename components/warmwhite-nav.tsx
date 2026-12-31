@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 
 const BOOK_ONEDAY = "https://m.booking.naver.com/booking/6/bizes/1663050/items/8200234";
+const BOOK_BEGINNER = "https://m.booking.naver.com/booking/6/bizes/1663050/items/7711384";
 
 const LINKS = [
   { href: "#steps", label: "처음이라면" },
@@ -45,8 +46,8 @@ export function WarmWhiteNav() {
         </nav>
 
         <div className="ww-head-right">
-          <a className="ww-book" href={BOOK_ONEDAY} target="_blank" rel="noopener noreferrer">
-            원데이 예약 ↗
+          <a className="ww-book" href={BOOK_BEGINNER} target="_blank" rel="noopener noreferrer">
+            초급반 신청 ↗
           </a>
           <button
             type="button"
@@ -69,6 +70,9 @@ export function WarmWhiteNav() {
                 {l.label}
               </a>
             ))}
+            <a href={BOOK_BEGINNER} target="_blank" rel="noopener noreferrer">
+              초급반 신청하기 ↗
+            </a>
             <a href={BOOK_ONEDAY} target="_blank" rel="noopener noreferrer">
               원데이 예약하기 ↗
             </a>

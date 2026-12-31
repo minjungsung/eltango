@@ -40,21 +40,27 @@ const STEPS = [
   },
 ];
 
+/** 2027년 1월 개강 초급반 네 반 — 공식 반명·기간은 학원 2027년 1월 전체 시간표 기준, 순서는 /beginner 와 같이 일 → 수 저녁 → 수 낮 → 월 */
 const CLASSES: { name: string; time: string; time2?: string; for: string }[] = [
   {
-    name: "평일직장인반",
-    time: "수 19:00 – 20:30",
-    for: "12/9 개강 · 12/30까지 4주. 퇴근하고 오시는 분들이 가장 많은 반입니다.",
-  },
-  {
-    name: "주말반",
+    name: "Lv.1_초급 주말",
     time: "일 17:00 – 18:30",
-    for: "12/6 개강 · 12/27까지 4주. 주말에 한 번, 제대로 배우고 싶은 분께.",
+    for: "90분 · 1/3~1/24 · 3040 추천 · 태봉. 주말에 한 번, 제대로 배우고 싶은 분께.",
   },
   {
-    name: "웰니스 낮반",
+    name: "Lv.1_초급 평일",
+    time: "수 19:00 – 20:30",
+    for: "90분 · 1/6~1/27 · 3040 직장인 · 태봉. 퇴근하고 오시는 분들이 가장 많은 반입니다.",
+  },
+  {
+    name: "크루즈_초급",
+    time: "수 11:30 – 12:30",
+    for: "60분 · 1/6 개강 · 5060 낮반 · A·B홀 병행 운영(크루즈_인텐시브와 양쪽 홀 동시 진행, 홀 배정은 상황에 따라) · 겐샤이.",
+  },
+  {
+    name: "웰니스탱고_Lv.1",
     time: "월 11:30 – 12:20",
-    for: "낮 시간이 편하신 분, 은퇴 후 시작하시는 분.",
+    for: "50분 · 1/4 개강 · 5060 낮반 · LEO. 낮 시간이 편하신 분, 은퇴 후 시작하시는 분.",
   },
 ];
 
@@ -127,18 +133,6 @@ const TRUST = [
 export function WarmWhiteHome() {
   return (
     <main className="ww">
-      {/* ─────────── 시즌 공지 바 — /xmas 진입 (2026-12-18 홈 링크 복구) ───────────
-          12/25 크리스마스 원데이 한정 공지. 행사(12/25) 종료 뒤에는 이 aside 를 지운다. */}
-      <aside className="ww-notice" aria-label="진행 중인 클래스">
-        <div className="ww-wrap ww-notice-in">
-          <p>
-            <span className="ww-notice-tag">12/25(금) 17:00</span>
-            <span className="ww-notice-text">크리스마스 원데이 · 탱고 60분 + 와인 30분 · 선착순 20명</span>
-          </p>
-          <Link href="/xmas?source=home">자세히 보기 →</Link>
-        </div>
-      </aside>
-
       {/* ─────────── 히어로 ─────────── */}
       <section className="ww-wrap ww-hero">
         <div className="ww-hero-photo">
@@ -172,8 +166,11 @@ export function WarmWhiteHome() {
             서울 서초구 신논현역 1번 출구 도보 4분 · 2009년 개원 17년 탱고 전문 학원 · 첫날 체험 3만 원
           </p>
 
-          <a className="ww-btn" href={BOOK_ONEDAY} target="_blank" rel="noopener noreferrer">
-            90분 원데이 자리 잡기
+          <a className="ww-btn" href={BOOK_BEGINNER} target="_blank" rel="noopener noreferrer">
+            초급반 신청하기
+          </a>
+          <a className="ww-btn ww-btn-ghost" href={BOOK_ONEDAY} target="_blank" rel="noopener noreferrer">
+            원데이 예약하기 · 3만 원
           </a>
 
           <p className="ww-ask">
@@ -287,15 +284,17 @@ export function WarmWhiteHome() {
       {/* ─────────── 시간표 ─────────── */}
       <section id="timetable" className="ww-wrap ww-sec">
         <div className="ww-sec-head">
-          <span className="ww-eyebrow">Schedule · Dec 2026</span>
+          <span className="ww-eyebrow">Schedule · Jan 2027</span>
           <h2>
             수요일, 일요일, 월요일.
             <br />
             편한 시간에 시작하세요
           </h2>
           <p className="ww-lead">
-            초급 정규반은 처음 시작하는 분들만 모여 4주 동안 같은 순서로 나갑니다. 12월은 수 19:00와
-            일 17:00에 새 반이 열립니다.
+            초급 정규반은 처음 시작하는 분들만 모여 4주 동안 같은 순서로 나갑니다. 2027년 1월은
+            Lv.1_초급 주말(일 17:00)·Lv.1_초급 평일(수 19:00)·크루즈_초급(수 11:30)·웰니스탱고_Lv.1(월
+            11:30) 네 반이 첫 주에 함께 열립니다. 원데이 체험은 90분 3만 원으로, 가볍게 해 보고
+            결정하셔도 됩니다.
           </p>
         </div>
 
@@ -319,7 +318,9 @@ export function WarmWhiteHome() {
               ))}
             </div>
             <p className="ww-fee">
-              초급 정규반 <b>4주 10만 원</b> · 수강료 안내와 등록은{" "}
+              초급 정규반 <b>4주 10만 원</b> · 원데이 후 당일 등록 <b>1만 원 할인</b>(90,000원) · 리뷰 작성 시{" "}
+              <b>1만 원 추가 할인</b>(최저 80,000원) · 등록 후 <b>1년간 초급 무료 재수강</b>(정원 내 사전 신청 시).
+              수강료 안내와 등록은{" "}
               <a
                 href={BOOK_BEGINNER}
                 target="_blank"
@@ -328,23 +329,27 @@ export function WarmWhiteHome() {
               >
                 네이버 예약
               </a>
-              으로도 확인하실 수 있습니다. 수요일 11:30은 수요일 낮반 Lv.1(60분)과{" "}
-              <a href="#senior" style={{ color: "var(--ww-point)", borderBottom: "1px solid #c9d3cd" }}>
-                시니어 탱고 전문가 과정
-              </a>
-              이 A·B홀 병행 운영(홀 배정은 상황에 따라)으로 진행됩니다.
+              으로도 확인하실 수 있습니다. 수요일 11:30 크루즈_초급(60분)은 같은 시간
+              크루즈_인텐시브(80분)와 A·B홀 병행 운영(양쪽 홀 동시 진행, 홀 배정은 상황에 따라)으로 진행됩니다.
+            </p>
+            <a className="ww-btn" href={BOOK_BEGINNER} target="_blank" rel="noopener noreferrer" style={{ marginTop: 16 }}>
+              초급반 신청하기
+            </a>
+            <p className="ww-note" style={{ marginTop: 8 }}>
+              네이버 예약에서 신청하시면 원장이 확인한 뒤 확정해 드립니다.
             </p>
           </div>
 
           <div className="ww-oneday" id="oneday">
-            <span className="tag">One day · 90 min</span>
+            <span className="tag">Sub · One day · 90 min</span>
             <div className="price">
               30,000원 <span>90분 체험</span>
             </div>
             <ul>
-              <li>그날 정규반에 등록하시면 1만 원 할인해 드립니다.</li>
-              <li>네이버 리뷰를 남겨 주시면 1만 원을 더 할인해 드립니다.</li>
-              <li>매월 첫째 주가 아니라 매주 상시 · 수 19:00 · 일 17:00 · 월 11:30 정규반과 연계</li>
+              <li>그날 정규반에 등록하시면 1만 원 할인해 드립니다(4주 90,000원).</li>
+              <li>네이버 리뷰를 남겨 주시면 1만 원을 더 할인해 드립니다(최종 80,000원).</li>
+              <li>등록 후 1년간 초급 무료 재수강(정원 내 사전 신청 시)</li>
+              <li>매월 첫째 주가 아니라 매주 상시 · 수 19:00 · 일 17:00 · 수 11:30 · 월 11:30 정규반과 연계</li>
               <li>운동화, 편한 바지면 충분합니다.</li>
             </ul>
             <a className="ww-btn" href={BOOK_ONEDAY} target="_blank" rel="noopener noreferrer">
@@ -686,14 +691,20 @@ export function WarmWhiteHome() {
         <div className="ww-wrap">
           <div>
             <h2>
-              첫 90분, 운동화만
+              정규 초급반 4주,
               <br />
-              신고 오세요.
+              네 반 중에 고르세요.
             </h2>
-            <p>원데이 90분 3만 원 · 당일 정규 등록하시면 1만 원 할인, 리뷰 남기면 1만 원 추가 할인.</p>
+            <p>
+              초급 4주 10만 원 · 원데이 후 당일 등록 1만 원 할인(90,000원) · 리뷰 작성 시 1만 원 추가
+              할인(최저 80,000원) · 등록 후 1년간 초급 무료 재수강(정원 내 사전 신청 시).
+            </p>
           </div>
           <div className="btns">
-            <a className="ww-btn ww-btn-cream" href={BOOK_ONEDAY} target="_blank" rel="noopener noreferrer">
+            <a className="ww-btn ww-btn-cream" href={BOOK_BEGINNER} target="_blank" rel="noopener noreferrer">
+              초급반 신청하기
+            </a>
+            <a className="alt" href={BOOK_ONEDAY} target="_blank" rel="noopener noreferrer">
               원데이 예약하기
             </a>
             <a className="alt" href={KAKAO} target="_blank" rel="noopener noreferrer">
