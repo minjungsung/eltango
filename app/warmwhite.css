@@ -320,6 +320,11 @@ body:has(.ww) {
   margin-top: 28px;
 }
 
+/* 2026-12-31: 히어로 버튼 2개 — 초급반 신청(메인) 아래 원데이 예약(서브) */
+.ww-hero .ww-btn + .ww-btn {
+  margin-top: 10px;
+}
+
 .ww-ask {
   margin-top: 12px;
   text-align: center;
